@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.26.1
+
+Versioning note. No palette, font or rule changes.
+
+### Changed
+- `CONTRIBUTING.md`: 1.24.0, which renamed typography tokens in a minor version before the first release, is recorded as the one exception to the versioning rule. Removing or renaming a token stays a major version.
+
 ## 1.26.0
 
 The accent rules are measured on screens. No palette or font changes.
