@@ -1,0 +1,9 @@
+{
+  "from": "../pass/workspace.json",
+  "breaks": ["placement", "area"],
+  "add": {
+    "window": [
+      {"id": "status-accent", "role": "surface", "color": "accent", "box": [0, 776, 1280, 24]}
+    ]
+  }
+}

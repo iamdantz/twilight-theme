@@ -39,7 +39,7 @@ I wanted my own theme but I do not trust my eye for color. So instead of choosin
 - **Calculated.** One seed, everything else derived. Each value can be traced back to a rule in [construction/color.md](docs/construction/color.md).
 - **Legible everywhere.** Each text level is solved against the hardest surface it can appear on, so its contrast holds on all of them.
 - **Distinct for everyone.** Code colors were optimized together so they stay apart under deuteranopia, protanopia and tritanopia.
-- **Calm.** Surfaces are quiet, the accent is a detail rather than a field, and nothing is pure black or pure white.
+- **Calm.** Surfaces are quiet, the accent is a detail rather than a field, and nothing is pure black or pure white. The accent rules are measured on [sample screens](tests/calm/README.md) in both flavors.
 
 ## Flavors
 
@@ -183,6 +183,7 @@ On the web, [Remix](remix/README.md), Twilight Theme's CSS reset, takes the plac
 │   └── FONTLOG.txt          changes from upstream and credits
 ├── palette/
 │   └── twilight.json        all color values, machine-readable
+├── tests/calm/              screens that prove the accent rules, and screens that break them
 ├── tests/remix/             Chromium checks of Remix: parity, rules, components
 ├── tools/
 │   └── ligaturizer/         Fira Code ligatures for monospaced fonts (GPL-3.0)

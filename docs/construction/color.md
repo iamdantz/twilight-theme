@@ -1,6 +1,6 @@
 # Twilight Theme construction: color
 
-Version 1.12. How every value was derived, optimized and validated.
+Version 1.26. How every value was derived, optimized and validated.
 
 The companion document, [design-system/color.md](../design-system/color.md), defines the system and how to apply it. This one explains why each value is what it is. It is written so the full palette can be rebuilt from one seed and the rules below.
 
@@ -490,6 +490,26 @@ Twilight Theme holds its flavors to two levels of floor.
 
 Both levels live in the auditor's validator, which reports every value next to its floor and its minimum.
 
+### 10.2 Calm limits
+
+The accent rules of [design-system/color.md §5](../design-system/color.md#how-much-accent-a-view-carries) are checked on screens, not on tokens. A screen lists its elements with a role, a color token and a box in whole CSS px. The validator draws it in each flavor and measures:
+
+- **Accent area**: the visible pixels whose color is one of Afterglow's `accent`, `accent-text`, `accent-pressed` or `accent-focus`, over the whole window. Text in the accent counts by its line box, an upper bound that depends on no font. Other text is not drawn, so a label does not reduce the fill under it.
+- **Allowance**: share × max(window area, reference area). The reference keeps a small window, where one button is already a large share, from failing.
+- **Thickness**: the shorter side of the box, or the stroke of an outline.
+
+The limits do not depend on the flavor, because both flavors share the rules of §5. Each screen is still drawn and measured in both.
+
+Three limits are proposed: they are estimates, set on the two screens of `tests/calm/pass`, whose text has the sizes of [typography.md](../design-system/typography.md), and on no measurement of real interfaces.
+
+| Proposed limit | Value | Where it comes from |
+|---|---|---|
+| Accent area, desktop | 2 % (20480 px at 1280 × 800) | An editor with every kind of mark, one main action and a notification with its own measures 1.54 %, so 1 % and 1.5 % would reject it. |
+| Accent area, handheld | 8 % (26333 px at 390 × 844) | A full-width 358 × 48 px button alone is 5.2 %; with a badge, a tab line and a link, the screen measures 6.6 %, so 6 % would reject it. |
+| Badge, emblem or cursor | 24 px, shorter side | One line of `xs` text, the size of counts and badges, is 12 px × 1.5 = 18 px, plus 3 px of padding on each side. A block cursor on 16 px code is 16 × 1.3 = 20.8 px tall and fits. |
+
+The area limits were chosen so that both screens pass. The screens therefore show that the limits can be met, not that they are the best values. Measurements of accent area on real interfaces would replace the estimates.
+
 ---
 
 ## 11. Known limits
@@ -524,6 +544,7 @@ Both levels live in the auditor's validator, which reports every value next to i
 | Text targets | 4.5, 7.0, 10.89 (7²/4.5); control 3.0 | WCAG thresholds plus one geometric step |
 | State separation | 1 JND (§9.4) | States that share a hue stay distinguishable; the build order does not change any state |
 | Gamut margin | 0.92 · Cmax | Safety margin; Dawn meets every minimum from 0.92 to 0.932 (§6.3) |
+| Calm limits | accent area 2 % desktop, 8 % handheld; small marks 24 px (§10.2) | Proposed: estimates that leave room for one main action and its marks |
 | Syntax roles | §8 | Keyword, string, function, type and constant by the ANSI convention; Coral and Afterglow out of code |
 
 ### Resolved (searched against the guarantees)

@@ -1,0 +1,11 @@
+{
+  "from": "../pass/handheld.json",
+  "breaks": ["area"],
+  "add": {
+    "window": [
+      {"id": "topic-1", "role": "link", "color": "accent-text", "box": [16, 278, 154, 24], "text": "Accessible color", "font": 16},
+      {"id": "topic-2", "role": "link", "color": "accent-text", "box": [16, 310, 154, 24], "text": "Reading at night", "font": 16},
+      {"id": "topic-3", "role": "link", "color": "accent-text", "box": [16, 342, 154, 24], "text": "Quiet interfaces", "font": 16}
+    ]
+  }
+}

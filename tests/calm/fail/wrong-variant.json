@@ -1,0 +1,9 @@
+{
+  "from": "../pass/workspace.json",
+  "breaks": ["variant"],
+  "add": {
+    "window": [
+      {"id": "menu-link", "role": "link", "color": "accent", "box": [660, 522, 57, 28], "text": "Guide", "font": 19}
+    ]
+  }
+}

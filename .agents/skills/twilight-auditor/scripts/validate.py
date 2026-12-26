@@ -2,7 +2,9 @@
 
 Usage (from anywhere inside the Twilight Theme repository):
     <skill>/.venv/bin/python <skill>/scripts/validate.py [palette/twilight.json] [--ref REF] [--compare REF] [--json] [--no-rebuild] [--robust]
+    <skill>/.venv/bin/python <skill>/scripts/validate.py --screen FILE [--draw DIR]
 
+--screen checks one screen against the calm rules in every flavor, and nothing else (scripts/calm.py).
 The rebuild runs construct.py (both flavors, §6.5 included) once per invocation, about 2 minutes.
 --no-rebuild skips it; use only for changes that cannot touch values (wording, links).
 
@@ -23,6 +25,7 @@ from pathlib import Path
 ROOT = Path(subprocess.run(["git", "rev-parse", "--show-toplevel"], check=True, capture_output=True, text=True).stdout.strip())
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import construct as k  # noqa: E402  (construct.py beside this file: the reference implementation of construction.md)
+import calm  # noqa: E402
 
 SURF = ("shell", "rail", "canvas", "raised")
 CODE = ("orchid", "sky", "sea-salt", "grove", "gold", "ember", "coral")
@@ -87,6 +90,17 @@ LIMIT_FLOORS = {  # the measured minimum of each limit per flavor (truncated to 
              "JND find-match-other": 2.04, "JND word-highlight": 2.0486, "JND word-highlight-write": 3.7854,
              "JND diff-inserted": 2.0762, "JND diff-removed": 2.0586, "ANSI black/white on canvas": 1.5774,
              "min ΔE between background states": 0.0202},
+}
+# Calm limits (design-system/color.md §5, How much accent a view carries), measured on the screens of tests/calm.
+# A limit may go up only when a CHANGELOG entry names it, in backticks, under "### Lower".
+CALM_LIMITS = {
+    "fills per view": 1,
+    "active marks per container": 1,
+    "mark thickness": 4,                              # px, shorter side
+    # Proposed: estimates, not measured on real interfaces (construction/color.md §10.2):
+    "small mark": 24,                                 # px, shorter side of a badge, emblem or cursor
+    "accent area, desktop": (0.02, 1280, 800),        # share of the window, reference window
+    "accent area, handheld": (0.08, 390, 844),
 }
 
 
@@ -549,15 +563,15 @@ SCRIPT = ".agents/skills/twilight-auditor/scripts/validate.py"
 
 
 def minimum_tables(snap):
-    """FLOORS, LIMIT_FLOORS and MINIMUMS as written in the snapshot's own validate.py (None when absent).
+    """FLOORS, LIMIT_FLOORS, MINIMUMS and CALM_LIMITS as written in the snapshot's own validate.py (None when absent).
     FLOORS is returned per flavor; before 1.6 it was a table of (dusk, dawn) pairs."""
     if SCRIPT not in snap.files:
-        return None, None, None
+        return None, None, None, None
     found = {}
     for node in ast.parse(snap.read(SCRIPT)).body:
         if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
             name = node.targets[0].id
-            if name in ("FLOORS", "LIMIT_FLOORS", "MINIMUMS"):
+            if name in ("FLOORS", "LIMIT_FLOORS", "MINIMUMS", "CALM_LIMITS"):
                 try:
                     found[name] = ast.literal_eval(node.value)
                 except ValueError:                      # MINIMUMS refers to BODY_TARGET
@@ -565,7 +579,7 @@ def minimum_tables(snap):
     F = found.get("FLOORS")
     if F and isinstance(next(iter(F.values())), tuple):
         F = {flavor: {c: v[i] for c, v in F.items()} for i, flavor in enumerate(("dusk", "dawn"))}
-    return F, found.get("LIMIT_FLOORS"), found.get("MINIMUMS")
+    return F, found.get("LIMIT_FLOORS"), found.get("MINIMUMS"), found.get("CALM_LIMITS")
 
 
 def lower_section(text, since=None):
@@ -613,12 +627,15 @@ def run(snap, json_path="palette/twilight.json", do_rebuild=True):
             floors.append(dict(flavor=f, check=c, value=v, minimum=mn, floor=fl, ok=ok_min and ok_fl,
                                fails=[x for x, ok in (("minimum", ok_min), ("flavor floor", ok_fl)) if not ok]))
     repro_errs, meta = reproduce(P) if do_rebuild else (["skipped (--no-rebuild): values were not reproduced"], None)
+    tables = minimum_tables(snap)
+    calm_errs, calm_lines = calm.suite(snap.files, snap.read, P, CALM_LIMITS) if tables[3] else ([], [])   # older snapshots have no screens
     return dict(
+        calm=calm_errs, calm_screens=calm_lines,
         snapshot=snap.label(), floors=floors, limits={f: M[f][1] for f in P},
         rules=[e for f in P for e in rules(P[f], f)] + series_rules(raw), reproduction=repro_errs,
         consistency=version_checks(snap, raw) + doc_checks(snap, P, M) + construction_checks(snap, P, meta) + link_checks(snap)
                     + floor_table_checks(P, category) + generated_checks(snap, P),
-        palette=P, tables=minimum_tables(snap), changelog=snap.read("CHANGELOG.md"), version=raw.get("version"),
+        palette=P, tables=tables, changelog=snap.read("CHANGELOG.md"), version=raw.get("version"),
     )
 
 
@@ -671,7 +688,10 @@ def report(r):
     print("\nKnown limits (§11, must not get worse):")
     for key in LIMITS:
         print(f"  {key:34} " + "   ".join(f"{f} {fmt(r['limits'][f][key])}" for f in r["palette"]))
-    for title, key in (("Rules", "rules"), ("Reproduction (exact, both flavors)", "reproduction"), ("Consistency", "consistency")):
+    print("\nCalm screens (tests/calm):")
+    for line in r["calm_screens"]:
+        print(f"  {line}")
+    for title, key in (("Rules", "rules"), ("Calm", "calm"), ("Reproduction (exact, both flavors)", "reproduction"), ("Consistency", "consistency")):
         print(f"\n{title}: {'none' if not r[key] else ''}")
         for e in r[key]:
             print(f"  - {e}")
@@ -679,7 +699,7 @@ def report(r):
 
 def failed(r):
     repro = [e for e in r["reproduction"] if not e.startswith("skipped")]
-    return [x for x in r["floors"] if not x["ok"]] + r["rules"] + repro + r["consistency"]
+    return [x for x in r["floors"] if not x["ok"]] + r["rules"] + r["calm"] + repro + r["consistency"]
 
 
 def minimum_changes(base, prop, lines):
@@ -688,7 +708,17 @@ def minimum_changes(base, prop, lines):
     than the base names its check, in backticks, under '### Lower' (the new floor must still meet the minimum; see
     floor_table_checks). A removed check or table is a regression."""
     out = []
-    (bF, bL, bM), (pF, pL, pM) = base["tables"], prop["tables"]
+    (bF, bL, bM, bC), (pF, pL, pM, pC) = base["tables"], prop["tables"]
+    parts = lambda v: v if isinstance(v, tuple) else (v,)
+    for name, old in (bC or {}).items():
+        new = (pC or {}).get(name)
+        if new is None:
+            out.append(f"calm limit removed: {name}")
+        elif any(n > o for n, o in zip(parts(new), parts(old))):
+            if declared(prop["lower"], name):
+                lines.append(f"calm limit raised (declared under Lower): {name} {old} → {new}")
+            else:
+                out.append(f"calm limit raised without `{name}` under Lower in CHANGELOG: {old} → {new}")
     if bM is not None:
         if pM is None:
             out.append("MINIMUMS removed from validate.py")
@@ -760,6 +790,30 @@ def compare(base, prop):
     return regressions
 
 
+def check_screen(path, folder):
+    """Exit status 1 when the screen breaks a calm rule in any flavor, 2 when the file is not a screen."""
+    bad = False
+    read = lambda p: Path(p).read_text()
+    for f, F in json.loads(read(ROOT / "palette/twilight.json"))["flavors"].items():
+        try:
+            screen = calm.load(read, path)
+            found = calm.check(screen, F, CALM_LIMITS)
+        except (calm.ScreenError, KeyError, TypeError, ValueError, OSError) as e:
+            print(f"{path}: not a screen: {e!r}", file=sys.stderr)
+            return 2
+        area, most = calm.accent_area(screen, F), calm.allowance(screen, CALM_LIMITS)
+        print(f"{f}: {'FAIL' if found else 'pass'}, {area} px of accent, limit {most:.0f}")
+        for rule, msg in found:
+            print(f"  - {rule}: {msg}")
+        bad |= bool(found)
+        if folder:
+            Path(folder).mkdir(parents=True, exist_ok=True)
+            out = Path(folder) / f"{Path(path).stem}-{f}.png"
+            calm.draw(screen, F, ROOT / "fonts/upstream/firacode/FiraCode-VF.ttf").save(out)
+            print(f"  drawn in {out}")
+    return int(bad)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("path", nargs="?", default="palette/twilight.json")
@@ -768,11 +822,17 @@ def main():
     ap.add_argument("--json", action="store_true", help="print only the JSON summary")
     ap.add_argument("--no-rebuild", action="store_true", help="skip reproduction (wording or link changes only)")
     ap.add_argument("--robust", action="store_true", help="also rebuild with 20 optimizer restarts (required for a new flavor)")
+    ap.add_argument("--screen", metavar="FILE", help="check one screen against the calm rules, in every flavor, and stop")
+    ap.add_argument("--draw", metavar="DIR", help="with --screen, also draw it there, one PNG per flavor")
     a = ap.parse_args()
+    if a.draw and not a.screen:
+        ap.error("--draw needs --screen")
+    if a.screen:
+        sys.exit(check_screen(a.screen, a.draw))
     r = run(Snap(a.ref), a.path, not a.no_rebuild)
     if a.robust:
         r["reproduction"] += robustness(r["palette"])
-    summary = {key: r[key] for key in ("snapshot", "floors", "limits", "rules", "reproduction", "consistency")}
+    summary = {key: r[key] for key in ("snapshot", "floors", "limits", "rules", "calm", "reproduction", "consistency")}
     if not a.json:
         report(r)
     regressions = []

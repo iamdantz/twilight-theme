@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.26.0
+
+The accent rules are measured on screens. No palette or font changes.
+
+### Added
+- `docs/design-system/color.md` §5: limits on how much accent a window carries, 2 % of its area on desktop and 8 % on handheld, and on the size of badges, emblems and block cursors, 24 px. These three limits are proposed: they are estimates, not measured on real interfaces (`docs/construction/color.md` §10.2).
+- `docs/design-system/color.md` §5: a block cursor is a mark, and a main action outlined in the accent is a fill.
+- `tests/calm`: two screens that follow the rules, a desktop workspace and a handheld list, and sixteen that break them. The validator draws each one in Dusk and Dawn and fails when a screen that should pass breaks a rule, or one that should break a rule does not.
+- `validate.py --screen FILE` checks any screen against the accent rules; `--draw DIR` also draws it.
+- The validator reports a calm limit that is removed, or raised without its name under Lower.
+
 ## 1.25.0
 
 Remix, Twilight Theme's CSS reset. No palette, font or rule changes.
