@@ -3,7 +3,7 @@
   "breaks": ["placement"],
   "add": {
     "window": [
-      {"id": "important", "role": "text", "color": "accent-text", "box": [328, 156, 140, 20], "text": "This part matters."}
+      {"id": "important", "role": "text", "color": "accent-text", "box": [328, 152, 103, 28], "text": "Important", "font": 19}
     ]
   }
 }

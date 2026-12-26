@@ -3,7 +3,7 @@
   "breaks": ["placement"],
   "add": {
     "window": [
-      {"id": "keyword", "role": "code", "color": "accent", "box": [344, 274, 39, 20], "text": "yield"}
+      {"id": "keyword", "role": "code", "color": "accent", "box": [344, 275, 42, 18], "text": "yield", "font": 14}
     ]
   }
 }

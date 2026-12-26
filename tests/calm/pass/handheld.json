@@ -5,23 +5,23 @@
   "views": [
     {"id": "window", "kind": "window", "elements": [
       {"id": "header", "role": "surface", "color": "shell", "box": [0, 0, 390, 56]},
-      {"id": "title", "role": "text", "color": "ink", "box": [16, 18, 115, 20], "text": "Reading list", "font": 16},
+      {"id": "title", "role": "text", "color": "ink", "box": [16, 16, 116, 24], "text": "Reading list", "font": 16},
       {"id": "divider-1", "role": "structure", "color": "edge", "box": [16, 136, 358, 1]},
       {"id": "divider-2", "role": "structure", "color": "edge", "box": [16, 216, 358, 1]},
-      {"id": "item-1", "role": "text", "color": "ink", "box": [16, 72, 225, 20], "text": "Contrast on small screens", "font": 15},
-      {"id": "item-1-meta", "role": "text", "color": "subtle", "box": [16, 100, 39, 20], "text": "8 min"},
-      {"id": "item-2", "role": "text", "color": "ink", "box": [16, 152, 171, 20], "text": "Color without noise", "font": 15},
-      {"id": "item-2-meta", "role": "text", "color": "subtle", "box": [16, 180, 47, 20], "text": "12 min"},
+      {"id": "item-1", "role": "text", "color": "ink", "box": [16, 70, 240, 24], "text": "Contrast on small screens", "font": 16},
+      {"id": "item-1-meta", "role": "text", "color": "subtle", "box": [16, 99, 45, 22], "text": "8 min", "font": 15},
+      {"id": "item-2", "role": "text", "color": "ink", "box": [16, 150, 183, 24], "text": "Color without noise", "font": 16},
+      {"id": "item-2-meta", "role": "text", "color": "subtle", "box": [16, 179, 54, 22], "text": "12 min", "font": 15},
       {"id": "item-2-badge", "role": "badge", "color": "accent", "box": [350, 164, 20, 20]},
-      {"id": "item-2-count", "role": "text", "color": "on-accent", "box": [356, 164, 8, 20], "text": "2"},
-      {"id": "more", "role": "link", "color": "accent-text", "box": [16, 240, 133, 20], "text": "See every article"},
+      {"id": "item-2-count", "role": "text", "color": "on-accent", "box": [356, 165, 8, 18], "text": "2", "font": 12},
+      {"id": "more", "role": "link", "color": "accent-text", "box": [16, 238, 164, 24], "text": "See every article", "font": 16},
       {"id": "add", "role": "main-action", "color": "accent", "box": [16, 704, 358, 48]},
-      {"id": "add-label", "role": "text", "color": "on-accent", "box": [146, 718, 126, 20], "text": "Add an article", "font": 15},
+      {"id": "add-label", "role": "text", "color": "on-accent", "box": [127, 718, 135, 21], "text": "Add an article", "font": 16},
       {"id": "tab-bar", "role": "surface", "color": "shell", "box": [0, 772, 390, 72]},
       {"id": "tab-active", "role": "active-indicator", "color": "accent-focus", "box": [33, 772, 64, 2], "in": "tab-bar"},
-      {"id": "tab-1", "role": "text", "color": "ink", "box": [48, 796, 31, 20], "text": "List"},
-      {"id": "tab-2", "role": "text", "color": "faint", "box": [174, 796, 47, 20], "text": "Search"},
-      {"id": "tab-3", "role": "text", "color": "faint", "box": [300, 796, 55, 20], "text": "Account"}
+      {"id": "tab-1", "role": "text", "color": "ink", "box": [48, 796, 39, 21], "text": "List", "font": 16},
+      {"id": "tab-2", "role": "text", "color": "faint", "box": [174, 796, 58, 21], "text": "Search", "font": 16},
+      {"id": "tab-3", "role": "text", "color": "faint", "box": [300, 796, 68, 21], "text": "Account", "font": 16}
     ]}
   ]
 }

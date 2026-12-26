@@ -226,7 +226,7 @@ The amount of accent is limited too. A window is measured with everything drawn 
 | Shorter side of a badge, counter, emblem or block cursor | <!-- fact:calm.small -->24 px<!-- /fact --> | Proposed |
 | Shorter side of any other mark | <!-- fact:calm.mark -->4 px<!-- /fact --> | Set by the table above |
 
-A *proposed* limit is a guess that waits for confirmation; no study supports it ([construction/color.md §10.2](../construction/color.md#102-calm-limits)). Accent area is every visible pixel in `accent`, `accent-text`, `accent-pressed` or `accent-focus`; text counts by its line box. The validator measures these limits, and the rules above, on the screens of [tests/calm](../../tests/calm/README.md) in every flavor.
+A *proposed* limit is an estimate, not the result of a measurement on real interfaces ([construction/color.md §10.2](../construction/color.md#102-calm-limits)). Accent area is every visible pixel in `accent`, `accent-text`, `accent-pressed` or `accent-focus`; text counts by its line box. The validator measures these limits, and the rules above, on the screens of [tests/calm](../../tests/calm/README.md) in every flavor.
 
 A music player shows how the two kinds combine. The play button of the open playlist is the view's one fill. The playback progress, a 4 px track, is a mark and takes `accent`. The pause button in the player bar is another control, so it stays neutral.
 

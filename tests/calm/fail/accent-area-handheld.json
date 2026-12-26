@@ -3,9 +3,9 @@
   "breaks": ["area"],
   "add": {
     "window": [
-      {"id": "topic-1", "role": "link", "color": "accent-text", "box": [16, 280, 140, 20], "text": "Accessible color"},
-      {"id": "topic-2", "role": "link", "color": "accent-text", "box": [16, 312, 140, 20], "text": "Reading at night"},
-      {"id": "topic-3", "role": "link", "color": "accent-text", "box": [16, 344, 140, 20], "text": "Quiet interfaces"}
+      {"id": "topic-1", "role": "link", "color": "accent-text", "box": [16, 278, 154, 24], "text": "Accessible color", "font": 16},
+      {"id": "topic-2", "role": "link", "color": "accent-text", "box": [16, 310, 154, 24], "text": "Reading at night", "font": 16},
+      {"id": "topic-3", "role": "link", "color": "accent-text", "box": [16, 342, 154, 24], "text": "Quiet interfaces", "font": 16}
     ]
   }
 }

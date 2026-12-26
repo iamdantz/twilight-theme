@@ -97,7 +97,7 @@ CALM_LIMITS = {
     "fills per view": 1,
     "active marks per container": 1,
     "mark thickness": 4,                              # px, shorter side
-    # Proposed, not confirmed by the owner nor drawn from a study (construction/color.md §10.2):
+    # Proposed: estimates, not measured on real interfaces (construction/color.md §10.2):
     "small mark": 24,                                 # px, shorter side of a badge, emblem or cursor
     "accent area, desktop": (0.02, 1280, 800),        # share of the window, reference window
     "accent area, handheld": (0.08, 390, 844),

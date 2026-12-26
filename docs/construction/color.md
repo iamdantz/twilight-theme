@@ -500,15 +500,15 @@ The accent rules of [design-system/color.md §5](../design-system/color.md#how-m
 
 The limits do not depend on the flavor, because both flavors share the rules of §5. Each screen is still drawn and measured in both.
 
-Three limits are guesses, not results. They were set by arithmetic on two screens made for this purpose:
+Three limits are proposed: they are estimates, set on the two screens of `tests/calm/pass`, whose text has the sizes of [typography.md](../design-system/typography.md), and on no measurement of real interfaces.
 
 | Proposed limit | Value | Where it comes from |
 |---|---|---|
-| Accent area, desktop | 2 % (20480 px at 1280 × 800) | An editor with every kind of mark, one main action and a notification with its own measures 1.26 %. A first guess of 1 % rejected it. |
-| Accent area, handheld | 8 % (26333 px at 390 × 844) | A full-width 358 × 48 px button alone is 5.2 %; with a badge, a tab line and a link, the screen measures 6.2 %. A first guess of 6 % rejected it. |
-| Badge, emblem or cursor | 24 px, shorter side | One line of interface text and its padding. |
+| Accent area, desktop | 2 % (20480 px at 1280 × 800) | An editor with every kind of mark, one main action and a notification with its own measures 1.54 %, so 1 % and 1.5 % would reject it. |
+| Accent area, handheld | 8 % (26333 px at 390 × 844) | A full-width 358 × 48 px button alone is 5.2 %; with a badge, a tab line and a link, the screen measures 6.6 %, so 6 % would reject it. |
+| Badge, emblem or cursor | 24 px, shorter side | One line of `xs` text, the size of counts and badges, is 12 px × 1.5 = 18 px, plus 3 px of padding on each side. A block cursor on 16 px code is 16 × 1.3 = 20.8 px tall and fits. |
 
-Since the area limits were raised so that those two screens pass, the screens show that the limits are usable, not that they are right. Confirming them needs measurements on real interfaces.
+The area limits were chosen so that both screens pass. The screens therefore show that the limits can be met, not that they are the best values. Measurements of accent area on real interfaces would replace the estimates.
 
 ---
 
@@ -544,7 +544,7 @@ Since the area limits were raised so that those two screens pass, the screens sh
 | Text targets | 4.5, 7.0, 10.89 (7²/4.5); control 3.0 | WCAG thresholds plus one geometric step |
 | State separation | 1 JND (§9.4) | States that share a hue stay distinguishable; the build order does not change any state |
 | Gamut margin | 0.92 · Cmax | Safety margin; Dawn meets every minimum from 0.92 to 0.932 (§6.3) |
-| Calm limits | accent area 2 % desktop, 8 % handheld; small marks 24 px (§10.2) | **Proposed, not confirmed**: guesses that leave room for one main action and its marks |
+| Calm limits | accent area 2 % desktop, 8 % handheld; small marks 24 px (§10.2) | Proposed: estimates that leave room for one main action and its marks |
 | Syntax roles | §8 | Keyword, string, function, type and constant by the ANSI convention; Coral and Afterglow out of code |
 
 ### Resolved (searched against the guarantees)

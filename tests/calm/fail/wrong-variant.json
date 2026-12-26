@@ -3,7 +3,7 @@
   "breaks": ["variant"],
   "add": {
     "window": [
-      {"id": "menu-link", "role": "link", "color": "accent", "box": [660, 526, 109, 20], "text": "Open the guide"}
+      {"id": "menu-link", "role": "link", "color": "accent", "box": [660, 522, 57, 28], "text": "Guide", "font": 19}
     ]
   }
 }
