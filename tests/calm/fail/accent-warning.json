@@ -1,0 +1,9 @@
+{
+  "from": "../pass/workspace.json",
+  "breaks": ["placement"],
+  "add": {
+    "window": [
+      {"id": "row-warning", "role": "state", "color": "accent", "box": [272, 116, 3, 12]}
+    ]
+  }
+}

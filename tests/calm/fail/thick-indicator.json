@@ -1,0 +1,9 @@
+{
+  "from": "../pass/workspace.json",
+  "breaks": ["fill"],
+  "add": {
+    "window": [
+      {"id": "panel-active", "role": "active-indicator", "color": "accent-focus", "box": [288, 300, 5, 60], "in": "panel"}
+    ]
+  }
+}

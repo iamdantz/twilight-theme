@@ -1,6 +1,6 @@
 # Twilight Theme design system: color
 
-Version 1.13 · Flavors: Dusk (dark), Dawn (light)
+Version 1.26 · Flavors: Dusk (dark), Dawn (light)
 
 This document defines Twilight Theme: what each color is, what it means, where it may go, and what it guarantees. It does not describe any particular application. A theme for any tool can be built from it by mapping that tool's regions onto the roles below.
 
@@ -216,6 +216,17 @@ Every use of the accent is a mark or a fill.
 | **Fill** | Any larger accent area: the main action's button | One per view, on its single main action. A view without a main action has no accent fill |
 
 A **view** is a window, a full screen or a modal dialog. A floating layer with a main action of its own, such as a dialog or a notification with a button, is a view of its own; panels and side bars are containers inside a view. The 4 px bound is the thickest indicator the system already draws: the active line is 2 px and semantic bars are 3 px.
+
+The amount of accent is limited too. A window is measured with everything drawn in it, any dialog or notification included.
+
+| Measure | Limit | Status |
+|---|---|---|
+| Accent area, desktop | <!-- fact:calm.desktop -->2 % of the window, or of 1280 × 800 px if the window is smaller<!-- /fact --> | Proposed |
+| Accent area, handheld | <!-- fact:calm.handheld -->8 % of the window, or of 390 × 844 px if the window is smaller<!-- /fact --> | Proposed |
+| Shorter side of a badge, counter, emblem or block cursor | <!-- fact:calm.small -->24 px<!-- /fact --> | Proposed |
+| Shorter side of any other mark | <!-- fact:calm.mark -->4 px<!-- /fact --> | Set by the table above |
+
+A *proposed* limit is a guess that waits for confirmation; no study supports it ([construction/color.md §10.2](../construction/color.md#102-calm-limits)). Accent area is every visible pixel in `accent`, `accent-text`, `accent-pressed` or `accent-focus`; text counts by its line box. The validator measures these limits, and the rules above, on the screens of [tests/calm](../../tests/calm/README.md) in every flavor.
 
 A music player shows how the two kinds combine. The play button of the open playlist is the view's one fill. The playback progress, a 4 px track, is a mark and takes `accent`. The pause button in the player bar is another control, so it stays neutral.
 
@@ -549,7 +560,7 @@ In light flavors, bright white is Raised, a surface, so it never colors text.
     - code colors meet the category floor (7:1 dark, 4.5:1 light) on Canvas and on diff backgrounds;
     - control boundaries and focus indicators reach 3:1;
     - no `#000000`, no `#ffffff`, nothing outside sRGB;
-    - one accent fill per view, on the main action, and one active accent mark per container;
+    - one accent fill per view, on the main action, one active accent mark per container, and an accent area within the limits of [§5](#how-much-accent-a-view-carries);
     - nothing in §13 appears.
 
 If a target cannot express a rule, such as a border on the current line, the effect is left out rather than drawn with a color from another role.
@@ -567,6 +578,7 @@ Each misuse below breaks a role or a guarantee. Ports are checked against this t
 | `accent` in place of `accent-text` for text, or in place of `accent-focus` for rings | The contrast guarantee belongs to the variant | The variant named in §5 |
 | The accent on content, large fills, semantic states or data series | The accent stops marking interaction | [§5](#where-the-accent-goes) |
 | Two accent fills in one view | Neither reads as the main action | One fill on the main action; the other control stays neutral ([§5](#how-much-accent-a-view-carries)) |
+| Marks and links that add up to more accent than [§5](#how-much-accent-a-view-carries) allows | The accent is a field, not a detail ([principle 4](#1-principles)) | Fewer marks, or neutral ones |
 | Accent marks on two items of one container | The active item is no longer clear | Only the active item carries the mark |
 | An accent family other than Afterglow in a theme | Its color already codes syntax or a semantic state, so focus and active indicators would share a hue with content or meaning | Afterglow |
 | Tokens from two flavors, or two accent families, in one theme | Contrast and separation are solved within one flavor | One flavor and one accent family per theme |

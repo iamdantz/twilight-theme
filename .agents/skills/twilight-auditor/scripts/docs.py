@@ -71,6 +71,11 @@ def facts(P, M):
     for f in P:
         out[f"{f}.faint_semantic"] = f"{M[f][0]['faint from semantic colors (JND)']:.2f}"
     out["min.accent_label"] = f"{min(M[f][0]['chip label on accent-text'] for f in P):.2f}"
+    import validate as v
+    for g in ("desktop", "handheld"):
+        share, w, h = v.CALM_LIMITS[f"accent area, {g}"]
+        out[f"calm.{g}"] = f"{100 * share:g} % of the window, or of {w} × {h} px if the window is smaller"
+    out["calm.small"], out["calm.mark"] = (f"{v.CALM_LIMITS[x]} px" for x in ("small mark", "mark thickness"))
     for lvl in ("ink", "body", "subtle", "faint", "control"):
         out[f"min.{lvl}"] = f"{min(M[f][0][lvl + ' on surfaces'] for f in P):.2f}"
     return out

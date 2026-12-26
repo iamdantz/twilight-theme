@@ -1,0 +1,10 @@
+{
+  "from": "../pass/workspace.json",
+  "breaks": ["area"],
+  "add": {
+    "window": [
+      {"id": "progress-top", "role": "progress", "color": "accent", "box": [0, 32, 1280, 4]},
+      {"id": "progress-bottom", "role": "progress", "color": "accent", "box": [0, 772, 1280, 4]}
+    ]
+  }
+}

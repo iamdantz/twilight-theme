@@ -1,0 +1,9 @@
+{
+  "from": "../pass/workspace.json",
+  "breaks": ["fill"],
+  "add": {
+    "notification": [
+      {"id": "toast-details", "role": "main-action", "color": "accent", "box": [952, 712, 88, 32]}
+    ]
+  }
+}

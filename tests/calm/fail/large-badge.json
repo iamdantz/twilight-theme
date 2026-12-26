@@ -1,0 +1,9 @@
+{
+  "from": "../pass/workspace.json",
+  "breaks": ["small-mark"],
+  "add": {
+    "window": [
+      {"id": "beta", "role": "badge", "color": "accent", "box": [700, 92, 48, 25]}
+    ]
+  }
+}

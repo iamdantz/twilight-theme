@@ -1,0 +1,9 @@
+{
+  "from": "../pass/workspace.json",
+  "breaks": ["palette"],
+  "add": {
+    "window": [
+      {"id": "shadow", "role": "surface", "color": "#000000", "box": [700, 520, 40, 40]}
+    ]
+  }
+}

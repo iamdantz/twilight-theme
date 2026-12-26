@@ -1,0 +1,9 @@
+{
+  "from": "../pass/workspace.json",
+  "breaks": ["active-mark"],
+  "add": {
+    "window": [
+      {"id": "tab-active-2", "role": "active-indicator", "color": "accent-focus", "box": [448, 36, 120, 2], "in": "tabs"}
+    ]
+  }
+}
