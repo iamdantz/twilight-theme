@@ -35,7 +35,7 @@ An element has an `id`, a `role`, a `color` and a `box` (`[x, y, width, height]`
 | `palette` | A color that is not a token |
 | `placement` | The accent on a role that never carries it |
 | `variant` | An accent variant other than the one its role takes |
-| `fill` | More than one accent fill in a view, or one that is not the main action |
+| `fill` | More than one accent fill in a view, or one that is not the main action. A main action in the accent counts as a fill even when it is only outlined |
 | `active-mark` | More than one active indicator in a container |
 | `small-mark` | A badge, emblem or cursor that is too large |
 | `area` | Too much accent in the window |

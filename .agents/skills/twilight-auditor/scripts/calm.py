@@ -130,7 +130,7 @@ def check(screen, F, limits):
             if role in SMALL_MARKS:
                 if thin > limits["small mark"]:
                     out.append(("small-mark", f"{e['id']}: {role} is {thin} px on its shorter side, limit {limits['small mark']}"))
-            elif role not in TEXT_MARKS and thin > limits["mark thickness"]:
+            elif role == "main-action" or role not in TEXT_MARKS and thin > limits["mark thickness"]:   # outlined or not
                 fills.append(e)
                 if role != "main-action":
                     out.append(("fill", f"{e['id']}: {role} is {thin} px on its shorter side, limit {limits['mark thickness']}, "
