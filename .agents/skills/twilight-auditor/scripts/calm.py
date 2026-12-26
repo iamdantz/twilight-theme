@@ -59,6 +59,7 @@ def check_format(screen, limits):
     need(len(ids) == len(set(ids)), "ids must be unique")
     for e in (e for v in views for e in v["elements"]):
         need(e.get("role") in ACCENT_ROLES or e.get("role") in OTHER_ROLES, f"{e['id']}: unknown role {e.get('role')!r}")
+        need(isinstance(e.get("color"), str), f"{e['id']}: color must be the name of a token")
         need(whole(e.get("box"), 4) and min(e["box"][2:]) > 0, f"{e['id']}: box must be [x, y, width, height] in whole px")
         need(type(e.get("stroke", 1)) is int and e.get("stroke", 1) > 0, f"{e['id']}: stroke must be a positive whole number")
         need(e["role"] != "active-indicator" or e.get("in"), f"{e['id']}: an active indicator names its container in \"in\"")

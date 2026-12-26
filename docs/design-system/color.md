@@ -212,8 +212,8 @@ Every use of the accent is a mark or a fill.
 
 | Kind | Includes | Limit |
 |---|---|---|
-| **Mark** | An element whose shorter side is 4 px or less (focus ring, cursor, active indicator line, progress fill), a badge or counter, a small emblem, link text in `accent-text` | One active mark per container: a tab strip, a list, a navigation strip or a panel header marks only its active item |
-| **Fill** | Any larger accent area: the main action's button | One per view, on its single main action. A view without a main action has no accent fill |
+| **Mark** | An element whose shorter side is 4 px or less (focus ring, cursor, active indicator line, progress fill), a block cursor, a badge or counter, a small emblem, link text in `accent-text` | One active mark per container: a tab strip, a list, a navigation strip or a panel header marks only its active item |
+| **Fill** | Any larger accent area: the main action's button, also when the accent only outlines it | One per view, on its single main action. A view without a main action has no accent fill |
 
 A **view** is a window, a full screen or a modal dialog. A floating layer with a main action of its own, such as a dialog or a notification with a button, is a view of its own; panels and side bars are containers inside a view. The 4 px bound is the thickest indicator the system already draws: the active line is 2 px and semantic bars are 3 px.
 
