@@ -1,6 +1,6 @@
 # Twilight Theme construction: typography
 
-Version 1.1. How the typographic values were derived and measured.
+How the typographic values were derived and measured.
 
 The companion document, [design-system/typography.md](../design-system/typography.md), states the type rules. This one derives the numbers they are built on: the size of body text, the smallest size of each weight, the scale, leading, the prose container, figures and the size of code in editors. Every number below is printed by [`fonts/scripts/typography.py`](../../fonts/scripts/typography.py) from the built fonts and the decided parameters of §11, which also writes them to [typography/twilight.json](../../typography/twilight.json); the font workflow runs it on every change to the fonts. Names follow [design-system/typography.md §3](../design-system/typography.md#3-names): steps `xs` to `6xl`, with `base` for body text.
 

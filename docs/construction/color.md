@@ -1,6 +1,6 @@
 # Twilight Theme construction: color
 
-Version 1.28. How every value was derived, optimized and validated.
+How every value was derived, optimized and validated.
 
 The companion document, [design-system/color.md](../design-system/color.md), defines the system and how to apply it. This one explains why each value is what it is. It is written so the full palette can be rebuilt from one seed and the rules below.
 
@@ -480,6 +480,7 @@ Twilight Theme holds its flavors to two levels of floor.
 | Body, Subtle, Faint, Control (§3.5) | 10.89, 7, 4.5, 3 | the same |
 | Ink | ≥ 10.89 and above Body | the same |
 | `accent-focus`, `on-accent`, `accent-text` | 3, 4.5, 7 | 3, 4.5, 4.5 |
+| Code colors on a hovered row (`selection-inactive`) | 7:1 | 4.5:1 |
 | Code colors plus cursor, ΔE OKLab, normal vision | ≥ 0.080 (4 JND) | the same |
 | The same, worst color-vision deficiency | ≥ 0.040 (2 JND) | the same |
 | Every background state from Canvas | ≥ 2 JND, the visibility of weak states (§9.1) | the same |
@@ -512,15 +513,15 @@ The accent rules of [design-system/color.md §5](../design-system/color.md#how-m
 
 The limits do not depend on the flavor, because both flavors share the rules of §5. Each screen is still drawn and measured in both.
 
-Three limits are proposed: they are estimates, set on the two screens of `tests/calm/pass`, whose text has the sizes of [typography.md](../design-system/typography.md), and on no measurement of real interfaces.
+Three limits are decided. They are ceilings, set on the two screens of `tests/calm/pass`, whose text has the sizes of [typography.md](../design-system/typography.md), and on no measurement of real interfaces.
 
-| Proposed limit | Value | Where it comes from |
+| Decided limit | Value | Where it comes from |
 |---|---|---|
 | Accent area, desktop | 2 % (20480 px at 1280 × 800) | An editor with every kind of mark, one main action and a notification with its own measures 1.54 %, so 1 % and 1.5 % would reject it. |
 | Accent area, handheld | 8 % (26333 px at 390 × 844) | A full-width 358 × 48 px button alone is 5.2 %; with a badge, a tab line and a link, the screen measures 6.6 %, so 6 % would reject it. |
-| Badge, emblem or cursor | 24 px, shorter side | One line of `xs` text, the size of counts and badges, is 12 px × 1.5 = 18 px, plus 3 px of padding on each side. A block cursor on 16 px code is 16 × 1.3 = 20.8 px tall and fits. |
+| Badge, emblem or cursor | 24 px, shorter side | One line of `xs` text, the size of counts and badges, is 12 px × 1.5 = 18 px, plus 3 px of padding on each side. A block cursor on 16 px code is 16 × 1.3 = 20.8 px tall and fits. It is also the smallest target of WCAG 2.2 SC 2.5.8, so a mark is never larger than the smallest button. |
 
-The area limits were chosen so that both screens pass. The screens therefore show that the limits can be met, not that they are the best values. Measurements of accent area on real interfaces would replace the estimates.
+The area limits were chosen so that both screens pass, and so that a phone screen with a second full-width button fails: two buttons alone are 10.4 %. They show that the limits can be met, not that they are the best values: no real interface has been measured. The first ports will give screens to measure. A limit then goes down freely, and goes up only through a Lower entry.
 
 ### 10.3 Transparency
 
@@ -565,6 +566,7 @@ Two cases do fail a measurement:
 |---|---|
 | Dawn code colors are AA (4.5:1), not AAA | Tested with the full optimizer at 7:1: the worst color-vision separation falls from ΔE 0.040 to 0.023 and normal-vision separation from 0.088 to 0.056, with yellow turning olive and blue turning navy. AA keeps the code colors as distinct as Dusk's. |
 | Code colors on transient states: 6.00:1 in Dusk and 4.15:1 in Dawn at worst. Below their floor are Coral, Orchid and Sky in Dusk, and Grove, Gold and Sea Salt in Dawn | Three ways out were measured and rejected. States on which code keeps its floor: in Dawn the two selections end 0.30 JND apart (minimum 1), and in Dusk they turn darker than Canvas. Code colors solved on the states: Dawn's color-vision separation falls to ΔE 0.037 (minimum 0.040) and Faint to 0.49 JND from a semantic color (minimum 1). Selected text in Body: it meets every minimum, 10.89:1 or more, but the syntax colors are lost during the selection, so it is allowed and not required. The values are tracked as a limit and may not get worse. |
+| The letter under a block cursor is 4.26:1 in Dawn (Dusk: 7.64:1) | `on-accent` is the neutral with the most contrast on the cursor. The cursor needs 3:1 on every surface and the letter would need 4.5:1 on the cursor, 13.5:1 in all, and Dawn's darkest neutral is 12.84:1 from Raised, so no neutral gives both. It is one letter, and a line cursor covers none. |
 | Dawn `selection` is the least visible strong state (3.34 JND; Dusk's is 4.61) | Strong states stop at the bounds of §9.2. At Canvas's lightness, L 0.95, sRGB holds orange only up to chroma 0.029, and a darker tint would break the text bound. A search over every sRGB color confirms all six strong states at their ceiling within 0.06 JND (rendered hue within 1° to 2° of the state hue). |
 | ANSI black (dark flavors) and white (light flavors) are about 1.6:1 on Canvas | Convention: the slot that matches the background is used mostly as a background, so it maps to Edge. The other is a text level, and bright black (Faint) is readable as text. |
 | Closest pairs under color-vision deficiency: Sky–Orchid, Gold–Grove and Sea Salt–Grove in Dusk (ΔE 0.061–0.062); Sea Salt–Grove and Orchid–Sea Salt in Dawn (ΔE 0.040–0.041) | No seven-hue palette separates every pair for every vision type. These are the smallest separations the joint optimization (§6.5) reaches. |
@@ -595,9 +597,13 @@ Two cases do fail a measurement:
 | Shadow opacity (category) | dark: Shell at 60 %; light: Body at 20 % | Sets a floating layer apart; no text sits on it (§10.3) |
 | Solid surfaces | no alpha, no blur | What the guarantees leave for transparency does not show (§10.3) |
 | One token per area | no gradients | An intermediate tone names no region (§10.4) |
+| States of the main action | hover and pressed on `accent-pressed`; disabled as any other button | No new color; a control that cannot be used does not carry the accent |
+| Rows with code | hover on `selection-inactive` | The one hover fill on which every code color keeps its floor |
+| Changed words and conflicts | a 1 px outline in the color of the change; an Orchid bar for a conflict | Code is at its floor on diff lines, so no stronger background is possible (Dusk 7.00:1, Dawn 4.52:1) |
+| Dimmed terminal text | Faint; ANSI colors not dimmed | Faint is the lowest level that is text; a faded color has no solved contrast |
 | Accent on shapes | `accent-focus` for progress and for the 1 px boundary of the main button; `accent` only under a label | `accent` is not solved against surfaces: in Dawn it is 1.82:1 to 2.21:1 on them. The same rule in every flavor; in Dusk the two variants are one color, so nothing changes there |
 | Meaning of Coral | Removed items always; actions only when they cannot be undone | A removed item is a state, as in every diff; an action in Coral is a warning, and it stays one only if it is rare |
-| Calm limits | accent area 2 % desktop, 8 % handheld; small marks 24 px (§10.2) | Proposed: estimates that leave room for one main action and its marks |
+| Calm limits | accent area 2 % desktop, 8 % handheld; small marks 24 px (§10.2) | Room for one main action and its marks, and not for a second one of the same size on a phone |
 | Syntax roles | §8 | Keyword, string, function, type and constant by the ANSI convention; Coral and Afterglow out of the code categories |
 
 ### Resolved (searched against the guarantees)

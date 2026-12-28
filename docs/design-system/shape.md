@@ -1,6 +1,6 @@
 # Twilight Theme design system: shape
 
-Version 1.1 · Unit: CSS px
+Unit: CSS px
 
 This document defines the shape of an interface: which corners are round and by how much, how an element relates to the one that contains it, how thick lines are, and how focus rings and shadows are drawn. It applies wherever the design controls the shape: a desktop, a web page, an editor, a slide.
 
@@ -27,7 +27,7 @@ An element floats when it is drawn over other content and is not joined to an ed
 | Free window | Tiled, maximized or full-screen window |
 | Plate that carries text over an image ([color.md §11](color.md#11-rules), rule 17) | Button, field, checkbox, badge, also inside a floating layer |
 
-A tiled window is in the flow even with a gap around it: it covers nothing and shares its plane with the other tiles.
+A tiled window is in the flow even with a gap around it, because it covers nothing.
 
 ## 2. Corners
 
@@ -35,7 +35,7 @@ A tiled window is in the flow even with a gap around it: it covers nothing and s
 2. **What is in the flow has square corners.** Every control is square, also inside a floating layer.
 3. **A side joined to an edge has square corners.** A dropdown attached to its field is square on that side. A sheet as wide as the screen is square on all four corners.
 4. **The active tab, bars, one-pixel lines and terminal cells are always square.**
-5. **A radio button is round.** Its shape tells it from a checkbox without color.
+5. **A radio button is round.** Its shape, not a color, sets it apart from a checkbox.
 6. **Content keeps its own shape.** Photos, covers, icons, letters and chart points are not cut or rounded by the theme.
 
 In CSS the value is `--twl-radius-floating`, named as in [typography.md §3](typography.md#3-names).
@@ -89,7 +89,7 @@ A floating layer has one shadow, in the color of [color.md rule 13](color.md#11-
 |---|---|---|
 | A button, field, badge or card with round corners | On a 1x screen its Control outline falls below 3:1 along the curve; it also reads as floating | Square (§2) |
 | A radius on everything | The curve stops marking what floats | Only what floats (§1) |
-| Concave corners where a bar or panel meets the edge of the screen | They draw a shape that belongs to no region | Square (§2) |
+| Concave corners where a bar or panel meets the edge of the screen | They look like a region that does not exist | Square (§2) |
 | Round corners on a side that touches an edge | A gap opens at the joint | Square on that side (§2) |
 | A fill that passes the curve of its container | It is cut, or it shows outside the outline | The distances of §3 |
 | A ring with the same radius as what it goes around | The space between them is uneven | The sum of §5 |

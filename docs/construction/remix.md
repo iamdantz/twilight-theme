@@ -1,6 +1,6 @@
 # Twilight Theme construction: Remix
 
-Version 1.0. What a CSS reset does, and how Remix was decided.
+What a CSS reset does, and how Remix was decided.
 
 Remix is Twilight Theme's CSS reset. Its product page, with how to use it, is [remix/README.md](../../remix/README.md); its rules are written by [`remix/build.py`](../../remix/build.py). This document compares the tools Remix takes the place of, sets the role and the limits that follow from them, and gives the reason for every rule.
 
@@ -44,23 +44,23 @@ All five stay within the same limits. They style elements, attributes and pseudo
 | `small` | 80 % | 80 % | – | 80 % | 0.875 em | `body-sm` |
 | `sub`, `sup` keep the line | yes | yes | – | yes | yes | yes |
 | Code | monospace, 1 em | system mono, 1 em | – | system mono, 1 em | mono, smaller, colored | Twilight Crystal Mono, 1 em, no ligatures |
-| Links | – | – | – | text color, no underline | link color, underline | text color; underlined in running text |
+| Links | – | – | – | text color, no underline | link color, underline | text color; `accent-text` and underlined in running text |
 | `abbr[title]` dotted | yes | – | – | yes | yes | yes |
 | List markers | kept | kept | removed | removed | kept, indented | removed |
-| `hr` | – | – | – | 1 px, text color | 1 px, faded, spaced | 1 px, text color |
+| `hr` | – | – | – | 1 px, text color | 1 px, faded, spaced | 1 px, Edge |
 | Images and media | – | – | – | block, never wider than their container | aligned | block, never wider than their container |
 | Tables | – | border color | collapsed | collapsed, no indent | collapsed, caption below | collapsed, no indent; tabular figures |
 | Form controls take the text around them | yes | yes | – | yes, with its color, no surface | yes | yes, with its color, no surface |
 | Buttons styleable on iOS | yes | yes | – | yes | yes | yes |
 | Search fields | plain | plain | – | default shape | plain | plain |
-| Placeholders | – | – | – | half the text color | – | 54 % of the text color (§4) |
+| Placeholders | – | – | – | half the text color | – | Subtle (§4) |
 | Number, date and file inputs | yes | yes | – | yes | yes | yes |
 | Text areas resize vertically only | – | – | – | yes | yes | yes |
 | Fieldsets can shrink | – | – | – | – | yes | yes |
 | `summary` shows its marker | yes | yes | – | yes | yes | yes |
-| Firefox focus ring as in other browsers | dotted | – | – | yes | – | yes |
+| Focus ring | dotted in Firefox | – | – | Firefox as other browsers | – | 2 px in `accent-focus`, 2 px apart, in every browser |
 | `hidden` hides | yes | – | yes | yes, forced | yes, forced | yes, forced |
-| Colors and backgrounds | – | – | – | placeholder | body, links, code, marks | none |
+| Colors and backgrounds | – | – | – | placeholder | body, links, code, marks | body, links in running text, marks, rules, placeholders, selection |
 | Spacing between elements | `h1` | – | – | – | paragraphs, lists, headings, figures | none |
 | Motion and cursors | – | – | – | – | smooth scrolling, pointer cursors | none |
 | Custom properties | – | – | – | – | `--bs-*` | `--twl-*` |
@@ -78,7 +78,8 @@ Part of what the oldest tools do fixes browsers that are no longer in use. norma
 - It styles elements, attributes and pseudo-elements only. It has no classes, so no components, no layout and no utilities.
 - No rule is more specific than one element selector (the rest of a selector goes in `:where()`), except `[hidden]`, forced as Preflight and Reboot force it. Any class overrides Remix.
 - It sets no spacing between elements. Spacing belongs to the content: prose takes the spacing of [design-system/typography.md §9](../design-system/typography.md#9-leading-and-spacing), applied by the page with `--twl-spacing` and `--twl-container-prose`.
-- It sets no colors until the color part of the design system is added to it, no motion, which belongs to components and follows [design-system/motion.md](../design-system/motion.md), and no cursors or other choices without a rule behind them.
+- It sets color only where an element has one role whatever the page: the page, a link in a sentence, a mark, a rule, a placeholder, the selection, the focus ring. Headings and buttons take the color around them, because they also sit inside colored components.
+- It sets no motion, which belongs to components and follows [design-system/motion.md](../design-system/motion.md), and no cursors or other choices without a rule behind them.
 
 **The structural base.** Where the tools disagree on how much to remove, Remix takes the result of Preflight and modern-normalize: sizes that include padding and border, no outer spacing or padding, no list markers, media as blocks, form controls that take the text around them and start without a surface. Most current frameworks and component libraries are built on that base, so a component looks the same on a page with Remix whether or not the page uses Tailwind CSS. Remix's rules are its own, grouped by kind of element, and tests/remix confirms their result in a browser (§6).
 
@@ -92,11 +93,15 @@ Part of what the oldest tools do fixes browsers that are no longer in use. norma
 | `pre` scrolls instead of widening the page | §14: no text runs past its column |
 | Tabular figures in `table`, `time`, `output` | §11 |
 | One-line controls (`button`, `input`, `select`, file buttons) at `tight` leading; text areas at `default` | §9: one-line UI text at 1.3, text that wraps at 1.5 |
-| Placeholders at 54 % of the text color | Below |
+| Body on Canvas; `mark` on `find-match`; `hr` in Edge; selection; cursor; placeholders in Subtle | [design-system/color.md](../design-system/color.md) §3, §4, §9 |
+| Focus ring | [design-system/shape.md §5](../design-system/shape.md#5-focus-rings-and-outlines) |
+| Native checkboxes and radios filled in Body, progress in `accent-focus` | [design-system/color.md §12.3 and §5](../design-system/color.md#123-neutral-controls-and-rows): a checked control does not carry the accent |
 | Search fields plain, as other fields | normalize, modern-normalize and Reboot agree; without it Safari draws its own rounded field |
 | Fieldsets can shrink below their content | Reboot; otherwise a fieldset inside a grid or a flex row overflows it |
 
-**Placeholders.** A placeholder is text, so it needs 4.5:1 (WCAG 1.4.3). Black at opacity *a* over white is a gray of 255 × (1 − *a*), and that gray reaches 4.5:1 at *a* = 0.537. Remix sets 0.54, which is also Firefox's own value. Preflight's half of the text color gives 3.95:1. When color is added to Remix, placeholders will take Subtle, as [design-system/color.md](../design-system/color.md#4-text-and-control-levels) asks.
+**Placeholders.** A placeholder is text, so it needs 4.5:1 (WCAG 1.4.3). Subtle reaches 7:1 on every surface. Preflight's half of the text color gives 3.95:1 for black on white.
+
+**Flavors.** Each color is written once as `light-dark(Dawn, Dusk)`, so the page's `color-scheme` chooses the flavor. A page that declares none is light in every browser and gets Dawn. Remix does not declare one, because a page or a framework with light surfaces of its own would then get Dusk's light text on them. The scales and the terminal colors are left out: they belong to charts and terminals, and are in [palette/twilight.json](../../palette/twilight.json).
 
 ## 5. The Tailwind CSS file
 

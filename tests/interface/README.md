@@ -1,6 +1,6 @@
 # Interface screens
 
-Screens that prove the rules of [design-system/shape.md](../../docs/design-system/shape.md), and rules 15 to 17 of [design-system/color.md §11](../../docs/design-system/color.md#11-rules). The validator checks them on every run:
+Screens that prove the rules of [design-system/shape.md](../../docs/design-system/shape.md), and rules 15 to 18 of [design-system/color.md §11](../../docs/design-system/color.md#11-rules). The validator checks them on every run:
 
 - a screen in `pass/` must break no rule;
 - a screen in `fail/` must break exactly the rules its `breaks` names;
@@ -28,6 +28,8 @@ A screen has a `name`, a `size` in CSS px and its `elements` in drawing order. N
 | `alpha` | The name of an opacity of the palette, or a number |
 | `blur` | The blur in px: of a shadow, or of what is behind the element |
 | `around` | In a focus ring or a shadow: the element it belongs to |
+| `inactive` | `true` in a window that does not have the focus |
+| `title` | In a text: the window whose title it is |
 | `stroke` | In a focus ring: its thickness |
 
 | Kind | Roles |
@@ -45,6 +47,7 @@ A screen has a `name`, a `size` in CSS px and its `elements` in drawing order. N
 | `gradient` | More than one token in one area |
 | `line` | A `line` whose thickness is not the one of its color: `accent-focus` marks what is active, a semantic color a state, anything else structure |
 | `ring` | A focus ring with another thickness or gap, or drawn inside anything but a tab or a row |
+| `title` | A title that is not Ink in the active window, or not Faint in an inactive one |
 | `shadow` | A shadow with another offset or blur, or another shape than its element |
 
 Roles are declared by whoever writes the screen. The validator cannot tell that a `window` is really free, or that a text sits on an image.

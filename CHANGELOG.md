@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.30.0
+
+The rules that were still missing, and color in Remix. No color of the palette changes.
+
+### Added
+- `docs/design-system/color.md`:
+  - §9: changed words in a diff take an outline, and a merge conflict an Orchid bar.
+  - §10 and §12.5: dimmed terminal text is Faint, and colored text on a highlighted terminal row takes the default foreground.
+  - §12.3: the states of the main action, and rows that show code, which take `selection-inactive` on hover.
+- The minimum `code on a hovered row`, 7:1 in dark flavors and 4.5:1 in light ones, and the known limit `letter under the cursor`, 7.64:1 in Dusk and 4.26:1 in Dawn.
+- `tests/interface`: the rule `title`, for the title of an active and an inactive window.
+- Remix defines every color, shape and motion token as a custom property. `docs/design-system/typography.md` §3 lists their names.
+
+### Changed
+- Remix sets the colors of the page: Body on Canvas, links in running text, marks, rules, selection and cursor. Placeholders go from 54 % of the text color to Subtle. The page's `color-scheme` chooses the flavor, and a page without one is Dawn.
+- Remix draws the focus ring of `docs/design-system/shape.md` §5 in every browser.
+- The limits on accent area and small marks go from *proposed* to *decided*, with the same values: 2 %, 8 % and 24 px. They have not been measured on real interfaces.
+- Documents no longer have a version of their own; this file's version covers the repository.
+- `CONTRIBUTING.md` asks for reports of wrong numbers in typography, shape and motion too.
+- Plainer wording in the shape and motion documents.
+
 ## 1.28.0
 
 Ten open questions of the definition settled: text on selection, the accent in Dawn, removals, focus rings, shadows, line widths, links in Remix. Four background states move by less than 0.2 JND; no other color changes.

@@ -1,10 +1,10 @@
 # Twilight Theme construction: shape
 
-Version 1.1. How the corner, line, focus ring and shadow rules of [design-system/shape.md](../design-system/shape.md) were decided and derived.
+How the corner, line, focus ring and shadow rules of [design-system/shape.md](../design-system/shape.md) were decided and derived.
 
 ## 1. The question
 
-Color gives an interface two elevations, in the flow and floating ([design-system/color.md §12.2](../design-system/color.md#122-nesting-and-elevation)). Surfaces differ by little on purpose, 1.04:1 to 1.28:1, so elevation rests on an Edge outline and a shadow. Three systems were compared:
+Color gives an interface two elevations, in the flow and floating ([design-system/color.md §12.2](../design-system/color.md#122-nesting-and-elevation)). Surfaces differ by little on purpose, 1.04:1 to 1.28:1, so an Edge outline and a shadow show what floats. Three systems were compared:
 
 | System | Outline of a control on a 1x screen | What the curve says |
 |---|---|---|
@@ -29,7 +29,7 @@ Measurement: Chromium draws a button of 104 × 32 px with a 1 px Control outline
 
 WCAG measures the specified color and not the smoothing of an edge, so no radius fails the standard. Twilight Theme is stricter because Control has no margin: it is solved at 3.00:1.
 
-A floating layer is outlined with Edge, which has no 3:1 minimum. Its curve touches no guarantee.
+A floating layer is outlined with Edge, which has no 3:1 minimum. Its curve affects no guarantee.
 
 ## 3. Derived values
 

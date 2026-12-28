@@ -1,6 +1,6 @@
 # Twilight Theme construction: motion
 
-Version 1.0. How the rules of [design-system/motion.md](../design-system/motion.md) were decided and derived.
+How the rules of [design-system/motion.md](../design-system/motion.md) were decided and derived.
 
 ## 1. The question
 
@@ -18,7 +18,7 @@ The second is used. No animation at all also meets every guarantee, so this is a
 
 | Duration | Class | Reason |
 |---|---|---|
-| 0 ms | Decided | Keyboard actions follow each other; none should wait for its picture |
+| 0 ms | Decided | Keyboard actions come one after another, and none should wait for an animation |
 | <!-- fact:m.state -->100 ms<!-- /fact --> | Measured | One cycle of perception is about 100 ms, with a range of 50 to 200 ms. A response within it seems immediate |
 | <!-- fact:m.view -->200 ms<!-- /fact --> | Measured | The eye takes about 200 ms to jump to something new. A shorter change ends before it is looked at |
 | <!-- fact:m.screen -->400 ms<!-- /fact --> | Decided | 200 ms for the eye to arrive and 200 ms to see the end |
@@ -41,7 +41,7 @@ A fade through black or white adds two opposite changes of luminance to every tr
 
 ## 5. Loops
 
-- WCAG 2.2.2 asks for a way to stop what moves by itself for more than 5 s next to other content. A loop that ends with its cause, and no decoration that loops, keep the cases few. A visualizer stops with the music.
+- WCAG 2.2.2 asks for a way to stop what moves by itself for more than 5 s next to other content. A loop that ends with its cause, and no decoration that loops, leave few cases. A visualizer stops with the music.
 - WCAG 2.3.1 allows at most three flashes per second. A cycle of <!-- fact:m.cycle -->1 s<!-- /fact --> or more stays below it.
 - A delay under 1 s is noticed but does not break the train of thought, so the indicator appears after <!-- fact:m.wait -->1 s<!-- /fact -->.
 

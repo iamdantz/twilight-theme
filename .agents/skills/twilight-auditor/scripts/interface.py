@@ -89,7 +89,7 @@ FREE = ("picture", "icon")                                                 # con
 OTHER = ("tiled-window", "line", "cell", "text", "radio", "focus-ring", "shadow", "backdrop", "image-layer")
 ROLES = FLOATING + REGIONS + CONTROLS + FREE + OTHER
 ALPHA = {"shadow": "shadow", "backdrop": "shadow", "image-layer": "image-layer", "text": "disabled"}   # role → its alpha
-SCREEN_RULES = ("radius", "nested", "solid", "gradient", "line", "ring", "shadow")
+SCREEN_RULES = ("radius", "nested", "solid", "gradient", "line", "ring", "shadow", "title")
 INSIDE = ("tab", "row")                                                    # they may take the focus ring inside
 SEMANTIC = ("coral", "gold", "grove", "sea-salt", "sky", "orchid")         # design-system/color.md §8
 SIDES = ("top", "right", "bottom", "left")
@@ -127,6 +127,7 @@ def check_screen_format(screen, tokens):
             need(colors and all(c in tokens for c in colors), f"{what}: color must name a token, not {e.get('color')!r}")
         need(e["role"] != "focus-ring" or ("around" in e and number(e.get("stroke"))), f"{what}: a focus ring names what it goes \"around\" and its stroke")
         need(e["role"] != "shadow" or e.get("around") in ids, f"{what}: a shadow names the element it belongs to in \"around\"")
+        need("title" not in e or (e["role"] == "text" and e["title"] in ids[:i]), f"{what}: title is a text and names its window, drawn before it")
         for key in ("in", "around"):
             need(key not in e or e["role"] == "shadow" or e[key] in ids[:i], f"{what}: {key} names an element drawn before it")
 
@@ -168,6 +169,10 @@ def check_screen(screen, S, tokens):
             x0, y0, w, h = target["box"]
             if e["box"] != [x0, y0 + y, w, h] or got != corners(target) or e.get("blur") != blur:
                 out.append(("shadow", f"{e['id']}: it takes the box and corners of {target['id']} moved down {y} px, with a blur of {blur}"))
+        if "title" in e:
+            level = "faint" if by_id[e["title"]].get("inactive") else "ink"
+            if e["color"] != level:
+                out.append(("title", f"{e['id']}: {e['color']}, the title of {'an inactive' if level == 'faint' else 'the active'} window takes {level}"))
         if role == "line":
             kind = "active" if e["color"] == "accent-focus" else "state" if e["color"] in SEMANTIC else "structure"
             if min(e["box"][2:]) != S["line"][kind]:
