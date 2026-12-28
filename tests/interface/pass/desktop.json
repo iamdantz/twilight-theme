@@ -1,0 +1,30 @@
+{
+  "name": "Tiled and free windows on a desktop",
+  "size": [1280, 800],
+  "elements": [
+    {"id": "wallpaper", "role": "picture", "box": [0, 0, 1280, 800]},
+    {"id": "bar", "role": "frame", "color": "shell", "box": [0, 0, 1280, 40]},
+    {"id": "left", "role": "tiled-window", "color": "canvas", "box": [8, 48, 620, 744]},
+    {"id": "left-title", "role": "frame", "color": "shell", "box": [8, 48, 620, 32], "in": "left"},
+    {"id": "left-tab", "role": "tab", "color": "canvas", "box": [8, 80, 140, 32], "in": "left"},
+    {"id": "terminal-shadow", "role": "shadow", "box": [680, 130, 560, 420], "alpha": "shadow", "blur": 24, "radius": 8},
+    {"id": "terminal", "role": "window", "color": "edge", "box": [680, 120, 560, 420], "radius": 8},
+    {"id": "terminal-title", "role": "frame", "color": "shell", "box": [681, 121, 558, 32], "in": "terminal", "radius": [7, 7, 0, 0]},
+    {"id": "terminal-body", "role": "content", "color": "canvas", "box": [681, 153, 558, 386], "in": "terminal", "radius": [0, 0, 7, 7]},
+    {"id": "terminal-cell", "role": "cell", "color": "body", "box": [684, 516, 9, 20], "in": "terminal"},
+    {"id": "menu", "role": "menu", "color": "raised", "box": [300, 140, 220, 136], "radius": 8},
+    {"id": "menu-row-1", "role": "row", "color": "selection", "box": [300, 148, 220, 40], "in": "menu"},
+    {"id": "menu-row-3", "role": "row", "color": "raised", "box": [300, 228, 220, 40], "in": "menu"},
+    {"id": "dropdown-field", "role": "field", "color": "control", "box": [40, 600, 200, 36]},
+    {"id": "dropdown", "role": "menu", "color": "raised", "box": [40, 636, 200, 120], "joined": ["top"], "radius": [0, 0, 8, 8]},
+    {"id": "field", "role": "field", "color": "control", "box": [40, 520, 200, 36]},
+    {"id": "field-ring", "role": "focus-ring", "color": "accent-focus", "box": [37, 517, 206, 42], "around": "field", "stroke": 2},
+    {"id": "notification", "role": "notification", "color": "raised", "box": [900, 600, 340, 120], "radius": 8},
+    {"id": "notification-ring", "role": "focus-ring", "color": "accent-focus", "box": [896, 596, 348, 128], "around": "notification", "stroke": 2, "radius": 12},
+    {"id": "notification-text", "role": "text", "color": "body", "box": [916, 612, 200, 24], "in": "notification"},
+    {"id": "notification-action", "role": "button", "color": "accent", "box": [1132, 676, 100, 36], "in": "notification"},
+    {"id": "option", "role": "radio", "color": "control", "box": [320, 560, 18, 18], "radius": 9},
+    {"id": "visualizer", "role": "bar", "color": ["subtle", "subtle"], "box": [320, 620, 6, 60]},
+    {"id": "cover", "role": "picture", "box": [340, 620, 64, 64], "radius": 4}
+  ]
+}

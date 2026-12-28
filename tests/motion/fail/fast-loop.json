@@ -1,0 +1,7 @@
+{
+  "name": "A waiting indicator of 300 ms per cycle",
+  "breaks": ["loop"],
+  "motions": [
+    {"id": "spinner", "function": "loop", "ms": 300, "changes": ["rotation"], "color": "subtle", "while": "waiting", "reduced": {"changes": []}}
+  ]
+}

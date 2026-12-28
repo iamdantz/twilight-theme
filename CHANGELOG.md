@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.27.0
+
+Rules for corners, transparency, gradients and motion, for interfaces where the design controls them. No color, token, guarantee or minimum changes.
+
+### Added
+- `docs/design-system/shape.md` and `docs/construction/shape.md`: what floats has corners of 8 px, everything else is square; how an element relates to the corner that contains it; focus rings.
+- `docs/design-system/motion.md` and `docs/construction/motion.md`: the three functions that justify a movement, three durations (100, 200 and 400 ms), one curve, whole-screen changes, loops, reduced motion.
+- `shape/twilight.json` and `motion/twilight.json`: `--twl-radius-floating`, `--twl-duration-state`, `--twl-duration-view`, `--twl-duration-screen`, `--twl-ease`.
+- `palette/twilight.json`: `alpha` in each flavor. `shadow` holds the 60 % and 20 % that rule 13 already gave; `image-layer` and `disabled` are solved (`docs/construction/color.md` §10.3).
+- `docs/design-system/color.md` §11: rule 16, transparency only in shadows and backdrops; rule 17, text over an image; rule 18, inactive windows. §12.7: what counts as content, audio visualizers, scrolled content. §13: glass, faded windows, text on images.
+- The guarantee and category minimum `ink over an image layer`, 10.89:1.
+- `tests/interface` and `tests/motion`: files that follow the new rules and files that break them, checked by the validator. `validate.py --screen FILE` accepts both formats. The validator reports a motion limit that is removed or lowered.
+
+### Changed
+- Rule 14: the alpha is chosen over the token behind, not always Canvas. When what is behind is not a token, it is 100 %, or the highest the platform accepts.
+- Rule 15 says where the ban on gradients ends: the blur of a shadow and the user's own content are outside it.
+- §12.2: a free window floats as a whole. §12.5: a disabled control that can only be faded, and a gradient that cannot be removed. §12.6: a step for corners and movement.
+- §13: a blended shade is a misuse when it stays after its transition ends; the row on gradients names scroll fades, two-color visualizers and tints taken from artwork.
+- Remix still sets no motion; its documents point to the motion rules.
+- The palette images draw their swatches with square corners.
+- `twilight-auditor` covers shape and motion in a new area F.
+
 ## 1.26.1
 
 Versioning note. No palette, font or rule changes.

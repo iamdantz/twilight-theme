@@ -1,0 +1,9 @@
+{
+  "name": "A button with round corners",
+  "size": [1280, 800],
+  "breaks": ["radius"],
+  "elements": [
+    {"id": "page", "role": "content", "color": "canvas", "box": [0, 0, 1280, 800]},
+    {"id": "button", "role": "button", "color": "control", "box": [40, 40, 104, 32], "radius": 4}
+  ]
+}

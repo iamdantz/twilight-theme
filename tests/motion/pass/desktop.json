@@ -1,0 +1,20 @@
+{
+  "name": "A desktop session",
+  "motions": [
+    {"id": "focus-ring", "function": "instant", "ms": 0},
+    {"id": "typing", "function": "instant", "ms": 0},
+    {"id": "anchor-jump", "function": "instant", "ms": 0},
+    {"id": "hover", "function": "state", "ms": 100, "ease": [0, 0, 0.58, 1], "changes": ["color"], "reduced": {"changes": ["color"]}},
+    {"id": "menu-opens", "function": "appear", "ms": 200, "ease": [0, 0, 0.58, 1], "changes": ["opacity"], "reduced": {"changes": ["opacity"]}},
+    {"id": "menu-closes", "function": "leave", "ms": 100, "ease": [0, 0, 0.58, 1], "changes": ["opacity"], "reduced": {"changes": ["opacity"]}},
+    {"id": "side-panel-opens", "function": "appear", "ms": 200, "ease": [0, 0, 0.58, 1], "changes": ["position"], "joined": true, "reduced": {"changes": ["opacity"]}},
+    {"id": "window-moves", "function": "move", "ms": 200, "ease": [0, 0, 0.58, 1], "changes": ["position"], "reduced": {"changes": ["opacity"]}},
+    {"id": "window-moves-by-spring", "function": "move", "ms": 195, "changes": ["position"], "spring": {"damping-ratio": 1.0}, "reduced": {"changes": ["opacity"]}},
+    {"id": "wallpaper", "function": "screen", "ms": 400, "ease": [0, 0, 0.58, 1], "changes": ["opacity"], "reduced": {"changes": ["opacity"]}},
+    {"id": "lock", "function": "screen", "ms": 400, "ease": [0, 0, 0.58, 1], "changes": ["opacity"], "reduced": {"changes": ["opacity"]}},
+    {"id": "unlock", "function": "screen", "ms": 400, "ease": [0, 0, 0.58, 1], "changes": ["opacity"], "reduced": {"changes": ["opacity"]}},
+    {"id": "workspace", "function": "screen", "ms": 400, "ease": [0, 0, 0.58, 1], "changes": ["position"], "reduced": {"changes": ["opacity"]}},
+    {"id": "loading", "function": "loop", "ms": 1600, "changes": ["position"], "color": "subtle", "while": "waiting", "reduced": {"changes": []}},
+    {"id": "visualizer", "function": "loop", "ms": 1000, "changes": ["size"], "color": "subtle", "while": "music plays", "reduced": {"changes": []}}
+  ]
+}

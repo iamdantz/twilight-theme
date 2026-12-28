@@ -1,0 +1,9 @@
+{
+  "name": "A status bar that fades into the content",
+  "size": [1280, 800],
+  "breaks": ["gradient"],
+  "elements": [
+    {"id": "page", "role": "content", "color": "canvas", "box": [0, 0, 1280, 800]},
+    {"id": "bar", "role": "frame", "color": ["shell", "canvas"], "box": [0, 0, 1280, 40]}
+  ]
+}

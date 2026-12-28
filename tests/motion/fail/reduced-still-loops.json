@@ -1,0 +1,7 @@
+{
+  "name": "A waiting indicator that keeps moving with reduced motion",
+  "breaks": ["reduced"],
+  "motions": [
+    {"id": "loading", "function": "loop", "ms": 1600, "changes": ["position"], "color": "subtle", "while": "waiting", "reduced": {"changes": ["position"]}}
+  ]
+}

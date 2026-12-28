@@ -78,7 +78,7 @@ Part of what the oldest tools do fixes browsers that are no longer in use. norma
 - It styles elements, attributes and pseudo-elements only. It has no classes, so no components, no layout and no utilities.
 - No rule is more specific than one element selector, except `[hidden]`, forced as Preflight and Reboot force it. Any class overrides Remix.
 - It sets no spacing between elements. Spacing belongs to the content: prose takes the spacing of [design-system/typography.md §9](../design-system/typography.md#9-leading-and-spacing), applied by the page with `--twl-spacing` and `--twl-container-prose`.
-- It sets no colors until the color part of the design system is added to it, and no motion, cursors or other choices without a rule behind them.
+- It sets no colors until the color part of the design system is added to it, no motion, which belongs to components and follows [design-system/motion.md](../design-system/motion.md), and no cursors or other choices without a rule behind them.
 
 **The structural base.** Where the tools disagree on how much to remove, Remix takes the result of Preflight and modern-normalize: sizes that include padding and border, no outer spacing or padding, no list markers, media as blocks, form controls that take the text around them and start without a surface. Most current frameworks and component libraries are built on that base, so a component looks the same on a page with Remix whether or not the page uses Tailwind CSS. Remix's rules are its own, grouped by kind of element, and tests/remix confirms their result in a browser (§6).
 

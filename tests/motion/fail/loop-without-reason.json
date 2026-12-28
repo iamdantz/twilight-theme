@@ -1,0 +1,7 @@
+{
+  "name": "A decoration that never stops",
+  "breaks": ["loop"],
+  "motions": [
+    {"id": "glow", "function": "loop", "ms": 3000, "changes": ["position"], "color": "subtle", "reduced": {"changes": []}}
+  ]
+}

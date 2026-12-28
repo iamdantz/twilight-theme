@@ -1,6 +1,6 @@
 # Twilight Theme construction: color
 
-Version 1.26. How every value was derived, optimized and validated.
+Version 1.27. How every value was derived, optimized and validated.
 
 The companion document, [design-system/color.md](../design-system/color.md), defines the system and how to apply it. This one explains why each value is what it is. It is written so the full palette can be rebuilt from one seed and the rules below.
 
@@ -485,6 +485,7 @@ Twilight Theme holds its flavors to two levels of floor.
 | Ember from Afterglow, normal vision | ≥ 0.080 (4 JND) | the same |
 | Steps of each continuous scale, normal vision / every color-vision deficiency | ≥ 0.080 / ≥ 0.040 (§7.2) | the same |
 | Label on every colored step of a scale | 4.5:1 | the same |
+| Ink over an image layer, on any pixel (§10.3) | 10.89:1 | the same |
 
 **Flavor floors** are what each flavor reaches today. They keep a change from quietly degrading Dusk or Dawn. A flavor floor may go down only when the new value still meets the category minimum, the version's changelog names the check under Lower with its cause and the benefit it pays for, and the loss is imperceptible or stays well inside the standard: under 1 JND for color and state measures, or a contrast that stays clearly above its minimum. A new flavor is checked against the minimums of its category, not against another flavor's floors; once accepted, its own measured values become its floors.
 
@@ -509,6 +510,41 @@ Three limits are proposed: they are estimates, set on the two screens of `tests/
 | Badge, emblem or cursor | 24 px, shorter side | One line of `xs` text, the size of counts and badges, is 12 px × 1.5 = 18 px, plus 3 px of padding on each side. A block cursor on 16 px code is 16 × 1.3 = 20.8 px tall and fits. |
 
 The area limits were chosen so that both screens pass. The screens therefore show that the limits can be met, not that they are the best values. Measurements of accent area on real interfaces would replace the estimates.
+
+### 10.3 Transparency
+
+Every guarantee is computed on solid surfaces. A surface that lets something through has to keep them over any pixel. The worst one is white in a dark flavor and black in a light one. Blurring does not help: a white background stays white when it is blurred.
+
+A color at opacity *a* is blended per sRGB channel, *a* · top + (1 − *a*) · bottom, and rounded to 8 bits.
+
+**Surfaces.** The first two columns give the lowest opacity, on a grid of 0.1 %, at which every text level and Control keep their minimum over the worst pixel. The last two give the lowest at which the surface is still nearer, in ΔE OKLab, to its own token than to any other surface.
+
+| Surface | Contrast, Dusk | Contrast, Dawn | Own token, Dusk | Own token, Dawn |
+|---|---|---|---|---|
+| Shell | 89.6 % | 98.0 % | 99.0 % | 98.9 % |
+| Rail | 91.8 % | 94.6 % | 99.0 % | 98.1 % |
+| Canvas | 93.8 % | 91.4 % | 96.8 % | 98.2 % |
+| Canvas with code | 99.8 % | 94.8 % | 96.8 % | 98.2 % |
+| Raised | 99.8 % | 99.8 % | – | – |
+
+Raised has no own-token limit: it is the surface nearest to the worst pixel. What is left for transparency is at most 3.2 %, which does not show. Glass that shows would need lower text minimums or surfaces further apart, and neither improves reading. Surfaces are therefore solid, which is a decision supported by this table.
+
+**Shadow and backdrop.** 60 % of Shell and 20 % of Body are decided. They carry no text.
+
+**Image layer.** The lowest opacity of Shell, on a grid of 1 %, at which Ink reaches 10.89:1 over the worst pixel: 84 % in Dusk and 91 % in Dawn.
+
+**Disabled by opacity.** The opacity of Body over Raised, on the same grid, whose result is nearest to Control: 40 % in Dusk (1.2 JND away) and 52 % in Dawn (1.1 JND).
+
+**Inactive window.** At 90 % over white, text and surface together, Subtle on Canvas falls to 6.85:1 in Dusk, below its 7:1.
+
+### 10.4 Gradients
+
+Between two neighboring surfaces every intermediate tone keeps every text level, so contrast does not forbid that gradient. It is left out by decision: tone says which region something belongs to, and an intermediate tone names none.
+
+Two cases do fail a measurement:
+
+- **Two colors.** From Sky to Ember in Dusk, the middle loses its color and comes within 1.9 JND of Body, the color of text.
+- **A fade at the end of a scrolled list.** Body reaches 4.5:1 on Canvas only from 54 % opacity in Dusk and 65 % in Dawn. In a fade of 48 px that leaves 26 to 31 px below it, a whole line.
 
 ---
 
@@ -544,6 +580,9 @@ The area limits were chosen so that both screens pass. The screens therefore sho
 | Text targets | 4.5, 7.0, 10.89 (7²/4.5); control 3.0 | WCAG thresholds plus one geometric step |
 | State separation | 1 JND (§9.4) | States that share a hue stay distinguishable; the build order does not change any state |
 | Gamut margin | 0.92 · Cmax | Safety margin; Dawn meets every minimum from 0.92 to 0.932 (§6.3) |
+| Shadow opacity (category) | dark: Shell at 60 %; light: Body at 20 % | Sets a floating layer apart; no text sits on it (§10.3) |
+| Solid surfaces | no alpha, no blur | What the guarantees leave for transparency does not show (§10.3) |
+| One token per area | no gradients | An intermediate tone names no region (§10.4) |
 | Calm limits | accent area 2 % desktop, 8 % handheld; small marks 24 px (§10.2) | Proposed: estimates that leave room for one main action and its marks |
 | Syntax roles | §8 | Keyword, string, function, type and constant by the ANSI convention; Coral and Afterglow out of code |
 
@@ -571,7 +610,7 @@ These were searched over a range, and the published value is the one the guarant
 
 ### Solved (everything else)
 
-Every hex value in [design-system/color.md](../design-system/color.md): L₀, the six hue shifts, Ember's hue and lightness, all text and control lightnesses, all eight accent families, Rail, every state background, every bright, and Dawn's Shell, Raised and Edge.
+Every hex value in [design-system/color.md](../design-system/color.md): L₀, the six hue shifts, Ember's hue and lightness, all text and control lightnesses, all eight accent families, Rail, every state background, every bright, the opacity of the image layer and of a disabled control (§10.3), and Dawn's Shell, Raised and Edge.
 
 ### 12.1 Precision conventions
 

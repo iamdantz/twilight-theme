@@ -1,0 +1,9 @@
+{
+  "name": "A panel that lets the wallpaper through",
+  "size": [1280, 800],
+  "breaks": ["solid"],
+  "elements": [
+    {"id": "wallpaper", "role": "picture", "box": [0, 0, 1280, 800]},
+    {"id": "panel", "role": "panel", "color": "rail", "box": [0, 0, 300, 800], "alpha": 0.9}
+  ]
+}

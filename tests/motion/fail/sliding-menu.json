@@ -1,0 +1,7 @@
+{
+  "name": "A menu that slides in from nowhere",
+  "breaks": ["effect"],
+  "motions": [
+    {"id": "menu", "function": "appear", "ms": 200, "ease": [0, 0, 0.58, 1], "changes": ["position"], "reduced": {"changes": ["opacity"]}}
+  ]
+}

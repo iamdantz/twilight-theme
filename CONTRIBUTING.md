@@ -57,7 +57,7 @@ Twilight Crystal Mono's ligatures are added by [tools/ligaturizer](tools/ligatur
 
 1.24.0 is the one exception: it renamed typography tokens in a minor version, before the first release. Every later rename or removal is a major version.
 
-`palette/twilight.json` carries the version of the latest CHANGELOG entry.
+`palette/`, `typography/`, `shape/` and `motion/twilight.json` carry the version of the latest CHANGELOG entry.
 
 ## Building a theme for a tool
 

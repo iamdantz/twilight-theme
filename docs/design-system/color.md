@@ -1,6 +1,6 @@
 # Twilight Theme design system: color
 
-Version 1.26 · Flavors: Dusk (dark), Dawn (light)
+Version 1.27 · Flavors: Dusk (dark), Dawn (light)
 
 This document defines Twilight Theme: what each color is, what it means, where it may go, and what it guarantees. It does not describe any particular application. A theme for any tool can be built from it by mapping that tool's regions onto the roles below.
 
@@ -415,9 +415,12 @@ Of black and white, the one that matches the background's polarity is a surface:
 10. **Terminals use only the sixteen ANSI colors.** Prompts and tools must not depend on others.
 11. **The current line uses a border, not a fill.**
 12. **New surfaces are derived.** If a tool needs a surface not listed here, derive it with the surface rules in [construction/color.md](../construction/color.md#3-neutrals) and re-check every text level on it.
-13. **Shadows use the darkest neutral with transparency:** Shell at 60 % in dark flavors, Body at 20 % in light ones.
-14. **Tokens are solid.** If a platform requires transparency, choose the alpha so that the result over Canvas equals the solid token.
-15. **No gradients.** Depth comes from tone.
+13. **Shadows use the darkest neutral with transparency:** Shell at <!-- fact:dusk.alpha.shadow -->60 %<!-- /fact --> in dark flavors, Body at <!-- fact:dawn.alpha.shadow -->20 %<!-- /fact --> in light ones.
+14. **Tokens are solid.** If a platform requires transparency, choose the alpha so that the result over the token behind it equals the solid token. If what is behind is not a token, the alpha is 100 %, or the highest the platform accepts.
+15. **No gradients.** Each area the theme draws has one token; depth comes from tone. The blur of a shadow and the user's own content are not gradients of the theme ([§12.7](#127-content-and-gradients)).
+16. **Transparency only sets things apart.** Two things have it at rest: the shadow and the modal backdrop, with the values of rule 13. An element also has it while it appears or leaves ([motion.md §4](motion.md#4-what-changes)). No surface blurs what is behind it.
+17. **Text over an image sits on a solid plate,** Canvas or Raised by [§12.1](#121-regions-by-function). If the platform allows no plate, a layer of Shell covers the image, at <!-- fact:dusk.alpha.image-layer -->84 %<!-- /fact --> in Dusk and <!-- fact:dawn.alpha.image-layer -->91 %<!-- /fact --> in Dawn, and the text is Ink.
+18. **An inactive window is not faded.** Its title goes from Ink to Faint; its content does not change.
 
 ## 12. Applying the system
 
@@ -440,7 +443,7 @@ Tables in content have no fill: headers in Ink, cells in Body, Edge between rows
 
 ### 12.2 Nesting and elevation
 
-There are two elevations. Shell, Rail and Canvas are in the flow; Raised floats.
+There are two elevations. Shell, Rail and Canvas are in the flow; Raised floats. A free window floats as a whole, with an Edge outline and the shadow of [rule 13](#11-rules); inside, its regions follow §12.1. What floats has round corners and what is in the flow has square ones ([shape.md](shape.md)).
 
 - A card or group inside content keeps its parent's surface and takes an Edge outline. Raised is the hover fill, so a card filled with it reads as hovered.
 - A floating layer over another one (a submenu, a dropdown inside a dialog) is Raised again. Its Edge outline and shadow separate it; there is no third surface.
@@ -528,7 +531,8 @@ A target that cannot express the whole system uses a subset of it. It never borr
 | Fewer surfaces | Canvas stays the content surface. Rail folds into Shell. A floating layer without a surface of its own uses Canvas with an Edge outline. |
 | Fewer text levels | A missing level takes the next stronger one: Faint becomes Subtle, Subtle becomes Body. Never a weaker one. |
 | One accent color for text and fills | `accent-text`, with the chip label of §8 on it. Every accent keeps <!-- fact:min.accent_label -->5.46<!-- /fact -->:1 or more, and `accent-text` already meets the code floor of its category on every surface. |
-| Transparency only | [Rule 14](#11-rules): the alpha over Canvas reproduces the solid token. |
+| Transparency only | [Rule 14](#11-rules). A disabled control that can only be faded: Body at <!-- fact:dusk.alpha.disabled -->40 %<!-- /fact --> in Dusk, <!-- fact:dawn.alpha.disabled -->52 %<!-- /fact --> in Dawn. |
+| A gradient that cannot be removed | Both ends take the same token, the one of that region. |
 | No borders | The effect is left out (§12.6). |
 | Sixteen terminal colors | The table below. |
 
@@ -555,7 +559,8 @@ In light flavors, bright white is Raised, a surface, so it never colors text.
 7. Map code and terminal colors, and data series with §12.4.
 8. Ship one theme per flavor, named *Twilight {Flavor}*, with Afterglow as the accent.
 9. Set text in Twilight Crystal and code in Twilight Crystal Mono where the target lets the theme choose a font, with the alternatives of [typography.md](typography.md). A port that ships the font files includes `OFL.txt` and `FONTLOG.txt` with them, and never sells them on their own.
-10. Check before shipping:
+10. Where the target lets the theme choose them, take corners from [shape.md](shape.md) and movement from [motion.md](motion.md).
+11. Check before shipping:
     - every foreground meets its level on the surface it sits on;
     - code colors meet the category floor (7:1 dark, 4.5:1 light) on Canvas and on diff backgrounds;
     - control boundaries and focus indicators reach 3:1;
@@ -565,13 +570,23 @@ In light flavors, bright white is Raised, a surface, so it never colors text.
 
 If a target cannot express a rule, such as a border on the current line, the effect is left out rather than drawn with a color from another role.
 
+### 12.7 Content and gradients
+
+Content is what the user brings or makes: photos, covers, wallpaper, video, illustrations. It is shown unaltered, and it may hold any gradient. The theme takes no color from it for its own surfaces, text or marks.
+
+What the theme draws has one token per area:
+
+- **Audio visualizer**: Subtle, as an icon. When it is the main content of its view, Sky, the first series color. Never the accent. Height already shows intensity.
+- **Scrolled content** is cut clean. A row cut in half and the scrollbar show that there is more.
+- **Shadow**: its blur is one color that loses opacity, outside the surface and with no text on it.
+
 ## 13. How not to apply
 
 Each misuse below breaks a role or a guarantee. Ports are checked against this table.
 
 | Misuse | What breaks | Instead |
 |---|---|---|
-| A shade made by lightening, darkening, blending or fading a token (a hover "10 % lighter", a tinted panel) | The value has no derivation, and text levels are not solved on it | The states of §12.3; a new surface by [rule 12](#11-rules) |
+| A shade made by lightening, darkening, blending or fading a token, that stays on screen after its transition ends (a hover "10 % lighter", a tinted panel) | The value has no derivation, and text levels are not solved on it | The states of §12.3; a new surface by [rule 12](#11-rules) |
 | A code, semantic or series color used as decoration: file-type tags, folder icons, headings, separators, status bar fills | Color stops carrying meaning ([principle 2](#1-principles)) | Neutrals |
 | Coral for anything but danger: a brand mark, a highlight, a harmless removal, a series | An error no longer stands out | Gold, Grove or a neutral, by meaning |
 | A semantic color itself for text, such as a success or error message | Below 4.5:1 on Raised in light flavors | The color's `accent-text` (§8) |
@@ -591,7 +606,10 @@ Each misuse below breaks a role or a guarantee. Ports are checked against this t
 | `#000000` or `#ffffff`, also in shadows and backdrops | [Principle 5](#1-principles) | The shadow colors of rule 13 |
 | A seventh series color, or colors interpolated into a scale | The separation of §12.4 is lost | Other in Control; the sequential or diverging steps of §12.4 |
 | State, links or series told apart by color alone | Readers with a color-vision deficiency lose them | Icon, label, underline, marker or position ([rule 6](#11-rules)) |
-| Gradients, glows, washes | [Rule 15](#11-rules) | Tone and Edge |
+| Gradients, glows, washes, scroll fades, two-color visualizers, a tint taken from artwork | [Rule 15](#11-rules) | Tone and Edge (§12.7) |
+| A glass surface: transparent, blurred, or both | Text levels are not solved on what shows through, and the surface looks like another one ([rule 16](#11-rules)) | The solid token |
+| An inactive window that is faded | Its text falls below its minimum over a light or dark wallpaper | A Faint title ([rule 18](#11-rules)) |
+| Text straight on an image, or text that needs a shadow to be read | The contrast changes with the image ([rule 17](#11-rules)) | A solid plate |
 | A color borrowed from another role to stand in for one the target lacks | Two meanings share a color | Leave the effect out (§12.5) |
 | A hex value edited by hand | It no longer rebuilds from [construction/color.md](../construction/color.md) | A change to the method, validated |
 
@@ -606,6 +624,7 @@ Each misuse below breaks a role or a guarantee. Ports are checked against this t
 | Control boundary on any surface | 3.00:1 | 3.01:1 |
 | Semantic colors on any surface and on Edge | 4.50:1 | 3.19:1 |
 | Subtle on an Edge fill | 5.26:1 | 5.42:1 |
+| Ink over an image layer | 10.97:1 | 10.99:1 |
 | Accent focus on any surface, every accent | 5.99:1 | 3.02:1 |
 | Chip label on `accent-text`, every accent | 8.94:1 | 5.46:1 |
 | Code colors on every code surface | 7.00:1 | 4.52:1 |

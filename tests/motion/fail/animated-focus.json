@@ -1,0 +1,7 @@
+{
+  "name": "A focus ring that takes 150 ms",
+  "breaks": ["duration"],
+  "motions": [
+    {"id": "focus-ring", "function": "instant", "ms": 150}
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "A wallpaper that changes in 1.5 s",
+  "breaks": ["duration"],
+  "motions": [
+    {"id": "wallpaper", "function": "screen", "ms": 1500, "ease": [0, 0, 0.58, 1], "changes": ["opacity"], "reduced": {"changes": ["opacity"]}}
+  ]
+}

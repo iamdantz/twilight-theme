@@ -1,0 +1,9 @@
+{
+  "name": "A sheet with round corners against the edge of the screen",
+  "size": [1280, 800],
+  "breaks": ["radius"],
+  "elements": [
+    {"id": "page", "role": "content", "color": "canvas", "box": [0, 0, 1280, 800]},
+    {"id": "sheet", "role": "dialog", "color": "raised", "box": [0, 500, 1280, 300], "radius": 8}
+  ]
+}

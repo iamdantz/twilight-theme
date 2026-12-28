@@ -1,6 +1,6 @@
 ---
 name: twilight-auditor
-description: Use when reviewing, auditing or deciding whether to accept any change to the Twilight Theme definition (a branch, pull request, staged change or working-tree edit) that touches palette/twilight.json, typography/twilight.json, docs/construction/*.md, docs/design-system/*.md, README palette tables, CHANGELOG or version, assets/palette-*.png, or this skill's own scripts, or adds a new flavor. Also use when someone proposes changing a Twilight Theme color, rule, parameter or guarantee. Not for building ports or app themes from Twilight Theme.
+description: Use when reviewing, auditing or deciding whether to accept any change to the Twilight Theme definition (a branch, pull request, staged change or working-tree edit) that touches palette/twilight.json, typography/twilight.json, shape/twilight.json, motion/twilight.json, tests/interface, tests/motion, docs/construction/*.md, docs/design-system/*.md, README palette tables, CHANGELOG or version, assets/palette-*.png, or this skill's own scripts, or adds a new flavor. Also use when someone proposes changing a Twilight Theme color, rule, parameter or guarantee. Not for building ports or app themes from Twilight Theme.
 allowed-tools: Read, Grep, Glob, Bash
 ---
 
@@ -38,6 +38,7 @@ The scripts live in this skill's `scripts/` directory (`<skill>` is the director
 |---|---|
 | `scripts/validate.py` | Measures and cross-checks one snapshot; `--compare REF` adds regressions. Exit 1 on any failure. `--json` for the summary only. |
 | `scripts/calm.py` | Draws a screen in a flavor and measures the accent rules of design-system/color.md §5 on it. `validate.py` holds the limits (`CALM_LIMITS`) and runs it on `tests/calm`; `validate.py --screen FILE` checks one screen. |
+| `scripts/interface.py` | Checks shape/twilight.json and motion/twilight.json, the figures of the shape and motion documents, and the rules of area F on the files of `tests/interface` and `tests/motion`. `validate.py` holds the motion limits (`MOTION_LIMITS`) and runs it; `validate.py --screen FILE` checks one file. |
 | `scripts/construct.py` | Reference implementation of construction/color.md in three levels (§1.1): system constants, `CATEGORIES` (dark, light) and `FLAVORS`; `PROFILES` merges each flavor with its category. Rebuilds every flavor exactly, each from the system and its own category only; `validate.py` imports it. Import it yourself to recompute a value by hand. |
 | `scripts/docs.py` | Regenerates the tables, `<!-- fact -->` numbers and swatch strips of README.md and docs/design-system/color.md, and redraws `assets/palette-*.png`, from the JSON. `--check` reports differences without writing; `validate.py` runs it. |
 | `scripts/typeset.py` | Checks typography/twilight.json against itself (scales, levels against the lowest step of their weight, line heights, code sizes, measure, letter spacing, version) and renders the `<!-- generated:NAME -->` blocks and `<!-- fact:t.NAME -->` figures of the two typography documents; `docs.py` writes them, `validate.py` checks them. The tokens themselves are written by `fonts/scripts/typography.py --write` from the built fonts; the font workflow fails when they differ. |
@@ -63,12 +64,13 @@ What it checks:
 - **Floors**: every row of the area C table, per flavor, against its category minimum and its flavor floor. WCAG thresholds (3.0, 4.5, 7.0) and the Body target (10.89) are compared strictly on unrounded values; other floors (e.g. 13.25, 0.061) are met at their stated precision.
 - **Rules**: no pure black or white; every state's chroma within what sRGB holds at Canvas's lightness (§9.2); the JSON `series` equals `construct.SERIES` and the §7.1 search on Dusk and Dawn still returns it; ANSI hue anchors ±24°; Ember 45–70°; Afterglow equals the sRGB cusp of the seed hue; every `accents.X.accent` equals `colors.X`; brights recomputed with the construction's own function.
 - **Calm**: every screen of `tests/calm`, in every flavor. `pass/` breaks nothing, `fail/` breaks exactly the rules it names, and every rule has a screen that breaks it.
-- **Reproduction**: the transient states rebuilt in reverse order equal the published ones (§9.4); rebuilds both flavors from the decided parameters (§6.5 included, about 2 minutes) and compares every token exactly. Tolerance is zero: any difference is a hand edit or an undocumented method change. A flavor with no construction is an error.
+- **Interface and motion**: every file of `tests/interface` and `tests/motion`. `pass/` breaks nothing, `fail/` breaks exactly the rules it names, and every rule has a file that breaks it.
+- **Reproduction**: the transient states rebuilt in reverse order equal the published ones (§9.4); rebuilds both flavors from the decided parameters (§6.5 included, about 2 minutes) and compares every token exactly, the opacities of §10.3 included. Tolerance is zero: any difference is a hand edit or an undocumented method change. A flavor with no construction is an error.
 - **Construction table**: the §6.5 hue table, Ember and L₀ in construction/color.md against the rebuild; every hex in a construction/color.md table must exist in the JSON.
-- **Consistency**: `_` keys; `docs.py --check` (generated tables, facts and image pixels); JSON `version` = latest CHANGELOG heading; every hex, swatch, RGB/OKLCH column and measured number in README.md and docs/design-system/color.md; relative links and anchors in every `.md`; typography tokens and the tables and figures of the typography documents (`typeset.py`).
-- **Regressions** (`--compare`): any value below its category minimum or its flavor floor; any known limit below `LIMIT_FLOORS`; a category minimum lowered; a flavor floor or known limit lowered without its check named, in backticks, under `### Lower` in a CHANGELOG entry newer than the base (a change spanning several versions declares each lowering in its own entry); a calm limit removed, or raised without its name under `### Lower`; a check or table removed; changed neutrals or colors with unchanged images. The base and proposal tables are read from each snapshot's own `validate.py`. Every delta against the baseline is printed for context.
+- **Consistency**: `_` keys; `docs.py --check` (generated tables, facts and image pixels); JSON `version` = latest CHANGELOG heading; every hex, swatch, RGB/OKLCH column and measured number in README.md and docs/design-system/color.md; relative links and anchors in every `.md`; typography tokens and the tables and figures of the typography documents (`typeset.py`); shape and motion tokens and the figures of their documents (`interface.py`).
+- **Regressions** (`--compare`): any value below its category minimum or its flavor floor; any known limit below `LIMIT_FLOORS`; a category minimum lowered; a flavor floor or known limit lowered without its check named, in backticks, under `### Lower` in a CHANGELOG entry newer than the base (a change spanning several versions declares each lowering in its own entry); a calm limit removed, or raised without its name under `### Lower`; a motion limit removed, or lowered without its name there; a check or table removed; changed neutrals or colors with unchanged images. The base and proposal tables are read from each snapshot's own `validate.py`. Every delta against the baseline is printed for context.
 
-`--robust` rebuilds with 20 optimizer restarts instead of 10 and fails if any token changes. It does not parse construction/color.md prose or CHANGELOG text. `--no-rebuild` skips reproduction and is only for wording or link changes. Exit 0 is necessary, not sufficient: areas A, D and E still need judgment.
+`--robust` rebuilds with 20 optimizer restarts instead of 10 and fails if any token changes. It does not parse construction/color.md prose or CHANGELOG text. `--no-rebuild` skips reproduction and is only for wording or link changes. Exit 0 is necessary, not sufficient: areas A, D, E and F still need judgment.
 
 The repository's Validate workflow (`.github/workflows/validate.yml`) runs the same validator on every pull request, plus `--robust` when the construction changes and the base copy of the validator when the scripts change. A green workflow is the same evidence as a local exit 0; read its job summary instead of rerunning when it is available.
 
@@ -124,6 +126,7 @@ Two levels of floor live in `validate.py`, and every change must meet both (cons
 | Min pairwise ΔE OKLab, 6 code colors + cursor, normal vision | ≥ 0.080 (4 JND) | ≥ 0.080 | ≥ 0.097 | ≥ 0.088 |
 | Same, worst of deuteranopia / protanopia / tritanopia (full severity) | ≥ 0.040 (2 JND) | ≥ 0.040 | ≥ 0.061 | ≥ 0.040 |
 | Faint on transient background states | ≥ 4.50 | ≥ 4.50 | ≥ 4.50 | ≥ 4.50 |
+| Ink over an image layer, on white and on black | ≥ 10.89 | ≥ 10.89 | ≥ 10.97 | ≥ 10.99 |
 | Every background state from Canvas | ≥ 2 JND | ≥ 2 JND | — | — |
 | Closest pair of background states | ≥ 1 JND | ≥ 1 JND | — | — |
 | Bright ANSI = normal moved `BRIGHT_STEP` (0.38) toward Ink, same hue | exact | exact | exact | exact |
@@ -150,6 +153,7 @@ All of these stay in sync with each other and with the recomputed values:
 - palette/twilight.json: values, structure, `version`; no `_`-prefixed or debug keys.
 - docs/design-system/color.md: every hex, contrast number, swatch URL (`placehold.co/<size>/<hex>/<hex>` matches its label) the §12 application tables and the §14 guarantee table.
 - docs/construction/color.md: formulas, parameters, worked numbers, §11 limits, §12 table. The validator does not parse its prose: check worked numbers by hand.
+- shape/twilight.json, motion/twilight.json and the four documents of shape and motion: values, names, `version`. Each value lives in one JSON file; the documents take it through a fact.
 - README.md: palette and accent tables, guarantees, swatches, links, anchors, repository layout.
 - assets/palette-dusk.png, assets/palette-dawn.png: drawn by `scripts/docs.py` whenever a shown value changes; otherwise flag as stale.
 - CHANGELOG.md: a new entry for every change. Versions follow [CONTRIBUTING.md](../../../CONTRIBUTING.md#versions): **patch** for wording or tooling, **minor** for added rules or tokens and for values regenerated by the documented method after a method change, **major** for a removed or renamed token. A value that changed without a method change has no derivation path (area B). JSON `version` equals the latest CHANGELOG heading. A pre-release suffix that does not match the heading is a mismatch.
@@ -157,6 +161,18 @@ All of these stay in sync with each other and with the recomputed values:
 - No other theme or palette is named or compared in the documents or scripts. The README's history paragraph is the only exception.
 
 The validator does not parse construction/color.md prose or CHANGELOG text. For every hex or number the change edits, grep its old value across every `.md` file: a copy left behind is a MAJOR finding in this change, not a follow-up.
+
+### F. Shape and motion
+
+Covers design-system/shape.md, design-system/motion.md, their constructions, and rules 14 to 18 of design-system/color.md.
+
+- Every parameter is in the parameter table of its construction document (color.md §12, shape.md §5, motion.md §7) with its class and reason. Area A applies in full: a radius, a duration or a curve with neither a derivation nor a declared decision is BLOCKING.
+- No rule here lowers a guarantee of area C. A rule that lets something through a surface, or draws text on an unsolved tone, is BLOCKING.
+- A new rule that can be measured has a check in `interface.py`, a file that passes and a file that fails. One that cannot is declared as a criterion in its construction document. A missing check or declaration is MAJOR.
+- Removing a rule from `SCREEN_RULES` or `MOTION_RULES`, a file from `fail/`, or a condition from a check is BLOCKING unless something strictly stronger replaces it. The validator does not compare these with the base: read the diff.
+- `MOTION_LIMITS` are minimums. Lowering one needs its name under `### Lower`, its cause and its benefit.
+- A rule states the function it serves and has its row in the misuse table of its document. Without a function it is not a rule: CHANGES REQUESTED.
+- The rules name no application or platform. A platform may appear in a construction document as a measurement with its source.
 
 ## 5. Verdict
 
@@ -209,4 +225,5 @@ Pre-existing on main (not counted): <list, or "none">
 - [ ] C Quality floor
 - [ ] D New flavors (or N/A)
 - [ ] E Documentation consistency
+- [ ] F Shape and motion (or N/A)
 ```

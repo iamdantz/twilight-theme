@@ -45,7 +45,7 @@ Preflight still runs and Remix goes after it in the same layer, so Remix decides
 - No classes, so no components, no layout, no utilities and no theme. With Tailwind CSS it is not a port: it adds nothing to `@theme`.
 - No spacing between elements. Spacing belongs to the content; prose takes it from `--twl-spacing` and `--twl-container-prose`.
 - No colors yet. They come when the color part of the design system is added to Remix.
-- No motion, cursors or other choices without a rule behind them.
+- No motion: it belongs to components, which follow [motion.md](../docs/design-system/motion.md). No cursors or other choices without a rule behind them.
 
 ## The fonts
 

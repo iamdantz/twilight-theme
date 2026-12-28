@@ -1,0 +1,7 @@
+{
+  "name": "A workspace that still slides with reduced motion",
+  "breaks": ["reduced"],
+  "motions": [
+    {"id": "workspace", "function": "screen", "ms": 400, "ease": [0, 0, 0.58, 1], "changes": ["position"], "reduced": {"changes": ["position"]}}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Two waiting indicators in one view",
+  "breaks": ["loop"],
+  "motions": [
+    {"id": "list", "function": "loop", "ms": 1600, "changes": ["position"], "color": "subtle", "while": "waiting", "reduced": {"changes": []}},
+    {"id": "page", "function": "loop", "ms": 1600, "changes": ["position"], "color": "subtle", "while": "waiting", "reduced": {"changes": []}}
+  ]
+}

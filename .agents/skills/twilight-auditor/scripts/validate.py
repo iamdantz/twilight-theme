@@ -4,7 +4,8 @@ Usage (from anywhere inside the Twilight Theme repository):
     <skill>/.venv/bin/python <skill>/scripts/validate.py [palette/twilight.json] [--ref REF] [--compare REF] [--json] [--no-rebuild] [--robust]
     <skill>/.venv/bin/python <skill>/scripts/validate.py --screen FILE [--draw DIR]
 
---screen checks one screen against the calm rules in every flavor, and nothing else (scripts/calm.py).
+--screen checks one file against the rules of its format, and nothing else: a calm screen in every flavor
+(scripts/calm.py), or an interface screen or a motion list (scripts/interface.py).
 The rebuild runs construct.py (both flavors, §6.5 included) once per invocation, about 2 minutes.
 --no-rebuild skips it; use only for changes that cannot touch values (wording, links).
 
@@ -26,6 +27,7 @@ ROOT = Path(subprocess.run(["git", "rev-parse", "--show-toplevel"], check=True, 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import construct as k  # noqa: E402  (construct.py beside this file: the reference implementation of construction.md)
 import calm  # noqa: E402
+import interface  # noqa: E402
 
 SURF = ("shell", "rail", "canvas", "raised")
 CODE = ("orchid", "sky", "sea-salt", "grove", "gold", "ember", "coral")
@@ -49,7 +51,8 @@ MINIMUMS = {
              "every state from Canvas (JND)": 2.0, "closest pair of states (JND)": 1.0, "subtle on edge": 4.50,
              "chip label on accent-text": 4.50, "ΔE other series, every vision": 0.040, "neutral states, closest pair (JND)": 1.0, "semantic on surfaces and edge": 3.00,
              "faint from semantic colors (JND)": 1.0, "ΔE ANSI colors, every vision": 0.010, "ΔE Ember from Afterglow": 0.080,
-             "ΔE scale steps, normal": 0.080, "ΔE scale steps, worst CVD": 0.040, "scale cell labels": 4.50},
+             "ΔE scale steps, normal": 0.080, "ΔE scale steps, worst CVD": 0.040, "scale cell labels": 4.50,
+             "ink over an image layer": BODY_TARGET},
     "light": {"ink on surfaces": BODY_TARGET, "body on surfaces": BODY_TARGET, "subtle on surfaces": 7.00,
               "faint on surfaces": 4.50, "control on surfaces": 3.00, "code on code surfaces": 4.50,
               "on-accent on accent/pressed": 4.50, "accent-text on raised": 4.50, "accent-focus on surfaces": 3.00,
@@ -57,7 +60,8 @@ MINIMUMS = {
               "every state from Canvas (JND)": 2.0, "closest pair of states (JND)": 1.0, "subtle on edge": 4.50,
               "chip label on accent-text": 4.50, "ΔE other series, every vision": 0.040, "neutral states, closest pair (JND)": 1.0, "semantic on surfaces and edge": 3.00,
               "faint from semantic colors (JND)": 1.0, "ΔE ANSI colors, every vision": 0.010, "ΔE Ember from Afterglow": 0.080,
-              "ΔE scale steps, normal": 0.080, "ΔE scale steps, worst CVD": 0.040, "scale cell labels": 4.50},
+              "ΔE scale steps, normal": 0.080, "ΔE scale steps, worst CVD": 0.040, "scale cell labels": 4.50,
+              "ink over an image layer": BODY_TARGET},
 }
 FLOORS = {
     "dusk": {"ink on surfaces": 13.25, "body on surfaces": 10.90, "subtle on surfaces": 7.00, "faint on surfaces": 4.50,
@@ -67,7 +71,7 @@ FLOORS = {
              "chip label on accent-text": 8.94, "ΔE other series, every vision": 0.158,
              "semantic on surfaces and edge": 4.50, "ΔE ANSI colors, every vision": 0.020,
              "ΔE Ember from Afterglow": 0.216, "ΔE scale steps, normal": 0.114, "ΔE scale steps, worst CVD": 0.078,
-             "scale cell labels": 5.22},
+             "scale cell labels": 5.22, "ink over an image layer": 10.97},
     "dawn": {"ink on surfaces": 12.84, "body on surfaces": 10.89, "subtle on surfaces": 7.00, "faint on surfaces": 4.50,
              "control on surfaces": 3.00, "code on code surfaces": 4.50, "on-accent on accent/pressed": 4.50,
              "accent-text on raised": 4.50, "accent-focus on surfaces": 3.00, "ΔE code+cursor, normal": 0.088,
@@ -75,7 +79,7 @@ FLOORS = {
              "chip label on accent-text": 5.46, "ΔE other series, every vision": 0.078,
              "semantic on surfaces and edge": 3.19, "ΔE ANSI colors, every vision": 0.019,
              "ΔE Ember from Afterglow": 0.360, "ΔE scale steps, normal": 0.095, "ΔE scale steps, worst CVD": 0.052,
-             "scale cell labels": 4.71},
+             "scale cell labels": 4.71, "ink over an image layer": 10.99},
 }
 CHECKS = list(MINIMUMS["dark"])
 # Known limits (construction.md §11) are measured minimums too.
@@ -101,6 +105,14 @@ CALM_LIMITS = {
     "small mark": 24,                                 # px, shorter side of a badge, emblem or cursor
     "accent area, desktop": (0.02, 1280, 800),        # share of the window, reference window
     "accent area, handheld": (0.08, 390, 844),
+}
+
+# Motion limits (design-system/motion.md): minimums, checked on tests/motion. They follow the same rule as the calm
+# limits, in the other direction: one may go down only when a CHANGELOG entry names it under "### Lower".
+MOTION_LIMITS = {
+    "damping ratio": 1.0,                             # below it a spring passes its end
+    "loop cycle": 1000,                               # ms
+    "wait": 1000,                                     # ms before a wait shows an indicator; read by the document only
 }
 
 
@@ -168,6 +180,14 @@ def scale_measures(F):
             "scale cell labels": min(max(k.contrast(x, y) for y in labels) for x in seq + div[:h] + div[h + 1:])}
 
 
+def image_layer(n, F):
+    """construction/color.md §10.3: Ink on Shell at the published opacity, over the lightest and the darkest pixel."""
+    if "alpha" not in F:                          # snapshots before 1.27 have no alphas
+        return {}
+    layer = [k.over(n["shell"], pixel, F["alpha"]["image-layer"]) for pixel in ("#ffffff", "#000000")]
+    return {"ink over an image layer": min(k.contrast(n["ink"], x) for x in layer)}
+
+
 def measure(F):
     """Every area-C number for one flavor, plus the tracked known limits."""
     n, c, s, A = F["neutrals"], F["colors"], F["states"], F["accents"]
@@ -197,6 +217,7 @@ def measure(F):
         "ΔE ANSI colors, every vision": k.worst_de(F["ansi"][1:7] + F["ansi"][9:15]),
         "ΔE Ember from Afterglow": k.de_ok(c["ember"], c["afterglow"]),
         **scale_measures(F),
+        **image_layer(n, F),
     }
     limits = {f"JND {x}": k.de_ok(v, n["canvas"]) / 0.02 for x, v in s.items()}
     limits["ANSI black/white on canvas"] = min(cr(F["ansi"][0], n["canvas"]), cr(F["ansi"][7], n["canvas"]))
@@ -353,6 +374,8 @@ def reproduce(P):
         for name, cells in b["scales"].items():
             got = pub.get("scales", {}).get(name, [])
             pairs += [(f"scales.{name}[{i}]", got[i] if i < len(got) else None, x) for i, x in enumerate(cells)]
+        errs += [f"{f} alpha.{t}: published {pub.get('alpha', {}).get(t)}, rebuilt {b['alpha'].get(t)}"
+                 for t in sorted(set(pub.get("alpha", {})) | set(b["alpha"])) if pub.get("alpha", {}).get(t) != b["alpha"].get(t)]
         for tok, p, q in pairs:
             if (p or "").lower() != (q or "").lower():
                 errs.append(f"{f} {tok}: published {p}, rebuilt {q}")
@@ -481,6 +504,7 @@ def row_checks(where, line, flavor, section, P, M):
 
 
 GUARANTEE = [  # (words in the row label, measurement); the first match wins, so specific rows come first
+    (("image layer",), "ink over an image layer"),
     (("subtle", "edge"), "subtle on edge"), (("semantic", "surface"), "semantic on surfaces and edge"),
     (("faint", "semantic"), "faint from semantic colors (JND)"),
     (("terminal",), "ΔE ANSI colors, every vision"), (("ember", "afterglow"), "ΔE Ember from Afterglow"),
@@ -563,15 +587,15 @@ SCRIPT = ".agents/skills/twilight-auditor/scripts/validate.py"
 
 
 def minimum_tables(snap):
-    """FLOORS, LIMIT_FLOORS, MINIMUMS and CALM_LIMITS as written in the snapshot's own validate.py (None when absent).
+    """FLOORS, LIMIT_FLOORS, MINIMUMS, CALM_LIMITS and MOTION_LIMITS as written in the snapshot's own validate.py (None when absent).
     FLOORS is returned per flavor; before 1.6 it was a table of (dusk, dawn) pairs."""
     if SCRIPT not in snap.files:
-        return None, None, None, None
+        return None, None, None, None, None
     found = {}
     for node in ast.parse(snap.read(SCRIPT)).body:
         if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
             name = node.targets[0].id
-            if name in ("FLOORS", "LIMIT_FLOORS", "MINIMUMS", "CALM_LIMITS"):
+            if name in ("FLOORS", "LIMIT_FLOORS", "MINIMUMS", "CALM_LIMITS", "MOTION_LIMITS"):
                 try:
                     found[name] = ast.literal_eval(node.value)
                 except ValueError:                      # MINIMUMS refers to BODY_TARGET
@@ -579,7 +603,7 @@ def minimum_tables(snap):
     F = found.get("FLOORS")
     if F and isinstance(next(iter(F.values())), tuple):
         F = {flavor: {c: v[i] for c, v in F.items()} for i, flavor in enumerate(("dusk", "dawn"))}
-    return F, found.get("LIMIT_FLOORS"), found.get("MINIMUMS"), found.get("CALM_LIMITS")
+    return F, found.get("LIMIT_FLOORS"), found.get("MINIMUMS"), found.get("CALM_LIMITS"), found.get("MOTION_LIMITS")
 
 
 def lower_section(text, since=None):
@@ -629,7 +653,9 @@ def run(snap, json_path="palette/twilight.json", do_rebuild=True):
     repro_errs, meta = reproduce(P) if do_rebuild else (["skipped (--no-rebuild): values were not reproduced"], None)
     tables = minimum_tables(snap)
     calm_errs, calm_lines = calm.suite(snap.files, snap.read, P, CALM_LIMITS) if tables[3] else ([], [])   # older snapshots have no screens
+    ui_errs, ui_lines = interface.suite(snap.files, snap.read, interface_tokens(snap.read, P), MOTION_LIMITS) if tables[4] else ([], [])
     return dict(
+        interface=ui_errs, interface_files=ui_lines,
         calm=calm_errs, calm_screens=calm_lines,
         snapshot=snap.label(), floors=floors, limits={f: M[f][1] for f in P},
         rules=[e for f in P for e in rules(P[f], f)] + series_rules(raw), reproduction=repro_errs,
@@ -637,6 +663,13 @@ def run(snap, json_path="palette/twilight.json", do_rebuild=True):
                     + floor_table_checks(P, category) + generated_checks(snap, P),
         palette=P, tables=tables, changelog=snap.read("CHANGELOG.md"), version=raw.get("version"),
     )
+
+
+def interface_tokens(read, P):
+    """What interface.py checks a file with: the shape and motion tokens, and the names a screen may use as a color."""
+    F = next(iter(P.values()))
+    own = {"accent", "accent-text", "accent-pressed", "accent-focus", "on-accent"}
+    return *interface.load(read), {*F["neutrals"], *F["states"], *F["colors"], *own}
 
 
 def generated_checks(snap, P):
@@ -650,6 +683,9 @@ def generated_checks(snap, P):
     if not snap.ref and typeset.TOKENS in snap.files:
         T = typeset.load(snap.read)
         errs += typeset.token_errors(T, snap.read("CHANGELOG.md")) + typeset.document_errors(snap.read, T)
+    if not snap.ref and interface.SHAPE in snap.files:
+        S, Mo = interface.load(snap.read)
+        errs += interface.token_errors(S, Mo, snap.read("CHANGELOG.md")) + interface.document_errors(snap.read, S, Mo, MOTION_LIMITS)
     if not snap.ref and (ROOT / "remix" / "build.py").exists():   # Remix, written from the tokens
         errs += css_errors()
     return errs
@@ -691,7 +727,10 @@ def report(r):
     print("\nCalm screens (tests/calm):")
     for line in r["calm_screens"]:
         print(f"  {line}")
-    for title, key in (("Rules", "rules"), ("Calm", "calm"), ("Reproduction (exact, both flavors)", "reproduction"), ("Consistency", "consistency")):
+    print("\nInterface screens and motions (tests/interface, tests/motion):")
+    for line in r["interface_files"]:
+        print(f"  {line}")
+    for title, key in (("Rules", "rules"), ("Calm", "calm"), ("Interface and motion", "interface"), ("Reproduction (exact, both flavors)", "reproduction"), ("Consistency", "consistency")):
         print(f"\n{title}: {'none' if not r[key] else ''}")
         for e in r[key]:
             print(f"  - {e}")
@@ -699,7 +738,7 @@ def report(r):
 
 def failed(r):
     repro = [e for e in r["reproduction"] if not e.startswith("skipped")]
-    return [x for x in r["floors"] if not x["ok"]] + r["rules"] + r["calm"] + repro + r["consistency"]
+    return [x for x in r["floors"] if not x["ok"]] + r["rules"] + r["calm"] + r["interface"] + repro + r["consistency"]
 
 
 def minimum_changes(base, prop, lines):
@@ -708,7 +747,7 @@ def minimum_changes(base, prop, lines):
     than the base names its check, in backticks, under '### Lower' (the new floor must still meet the minimum; see
     floor_table_checks). A removed check or table is a regression."""
     out = []
-    (bF, bL, bM, bC), (pF, pL, pM, pC) = base["tables"], prop["tables"]
+    (bF, bL, bM, bC, bV), (pF, pL, pM, pC, pV) = base["tables"], prop["tables"]
     parts = lambda v: v if isinstance(v, tuple) else (v,)
     for name, old in (bC or {}).items():
         new = (pC or {}).get(name)
@@ -719,6 +758,15 @@ def minimum_changes(base, prop, lines):
                 lines.append(f"calm limit raised (declared under Lower): {name} {old} → {new}")
             else:
                 out.append(f"calm limit raised without `{name}` under Lower in CHANGELOG: {old} → {new}")
+    for name, old in (bV or {}).items():
+        new = (pV or {}).get(name)
+        if new is None:
+            out.append(f"motion limit removed: {name}")
+        elif new < old:
+            if declared(prop["lower"], name):
+                lines.append(f"motion limit lowered (declared under Lower): {name} {old} → {new}")
+            else:
+                out.append(f"motion limit lowered without `{name}` under Lower in CHANGELOG: {old} → {new}")
     if bM is not None:
         if pM is None:
             out.append("MINIMUMS removed from validate.py")
@@ -791,9 +839,19 @@ def compare(base, prop):
 
 
 def check_screen(path, folder):
-    """Exit status 1 when the screen breaks a calm rule in any flavor, 2 when the file is not a screen."""
+    """Exit status 1 when the file breaks a rule of its format in any flavor, 2 when it has no known format."""
     bad = False
     read = lambda p: Path(p).read_text()
+    try:
+        raw = json.loads(read(path))
+        if "motions" in raw or "elements" in raw:     # a calm screen has views, or "from" another screen
+            P = json.loads(read(ROOT / "palette/twilight.json"))["flavors"]
+            found = interface.check(raw, interface_tokens(lambda p: read(ROOT / p), P), MOTION_LIMITS)
+            print("\n".join([f"{path}: {'FAIL' if found else 'pass'}"] + [f"  - {rule}: {msg}" for rule, msg in found]))
+            return int(bool(found))
+    except (interface.FormatError, KeyError, TypeError, ValueError, OSError) as e:
+        print(f"{path}: cannot be read: {e!r}", file=sys.stderr)
+        return 2
     for f, F in json.loads(read(ROOT / "palette/twilight.json"))["flavors"].items():
         try:
             screen = calm.load(read, path)
@@ -822,8 +880,8 @@ def main():
     ap.add_argument("--json", action="store_true", help="print only the JSON summary")
     ap.add_argument("--no-rebuild", action="store_true", help="skip reproduction (wording or link changes only)")
     ap.add_argument("--robust", action="store_true", help="also rebuild with 20 optimizer restarts (required for a new flavor)")
-    ap.add_argument("--screen", metavar="FILE", help="check one screen against the calm rules, in every flavor, and stop")
-    ap.add_argument("--draw", metavar="DIR", help="with --screen, also draw it there, one PNG per flavor")
+    ap.add_argument("--screen", metavar="FILE", help="check one calm screen, interface screen or motion list, and stop")
+    ap.add_argument("--draw", metavar="DIR", help="with --screen, also draw a calm screen there, one PNG per flavor")
     a = ap.parse_args()
     if a.draw and not a.screen:
         ap.error("--draw needs --screen")
@@ -832,7 +890,7 @@ def main():
     r = run(Snap(a.ref), a.path, not a.no_rebuild)
     if a.robust:
         r["reproduction"] += robustness(r["palette"])
-    summary = {key: r[key] for key in ("snapshot", "floors", "limits", "rules", "calm", "reproduction", "consistency")}
+    summary = {key: r[key] for key in ("snapshot", "floors", "limits", "rules", "calm", "interface", "reproduction", "consistency")}
     if not a.json:
         report(r)
     regressions = []

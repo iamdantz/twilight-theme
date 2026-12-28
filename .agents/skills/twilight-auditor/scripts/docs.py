@@ -1,11 +1,12 @@
 """Twilight Theme documents from the palette: tables, measured figures in prose, and the palette images.
 
 Usage (from anywhere inside the Twilight Theme repository):
-    <skill>/.venv/bin/python <skill>/scripts/docs.py           # rewrite README.md, design-system/*.md, construction/typography.md, assets/
+    <skill>/.venv/bin/python <skill>/scripts/docs.py           # rewrite README.md, design-system/*.md, construction/, assets/
     <skill>/.venv/bin/python <skill>/scripts/docs.py --check   # report every difference, change nothing
 
 Every number this script writes is computed from palette/twilight.json, and in the typography documents from
-typography/twilight.json (scripts/typeset.py). A measured figure in prose is wrapped in
+typography/twilight.json (scripts/typeset.py); the shape and motion documents take theirs from
+shape/twilight.json and motion/twilight.json (scripts/interface.py). A measured figure in prose is wrapped in
 `<!-- fact:NAME -->…<!-- /fact -->`; FACTS below says how each one is computed. Tables are recognized by their
 header row, and flavor sections by a heading or summary that names the flavor.
 """
@@ -76,6 +77,8 @@ def facts(P, M):
         share, w, h = v.CALM_LIMITS[f"accent area, {g}"]
         out[f"calm.{g}"] = f"{100 * share:g} % of the window, or of {w} × {h} px if the window is smaller"
     out["calm.small"], out["calm.mark"] = (f"{v.CALM_LIMITS[x]} px" for x in ("small mark", "mark thickness"))
+    for f, F in P.items():                        # snapshots before 1.27 have no alphas
+        out |= {f"{f}.alpha.{t}": f"{100 * a:.0f} %" for t, a in F.get("alpha", {}).items()}
     for lvl in ("ink", "body", "subtle", "faint", "control"):
         out[f"min.{lvl}"] = f"{min(M[f][0][lvl + ' on surfaces'] for f in P):.2f}"
     return out
@@ -101,6 +104,7 @@ GUARANTEE_ROWS = {  # design-system guarantee row label → (measurement, unit)
     "Subtle on any surface": ("subtle on surfaces", "ratio"), "Faint on any surface": ("faint on surfaces", "ratio"),
     "Control boundary on any surface": ("control on surfaces", "ratio"),
     "Subtle on an Edge fill": ("subtle on edge", "ratio"),
+    "Ink over an image layer": ("ink over an image layer", "ratio"),
     "Accent focus on any surface, every accent": ("accent-focus on surfaces", "ratio"),
     "Chip label on `accent-text`, every accent": ("chip label on accent-text", "ratio"),
     "Code colors on every code surface": ("code on code surfaces", "ratio"),
@@ -172,9 +176,10 @@ def render(text, P, M, F_):
             flavor = f
         elif re.match(r"^#{1,3} ", line):
             flavor = None if not line.startswith("### ") else flavor
+        line = FACT.sub(lambda m: f"<!-- fact:{m.group(1)} -->{F_[m.group(1)]}<!-- /fact -->" if m.group(1) in F_ else m.group(0), line)
         if not line.startswith("|"):
             header = None
-            out.append(FACT.sub(lambda m: f"<!-- fact:{m.group(1)} -->{F_[m.group(1)]}<!-- /fact -->" if m.group(1) in F_ else m.group(0), line))
+            out.append(line)
             continue
         cs = cells_of(line)
         if set(line.replace("|", "").strip()) <= set("-: "):
@@ -257,7 +262,7 @@ def render(text, P, M, F_):
 # Images ------------------------------------------------------------------------------
 # Layout of assets/palette-<flavor>.png, in pixels of the 3200 × 840 image.
 W, H = 3200, 840
-SWATCH = dict(x0=160, step=291.2, y0=256, w=262, h=128, radius=16, border=2)
+SWATCH = dict(x0=160, step=291.2, y0=256, w=262, h=128, radius=0, border=2)
 CIRCLE = dict(cx0=232, step=365.6, cy=635.5, r=75)
 TEXT = dict(title=(160, 137, 32), neutral_name=402, neutral_hex=452, color_name=726, color_hex=776, name_size=27, hex_size=23.75)
 FONTS = ("DejaVuSansMono.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", "Menlo.ttc",
@@ -361,13 +366,20 @@ def main():
     import typeset
     read = lambda p: (ROOT / p).read_text()  # noqa: E731
     T = typeset.load(read) if (ROOT / typeset.TOKENS).exists() else None
+    import interface
+    import validate as v
+    ui = (*interface.load(read), v.MOTION_LIMITS) if (ROOT / interface.SHAPE).exists() else None
     if a.check:
         errs = document_errors(read, P) + image_errors(P) + (typeset.document_errors(read, T) if T else [])
-        print("\n".join(errs) or "documents and images match the palette and the typography tokens")
+        errs += interface.document_errors(read, *ui) if ui else []
+        print("\n".join(errs) or "documents and images match the tokens")
         sys.exit(1 if errs else 0)
     if T:
         for path in typeset.DOCS:
             (ROOT / path).write_text(typeset.render(read(path), T))
+    if ui:
+        for path in interface.DOCS:
+            (ROOT / path).write_text(interface.render(read(path), interface.facts(*ui)))
     M = measures(P)
     F_ = facts(P, M)
     for path in DOCS:

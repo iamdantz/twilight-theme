@@ -130,7 +130,7 @@ A theme is named by its flavor: **Twilight Dusk**, **Twilight Dawn**.
 
 </details>
 
-Machine-readable values for both flavors, the accent families, background states, the 16 terminal colors, the order of data series and the continuous scales are in [palette/twilight.json](palette/twilight.json).
+Machine-readable values for both flavors, the accent families, background states, the 16 terminal colors, the order of data series, the continuous scales and the opacities are in [palette/twilight.json](palette/twilight.json).
 
 ## Guarantees
 
@@ -157,6 +157,8 @@ Twilight Theme is defined independently of any application. To build a theme for
 
 Twilight Theme recommends its typefaces, [Twilight Crystal and Twilight Crystal Mono](fonts/README.md), published with every release. Atkinson Hyperlegible Next and Mono, on Google Fonts, are the alternative they derive from; the system's own fonts come last, and the user's taste always has the last word. The [typography rules](docs/design-system/typography.md) cover which font to use, the closest system fonts, and how text is set in any format: sizes, weights, line heights, spacing and line length; the [font page](fonts/README.md) covers what Twilight Crystal adds and the optional ligatures.
 
+Where a tool also lets the theme choose corners and movement, the [shape rules](docs/design-system/shape.md) and the [motion rules](docs/design-system/motion.md) say what is round, by how much, what moves and for how long.
+
 On the web, [Remix](remix/README.md), Twilight Theme's CSS reset, takes the place of normalize.css, a reset, Preflight or Reboot: it starts every element from Twilight Theme's rules, with any CSS framework or none.
 
 ## Repository
@@ -169,8 +171,8 @@ On the web, [Remix](remix/README.md), Twilight Theme's CSS reset, takes the plac
 ├── .github/workflows/       validation and font builds on every pull request; releases
 ├── assets/                  palette images
 ├── docs/
-│   ├── design-system/       the rules: index, color, typography
-│   └── construction/        how the values were derived: color, typography, Remix
+│   ├── design-system/       the rules: index, color, typography, shape, motion
+│   └── construction/        how the values were derived: color, typography, shape, motion, Remix
 ├── remix/                   Remix, the CSS reset: for any project, and for Tailwind CSS 4
 ├── fonts/
 │   ├── README.md            Twilight Crystal and Twilight Crystal Mono
@@ -181,9 +183,15 @@ On the web, [Remix](remix/README.md), Twilight Theme's CSS reset, takes the plac
 │   ├── changes.json         characters added to the upstream fonts
 │   ├── OFL.txt              license of Twilight Crystal and Twilight Crystal Mono
 │   └── FONTLOG.txt          changes from upstream and credits
+├── motion/
+│   └── twilight.json        motion tokens: durations and curve
 ├── palette/
 │   └── twilight.json        all color values, machine-readable
+├── shape/
+│   └── twilight.json        shape tokens: the radius of what floats
 ├── tests/calm/              screens that prove the accent rules, and screens that break them
+├── tests/interface/         screens that prove the shape, solid-surface and gradient rules, and screens that break them
+├── tests/motion/            motions that follow the rules, and motions that break them
 ├── tests/remix/             Chromium checks of Remix: parity, rules, components
 ├── tools/
 │   └── ligaturizer/         Fira Code ligatures for monospaced fonts (GPL-3.0)
@@ -200,7 +208,7 @@ Each part of the repository has its own license:
 
 | Part | License | Holder |
 | --- | --- | --- |
-| Palette, typography tokens, Remix, documents, images, workflows, build scripts (`palette/`, `typography/`, `remix/`, `docs/`, `assets/`, `fonts/scripts/`, the JSON files in `fonts/`) and future ports | [MIT](LICENSE) | José D. Gutiérrez |
+| Palette, typography, shape and motion tokens, Remix, documents, images, workflows, build scripts (`palette/`, `typography/`, `shape/`, `motion/`, `remix/`, `docs/`, `assets/`, `fonts/scripts/`, the JSON files in `fonts/`) and future ports | [MIT](LICENSE) | José D. Gutiérrez |
 | Twilight Crystal and Twilight Crystal Mono: the fonts in every release, [fonts/OFL.txt](fonts/OFL.txt), [fonts/FONTLOG.txt](fonts/FONTLOG.txt) | [SIL Open Font License 1.1](fonts/OFL.txt) | The Atkinson Hyperlegible Next and Mono Project Authors, the Fira Code Project Authors (Twilight Crystal Mono) and José D. Gutiérrez |
 | Upstream fonts kept unmodified in `fonts/upstream/` | Each one's own `OFL.txt` | Their authors |
 | [tools/ligaturizer](tools/ligaturizer), a fork of [Ligaturizer](https://github.com/ToxicFrog/Ligaturizer) | [GNU General Public License 3](tools/ligaturizer/LICENSE) | The Ligaturizer contributors and José D. Gutiérrez |
