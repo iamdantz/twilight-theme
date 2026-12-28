@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.27.1
+
+Clearer wording where rules contradicted each other, and text that was out of date. No color, value, limit or check changes.
+
+### Changed
+- `docs/design-system/color.md`:
+  - §3, rule 2 and §12.2: Raised is also the fill of fields and hovered rows, which stay in the flow.
+  - §5 and principle 4: links are the one exception to the accent not coloring content.
+  - §6 and rule 7: in code, Coral marks invalid syntax, unmatched brackets and deleted lines.
+  - Rule 5: which controls have a Control boundary, and what an invalid or a disabled one takes.
+  - Rule 16: the two cases where transparency is a last resort, the layer over an image and a disabled control that can only be faded.
+- `docs/construction/color.md`: §1 and §8 say that Coral and Afterglow color no code category; §4 and §9.4 give today's figures for Ink on Raised in Dawn and for Dusk's write highlight.
+- `README.md`: the scope names typography, corners and motion; the license table names `.agents/` and `tests/`; the WCAG link goes to 2.2.
+- `twilight-auditor`: its table lists the 11 floors that the validator already checked and it did not; its description names `remix/`, `tests/calm` and `tests/remix`; the Pillow version matches its requirements file.
+
 ## 1.27.0
 
 Rules for corners, transparency, gradients and motion, for interfaces where the design controls them. No color, token, guarantee or minimum changes.

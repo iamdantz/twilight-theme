@@ -44,7 +44,7 @@ The scripts live in this skill's `scripts/` directory (`<skill>` is the director
 | `scripts/typeset.py` | Checks typography/twilight.json against itself (scales, levels against the lowest step of their weight, line heights, code sizes, measure, letter spacing, version) and renders the `<!-- generated:NAME -->` blocks and `<!-- fact:t.NAME -->` figures of the two typography documents; `docs.py` writes them, `validate.py` checks them. The tokens themselves are written by `fonts/scripts/typography.py --write` from the built fonts; the font workflow fails when they differ. |
 | `scripts/syntax_study.py`, `scripts/syntax/` | The reproducible corpus study of construction/color.md §8: `manifest.json` pins every package by version, SHA-256 and verified license; `fetch` downloads and verifies, `measure` rebuilds `stats.json`, `check` does both and compares. Needs `scripts/requirements-study.txt`; the validator does not. |
 | `scripts/syntax_roles.py` | Reads `syntax/stats.json`: the uncolored category and the distinctness ranking of §8. `validate.py` checks the published roles against it. |
-| `scripts/requirements.txt` | `coloraide==8.13` and `pillow==11.3.0`, pinned. |
+| `scripts/requirements.txt` | `coloraide==8.13` and `pillow==13.0.0`, pinned. |
 
 Setup, once per machine (the venv is git-ignored):
 
