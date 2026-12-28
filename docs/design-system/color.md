@@ -1,6 +1,6 @@
 # Twilight Theme design system: color
 
-Version 1.27 · Flavors: Dusk (dark), Dawn (light)
+Version 1.28 · Flavors: Dusk (dark), Dawn (light)
 
 This document defines Twilight Theme: what each color is, what it means, where it may go, and what it guarantees. It does not describe any particular application. A theme for any tool can be built from it by mapping that tool's regions onto the roles below.
 
@@ -132,11 +132,11 @@ Each family provides five tokens:
 
 | Token | Use | Rule |
 |---|---|---|
-| `accent` | Fills: badges, the main button, progress | The color itself |
+| `accent` | Fills that carry a label: badges, the main button | The color itself |
 | `on-accent` | Text and icons on `accent` and `accent-pressed` | The extreme neutral with the higher contrast on `accent` |
 | `accent-text` | Links, matched characters in lists; text in a semantic color (§8) | The color itself if it reaches the code floor of its category on Raised (7:1 dark, 4.5:1 light); otherwise moved in lightness until it does |
 | `accent-pressed` | Pressed and hover state of filled controls | `accent` darkened by up to 0.10 L, stopping early if `on-accent` would drop below 4.5:1 |
-| `accent-focus` | Focus rings, active indicators; Afterglow's is also the cursor | The color itself if it reaches 3:1 on every surface; otherwise moved in lightness until it does |
+| `accent-focus` | Focus rings, active indicators, progress, the boundary of the main button; Afterglow's is also the cursor | The color itself if it reaches 3:1 on every surface; otherwise moved in lightness until it does |
 
 Every variant keeps the hue and relative chroma of its color. Only lightness changes.
 
@@ -193,10 +193,12 @@ Every variant keeps the hue and relative chroma of its color. Only lightness cha
 - Focus rings and outlines: `accent-focus`
 - Active indicators, such as a 2 px line on the active tab, the active item in a navigation strip, the active panel title: `accent-focus`
 - Badges and counters: `accent` with `on-accent`
-- The single main action of a view: `accent`, `accent-pressed`, `on-accent`
-- Progress indicators: `accent`
+- The single main action of a view: `accent`, `accent-pressed`, `on-accent`, with a 1 px boundary in `accent-focus`. A main action that is only outlined takes `accent-focus` for its outline.
+- Progress indicators: `accent-focus`, on a track in Edge
 - Links and matched characters: `accent-text`. Links in prose are also underlined, or marked by an icon where an underline cannot be drawn. No `accent-text` reaches 3:1 against Body (Dusk <!-- fact:dusk.link_body -->1.04–1.56<!-- /fact -->, Dawn <!-- fact:dawn.link_body -->1.49–2.42<!-- /fact -->), so color alone cannot separate a link from the text around it (WCAG 2.2 SC 1.4.1, technique G183). With Afterglow, `accent-text` is also ΔE_OK <!-- fact:dusk.link_coral -->0.074<!-- /fact --> (Dusk) and <!-- fact:dawn.link_coral -->0.059<!-- /fact --> (Dawn) from Coral, below the smallest code-color difference ([§14](#14-guarantees)). Links whose role is clear from position, such as navigation items and buttons, need no extra cue.
-- A small emblem: `accent-focus`
+- A small emblem, or a dot without a count: `accent-focus`
+
+What is read by its shape takes `accent-focus`, the variant solved at 3:1 on every surface. `accent` itself is only solved for the label on it: in Dawn it reaches 1.82:1 to 2.21:1 on the surfaces, so it never carries a shape alone. A badge needs no boundary, because its number is what is read. In Dusk both variants are the same color, and the boundary does not show. In Dawn the end of a progress fill is 2.32:1 from its Edge track, so a value that has to be exact is also written.
 
 ### Where it never goes
 
@@ -228,7 +230,7 @@ The amount of accent is limited too. A window is measured with everything drawn 
 
 A *proposed* limit is an estimate, not the result of a measurement on real interfaces ([construction/color.md §10.2](../construction/color.md#102-calm-limits)). Accent area is every visible pixel in `accent`, `accent-text`, `accent-pressed` or `accent-focus`; text counts by its line box. The validator measures these limits, and the rules above, on the screens of [tests/calm](../../tests/calm/README.md) in every flavor.
 
-A music player shows how the two kinds combine. The play button of the open playlist is the view's one fill. The playback progress, a 4 px track, is a mark and takes `accent`. The pause button in the player bar is another control, so it stays neutral.
+A music player shows how the two kinds combine. The play button of the open playlist is the view's one fill. The playback progress, a 4 px track, is a mark and takes `accent-focus`. The pause button in the player bar is another control, so it stays neutral.
 
 ### What the accent does not change
 
@@ -251,7 +253,7 @@ Six of the eight colors fill the ANSI chromatic slots and are anchored to the co
 | **Orchid** | magenta | Conflict | Keywords |
 | **Ember** | none | None | Parameters |
 
-Coral is reserved for danger. It never colors a frequent code category, so an error always stands out.
+Coral is reserved for danger and loss: an error, an action that cannot be undone, and content that is gone from a comparison. It never colors a frequent code category, so an error always stands out.
 
 ## 7. Syntax roles
 
@@ -285,7 +287,7 @@ Properties are uncolored because they cover more of the screen than any other ca
 
 | State | Color | Applies to |
 |---|---|---|
-| Error | Coral | Diagnostics, failed checks, destructive actions, removed items |
+| Error | Coral | Diagnostics, failed checks, actions that cannot be undone, items removed in a comparison or in version control |
 | Warning | Gold | Warnings, modified items |
 | Success | Grove | Passed checks, added and untracked items |
 | Information | Sky | Notices that carry content |
@@ -296,13 +298,15 @@ Properties are uncolored because they cover more of the screen than any other ca
 
 Version-control markers (gutter bars, file decorations) follow the same mapping: added Grove, modified Gold, removed Coral, renamed Sea Salt, ignored Faint, conflict Orchid. Every marker also carries a letter or an icon. Under color-vision deficiency, Faint sits only <!-- fact:dawn.faint_semantic -->1.05<!-- /fact --> JND from the nearest semantic color in Dawn (Dusk: <!-- fact:dusk.faint_semantic -->3.30<!-- /fact -->), so color alone cannot separate an ignored item from an added one ([construction/color.md §11](../construction/color.md#11-known-limits)).
 
+**Removed item or action that removes.** A line, a file or a row shown as removed is always Coral, whether or not the removal does harm: it is a state, next to added and modified. A control that removes something takes Coral only if the removal cannot be undone. Closing a tab, clearing a filter or taking off a tag stays neutral.
+
 Icons, markers and 3 px bars use the semantic color itself, which reaches at least <!-- fact:min.semantic_surfaces -->3.19<!-- /fact -->:1 on every surface and on Edge. Text in a semantic color uses that color's `accent-text` ([§5](#5-accents)), which meets the code floor of its category (7:1 dark, 4.5:1 light) on every surface. The colors themselves are not enough for text: in Dawn, Grove, Gold and Sea Salt stay below 4.5:1 on Raised. On a filled chip, the label is Shell in dark flavors and Canvas in light ones. Both reach at least <!-- fact:chip -->5.04<!-- /fact -->:1 on every semantic color.
 
 ## 9. Background states
 
 Visibility is measured in JND, just-noticeable differences, where 1 JND is ΔE 0.02 in OKLab, measured against Canvas.
 
-- **Transient** states (selection, search matches, word highlights) may change lightness, but Faint text must keep 4.5:1 on them.
+- **Transient** states (selection, search matches, word highlights) may change lightness, but every text level, Control, `accent-text` and `accent-focus` keep their minimum on them. Code colors do not: over a selection or a search match they reach at least <!-- fact:dusk.code_transient -->6.00<!-- /fact -->:1 in Dusk and <!-- fact:dawn.code_transient -->4.15<!-- /fact -->:1 in Dawn while the state lasts ([construction/color.md §11](../construction/color.md#11-known-limits)). A target that can set the color of selected text may use Body.
 - **Persistent** states (diff lines) are treated as code surfaces. Code colors are validated on them and keep their full minimum.
 - **Apart from each other.** Every state is at least 1 JND from every other state, so a read and a write highlight, or the current and other search matches, never look the same.
 
@@ -315,7 +319,7 @@ Visibility is measured in JND, just-noticeable differences, where 1 JND is ΔE 0
 | <img src="https://placehold.co/16x16/2c240b/2c240b" width="16" height="16" alt="#2c240b"> | `find-match` | `#2c240b` | Gold | 4.1 JND | transient |
 | <img src="https://placehold.co/16x16/1b1606/1b1606" width="16" height="16" alt="#1b1606"> | `find-match-other` | `#1b1606` | Gold | 2.0 JND | transient |
 | <img src="https://placehold.co/16x16/062221/062221" width="16" height="16" alt="#062221"> | `word-highlight` | `#062221` | Sea Salt | 2.0 JND | transient |
-| <img src="https://placehold.co/16x16/0f2929/0f2929" width="16" height="16" alt="#0f2929"> | `word-highlight-write` | `#0f2929` | Sea Salt | 3.3 JND | transient |
+| <img src="https://placehold.co/16x16/0e2928/0e2928" width="16" height="16" alt="#0e2928"> | `word-highlight-write` | `#0e2928` | Sea Salt | 3.2 JND | transient |
 | <img src="https://placehold.co/16x16/0e1a09/0e1a09" width="16" height="16" alt="#0e1a09"> | `diff-inserted` | `#0e1a09` | Grove | 2.0 JND | persistent |
 | <img src="https://placehold.co/16x16/22110e/22110e" width="16" height="16" alt="#22110e"> | `diff-removed` | `#22110e` | Coral | 2.0 JND | persistent |
 
@@ -323,12 +327,12 @@ Visibility is measured in JND, just-noticeable differences, where 1 JND is ΔE 0
 
 | | Token | Hex | Hue from | Visibility | Kind |
 |:-:|---|---|---|---|---|
-| <img src="https://placehold.co/16x16/ead5c9/ead5c9" width="16" height="16" alt="#ead5c9"> | `selection` | `#ead5c9` | Afterglow | 3.5 JND | transient |
+| <img src="https://placehold.co/16x16/e8d6cb/e8d6cb" width="16" height="16" alt="#e8d6cb"> | `selection` | `#e8d6cb` | Afterglow | 3.3 JND | transient |
 | <img src="https://placehold.co/16x16/f5e0d4/f5e0d4" width="16" height="16" alt="#f5e0d4"> | `selection-inactive` | `#f5e0d4` | Afterglow | 2.1 JND | transient |
-| <img src="https://placehold.co/16x16/ead8a6/ead8a6" width="16" height="16" alt="#ead8a6"> | `find-match` | `#ead8a6` | Gold | 4.7 JND | transient |
+| <img src="https://placehold.co/16x16/ead9a7/ead9a7" width="16" height="16" alt="#ead9a7"> | `find-match` | `#ead9a7` | Gold | 4.7 JND | transient |
 | <img src="https://placehold.co/16x16/f8eed1/f8eed1" width="16" height="16" alt="#f8eed1"> | `find-match-other` | `#f8eed1` | Gold | 2.0 JND | transient |
 | <img src="https://placehold.co/16x16/ceeef8/ceeef8" width="16" height="16" alt="#ceeef8"> | `word-highlight` | `#ceeef8` | Sea Salt | 2.0 JND | transient |
-| <img src="https://placehold.co/16x16/c0dee8/c0dee8" width="16" height="16" alt="#c0dee8"> | `word-highlight-write` | `#c0dee8` | Sea Salt | 3.8 JND | transient |
+| <img src="https://placehold.co/16x16/bfdfe8/bfdfe8" width="16" height="16" alt="#bfdfe8"> | `word-highlight-write` | `#bfdfe8` | Sea Salt | 3.8 JND | transient |
 | <img src="https://placehold.co/16x16/e0f6dd/e0f6dd" width="16" height="16" alt="#e0f6dd"> | `diff-inserted` | `#e0f6dd` | Grove | 2.1 JND | persistent |
 | <img src="https://placehold.co/16x16/f4dde0/f4dde0" width="16" height="16" alt="#f4dde0"> | `diff-removed` | `#f4dde0` | Coral | 2.1 JND | persistent |
 
@@ -407,15 +411,15 @@ Of black and white, the one that matches the background's polarity is a surface:
 2. **Shell frames, Rail docks, Raised floats.** Title, navigation and status bars go on Shell. Side panels, trees and tab strips go on Rail. Menus, palettes and notifications go on Raised. Fields and hovered rows take Raised as a fill and do not float.
 3. **The active tab is Canvas.** It merges with its content and carries a 2 px `accent-focus` line on its top edge.
 4. **Text levels follow function.** Ink for titles and focus, Body for content, Subtle for secondary labels, icons and placeholders, Faint for metadata.
-5. **Every bounded control has a Control boundary** (3:1 or more on all surfaces): buttons, fields, selects, checkboxes and toggles. An invalid one takes Coral and a disabled one Edge ([§12.3](#123-neutral-controls-and-rows)). Rows, tabs and links have no boundary. Every interactive element has an `accent-focus` ring when focused.
+5. **Every bounded control has a Control boundary** (3:1 or more on all surfaces): buttons, fields, selects, checkboxes and toggles. The main action takes `accent-focus` instead ([§5](#where-the-accent-goes)), an invalid control Coral and a disabled one Edge ([§12.3](#123-neutral-controls-and-rows)). Rows, tabs and links have no boundary. Every interactive element has an `accent-focus` ring when focused, drawn as [shape.md §5](shape.md#5-focus-rings-and-outlines) says.
 6. **Semantic states never rely on color alone.** Pair them with an icon, label or position. Links in prose follow the same principle: they are underlined or marked by an icon ([§5](#where-the-accent-goes)).
-7. **Coral only means danger.** Regular expressions use the string color. In code, Coral marks only invalid syntax, an unmatched bracket and deleted lines.
+7. **Coral only means danger or loss** ([§8](#8-semantic-states)). Regular expressions use the string color. In code, Coral marks only invalid syntax, an unmatched bracket and deleted lines.
 8. **The accent marks focus, activity, the main action and links,** and nothing else: one fill per view and one active mark per container ([§5](#how-much-accent-a-view-carries)).
 9. **No color without a role.** Status bars, labels and file-type tags use neutrals.
 10. **Terminals use only the sixteen ANSI colors.** Prompts and tools must not depend on others.
 11. **The current line uses a border, not a fill.**
 12. **New surfaces are derived.** If a tool needs a surface not listed here, derive it with the surface rules in [construction/color.md](../construction/color.md#3-neutrals) and re-check every text level on it.
-13. **Shadows use the darkest neutral with transparency:** Shell at <!-- fact:dusk.alpha.shadow -->60 %<!-- /fact --> in dark flavors, Body at <!-- fact:dawn.alpha.shadow -->20 %<!-- /fact --> in light ones.
+13. **Shadows use the darkest neutral with transparency:** Shell at <!-- fact:dusk.alpha.shadow -->60 %<!-- /fact --> in dark flavors, Body at <!-- fact:dawn.alpha.shadow -->20 %<!-- /fact --> in light ones. Its offset and blur are in [shape.md §6](shape.md#6-shadow).
 14. **Tokens are solid.** If a platform requires transparency, choose the alpha so that the result over the token behind it equals the solid token. If what is behind is not a token, the alpha is 100 %, or the highest the platform accepts.
 15. **No gradients.** Each area the theme draws has one token; depth comes from tone. The blur of a shadow and the user's own content are not gradients of the theme ([§12.7](#127-content-and-gradients)).
 16. **Transparency only sets things apart.** Two things have it at rest: the shadow and the modal backdrop, with the values of rule 13. Two more have it only where a platform leaves no solid option: the layer over an image ([rule 17](#11-rules)) and a disabled control that can only be faded ([§12.5](#125-limited-targets)). An element also has it while it appears or leaves ([motion.md §4](motion.md#4-what-changes)). No surface blurs what is behind it.
@@ -530,7 +534,7 @@ A target that cannot express the whole system uses a subset of it. It never borr
 |---|---|
 | Fewer surfaces | Canvas stays the content surface. Rail folds into Shell. A floating layer without a surface of its own uses Canvas with an Edge outline. |
 | Fewer text levels | A missing level takes the next stronger one: Faint becomes Subtle, Subtle becomes Body. Never a weaker one. |
-| One accent color for text and fills | `accent-text`, with the chip label of §8 on it. Every accent keeps <!-- fact:min.accent_label -->5.46<!-- /fact -->:1 or more, and `accent-text` already meets the code floor of its category on every surface. |
+| One accent color for text and fills | `accent-text` for every mark and fill, with the chip label of §8 on it. Every accent keeps <!-- fact:min.accent_label -->5.46<!-- /fact -->:1 or more, and `accent-text` already meets the code floor of its category on every surface. |
 | Transparency only | [Rule 14](#11-rules). A disabled control that can only be faded: Body at <!-- fact:dusk.alpha.disabled -->40 %<!-- /fact --> in Dusk, <!-- fact:dawn.alpha.disabled -->52 %<!-- /fact --> in Dawn. |
 | A gradient that cannot be removed | Both ends take the same token, the one of that region. |
 | No borders | The effect is left out (§12.6). |
@@ -552,14 +556,14 @@ In light flavors, bright white is Raised, a surface, so it never colors text.
 
 1. Classify every region of the target with §12.1 and assign its surface.
 2. Assign a text level to every foreground by function. Use Subtle for icons.
-3. Give rows and controls the states of §12.3, a Control boundary and an `accent-focus` ring when focused.
+3. Give rows and controls the states of §12.3, the boundary of [rule 5](#11-rules) and an `accent-focus` ring when focused.
 4. Place the accent only where [§5](#5-accents) allows.
 5. Map semantic states and version-control markers.
 6. Map background states, using the solid tokens.
 7. Map code and terminal colors, and data series with §12.4.
 8. Ship one theme per flavor, named *Twilight {Flavor}*, with Afterglow as the accent.
 9. Set text in Twilight Crystal and code in Twilight Crystal Mono where the target lets the theme choose a font, with the alternatives of [typography.md](typography.md). A port that ships the font files includes `OFL.txt` and `FONTLOG.txt` with them, and never sells them on their own.
-10. Where the target lets the theme choose them, take corners from [shape.md](shape.md) and movement from [motion.md](motion.md).
+10. Where the target lets the theme choose them, take corners, line widths, focus rings and shadows from [shape.md](shape.md) and movement from [motion.md](motion.md).
 11. Check before shipping:
     - every foreground meets its level on the surface it sits on;
     - code colors meet the category floor (7:1 dark, 4.5:1 light) on Canvas and on diff backgrounds;
@@ -588,10 +592,11 @@ Each misuse below breaks a role or a guarantee. Ports are checked against this t
 |---|---|---|
 | A shade made by lightening, darkening, blending or fading a token, that stays on screen after its transition ends (a hover "10 % lighter", a tinted panel) | The value has no derivation, and text levels are not solved on it | The states of §12.3; a new surface by [rule 12](#11-rules) |
 | A code, semantic or series color used as decoration: file-type tags, folder icons, headings, separators, status bar fills | Color stops carrying meaning ([principle 2](#1-principles)) | Neutrals |
-| Coral for anything but danger: a brand mark, a highlight, a harmless removal, a series | An error no longer stands out | Gold, Grove or a neutral, by meaning |
+| Coral for anything but danger: a brand mark, a highlight, a button that removes something that can be brought back, a series | An error no longer stands out | Gold, Grove or a neutral, by meaning |
 | A semantic color itself for text, such as a success or error message | Below 4.5:1 on Raised in light flavors | The color's `accent-text` (§8) |
 | `accent` in place of `accent-text` for text, or in place of `accent-focus` for rings | The contrast guarantee belongs to the variant | The variant named in §5 |
 | The accent on content, large fills, semantic states or data series | The accent stops marking interaction | [§5](#where-the-accent-goes) |
+| `accent` for progress, or for a main button without its boundary | In Dawn the shape falls to 1.82:1 | `accent-focus` for progress and for the boundary ([§5](#where-the-accent-goes)) |
 | Two accent fills in one view | Neither reads as the main action | One fill on the main action; the other control stays neutral ([§5](#how-much-accent-a-view-carries)) |
 | Marks and links that add up to more accent than [§5](#how-much-accent-a-view-carries) allows | The accent is a field, not a detail ([principle 4](#1-principles)) | Fewer marks, or neutral ones |
 | Accent marks on two items of one container | The active item is no longer clear | Only the active item carries the mark |

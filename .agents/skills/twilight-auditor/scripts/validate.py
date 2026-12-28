@@ -48,6 +48,8 @@ MINIMUMS = {
              "faint on surfaces": 4.50, "control on surfaces": 3.00, "code on code surfaces": 7.00,
              "on-accent on accent/pressed": 4.50, "accent-text on raised": 7.00, "accent-focus on surfaces": 3.00,
              "ΔE code+cursor, normal": 0.080, "ΔE code+cursor, worst CVD": 0.040, "faint on transient states": 4.50,
+             "body on transient states": BODY_TARGET, "subtle on transient states": 7.00, "control on transient states": 3.00,
+             "accent-text on transient states": 7.00, "accent-focus on transient states": 3.00,
              "every state from Canvas (JND)": 2.0, "closest pair of states (JND)": 1.0, "subtle on edge": 4.50,
              "chip label on accent-text": 4.50, "ΔE other series, every vision": 0.040, "neutral states, closest pair (JND)": 1.0, "semantic on surfaces and edge": 3.00,
              "faint from semantic colors (JND)": 1.0, "ΔE ANSI colors, every vision": 0.010, "ΔE Ember from Afterglow": 0.080,
@@ -57,6 +59,8 @@ MINIMUMS = {
               "faint on surfaces": 4.50, "control on surfaces": 3.00, "code on code surfaces": 4.50,
               "on-accent on accent/pressed": 4.50, "accent-text on raised": 4.50, "accent-focus on surfaces": 3.00,
               "ΔE code+cursor, normal": 0.080, "ΔE code+cursor, worst CVD": 0.040, "faint on transient states": 4.50,
+              "body on transient states": BODY_TARGET, "subtle on transient states": 7.00, "control on transient states": 3.00,
+              "accent-text on transient states": 4.50, "accent-focus on transient states": 3.00,
               "every state from Canvas (JND)": 2.0, "closest pair of states (JND)": 1.0, "subtle on edge": 4.50,
               "chip label on accent-text": 4.50, "ΔE other series, every vision": 0.040, "neutral states, closest pair (JND)": 1.0, "semantic on surfaces and edge": 3.00,
               "faint from semantic colors (JND)": 1.0, "ΔE ANSI colors, every vision": 0.010, "ΔE Ember from Afterglow": 0.080,
@@ -67,7 +71,9 @@ FLOORS = {
     "dusk": {"ink on surfaces": 13.25, "body on surfaces": 10.90, "subtle on surfaces": 7.00, "faint on surfaces": 4.50,
              "control on surfaces": 3.00, "code on code surfaces": 7.00, "on-accent on accent/pressed": 4.50,
              "accent-text on raised": 7.00, "accent-focus on surfaces": 3.00, "ΔE code+cursor, normal": 0.097,
-             "ΔE code+cursor, worst CVD": 0.061, "faint on transient states": 4.50, "subtle on edge": 5.26,
+             "ΔE code+cursor, worst CVD": 0.061, "faint on transient states": 4.50,
+             "body on transient states": 10.89, "subtle on transient states": 7.00, "control on transient states": 3.00,
+             "accent-text on transient states": 7.00, "accent-focus on transient states": 3.00, "subtle on edge": 5.26,
              "chip label on accent-text": 8.94, "ΔE other series, every vision": 0.158,
              "semantic on surfaces and edge": 4.50, "ΔE ANSI colors, every vision": 0.020,
              "ΔE Ember from Afterglow": 0.216, "ΔE scale steps, normal": 0.114, "ΔE scale steps, worst CVD": 0.078,
@@ -75,7 +81,9 @@ FLOORS = {
     "dawn": {"ink on surfaces": 12.84, "body on surfaces": 10.89, "subtle on surfaces": 7.00, "faint on surfaces": 4.50,
              "control on surfaces": 3.00, "code on code surfaces": 4.50, "on-accent on accent/pressed": 4.50,
              "accent-text on raised": 4.50, "accent-focus on surfaces": 3.00, "ΔE code+cursor, normal": 0.088,
-             "ΔE code+cursor, worst CVD": 0.040, "faint on transient states": 4.50, "subtle on edge": 5.42,
+             "ΔE code+cursor, worst CVD": 0.040, "faint on transient states": 4.50,
+             "body on transient states": 10.89, "subtle on transient states": 7.00, "control on transient states": 3.00,
+             "accent-text on transient states": 4.50, "accent-focus on transient states": 3.00, "subtle on edge": 5.42,
              "chip label on accent-text": 5.46, "ΔE other series, every vision": 0.078,
              "semantic on surfaces and edge": 3.19, "ΔE ANSI colors, every vision": 0.019,
              "ΔE Ember from Afterglow": 0.360, "ΔE scale steps, normal": 0.095, "ΔE scale steps, worst CVD": 0.052,
@@ -84,16 +92,16 @@ FLOORS = {
 CHECKS = list(MINIMUMS["dark"])
 # Known limits (construction.md §11) are measured minimums too.
 LIMITS = ("JND " + s for s in (*TRANSIENT, "diff-inserted", "diff-removed"))
-LIMITS = (*LIMITS, "ANSI black/white on canvas", "min ΔE between background states")
+LIMITS = (*LIMITS, "ANSI black/white on canvas", "min ΔE between background states", "code on transient states")
 LIMIT_FLOORS = {  # the measured minimum of each limit per flavor (truncated to 4 decimals), current as of 1.11.0
     "dusk": {"JND selection": 4.61, "JND selection-inactive": 2.9143, "JND find-match": 4.0626,
-             "JND find-match-other": 2.0054, "JND word-highlight": 2.0129, "JND word-highlight-write": 3.2519,
+             "JND find-match-other": 2.0054, "JND word-highlight": 2.0129, "JND word-highlight-write": 3.2391,
              "JND diff-inserted": 2.021, "JND diff-removed": 2.0341, "ANSI black/white on canvas": 1.5669,
-             "min ΔE between background states": 0.0215},
-    "dawn": {"JND selection": 3.45, "JND selection-inactive": 2.0513, "JND find-match": 4.7366,
-             "JND find-match-other": 2.04, "JND word-highlight": 2.0486, "JND word-highlight-write": 3.7854,
+             "min ΔE between background states": 0.0215, "code on transient states": 5.9993},
+    "dawn": {"JND selection": 3.3432, "JND selection-inactive": 2.0513, "JND find-match": 4.6504,
+             "JND find-match-other": 2.04, "JND word-highlight": 2.0486, "JND word-highlight-write": 3.7557,
              "JND diff-inserted": 2.0762, "JND diff-removed": 2.0586, "ANSI black/white on canvas": 1.5774,
-             "min ΔE between background states": 0.0202},
+             "min ΔE between background states": 0.0202, "code on transient states": 4.1456},
 }
 # Calm limits (design-system/color.md §5, How much accent a view carries), measured on the screens of tests/calm.
 # A limit may go up only when a CHANGELOG entry names it, in backticks, under "### Lower".
@@ -206,6 +214,8 @@ def measure(F):
         "ΔE code+cursor, normal": min(k.de_ok(a, b) for i, a in enumerate(cvd) for b in cvd[i + 1:]),
         "ΔE code+cursor, worst CVD": worst_cvd(cvd),
         "faint on transient states": min(cr(n["faint"], s[x]) for x in TRANSIENT),
+        **{f"{t} on transient states": min(cr(n[t], s[x]) for x in TRANSIENT) for t in ("body", "subtle", "control")},
+        **{f"{t} on transient states": min(cr(A["afterglow"][t], s[x]) for x in TRANSIENT) for t in ("accent-text", "accent-focus")},
         "every state from Canvas (JND)": min(k.de_ok(v, n["canvas"]) for v in s.values()) / k.JND,
         "closest pair of states (JND)": min(k.de_ok(a, b) for a, b in itertools.combinations(s.values(), 2)) / k.JND,
         "subtle on edge": cr(n["subtle"], n["edge"]),
@@ -223,6 +233,7 @@ def measure(F):
     limits["ANSI black/white on canvas"] = min(cr(F["ansi"][0], n["canvas"]), cr(F["ansi"][7], n["canvas"]))
     sv = list(s.values())
     limits["min ΔE between background states"] = min(k.de_ok(a, b) for i, a in enumerate(sv) for b in sv[i + 1:])
+    limits["code on transient states"] = min(cr(c[x], s[y]) for x in CODE for y in TRANSIENT)
     per_accent = {name: dict(label=cr(a["on-accent"], a["accent"]), pressed=cr(a["on-accent"], a["accent-pressed"]),
                              text=cr(a["accent-text"], n["raised"]), focus=on_surf(a["accent-focus"]))
                   for name, a in A.items()}
@@ -796,7 +807,7 @@ def minimum_changes(base, prop, lines):
         return out + ["LIMIT_FLOORS removed from validate.py"]
     for f in sorted(set(base["palette"]) & set(prop["palette"])):
         for key in LIMITS:
-            old = bL[f][key] if bL else math.floor(base["limits"][f][key] * 1e4) / 1e4   # LIMIT_FLOORS precision
+            old = bL[f][key] if bL and key in bL[f] else math.floor(base["limits"][f][key] * 1e4) / 1e4   # LIMIT_FLOORS precision
             new = pL[f][key] if pL else prop["limits"][f][key]
             if new < old - 1e-9:
                 if declared(prop["lower"], key):

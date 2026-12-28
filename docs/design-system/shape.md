@@ -1,19 +1,21 @@
 # Twilight Theme design system: shape
 
-Version 1.0 · Unit: CSS px
+Version 1.1 · Unit: CSS px
 
-This document defines the corners of an interface: which ones are round, by how much, and how an element relates to the one that contains it. It applies wherever the design controls the shape: a desktop, a web page, an editor, a slide.
+This document defines the shape of an interface: which corners are round and by how much, how an element relates to the one that contains it, how thick lines are, and how focus rings and shadows are drawn. It applies wherever the design controls the shape: a desktop, a web page, an editor, a slide.
 
-How the values were derived is in [construction/shape.md](../construction/shape.md). The value in machine-readable form is in [shape/twilight.json](../../shape/twilight.json).
+How the values were derived is in [construction/shape.md](../construction/shape.md). The values in machine-readable form are in [shape/twilight.json](../../shape/twilight.json).
 
 ## Contents
 
 1. [What floats](#1-what-floats)
 2. [Corners](#2-corners)
 3. [Inside a floating layer](#3-inside-a-floating-layer)
-4. [Focus rings and outlines](#4-focus-rings-and-outlines)
-5. [Limited targets](#5-limited-targets)
-6. [How not to apply](#6-how-not-to-apply)
+4. [Lines](#4-lines)
+5. [Focus rings and outlines](#5-focus-rings-and-outlines)
+6. [Shadow](#6-shadow)
+7. [Limited targets](#7-limited-targets)
+8. [How not to apply](#8-how-not-to-apply)
 
 ## 1. What floats
 
@@ -48,20 +50,40 @@ The distance from a corner is the larger of the distances to its two sides.
 
 A menu with <!-- fact:s.radius -->8 px<!-- /fact --> of space above its first row and below its last one can fill its rows from side to side.
 
-## 4. Focus rings and outlines
+## 4. Lines
 
-A ring follows the shape it goes around: radius = element radius + gap + thickness. Around a square element the ring is square.
+A line has one of three widths, by what it says:
 
-## 5. Limited targets
+| Width | Token | Use |
+|---|---|---|
+| <!-- fact:s.line.structure -->1 px<!-- /fact --> | `structure` | Dividers, outlines, the boundary of a control, the current line, indent guides |
+| <!-- fact:s.line.active -->2 px<!-- /fact --> | `active` | The line of the active item, the focus ring |
+| <!-- fact:s.line.state -->3 px<!-- /fact --> | `state` | A bar in a semantic color, such as a changed line |
+
+A progress track may be up to 4 px thick, the limit of a mark ([color.md §5](color.md#how-much-accent-a-view-carries)). In CSS the names are `--twl-line-structure`, `--twl-line-active` and `--twl-line-state`.
+
+## 5. Focus rings and outlines
+
+- A focus ring is <!-- fact:s.line.active -->2 px<!-- /fact --> thick and leaves a gap of <!-- fact:s.gap -->2 px<!-- /fact --> around the element, where the surface shows. Without the gap, a ring on the main button cannot be seen: in Dusk both are the same color. In CSS: `outline` with `outline-offset: var(--twl-ring-gap)`.
+- A ring follows the shape it goes around: radius = element radius + gap + thickness. Around a square element the ring is square.
+- A row or a tab that fills its container from side to side has no room outside. Its ring is drawn inside, along its own edge, with no gap.
+
+## 6. Shadow
+
+A floating layer has one shadow, in the color of [color.md rule 13](color.md#11-rules): the shape of the layer moved down <!-- fact:s.offset -->8 px<!-- /fact -->, with a blur of <!-- fact:s.blur -->24 px<!-- /fact --> and no spread. It is the same for every layer, large or small. In CSS the values are `--twl-shadow-offset` and `--twl-shadow-blur`, and the blur is the one of `box-shadow`.
+
+## 7. Limited targets
 
 | Limitation | Use |
 |---|---|
 | One radius for the whole interface | 0, or the smallest the platform accepts |
 | One radius for windows, tiled or free | 0 |
 | No round corners | Square. The Edge outline and the shadow still mark what floats |
-| The outline is drawn outside the element | The element keeps its radius; the outline follows §4 |
+| The outline is drawn outside the element | The element keeps its radius; the outline follows §5 |
+| A focus ring with no gap | The ring inside the element, along its edge, except on an accent fill, where it goes outside |
+| Shadows cannot be adjusted | No shadow. The Edge outline still marks what floats |
 
-## 6. How not to apply
+## 8. How not to apply
 
 | Misuse | What breaks | Instead |
 |---|---|---|
@@ -70,5 +92,8 @@ A ring follows the shape it goes around: radius = element radius + gap + thickne
 | Concave corners where a bar or panel meets the edge of the screen | They draw a shape that belongs to no region | Square (§2) |
 | Round corners on a side that touches an edge | A gap opens at the joint | Square on that side (§2) |
 | A fill that passes the curve of its container | It is cut, or it shows outside the outline | The distances of §3 |
-| A ring with the same radius as what it goes around | The space between them is uneven | The sum of §4 |
+| A ring with the same radius as what it goes around | The space between them is uneven | The sum of §5 |
+| A focus ring that touches the main button | In Dusk it is the same color as the button | The gap of §5 |
+| A thicker line to give something more weight | Width says what kind of line it is (§4) | Tone, or a text level |
+| A larger shadow for a layer above another one | There are two elevations, not a scale | The shadow of §6 |
 | Another radius for a larger or smaller floating layer | Size is not elevation | <!-- fact:s.radius -->8 px<!-- /fact --> |

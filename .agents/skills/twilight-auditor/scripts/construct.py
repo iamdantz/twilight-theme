@@ -285,8 +285,15 @@ def optimize(surface, P, cursor):
 
 
 # §9 Background states --------------------------------------------------------------
+def text_bounds(N, P):
+    """§9.2: what keeps its own minimum on every background state, as (color, contrast): the four levels solved by
+    contrast, and Afterglow's accent-text (links and matched characters) and accent-focus (cursor and focus ring)."""
+    own = family(N, AFTERGLOW, P)
+    return [(N[t], target) for t, target in TEXT_TARGETS.items()] + [(own["accent-text"], P["floor"]), (own["accent-focus"], 3.0)]
+
+
 def state_bounds(N, P):
-    """§9.2: a state may leave the surface envelope only toward the text, where Faint ≥ 4.5:1 is the bound.
+    """§9.2: a state may leave the surface envelope only toward the text, where text_bounds is the bound.
     Away from the text it stops at the outermost surface: Shell in Dusk, Canvas in Dawn."""
     return (oklch_of(N["frame"])[0], 1.0) if P["dark"] else (0.0, oklch_of(N["content"])[0])
 
@@ -300,6 +307,7 @@ def state(N, hue, jnd, P, built=()):
     target = float("inf") if jnd is None else jnd * JND      # None: a strong state, the most visible color
     L0 = oklch_of(bg)[0]
     Lmin, Lmax = state_bounds(N, P)
+    texts = text_bounds(N, P)
     best, most, best_sep, most_sep = None, None, None, None
     for ci in range(10, 141):
         C = ci / 1000
@@ -312,7 +320,7 @@ def state(N, hue, jnd, P, built=()):
                 if not c.in_gamut("srgb"):
                     break
                 hx = hexof(c)
-                if contrast(N["muted"], hx) < 4.5:
+                if any(contrast(t, hx) < least for t, least in texts):
                     break
                 d = de_ok(hx, bg)
                 apart = all(de_ok(hx, b) >= JND for b in built)

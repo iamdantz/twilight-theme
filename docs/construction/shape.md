@@ -1,6 +1,6 @@
 # Twilight Theme construction: shape
 
-Version 1.0. How the corner rules of [design-system/shape.md](../design-system/shape.md) were decided and derived.
+Version 1.1. How the corner, line, focus ring and shadow rules of [design-system/shape.md](../design-system/shape.md) were decided and derived.
 
 ## 1. The question
 
@@ -39,6 +39,19 @@ A floating layer is outlined with Edge, which has no 3:1 minimum. Its curve touc
 - **Distance of text**: (1 − 1/√2) × radius = <!-- fact:s.share -->0.293<!-- /fact --> × <!-- fact:s.radius -->8 px<!-- /fact --> = <!-- fact:s.inset -->2.3 px<!-- /fact -->. It is how far the arc enters a square corner, measured on each side.
 - **The larger of two distances**: a corner whose distance to one side is at least the radius is outside the arc, whatever its distance to the other side.
 
+- **Line widths**: <!-- fact:s.line.structure -->1 px<!-- /fact -->, <!-- fact:s.line.active -->2 px<!-- /fact --> and <!-- fact:s.line.state -->3 px<!-- /fact -->, consecutive whole pixels from the thinnest line a 1x screen draws. They were already the widths of the color rules; here they become tokens.
+- **Ring thickness**: that of an active line. WCAG 2.4.13 asks for an area at least as large as a perimeter 2 px thick.
+- **Ring gap**: <!-- fact:s.gap -->2 px<!-- /fact -->, the smallest whole number that always leaves one complete device pixel of surface between ring and element. A band of *w* device px contains a complete pixel at any position only if *w* ≥ 2. At a scale of 1.25 or 1.5, a gap of 1 px is 1.25 or 1.5 device px and can be drawn as two blended ones.
+- **Shadow offset**: the radius, <!-- fact:s.offset -->8 px<!-- /fact -->.
+- **Shadow blur**: <!-- fact:s.blur -->24 px<!-- /fact -->, the smallest multiple of the radius at which the shadow shows on all four sides in Dawn. CSS draws a blur *b* as a Gaussian with σ = *b* / 2, so at the edge of a large layer the shadow has its opacity × Φ(*d* / σ), where *d* is the offset below the layer, 0 at its sides and minus the offset above it.
+
+| Offset, blur | Dawn, below | Sides | Above | Dusk, below |
+|---|---|---|---|---|
+| 8, 16 px | 4.69 to 5.21 JND | 2.77 to 3.06 | 0.91 to 0.95 | 0.69 to 2.69 |
+| 8, 24 px | 4.21 to 4.60 JND | 2.77 to 3.06 | 1.38 to 1.55 | 0.64 to 2.44 |
+
+The ranges cover Rail, Canvas and Raised. In Dusk the shadow is close to the surfaces whatever its size, because nothing is darker than Shell. There the Edge outline carries the elevation and the shadow only helps.
+
 ## 4. What the evidence does not decide
 
 No study was found that measures whether square corners distract less in an interface. A meta-analysis of 61 studies finds a small preference for curved shapes (g = 0.39). It falls to 0.13 in experts and to −0.04 in spatial designs, neither significant. This allows a curve; it does not ask for one.
@@ -53,11 +66,17 @@ The 8 px are a decision. They match the container radius that one desktop platfo
 | Radius | <!-- fact:s.radius -->8 px<!-- /fact --> | Decided | One value, so size never changes the meaning of the curve |
 | Radio button | Round | Decided | Told from a checkbox by shape |
 | Nested radius, ring radius, distances | §3 | Solved | Geometry |
+| Line widths | 1, 2 and 3 px | Decided | One width per meaning, the thinnest three that differ by a whole pixel |
+| Ring thickness | That of an active line | Decided | Both mark where the user is; it meets WCAG 2.4.13 |
+| Ring gap | <!-- fact:s.gap -->2 px<!-- /fact --> | Solved | One complete device pixel at any scale from 1x (§3) |
+| Ring inside a row or a tab | No gap | Decided | There is no room outside; `accent-focus` keeps 3:1 on every fill of a row |
+| Shadow offset | The radius | Decided | One measure for what floats |
+| Shadow blur | <!-- fact:s.blur -->24 px<!-- /fact --> | Resolved | Multiples of the radius: the smallest at 1 JND or more on every side in Dawn (§3) |
 | Outline below 3:1 | §2 | Measured | Chromium, 1x and 2x |
 
 ## 6. What is checked
 
-`tests/interface` holds screens that follow the rules and screens that break them. The validator checks each corner (`radius`) and the distance to a round corner (`nested`). Whether an element really floats is declared by whoever writes the screen, so it is a criterion and not a measurement.
+`tests/interface` holds screens that follow the rules and screens that break them. The validator checks each corner (`radius`) the distance to a round corner (`nested`), the thickness of a line (`line`), the thickness, gap and place of a focus ring (`ring`), and the offset, blur and shape of a shadow (`shadow`). Whether an element really floats is declared by whoever writes the screen, so it is a criterion and not a measurement.
 
 ## 7. Sources
 

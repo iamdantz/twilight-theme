@@ -94,6 +94,11 @@ jobs:
           set -o pipefail
           .venv-bakery/bin/python "$SCRIPTS/bakery.py" "$RUNNER_TEMP/reference" | tee bakery.txt
 
+      - name: Package as a release would
+        run: |
+          version=$(python -c 'import json; print(json.load(open("palette/twilight.json"))["version"])')
+          .venv-build/bin/python "$SCRIPTS/package.py" "v$version" "$RUNNER_TEMP/dist"
+
       - name: Report
         if: always()
         run: |

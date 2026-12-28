@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.28.0
+
+Ten open questions of the definition settled: text on selection, the accent in Dawn, removals, focus rings, shadows, line widths, links in Remix. Four background states move by less than 0.2 JND; no other color changes.
+
+### Added
+- `shape/twilight.json`: `line` (`structure` 1 px, `active` 2 px, `state` 3 px), `ring.gap` (2 px) and `shadow` (`offset` 8 px, `blur` 24 px). `docs/design-system/shape.md` §4 to §6 give the rules, and `docs/construction/shape.md` how each value was derived.
+- Category minimums and floors for Body, Subtle, Control, `accent-text` and `accent-focus` on transient states, the same as on surfaces.
+- The known limit `code on transient states`, 6.00:1 in Dusk and 4.15:1 in Dawn, tracked so it cannot get worse.
+- `tests/interface`: the rules `line`, `ring` and `shadow`. `tests/calm`: the rule `boundary`, and `"accents": "one"` for a target with a single accent color, which the validator used to reject although `docs/design-system/color.md` §12.5 allows it.
+- `CONTRIBUTING.md`: how a version is released. The Fonts workflow also packages the fonts as a release does.
+
+### Changed
+- `docs/construction/color.md` §9.2: a transient state keeps every text level, Control, `accent-text` and `accent-focus` at their minimum, not only Faint. Dawn `selection` is `#e8d6cb`, `find-match` `#ead9a7` and `word-highlight-write` `#bfdfe8`; Dusk `word-highlight-write` is `#0e2928`.
+- `docs/design-system/color.md` §5: progress takes `accent-focus`, and the main button has a 1 px boundary in it. `accent` is 1.82:1 to 2.21:1 on Dawn's surfaces. In Dusk both are the same color, so nothing changes there.
+- §8 and rule 7: an item shown as removed is always Coral; an action that removes is Coral only if it cannot be undone.
+- `docs/design-system/shape.md`: *Limited targets* and *How not to apply* are now §7 and §8.
+- Remix underlines links without a class inside running text (`p`, `dd`, `blockquote`, `figcaption`, `caption`). Any class overrides it.
+
+### Lower
+- `JND selection`, Dawn: 3.45 to 3.34. `JND find-match`, Dawn: 4.74 to 4.65. `JND word-highlight-write`: 3.25 to 3.24 in Dusk and 3.79 to 3.76 in Dawn. Cause: the bound of §9.2 now includes every text level. Benefit: Body, Subtle, Control and `accent-text` meet their minimums on every selection and search state; before, they fell short by up to 0.4 %. The losses are 0.11 JND or less.
+
 ## 1.27.1
 
 Clearer wording where rules contradicted each other, and text that was out of date. No color, value, limit or check changes.

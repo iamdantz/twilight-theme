@@ -1,4 +1,4 @@
-/*! Remix 1.27.1, Twilight Theme's CSS reset | MIT License | https://github.com/iamdantz/twilight-theme
+/*! Remix 1.28.0, Twilight Theme's CSS reset | MIT License | https://github.com/iamdantz/twilight-theme
     Generated from typography/twilight.json by remix/build.py; do not edit. */
 
 /* Fallback fonts: the system fonts closest to Twilight Crystal, sized to its x-height. */
@@ -466,6 +466,13 @@ sub {
 
 sup {
   top: -0.5em;
+}
+
+/* Links in running text: underlined, since color alone does not tell them apart; a class overrides it. */
+
+:where(p, dd, blockquote, figcaption, caption) a:where([href]:not([class])) {
+  -webkit-text-decoration: underline;
+  text-decoration: underline;
 }
 
 /* Literal text: Twilight Crystal Mono at the size of the text around it, without ligatures. */

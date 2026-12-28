@@ -36,13 +36,14 @@ Preflight still runs and Remix goes after it in the same layer, so Remix decides
 ## What Remix does
 
 - **Starts every element from the same box.** Sizes include padding and border; no element has outer spacing, padding or borders of its own; lists have no markers; images and media are blocks that never overflow their container; tables collapse their borders.
-- **Makes browsers agree.** Text keeps its size when an iPhone rotates; `sub` and `sup` keep the line; abbreviations are dotted; `summary` shows its marker; Firefox draws focus rings as other browsers do; `hidden` always hides.
+- **Makes browsers agree.** Text keeps its size when an iPhone rotates; `sub` and `sup` keep the line; abbreviations are dotted; links in running text are underlined; `summary` shows its marker; Firefox draws focus rings as other browsers do; `hidden` always hides.
 - **Prepares form controls.** They take the font and color of the text around them and start without a surface; buttons can be styled on iOS; search fields are plain; number and date fields keep a steady height; text areas resize vertically; fieldsets can shrink.
 - **Sets Twilight Theme's base.** The fonts and the scale of the current geometry (desktop, handheld by a coarse pointer, page when printed), the levels on `body`, `h1` to `h6`, `small`, `figcaption` and `caption`, Bold for `b` and `strong`, literal text in Twilight Crystal Mono at the size of the sentence, leading 1.5 and 1.3, tracking 0, tabular figures in `table`, `time` and `output`, placeholders that reach 4.5:1.
 
 ## What Remix does not do
 
 - No classes, so no components, no layout, no utilities and no theme. With Tailwind CSS it is not a port: it adds nothing to `@theme`.
+- No underline on links outside running text. A link without a class is underlined inside `p`, `dd`, `blockquote`, `figcaption` and `caption`, because [rule 6](../docs/design-system/color.md#11-rules) asks for a cue other than color. Everywhere else, such as a navigation list, a link looks like the text around it. A sentence with links that sits straight in an `li`, a `td` or a `div` needs a `p`, or a style of the page.
 - No spacing between elements. Spacing belongs to the content; prose takes it from `--twl-spacing` and `--twl-container-prose`.
 - No colors yet. They come when the color part of the design system is added to Remix.
 - No motion: it belongs to components, which follow [motion.md](../docs/design-system/motion.md). No cursors or other choices without a rule behind them.

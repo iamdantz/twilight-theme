@@ -1,8 +1,20 @@
 {
   "name": "Twilight Theme",
-  "version": "1.27.1",
+  "version": "1.28.0",
   "unit": "px",
   "radius": {
     "floating": 8
+  },
+  "line": {
+    "structure": 1,
+    "active": 2,
+    "state": 3
+  },
+  "ring": {
+    "gap": 2
+  },
+  "shadow": {
+    "offset": 8,
+    "blur": 24
   }
 }

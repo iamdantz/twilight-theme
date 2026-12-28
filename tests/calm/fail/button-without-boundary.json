@@ -1,0 +1,11 @@
+{
+  "name": "A main action whose fill has no boundary",
+  "geometry": "desktop",
+  "size": [1280, 800],
+  "breaks": ["boundary"],
+  "views": [
+    {"id": "window", "kind": "window", "elements": [
+      {"id": "save", "role": "main-action", "color": "accent", "box": [40, 40, 120, 32]}
+    ]}
+  ]
+}

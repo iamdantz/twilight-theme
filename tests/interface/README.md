@@ -27,7 +27,8 @@ A screen has a `name`, a `size` in CSS px and its `elements` in drawing order. N
 | `joined` | The sides joined to another element: `top`, `right`, `bottom`, `left`. Sides on the edge of the screen are found from the box |
 | `alpha` | The name of an opacity of the palette, or a number |
 | `blur` | The blur in px: of a shadow, or of what is behind the element |
-| `around`, `stroke` | In a focus ring: the element it goes around, and its thickness |
+| `around` | In a focus ring or a shadow: the element it belongs to |
+| `stroke` | In a focus ring: its thickness |
 
 | Kind | Roles |
 |---|---|
@@ -42,5 +43,8 @@ A screen has a `name`, a `size` in CSS px and its `elements` in drawing order. N
 | `nested` | A control or a text too close to a round corner |
 | `solid` | An alpha or a blur on anything but a shadow, a backdrop, an image layer or a disabled text |
 | `gradient` | More than one token in one area |
+| `line` | A `line` whose thickness is not the one of its color: `accent-focus` marks what is active, a semantic color a state, anything else structure |
+| `ring` | A focus ring with another thickness or gap, or drawn inside anything but a tab or a row |
+| `shadow` | A shadow with another offset or blur, or another shape than its element |
 
 Roles are declared by whoever writes the screen. The validator cannot tell that a `window` is really free, or that a text sits on an image.

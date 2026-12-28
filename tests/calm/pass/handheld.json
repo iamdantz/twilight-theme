@@ -15,7 +15,7 @@
       {"id": "item-2-badge", "role": "badge", "color": "accent", "box": [350, 164, 20, 20]},
       {"id": "item-2-count", "role": "text", "color": "on-accent", "box": [356, 165, 8, 18], "text": "2", "font": 12},
       {"id": "more", "role": "link", "color": "accent-text", "box": [16, 238, 164, 24], "text": "See every article", "font": 16},
-      {"id": "add", "role": "main-action", "color": "accent", "box": [16, 704, 358, 48]},
+      {"id": "add", "role": "main-action", "color": "accent", "boundary": "accent-focus", "box": [16, 704, 358, 48]},
       {"id": "add-label", "role": "text", "color": "on-accent", "box": [127, 718, 135, 21], "text": "Add an article", "font": 16},
       {"id": "tab-bar", "role": "surface", "color": "shell", "box": [0, 772, 390, 72]},
       {"id": "tab-active", "role": "active-indicator", "color": "accent-focus", "box": [33, 772, 64, 2], "in": "tab-bar"},

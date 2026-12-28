@@ -1,6 +1,6 @@
 """Twilight Theme shape and motion: tokens, document figures, and the rules measured on screens and motion lists.
 
-Shape (design-system/shape.md) and the solid-surface and gradient rules of design-system/color.md §11 are measured on
+Shape (design-system/shape.md: corners, lines, focus rings and shadows) and the solid-surface and gradient rules of design-system/color.md §11 are measured on
 screens, in the format of tests/interface/README.md. Motion (design-system/motion.md) is measured on lists of motions,
 in the format of tests/motion/README.md. validate.py holds the limits (MOTION_LIMITS), runs every file of both folders,
 and checks any other one with `validate.py --screen FILE`. docs.py writes the figures.
@@ -42,6 +42,12 @@ def token_errors(S, M, changelog):
     errs += [f"{p} version {T.get('version')} != latest CHANGELOG.md {latest}" for p, T in ((SHAPE, S), (MOTION, M)) if T.get("version") != latest]
     if set(S["radius"]) != {"floating"} or S["radius"]["floating"] <= 0:
         errs.append(f"{SHAPE}: radius holds one positive value, floating")
+    if list(S["line"]) != ["structure", "active", "state"] or sorted(set(S["line"].values())) != list(S["line"].values()):
+        errs.append(f"{SHAPE}: line holds structure, active and state, from thin to thick")
+    if set(S["ring"]) != {"gap"} or S["ring"]["gap"] <= 0:
+        errs.append(f"{SHAPE}: ring holds one positive value, gap")
+    if set(S["shadow"]) != {"offset", "blur"} or not 0 < S["shadow"]["offset"] < S["shadow"]["blur"]:
+        errs.append(f"{SHAPE}: shadow holds offset and blur, and the blur is larger, so the shadow shows on every side")
     if list(M["duration"]) != ["state", "view", "screen"] or sorted(M["duration"].values()) != list(M["duration"].values()):
         errs.append(f"{MOTION}: duration holds state, view and screen, from short to long")
     low, high = extremes(M["ease"]["default"])
@@ -53,6 +59,8 @@ def token_errors(S, M, changelog):
 def facts(S, M, limits):
     r, d = S["radius"]["floating"], M["duration"]
     out = {"s.radius": f"{r} px", "s.points": f"{r * 0.75:g} pt", "s.inset": f"{INSET * r:.1f} px", "s.share": f"{INSET:.3f}"}
+    out |= {f"s.line.{x}": f"{v} px" for x, v in S["line"].items()}
+    out |= {"s.gap": f"{S['ring']['gap']} px", "s.offset": f"{S['shadow']['offset']} px", "s.blur": f"{S['shadow']['blur']} px"}
     out |= {f"m.{x}": f"{v} ms" for x, v in d.items()}
     out["m.ease"] = "cubic-bezier(" + ", ".join(f"{x:g}" for x in M["ease"]["default"]) + ")"
     out |= {"m.cycle": f"{limits['loop cycle'] / 1000:g} s", "m.wait": f"{limits['wait'] / 1000:g} s", "m.damping": f"{limits['damping ratio']:.1f}"}
@@ -81,7 +89,9 @@ FREE = ("picture", "icon")                                                 # con
 OTHER = ("tiled-window", "line", "cell", "text", "radio", "focus-ring", "shadow", "backdrop", "image-layer")
 ROLES = FLOATING + REGIONS + CONTROLS + FREE + OTHER
 ALPHA = {"shadow": "shadow", "backdrop": "shadow", "image-layer": "image-layer", "text": "disabled"}   # role → its alpha
-SCREEN_RULES = ("radius", "nested", "solid", "gradient")
+SCREEN_RULES = ("radius", "nested", "solid", "gradient", "line", "ring", "shadow")
+INSIDE = ("tab", "row")                                                    # they may take the focus ring inside
+SEMANTIC = ("coral", "gold", "grove", "sea-salt", "sky", "orchid")         # design-system/color.md §8
 SIDES = ("top", "right", "bottom", "left")
 CORNERS = (("top", "left"), ("top", "right"), ("bottom", "right"), ("bottom", "left"))   # CSS order
 
@@ -116,8 +126,9 @@ def check_screen_format(screen, tokens):
         else:
             need(colors and all(c in tokens for c in colors), f"{what}: color must name a token, not {e.get('color')!r}")
         need(e["role"] != "focus-ring" or ("around" in e and number(e.get("stroke"))), f"{what}: a focus ring names what it goes \"around\" and its stroke")
+        need(e["role"] != "shadow" or e.get("around") in ids, f"{what}: a shadow names the element it belongs to in \"around\"")
         for key in ("in", "around"):
-            need(key not in e or e[key] in ids[:i], f"{what}: {key} names an element drawn before it")
+            need(key not in e or e["role"] == "shadow" or e[key] in ids[:i], f"{what}: {key} names an element drawn before it")
 
 
 def check_screen(screen, S, tokens):
@@ -136,8 +147,13 @@ def check_screen(screen, S, tokens):
             want = [min(e["box"][2:]) / 2] * 4
         elif role == "focus-ring":
             target = by_id[e["around"]]
-            gap = min(gaps(target, e).values())           # from the target's edge to the ring's outer edge: gap + stroke
-            want = [r + gap if r else 0 for r in corners(target)]
+            sides, stroke = set(gaps(target, e).values()), S["line"]["active"]
+            reach = min(sides)                            # from the target's edge to the ring's outer edge: gap + stroke
+            want = [r + reach if r else 0 for r in corners(target)]
+            if e["stroke"] != stroke:
+                out.append(("ring", f"{e['id']}: {e['stroke']} px thick, a focus ring takes {stroke}"))
+            if sides != {S["ring"]["gap"] + stroke} and not (sides == {0} and target["role"] in INSIDE):
+                out.append(("ring", f"{e['id']}: its outer edge is {sorted(sides)} px from {target['id']}, it takes {S['ring']['gap'] + stroke}"))
         elif parent and parent["role"] in FLOATING and role in REGIONS + CONTROLS + ("text", "cell"):
             g, outer = gaps(e, parent), corners(parent)
             near = [max(g[a], g[b]) for a, b in CORNERS]   # a corner is clear when either side is far enough
@@ -147,6 +163,15 @@ def check_screen(screen, S, tokens):
                 least = [r * INSET if role in ("text", "cell") else r for r in outer]
                 if any(n < m - 0.05 for n, m in zip(near, least)):
                     out.append(("nested", f"{e['id']}: {min(near):g} px from the corner of {parent['id']}, it needs {max(least):.1f}"))
+        if role == "shadow":
+            target, y, blur = by_id[e["around"]], S["shadow"]["offset"], S["shadow"]["blur"]
+            x0, y0, w, h = target["box"]
+            if e["box"] != [x0, y0 + y, w, h] or got != corners(target) or e.get("blur") != blur:
+                out.append(("shadow", f"{e['id']}: it takes the box and corners of {target['id']} moved down {y} px, with a blur of {blur}"))
+        if role == "line":
+            kind = "active" if e["color"] == "accent-focus" else "state" if e["color"] in SEMANTIC else "structure"
+            if min(e["box"][2:]) != S["line"][kind]:
+                out.append(("line", f"{e['id']}: {min(e['box'][2:]):g} px thick, a line of {kind} takes {S['line'][kind]}"))
         if role not in (*FREE, "shadow") and any(abs(a - b) > 0.05 for a, b in zip(got, want)):
             out.append(("radius", f"{e['id']}: {role} has corners {got}, the rule gives {want}"))
         if (a := e.get("alpha", 1)) != 1 and a != ALPHA.get(role):

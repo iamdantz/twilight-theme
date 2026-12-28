@@ -1,0 +1,9 @@
+{
+  "name": "A divider as thick as an active line",
+  "size": [1280, 800],
+  "breaks": ["line"],
+  "elements": [
+    {"id": "page", "role": "content", "color": "canvas", "box": [0, 0, 1280, 800]},
+    {"id": "divider", "role": "line", "color": "edge", "box": [0, 400, 1280, 2]}
+  ]
+}

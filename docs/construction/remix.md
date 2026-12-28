@@ -44,7 +44,7 @@ All five stay within the same limits. They style elements, attributes and pseudo
 | `small` | 80 % | 80 % | – | 80 % | 0.875 em | `body-sm` |
 | `sub`, `sup` keep the line | yes | yes | – | yes | yes | yes |
 | Code | monospace, 1 em | system mono, 1 em | – | system mono, 1 em | mono, smaller, colored | Twilight Crystal Mono, 1 em, no ligatures |
-| Links | – | – | – | text color, no underline | link color, underline | text color, no underline |
+| Links | – | – | – | text color, no underline | link color, underline | text color; underlined in running text |
 | `abbr[title]` dotted | yes | – | – | yes | yes | yes |
 | List markers | kept | kept | removed | removed | kept, indented | removed |
 | `hr` | – | – | – | 1 px, text color | 1 px, faded, spaced | 1 px, text color |
@@ -76,7 +76,7 @@ Part of what the oldest tools do fixes browsers that are no longer in use. norma
 **Limits.** Remix does no more than these tools do:
 
 - It styles elements, attributes and pseudo-elements only. It has no classes, so no components, no layout and no utilities.
-- No rule is more specific than one element selector, except `[hidden]`, forced as Preflight and Reboot force it. Any class overrides Remix.
+- No rule is more specific than one element selector (the rest of a selector goes in `:where()`), except `[hidden]`, forced as Preflight and Reboot force it. Any class overrides Remix.
 - It sets no spacing between elements. Spacing belongs to the content: prose takes the spacing of [design-system/typography.md §9](../design-system/typography.md#9-leading-and-spacing), applied by the page with `--twl-spacing` and `--twl-container-prose`.
 - It sets no colors until the color part of the design system is added to it, no motion, which belongs to components and follows [design-system/motion.md](../design-system/motion.md), and no cursors or other choices without a rule behind them.
 
@@ -88,6 +88,7 @@ Part of what the oldest tools do fixes browsers that are no longer in use. norma
 |---|---|
 | Fonts, levels, leading and tracking on `html`, `body`, `h1`–`h6`, `small`, `figcaption`, `caption`, `b`, `strong` | [design-system/typography.md](../design-system/typography.md) §4 to §9 |
 | `code`, `kbd`, `samp`, `pre` in Twilight Crystal Mono, 1 em, without ligatures | §4: literal text at the size of the sentence, every character visible |
+| Links without a class underlined in `p`, `dd`, `blockquote`, `figcaption`, `caption` | [design-system/color.md](../design-system/color.md#11-rules), rule 6. These elements hold sentences; a list or a table cell may hold navigation, so it is left to the page |
 | `pre` scrolls instead of widening the page | §14: no text runs past its column |
 | Tabular figures in `table`, `time`, `output` | §11 |
 | One-line controls (`button`, `input`, `select`, file buttons) at `tight` leading; text areas at `default` | §9: one-line UI text at 1.3, text that wraps at 1.5 |
