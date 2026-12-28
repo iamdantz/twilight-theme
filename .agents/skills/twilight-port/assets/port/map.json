@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "keys": [""],
+      "status": "assigned",
+      "function": "content.text",
+      "role": "text",
+      "value": "body",
+      "level": "body",
+      "on": ["canvas"],
+      "rule": "color.md#121-regions-by-function"
+    }
+  ]
+}

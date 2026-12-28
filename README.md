@@ -153,7 +153,7 @@ The full derivation, with every formula and parameter, is in [construction/color
 
 ## Using Twilight Theme
 
-Twilight Theme is defined independently of any application. To build a theme for a tool, map its regions to the surface roles and follow [Applying the system](docs/design-system/color.md#12-applying-the-system), which also lists what a port must not do.
+Twilight Theme is defined independently of any application. To build a theme for a tool, map its regions to the surface roles and follow [Applying the system](docs/design-system/color.md#12-applying-the-system), which also lists what a port must not do. The [`twilight-port` skill](.agents/skills/twilight-port/SKILL.md) covers that work step by step, and [CONTRIBUTING.md](CONTRIBUTING.md#building-a-theme-for-a-tool) says how a port is accepted.
 
 Twilight Theme recommends its typefaces, [Twilight Crystal and Twilight Crystal Mono](fonts/README.md), published with every release. Atkinson Hyperlegible Next and Mono, on Google Fonts, are the alternative they derive from; the system's own fonts come last, and the user's taste always has the last word. The [typography rules](docs/design-system/typography.md) cover which font to use, the closest system fonts, and how text is set in any format: sizes, weights, line heights, spacing and line length; the [font page](fonts/README.md) covers what Twilight Crystal adds and the optional ligatures.
 
@@ -167,12 +167,15 @@ On the web, [Remix](remix/README.md), Twilight Theme's CSS reset, takes the plac
 .
 ├── README.md
 ├── .agents/skills/
-│   └── twilight-auditor/    audit skill: floors, reproduction, consistency
+│   ├── twilight-auditor/    audit skill: floors, reproduction, consistency
+│   └── twilight-port/       port skill: sources, map, generation, checks
+├── .claude/skills/          links to the skills above, for tools that look for them there
 ├── .github/workflows/       validation and font builds on every pull request; releases
 ├── assets/                  palette images
 ├── docs/
 │   ├── design-system/       the rules: index, color, typography, shape, motion
 │   └── construction/        how the values were derived: color, typography, shape, motion, Remix
+├── ports/                   themes for applications
 ├── remix/                   Remix, the CSS reset: for any project, and for Tailwind CSS 4
 ├── fonts/
 │   ├── README.md            Twilight Crystal and Twilight Crystal Mono
@@ -192,6 +195,7 @@ On the web, [Remix](remix/README.md), Twilight Theme's CSS reset, takes the plac
 ├── tests/calm/              screens that prove the accent rules, and screens that break them
 ├── tests/interface/         screens that prove the shape, solid-surface and gradient rules, and screens that break them
 ├── tests/motion/            motions that follow the rules, and motions that break them
+├── tests/ports/             tests of the port tools
 ├── tests/remix/             Chromium checks of Remix: parity, rules, components
 ├── tools/
 │   └── ligaturizer/         Fira Code ligatures for monospaced fonts (GPL-3.0)
@@ -208,7 +212,7 @@ Each part of the repository has its own license:
 
 | Part | License | Holder |
 | --- | --- | --- |
-| Palette, typography, shape and motion tokens, Remix, documents, images, workflows, build scripts, the audit skill, tests (`palette/`, `typography/`, `shape/`, `motion/`, `remix/`, `docs/`, `assets/`, `fonts/scripts/`, the JSON files in `fonts/`, `.agents/`, `tests/`) and future ports | [MIT](LICENSE) | José D. Gutiérrez |
+| Palette, typography, shape and motion tokens, Remix, documents, images, workflows, build scripts, skills, tests, ports (`palette/`, `typography/`, `shape/`, `motion/`, `remix/`, `docs/`, `assets/`, `fonts/scripts/`, the JSON files in `fonts/`, `.agents/`, `tests/`, `ports/`) | [MIT](LICENSE) | José D. Gutiérrez |
 | Twilight Crystal and Twilight Crystal Mono: the fonts in every release, [fonts/OFL.txt](fonts/OFL.txt), [fonts/FONTLOG.txt](fonts/FONTLOG.txt) | [SIL Open Font License 1.1](fonts/OFL.txt) | The Atkinson Hyperlegible Next and Mono Project Authors, the Fira Code Project Authors (Twilight Crystal Mono) and José D. Gutiérrez |
 | Upstream fonts kept unmodified in `fonts/upstream/` | Each one's own `OFL.txt` | Their authors |
 | [tools/ligaturizer](tools/ligaturizer), a fork of [Ligaturizer](https://github.com/ToxicFrog/Ligaturizer) | [GNU General Public License 3](tools/ligaturizer/LICENSE) | The Ligaturizer contributors and José D. Gutiérrez |

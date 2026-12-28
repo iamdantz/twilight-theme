@@ -566,6 +566,7 @@ A target that cannot express the whole system uses a subset of it. It never borr
 | A gradient that cannot be removed | Both ends take the same token, the one of that region. |
 | Text can only be dimmed by fading | Turn the fading off, or set it to 100 %. |
 | No borders | The effect is left out (§12.6). |
+| One name for a dark and a light variant | The theme is named *Twilight*, with Dusk as its dark variant and Dawn as its light one. If each variant has a name, they are *Twilight Dusk* and *Twilight Dawn*. No variant takes a value from the other. |
 | Sixteen terminal colors | The table below. |
 
 | Role | Dark flavors | Light flavors |
@@ -590,7 +591,7 @@ In light flavors, bright white is Raised, a surface, so it never colors text.
 5. Map semantic states and version-control markers.
 6. Map background states, using the solid tokens.
 7. Map code and terminal colors, and data series with §12.4.
-8. Ship one theme per flavor, named *Twilight {Flavor}*, with Afterglow as the accent.
+8. Ship one theme per flavor, named *Twilight {Flavor}*, with Afterglow as the accent. A target that holds both in one theme follows §12.5.
 9. Set text in Twilight Crystal and code in Twilight Crystal Mono where the target lets the theme choose a font, with the alternatives of [typography.md](typography.md). A port that ships the font files includes `OFL.txt` and `FONTLOG.txt` with them, and never sells them on their own.
 10. Where the target lets the theme choose them, take corners, line widths, focus rings and shadows from [shape.md](shape.md) and movement from [motion.md](motion.md).
 11. Check before shipping:

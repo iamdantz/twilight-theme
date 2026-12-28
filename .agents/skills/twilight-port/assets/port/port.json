@@ -1,0 +1,16 @@
+{
+  "target": "",
+  "name": "",
+  "version": "1.0.0",
+  "target-version": "",
+  "twilight": "",
+  "flavors": ["dusk", "dawn"],
+  "naming": "flavor",
+  "color-format": "#{r}{g}{b}",
+  "sources": [
+    { "id": "docs", "kind": "docs", "ref": "", "version": "", "consulted": "" }
+  ],
+  "outputs": [
+    { "template": "template/", "path": "themes/twilight-{flavor}", "format": "text", "fixed": {} }
+  ]
+}

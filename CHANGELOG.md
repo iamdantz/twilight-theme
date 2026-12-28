@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.31.0
+
+Ports are open, with a skill to make them. No color, token, guarantee or minimum changes.
+
+### Added
+- `twilight-port`: a skill that builds, updates and checks a port for any application from its sources, an inventory of its keys and a map to the roles. `port.py` generates the files from the map and the value files, and measures them with the minimums of `twilight-auditor`.
+- `docs/design-system/color.md` §12.5: how a theme is named when one name covers a dark and a light variant.
+- `ports/README.md`: the structure of every port. `tests/ports`: a case for each error `port.py` finds.
+- `.claude/skills`: links to both skills, which stay in `.agents/skills`.
+
+### Changed
+- `CONTRIBUTING.md`: ports are accepted, with their conditions. Each one has its own version and changelog.
+- The Validate workflow checks every port.
+
 ## 1.30.0
 
 The rules that were still missing, and color in Remix. No color of the palette changes.

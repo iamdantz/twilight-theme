@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: sixteen-color-terminal
+expected_outcome: |
+  A port in ports/alacritty whose keys come from the 0.17.0 manual or source. The sixteen ANSI colors come from the palette. What a terminal cannot express follows Limited targets or is declared.
