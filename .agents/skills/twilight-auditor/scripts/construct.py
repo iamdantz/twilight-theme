@@ -56,11 +56,11 @@ VISIONS = (None, "deutan", "protan", "tritan")
 CATEGORIES = {
     "dark": dict(dark=True, surfaces=dict(frame=-1, elevated=+1, border=+1),
                  text=dict(control=(0.3, 0.7), muted=(0.4, 0.8), secondary=(0.5, 0.9), body=(0.6, 0.95)),
-                 floor=7.0, beta=0.30, chroma_base="afterglow",
+                 floor=7.0, beta=0.30, chroma_base="afterglow", shadow=0.60, worst_pixel="#ffffff",
                  L0_range=(0.5, 0.95), ember_L=[round(0.60 + 0.01 * i, 2) for i in range(31)]),
     "light": dict(dark=False, surfaces=dict(frame=-1, elevated=-1, border=-1),
                   text=dict(control=(0.05, 0.95), muted=(0.05, 0.95), secondary=(0.05, 0.95), body=(0.05, 0.95)),
-                  floor=4.5, beta=0.19, chroma_base="seed",
+                  floor=4.5, beta=0.19, chroma_base="seed", shadow=0.20, worst_pixel="#000000",
                   L0_range=(0.2, 0.7), ember_L=[round(0.35 + 0.01 * i, 2) for i in range(31)]),
 }
 
@@ -448,8 +448,28 @@ def build_flavor(flavor):
     out = {"neutrals": {k: N[v] for k, v in NAMES.items()}, "colors": colors,
            "accents": {k: family(N, v, P) for k, v in colors.items()}, "states": states, "ansi": ansi,
            "scales": scales}
+    out["alpha"] = alphas(out["neutrals"], P)
     meta = {"hues": hues, "ember": ember, "L0": L0, "pass1_hues": {k: round(hue(first[k])) for k in ("green", "red")}}
     return out, meta, N
+
+
+# Alphas (§10.3) --------------------------------------------------------------------------
+TEXT_OVER_IMAGE = 49 / 4.5             # Ink over an image layer keeps the Body target of §3.5
+
+
+def over(top, bottom, a):
+    """`top` at opacity `a` over `bottom`, as a renderer blends it: per sRGB channel, rounded to 8 bits."""
+    x, y = ([int(h[i:i + 2], 16) for i in (1, 3, 5)] for h in (top, bottom))
+    return "#" + "".join(f"{round(p * a + q * (1 - a)):02x}" for p, q in zip(x, y))
+
+
+def alphas(n, P):
+    """§10.3, on a grid of 1 %. shadow: decided per category. image-layer: the smallest opacity of Shell at which Ink
+    keeps TEXT_OVER_IMAGE over the worst pixel. disabled: the opacity of Body over Raised nearest to Control."""
+    grid = [i / 100 for i in range(1, 101)]
+    return {"shadow": P["shadow"],
+            "image-layer": next(a for a in grid if contrast(n["ink"], over(n["shell"], P["worst_pixel"], a)) >= TEXT_OVER_IMAGE),
+            "disabled": min(grid, key=lambda a: de_ok(over(n["body"], n["raised"], a), n["control"]))}
 
 
 # Data series (§7.1) ----------------------------------------------------------------------

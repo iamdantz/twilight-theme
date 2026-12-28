@@ -1,0 +1,11 @@
+{
+  "name": "Text over a photo on a lock screen",
+  "size": [1280, 800],
+  "elements": [
+    {"id": "photo", "role": "picture", "box": [0, 0, 1280, 800]},
+    {"id": "layer", "role": "image-layer", "color": "shell", "box": [0, 0, 1280, 800], "alpha": "image-layer"},
+    {"id": "clock", "role": "text", "color": "ink", "box": [540, 200, 200, 60]},
+    {"id": "plate", "role": "plate", "color": "canvas", "box": [480, 420, 320, 120], "radius": 8},
+    {"id": "password", "role": "field", "color": "control", "box": [496, 460, 288, 48], "in": "plate"}
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "name": "Twilight Theme",
-  "version": "1.26.1",
+  "version": "1.27.0",
   "series": {
     "order": ["sky", "ember", "gold", "sea-salt", "orchid", "grove"],
     "other": "control"
@@ -118,6 +118,11 @@
       "scales": {
         "sequential": ["#3a3530", "#66594f", "#958070", "#c7aa93", "#fcd6b7"],
         "diverging": ["#74a7dd", "#41576d", "#11171b", "#6d6035", "#dbba50"]
+      },
+      "alpha": {
+        "shadow": 0.6,
+        "image-layer": 0.84,
+        "disabled": 0.4
       }
     },
     "dawn": {
@@ -232,6 +237,11 @@
       "scales": {
         "sequential": ["#d4c7bf", "#b9a092", "#9e7b66", "#83563b", "#67320a"],
         "diverging": ["#475186", "#959cba", "#eeeeef", "#b1a686", "#766014"]
+      },
+      "alpha": {
+        "shadow": 0.2,
+        "image-layer": 0.91,
+        "disabled": 0.52
       }
     }
   }

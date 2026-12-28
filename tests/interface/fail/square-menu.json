@@ -1,0 +1,9 @@
+{
+  "name": "A menu with square corners",
+  "size": [1280, 800],
+  "breaks": ["radius"],
+  "elements": [
+    {"id": "page", "role": "content", "color": "canvas", "box": [0, 0, 1280, 800]},
+    {"id": "menu", "role": "menu", "color": "raised", "box": [300, 140, 220, 136], "radius": 0}
+  ]
+}

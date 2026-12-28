@@ -1,0 +1,7 @@
+{
+  "name": "A dialog that passes its end and comes back",
+  "breaks": ["ease"],
+  "motions": [
+    {"id": "dialog", "function": "appear", "ms": 200, "ease": [0.34, 1.56, 0.64, 1], "changes": ["opacity"], "reduced": {"changes": ["opacity"]}}
+  ]
+}

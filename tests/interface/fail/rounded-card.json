@@ -1,0 +1,9 @@
+{
+  "name": "A card in the flow with round corners",
+  "size": [1280, 800],
+  "breaks": ["radius"],
+  "elements": [
+    {"id": "page", "role": "content", "color": "canvas", "box": [0, 0, 1280, 800]},
+    {"id": "card", "role": "card", "color": "edge", "box": [40, 40, 300, 200], "radius": 8}
+  ]
+}

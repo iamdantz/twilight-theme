@@ -1,0 +1,13 @@
+{
+  "name": "Twilight Theme",
+  "version": "1.27.0",
+  "unit": "ms",
+  "duration": {
+    "state": 100,
+    "view": 200,
+    "screen": 400
+  },
+  "ease": {
+    "default": [0, 0, 0.58, 1]
+  }
+}

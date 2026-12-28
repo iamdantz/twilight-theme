@@ -1,0 +1,9 @@
+{
+  "name": "An audio visualizer between two colors",
+  "size": [1280, 800],
+  "breaks": ["gradient"],
+  "elements": [
+    {"id": "page", "role": "content", "color": "canvas", "box": [0, 0, 1280, 800]},
+    {"id": "bar", "role": "bar", "color": ["sky", "ember"], "box": [40, 40, 6, 60]}
+  ]
+}

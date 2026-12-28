@@ -1,0 +1,9 @@
+{
+  "name": "An inactive window at 90 %",
+  "size": [1280, 800],
+  "breaks": ["solid"],
+  "elements": [
+    {"id": "wallpaper", "role": "picture", "box": [0, 0, 1280, 800]},
+    {"id": "window", "role": "window", "color": "canvas", "box": [100, 100, 600, 400], "radius": 8, "alpha": 0.9}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "A focus ring with the radius of what it goes around",
+  "size": [1280, 800],
+  "breaks": ["radius"],
+  "elements": [
+    {"id": "page", "role": "content", "color": "canvas", "box": [0, 0, 1280, 800]},
+    {"id": "menu", "role": "menu", "color": "raised", "box": [300, 140, 220, 136], "radius": 8},
+    {"id": "ring", "role": "focus-ring", "color": "accent-focus", "box": [296, 136, 228, 144], "around": "menu", "stroke": 2, "radius": 8}
+  ]
+}

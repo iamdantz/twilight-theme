@@ -1,0 +1,7 @@
+{
+  "name": "A wallpaper that picks one of two effects",
+  "breaks": ["effect"],
+  "motions": [
+    {"id": "wallpaper", "function": "screen", "ms": 400, "ease": [0, 0, 0.58, 1], "reduced": {"changes": ["opacity"]}, "effects": [["opacity"], ["position"]]}
+  ]
+}

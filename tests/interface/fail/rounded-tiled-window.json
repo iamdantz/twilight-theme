@@ -1,0 +1,8 @@
+{
+  "name": "A tiled window with round corners",
+  "size": [1280, 800],
+  "breaks": ["radius"],
+  "elements": [
+    {"id": "window", "role": "tiled-window", "color": "canvas", "box": [8, 48, 620, 744], "radius": 8}
+  ]
+}

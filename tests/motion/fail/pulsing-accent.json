@@ -1,0 +1,7 @@
+{
+  "name": "An accent that pulses",
+  "breaks": ["loop"],
+  "motions": [
+    {"id": "badge", "function": "loop", "ms": 1600, "changes": ["opacity"], "color": "accent", "while": "unread", "reduced": {"changes": []}}
+  ]
+}

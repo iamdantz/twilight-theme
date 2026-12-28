@@ -1,0 +1,7 @@
+{
+  "name": "A hover of 300 ms",
+  "breaks": ["duration"],
+  "motions": [
+    {"id": "hover", "function": "state", "ms": 300, "ease": [0, 0, 0.58, 1], "changes": ["color"], "reduced": {"changes": ["color"]}}
+  ]
+}

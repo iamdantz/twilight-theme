@@ -1,0 +1,7 @@
+{
+  "name": "A spring with a damping ratio of 0.6",
+  "breaks": ["ease"],
+  "motions": [
+    {"id": "window", "function": "move", "ms": 200, "changes": ["position"], "spring": {"damping-ratio": 0.6}, "reduced": {"changes": ["opacity"]}}
+  ]
+}

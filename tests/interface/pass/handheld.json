@@ -1,0 +1,13 @@
+{
+  "name": "A sheet joined to the bottom of a phone",
+  "size": [390, 844],
+  "elements": [
+    {"id": "page", "role": "content", "color": "canvas", "box": [0, 0, 390, 844]},
+    {"id": "card", "role": "card", "color": "edge", "box": [16, 80, 358, 160]},
+    {"id": "save-off", "role": "text", "color": "body", "box": [32, 190, 80, 24], "alpha": "disabled"},
+    {"id": "backdrop", "role": "backdrop", "box": [0, 0, 390, 844], "alpha": "shadow"},
+    {"id": "sheet", "role": "dialog", "color": "raised", "box": [0, 560, 390, 284]},
+    {"id": "sheet-field", "role": "field", "color": "control", "box": [16, 600, 358, 48], "in": "sheet"},
+    {"id": "sheet-action", "role": "button", "color": "accent", "box": [16, 772, 358, 48], "in": "sheet"}
+  ]
+}
