@@ -12,7 +12,7 @@ How each rule was decided, and how Remix compares with those tools, is in [docs/
 | [`remix.css`](remix.css) | Reading. The same, with each group of rules explained |
 | [`remix-tailwind.css`](remix-tailwind.css) | Tailwind CSS 4 and the libraries built on it. Only the rules Preflight does not already give, in `@layer base` after it |
 
-The three files are written by [`build.py`](build.py) from [typography/twilight.json](../typography/twilight.json), and every pull request checks them. Change the tokens, not the files.
+The three files are written by [`build.py`](build.py) from the tokens of [typography](../typography/twilight.json), [color](../palette/twilight.json), [shape](../shape/twilight.json) and [motion](../motion/twilight.json), and every pull request checks them. Change the tokens, not the files.
 
 ## Use
 
@@ -36,17 +36,28 @@ Preflight still runs and Remix goes after it in the same layer, so Remix decides
 ## What Remix does
 
 - **Starts every element from the same box.** Sizes include padding and border; no element has outer spacing, padding or borders of its own; lists have no markers; images and media are blocks that never overflow their container; tables collapse their borders.
-- **Makes browsers agree.** Text keeps its size when an iPhone rotates; `sub` and `sup` keep the line; abbreviations are dotted; links in running text are underlined; `summary` shows its marker; Firefox draws focus rings as other browsers do; `hidden` always hides.
+- **Makes browsers agree.** Text keeps its size when an iPhone rotates; `sub` and `sup` keep the line; abbreviations are dotted; links in running text take `accent-text` and an underline; `summary` shows its marker; the focus ring is the same in every browser; `hidden` always hides.
 - **Prepares form controls.** They take the font and color of the text around them and start without a surface; buttons can be styled on iOS; search fields are plain; number and date fields keep a steady height; text areas resize vertically; fieldsets can shrink.
-- **Sets Twilight Theme's base.** The fonts and the scale of the current geometry (desktop, handheld by a coarse pointer, page when printed), the levels on `body`, `h1` to `h6`, `small`, `figcaption` and `caption`, Bold for `b` and `strong`, literal text in Twilight Crystal Mono at the size of the sentence, leading 1.5 and 1.3, tracking 0, tabular figures in `table`, `time` and `output`, placeholders that reach 4.5:1.
+- **Sets Twilight Theme's base.** The fonts and the scale of the current geometry (desktop, handheld by a coarse pointer, page when printed), the levels on `body`, `h1` to `h6`, `small`, `figcaption` and `caption`, Bold for `b` and `strong`, literal text in Twilight Crystal Mono at the size of the sentence, leading 1.5 and 1.3, tracking 0, tabular figures in `table`, `time` and `output`, and the colors of the page: Body on Canvas, the selection, marks, rules, and placeholders in Subtle.
 
 ## What Remix does not do
 
 - No classes, so no components, no layout, no utilities and no theme. With Tailwind CSS it is not a port: it adds nothing to `@theme`.
 - No underline on links outside running text. A link without a class is underlined inside `p`, `dd`, `blockquote`, `figcaption` and `caption`, because [rule 6](../docs/design-system/color.md#11-rules) asks for a cue other than color. Everywhere else, such as a navigation list, a link looks like the text around it. A sentence with links that sits straight in an `li`, a `td` or a `div` needs a `p`, or a style of the page.
 - No spacing between elements. Spacing belongs to the content; prose takes it from `--twl-spacing` and `--twl-container-prose`.
-- No colors yet. They come when the color part of the design system is added to Remix.
-- No motion: it belongs to components, which follow [motion.md](../docs/design-system/motion.md). No cursors or other choices without a rule behind them.
+- No color on headings, buttons, tables or panels: they take the color around them. The custom properties below have every color for your own styles.
+- No motion: Remix defines the durations and the curve, and uses none. Movement belongs to components, which follow [motion.md](../docs/design-system/motion.md). No cursors or other choices without a rule behind them.
+
+## Dusk and Dawn
+
+The page's `color-scheme` chooses the flavor. Remix does not set it, so a page that says nothing is Dawn. To follow the reader's system, or to fix one flavor:
+
+```css
+:root { color-scheme: light dark; }  /* Dawn or Dusk, as the system asks */
+:root { color-scheme: dark; }        /* always Dusk */
+```
+
+The colors use `light-dark()`, supported by current browsers since May 2024.
 
 ## The fonts
 
@@ -86,6 +97,13 @@ Every value is on `:root`, for your own styles. The names follow [the typography
 | `--twl-leading`, `--twl-leading-tight` | 1.5 and 1.3 |
 | `--twl-spacing` | One line of body text, the unit of spacing |
 | `--twl-container-prose` | The longest line of body text |
+| `--twl-color-shell`, `-rail`, `-canvas`, `-raised`, `-edge`, `-control`, `-faint`, `-subtle`, `-body`, `-ink` | The neutrals |
+| `--twl-color-accent`, `-accent-text`, `-accent-pressed`, `-accent-focus`, `-on-accent` | The accent |
+| `--twl-color-coral`, `-gold`, `-grove`, `-sea-salt`, `-sky`, `-orchid`, `-ember` | The colors. The first six also have a variant for text, such as `--twl-color-coral-text` |
+| `--twl-color-selection`, `-selection-inactive`, `-find-match`, `-find-match-other`, `-word-highlight`, `-word-highlight-write`, `-diff-inserted`, `-diff-removed` | The background states |
+| `--twl-color-shadow`, `--twl-shadow-offset`, `--twl-shadow-blur` | The shadow of what floats: `box-shadow: 0 var(--twl-shadow-offset) var(--twl-shadow-blur) var(--twl-color-shadow)` |
+| `--twl-radius-floating`, `--twl-line-structure`, `--twl-line-active`, `--twl-line-state`, `--twl-ring-gap` | Corners, lines and the gap of the focus ring |
+| `--twl-duration-state`, `--twl-duration-view`, `--twl-duration-screen`, `--twl-ease` | Durations and the curve |
 
 In Tailwind CSS, use them as arbitrary values, such as `text-(length:--twl-text-h2)` or `mt-(--twl-spacing)`.
 

@@ -5,8 +5,8 @@
 
 Remix does what a CSS reset does and nothing more (docs/construction/remix.md): it makes browsers
 agree, removes the defaults that vary between them, and sets the base every element starts from. That
-base follows the design system, so far its typography. It styles elements and attributes only: no
-classes, no components, no layout, no spacing between elements, no colors.
+base follows the design system: its typography, its colors and its focus ring. It styles elements and
+attributes only: no classes, no components, no layout, no spacing between elements.
 
 - remix/remix.css            the whole reset, in no layer, readable.
 - remix/remix.min.css        the same, minified, for use.
@@ -18,6 +18,8 @@ blocks form the Tailwind file. tests/remix checks in Chromium that the two files
 same computed style.
 
 Names follow docs/design-system/typography.md §3: the prefix `twl`, a namespace, a key from the tokens.
+Colors are `light-dark(Dawn, Dusk)`: the page's color-scheme chooses the flavor, and Dawn is what a page
+that declares none gets.
 
 Standard library only.
 """
@@ -30,13 +32,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TOKENS = ROOT / "typography" / "twilight.json"
+PALETTE, SHAPE, MOTION = (ROOT / x / "twilight.json" for x in ("palette", "shape", "motion"))
 OUT = {"vanilla": ROOT / "remix" / "remix.css", "min": ROOT / "remix" / "remix.min.css",
        "tailwind": ROOT / "remix" / "remix-tailwind.css"}
 PROJECT = "https://github.com/iamdantz/twilight-theme"
 PREFIX = "twl"
 # Elements and the level they take (docs/design-system/typography.md §7)
 LEVEL_OF = {**{f"h{i}": f"h{i}" for i in range(1, 7)}, "small, figcaption, caption": "body-sm"}
-PLACEHOLDER_OPACITY = 0.54   # black at this opacity on white is 4.5:1 (docs/construction/remix.md §4)
+SEMANTIC = ("coral", "gold", "grove", "sea-salt", "sky", "orchid")   # design-system/color.md §8: text takes their accent-text
 
 
 def n(v):
@@ -111,15 +114,45 @@ def tokens(T):
                         "/* Pages: printed. */\n" + media("print", scale(T, "page", "pt"))])
 
 
+def flavored(light, dark):
+    return light if light == dark else f"light-dark({light}, {dark})"
+
+
+def colors(P):
+    """The colors of both flavors, by name; the text variant of a semantic color is `<color>-text`."""
+    def flat(F):
+        own = F["accents"]["afterglow"]
+        return {**F["neutrals"], **{k: v for k, v in F["colors"].items() if k != "afterglow"},
+                **{f"{k}-text": F["accents"][k]["accent-text"] for k in SEMANTIC}, **F["states"],
+                **{k: own[k] for k in ("accent", "accent-text", "accent-pressed", "accent-focus", "on-accent")}}
+    def shadow(F, key):
+        r, g, b = (int(F["neutrals"][key][i:i + 2], 16) for i in (1, 3, 5))
+        return f"rgb({r} {g} {b} / {n(100 * F['alpha']['shadow'])}%)"
+    dawn, dusk = flat(P["dawn"]), flat(P["dusk"])
+    return [(var("color", k), flavored(dawn[k], dusk[k])) for k in dawn] + [
+        (var("color", "shadow"), flavored(shadow(P["dawn"], "body"), shadow(P["dusk"], "shell")))]
+
+
+def interface_tokens(S, M):
+    px = lambda space, values: [(var(space, k), f"{v}px") for k, v in values.items()]
+    return [*px("radius", S["radius"]), *px("line", S["line"]), *px("ring", S["ring"]), *px("shadow", S["shadow"]),
+            *((var("duration", k), f"{v}ms") for k, v in M["duration"].items()),
+            (var("ease"), "cubic-bezier(" + ", ".join(n(x) for x in M["ease"]["default"]) + ")")]
+
+
 # Blocks: (title, tailwind, css). tailwind=True: Preflight does not already give this result. ------
 def blocks(T):
     L = T["levels"]
+    P, S, M = (json.loads(p.read_text()) for p in (PALETTE, SHAPE, MOTION))
+    ring = [("outline", f"{use('line', 'active')} solid {use('color', 'accent-focus')}"), ("outline-offset", use("ring", "gap"))]
     bold = L["h1"]["weight"]
     controls = "button,\ninput,\nselect,\noptgroup,\ntextarea,\n::file-selector-button"
     return [
         ("Fallback fonts: the system fonts closest to Twilight Crystal, sized to its x-height", True, faces(T)),
         ("Tokens: fonts, the scale of the current geometry, levels, leading, spacing, the prose container", True,
          tokens(T)),
+        ("Tokens: colors, Dawn in a light color scheme and Dusk in a dark one", True, rule(":root", colors(P["flavors"]))),
+        ("Tokens: corners, lines, focus ring, shadow, durations and curve", True, rule(":root", interface_tokens(S, M))),
 
         ("Every element: sizes include padding and border, no outer spacing, borders ready to draw", False, rules(
             ("*,\n::before,\n::after,\n::backdrop,\n::file-selector-button",
@@ -132,15 +165,21 @@ def blocks(T):
             ("html,\n:host", [("font-family", use("font", "sans")), ("line-height", use("leading")),
                               ("letter-spacing", T["tracking"])]),
             ("body", [("font-size", use("text", "body"))]))),
+        ("Document: Body on Canvas, the accent on the cursor, native controls without it", True, rules(
+            ("html,\n:host", [("background-color", use("color", "canvas")), ("color", use("color", "body")),
+                              ("caret-color", use("color", "accent-focus")), ("accent-color", use("color", "body"))]),
+            ("::selection", [("background-color", use("color", "selection"))]),
+            ("mark", [("background-color", use("color", "find-match")), ("color", "inherit")]))),
 
         ("Headings and text levels", True, "\n\n".join(
             [rule(sel.replace(", ", ",\n"), [("font-size", use("text", lv))]) for sel, lv in LEVEL_OF.items()]
             + [rule("h1,\nh2,\nh3,\nh4,\nh5,\nh6", [("font-weight", bold), ("line-height", use("leading", L["h1"]["leading"]))]),
                rule("b,\nstrong", [("font-weight", bold)])])),
 
-        ("Grouping: a rule one pixel thick in the text color; lists without markers", False, rules(
+        ("Grouping: a rule one pixel thick; lists without markers", False, rules(
             ("hr", [("height", "0"), ("color", "inherit"), ("border-block-start-width", "1px")]),
             ("ol,\nul,\nmenu", [("list-style", "none")]))),
+        ("Grouping: the rule in Edge", True, rules(("hr", [("color", use("color", "edge"))]))),
 
         ("Text: links take the text around them; abbreviations are marked; sub and sup keep the line", False, rules(
             ("a", [("color", "inherit"), ("-webkit-text-decoration", "inherit"), ("text-decoration", "inherit")]),
@@ -149,9 +188,9 @@ def blocks(T):
             ("sub", [("bottom", "-0.25em")]),
             ("sup", [("top", "-0.5em")]))),
 
-        ("Links in running text: underlined, since color alone does not tell them apart; a class overrides it", True, rules(
+        ("Links in running text: accent-text and an underline, since color alone does not tell them apart; a class overrides both", True, rules(
             (":where(p, dd, blockquote, figcaption, caption) a:where([href]:not([class]))",
-             [("-webkit-text-decoration", "underline"), ("text-decoration", "underline")]))),
+             [("color", use("color", "accent-text")), ("-webkit-text-decoration", "underline"), ("text-decoration", "underline")]))),
 
         ("Literal text: Twilight Crystal Mono at the size of the text around it, without ligatures", True, rules(
             ("code,\nkbd,\nsamp,\npre", [("font-family", use("font", L["code"]["font"])), ("font-size", "1em"),
@@ -191,14 +230,17 @@ def blocks(T):
         ("Forms: one-line controls at the leading of UI text; readable placeholders; plain search fields; "
          "fieldsets that shrink", True, rules(
             ("button,\ninput,\nselect,\n::file-selector-button", [("line-height", use("leading", L["ui"]["leading"]))]),
-            ("::placeholder", [("color", "inherit"), ("opacity", n(PLACEHOLDER_OPACITY))]),
-            ("[type='search']", [("-webkit-appearance", "textfield"), ("appearance", "textfield"), ("outline-offset", "-2px")]),
+            ("::placeholder", [("color", use("color", "subtle")), ("opacity", "1")]),
+            ("[type='search']", [("-webkit-appearance", "textfield"), ("appearance", "textfield"), ("outline-offset", use("ring", "gap"))]),
             ("fieldset", [("min-width", "0")]))),
 
-        ("Interactive: the disclosure marker everywhere; focus rings in Firefox as in other browsers", False, rules(
+        ("Interactive: the disclosure marker everywhere", False, rules(
             ("summary", [("display", "list-item")]),
-            ("progress", [("vertical-align", "baseline")]),
-            (":-moz-focusring:where(:not(iframe))", [("outline", "auto")]))),
+            ("progress", [("vertical-align", "baseline")]))),
+        ("Interactive: the focus ring, also in Firefox, where Preflight and older resets use its own selector; progress in the accent", True, rules(
+            (":where(:focus-visible:not(iframe))", ring),
+            (":-moz-focusring:where(:not(iframe))", ring),
+            ("progress", [("accent-color", use("color", "accent-focus"))]))),
 
         ("Hidden: the hidden attribute hides, whatever the element's display", False, rules(
             ("[hidden]:where(:not([hidden='until-found']))", [("display", "none !important")]))),
@@ -211,7 +253,7 @@ def section(title, css):
 
 def header(T, extra=""):
     return (f"/*! Remix {T['version']}, Twilight Theme's CSS reset | MIT License | {PROJECT}\n"
-            f"    Generated from typography/twilight.json by remix/build.py; do not edit.{extra} */")
+            f"    Generated from the tokens by remix/build.py; do not edit.{extra} */")
 
 
 def minify(css):

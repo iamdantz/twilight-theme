@@ -1,5 +1,5 @@
-/*! Remix 1.28.0, Twilight Theme's CSS reset | MIT License | https://github.com/iamdantz/twilight-theme
-    Generated from typography/twilight.json by remix/build.py; do not edit.
+/*! Remix 1.30.0, Twilight Theme's CSS reset | MIT License | https://github.com/iamdantz/twilight-theme
+    Generated from the tokens by remix/build.py; do not edit.
     For Tailwind CSS 4: import it after tailwindcss. Preflight gives the rest of Remix's result. */
 
 @layer base {
@@ -345,6 +345,64 @@
     }
   }
 
+  /* Tokens: colors, Dawn in a light color scheme and Dusk in a dark one. */
+
+  :root {
+    --twl-color-shell: light-dark(#dcdee0, #090c0f);
+    --twl-color-rail: light-dark(#e5e6e7, #0e1215);
+    --twl-color-canvas: light-dark(#eeeeef, #11171b);
+    --twl-color-raised: light-dark(#d6dadc, #1d262d);
+    --twl-color-edge: light-dark(#b8c1c6, #2c3b46);
+    --twl-color-control: light-dark(#697e8c, #5a717f);
+    --twl-color-faint: light-dark(#4d6271, #7a8e9a);
+    --twl-color-subtle: light-dark(#344552, #a5b1b8);
+    --twl-color-body: light-dark(#1d262e, #d6dadb);
+    --twl-color-ink: light-dark(#11171b, #eeeeef);
+    --twl-color-coral: light-dark(#8d3826, #ee8476);
+    --twl-color-gold: light-dark(#766014, #dbba50);
+    --twl-color-grove: light-dark(#39713a, #99d086);
+    --twl-color-sea-salt: light-dark(#176a7e, #65d5d2);
+    --twl-color-sky: light-dark(#3f4880, #78aee6);
+    --twl-color-orchid: light-dark(#813b67, #db8dc7);
+    --twl-color-ember: light-dark(#67320a, #fcd6b7);
+    --twl-color-coral-text: light-dark(#8d3826, #f0988c);
+    --twl-color-gold-text: light-dark(#735d13, #dbba50);
+    --twl-color-grove-text: light-dark(#366b37, #99d086);
+    --twl-color-sea-salt-text: light-dark(#17687c, #65d5d2);
+    --twl-color-sky-text: light-dark(#3f4880, #82b4e8);
+    --twl-color-orchid-text: light-dark(#813b67, #de9acc);
+    --twl-color-selection: light-dark(#e8d6cb, #391e0c);
+    --twl-color-selection-inactive: light-dark(#f5e0d4, #260f02);
+    --twl-color-find-match: light-dark(#ead9a7, #2c240b);
+    --twl-color-find-match-other: light-dark(#f8eed1, #1b1606);
+    --twl-color-word-highlight: light-dark(#ceeef8, #062221);
+    --twl-color-word-highlight-write: light-dark(#bfdfe8, #0e2928);
+    --twl-color-diff-inserted: light-dark(#e0f6dd, #0e1a09);
+    --twl-color-diff-removed: light-dark(#f4dde0, #22110e);
+    --twl-color-accent: #ff7d00;
+    --twl-color-accent-text: light-dark(#994900, #ff944d);
+    --twl-color-accent-pressed: #d26600;
+    --twl-color-accent-focus: light-dark(#c45e00, #ff7d00);
+    --twl-color-on-accent: light-dark(#11171b, #090c0f);
+    --twl-color-shadow: light-dark(rgb(29 38 46 / 20%), rgb(9 12 15 / 60%));
+  }
+
+  /* Tokens: corners, lines, focus ring, shadow, durations and curve. */
+
+  :root {
+    --twl-radius-floating: 8px;
+    --twl-line-structure: 1px;
+    --twl-line-active: 2px;
+    --twl-line-state: 3px;
+    --twl-ring-gap: 2px;
+    --twl-shadow-offset: 8px;
+    --twl-shadow-blur: 24px;
+    --twl-duration-state: 100ms;
+    --twl-duration-view: 200ms;
+    --twl-duration-screen: 400ms;
+    --twl-ease: cubic-bezier(0, 0, 0.58, 1);
+  }
+
   /* Document: Twilight's font, leading and tracking; body text at the level body. */
 
   html,
@@ -356,6 +414,25 @@
 
   body {
     font-size: var(--twl-text-body);
+  }
+
+  /* Document: Body on Canvas, the accent on the cursor, native controls without it. */
+
+  html,
+  :host {
+    background-color: var(--twl-color-canvas);
+    color: var(--twl-color-body);
+    caret-color: var(--twl-color-accent-focus);
+    accent-color: var(--twl-color-body);
+  }
+
+  ::selection {
+    background-color: var(--twl-color-selection);
+  }
+
+  mark {
+    background-color: var(--twl-color-find-match);
+    color: inherit;
   }
 
   /* Headings and text levels. */
@@ -405,9 +482,16 @@
     font-weight: 700;
   }
 
-  /* Links in running text: underlined, since color alone does not tell them apart; a class overrides it. */
+  /* Grouping: the rule in Edge. */
+
+  hr {
+    color: var(--twl-color-edge);
+  }
+
+  /* Links in running text: accent-text and an underline, since color alone does not tell them apart; a class overrides both. */
 
   :where(p, dd, blockquote, figcaption, caption) a:where([href]:not([class])) {
+    color: var(--twl-color-accent-text);
     -webkit-text-decoration: underline;
     text-decoration: underline;
   }
@@ -446,17 +530,33 @@
   }
 
   ::placeholder {
-    color: inherit;
-    opacity: 0.54;
+    color: var(--twl-color-subtle);
+    opacity: 1;
   }
 
   [type='search'] {
     -webkit-appearance: textfield;
     appearance: textfield;
-    outline-offset: -2px;
+    outline-offset: var(--twl-ring-gap);
   }
 
   fieldset {
     min-width: 0;
+  }
+
+  /* Interactive: the focus ring, also in Firefox, where Preflight and older resets use its own selector; progress in the accent. */
+
+  :where(:focus-visible:not(iframe)) {
+    outline: var(--twl-line-active) solid var(--twl-color-accent-focus);
+    outline-offset: var(--twl-ring-gap);
+  }
+
+  :-moz-focusring:where(:not(iframe)) {
+    outline: var(--twl-line-active) solid var(--twl-color-accent-focus);
+    outline-offset: var(--twl-ring-gap);
+  }
+
+  progress {
+    accent-color: var(--twl-color-accent-focus);
   }
 }

@@ -70,6 +70,8 @@ def facts(P, M):
     out["min.subtle_edge"] = f"{min(M[f][0]['subtle on edge'] for f in P):.2f}"
     out["min.semantic_surfaces"] = f"{min(M[f][0]['semantic on surfaces and edge'] for f in P):.2f}"
     for f in P:
+        out[f"{f}.code_hover"] = f"{M[f][0]['code on a hovered row']:.2f}"
+        out[f"{f}.cursor_letter"] = f"{M[f][1]['letter under the cursor']:.2f}"
         out[f"{f}.code_transient"] = f"{M[f][1]['code on transient states']:.2f}"
         out[f"{f}.faint_semantic"] = f"{M[f][0]['faint from semantic colors (JND)']:.2f}"
     out["min.accent_label"] = f"{min(M[f][0]['chip label on accent-text'] for f in P):.2f}"

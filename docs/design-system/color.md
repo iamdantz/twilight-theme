@@ -1,6 +1,6 @@
 # Twilight Theme design system: color
 
-Version 1.28 · Flavors: Dusk (dark), Dawn (light)
+Flavors: Dusk (dark), Dawn (light)
 
 This document defines Twilight Theme: what each color is, what it means, where it may go, and what it guarantees. It does not describe any particular application. A theme for any tool can be built from it by mapping that tool's regions onto the roles below.
 
@@ -223,12 +223,12 @@ The amount of accent is limited too. A window is measured with everything drawn 
 
 | Measure | Limit | Status |
 |---|---|---|
-| Accent area, desktop | <!-- fact:calm.desktop -->2 % of the window, or of 1280 × 800 px if the window is smaller<!-- /fact --> | Proposed |
-| Accent area, handheld | <!-- fact:calm.handheld -->8 % of the window, or of 390 × 844 px if the window is smaller<!-- /fact --> | Proposed |
-| Shorter side of a badge, counter, emblem or block cursor | <!-- fact:calm.small -->24 px<!-- /fact --> | Proposed |
+| Accent area, desktop | <!-- fact:calm.desktop -->2 % of the window, or of 1280 × 800 px if the window is smaller<!-- /fact --> | Decided |
+| Accent area, handheld | <!-- fact:calm.handheld -->8 % of the window, or of 390 × 844 px if the window is smaller<!-- /fact --> | Decided |
+| Shorter side of a badge, counter, emblem or block cursor | <!-- fact:calm.small -->24 px<!-- /fact --> | Decided |
 | Shorter side of any other mark | <!-- fact:calm.mark -->4 px<!-- /fact --> | Set by the table above |
 
-A *proposed* limit is an estimate, not the result of a measurement on real interfaces ([construction/color.md §10.2](../construction/color.md#102-calm-limits)). Accent area is every visible pixel in `accent`, `accent-text`, `accent-pressed` or `accent-focus`; text counts by its line box. The validator measures these limits, and the rules above, on the screens of [tests/calm](../../tests/calm/README.md) in every flavor.
+A *decided* limit is a ceiling chosen with a reason, not the result of a measurement on real interfaces ([construction/color.md §10.2](../construction/color.md#102-calm-limits)). Accent area is every visible pixel in `accent`, `accent-text`, `accent-pressed` or `accent-focus`; text counts by its line box. The validator measures these limits, and the rules above, on the screens of [tests/calm](../../tests/calm/README.md) in every flavor.
 
 A music player shows how the two kinds combine. The play button of the open playlist is the view's one fill. The playback progress, a 4 px track, is a mark and takes `accent-focus`. The pause button in the player bar is another control, so it stays neutral.
 
@@ -236,7 +236,7 @@ A music player shows how the two kinds combine. The play button of the open play
 
 Code colors, semantic states, background states (including selection), the cursor and terminal colors belong to the flavor and would stay identical whatever the accent. Background-state hues were allocated so that no two collide, and letting the accent tint them would break that.
 
-The cursor is Afterglow's `accent-focus`, the color the code colors are optimized against ([construction/color.md §6.5](../construction/color.md#65-joint-optimization)). Text under it is Afterglow's `on-accent`.
+The cursor is Afterglow's `accent-focus`, the color the code colors are optimized against ([construction/color.md §6.5](../construction/color.md#65-joint-optimization)). Text under it is Afterglow's `on-accent`, the neutral with the most contrast there: <!-- fact:dusk.cursor_letter -->7.64<!-- /fact -->:1 in Dusk and <!-- fact:dawn.cursor_letter -->4.26<!-- /fact -->:1 in Dawn ([construction/color.md §11](../construction/color.md#11-known-limits)).
 
 ## 6. Colors
 
@@ -336,6 +336,17 @@ Visibility is measured in JND, just-noticeable differences, where 1 JND is ΔE 0
 | <img src="https://placehold.co/16x16/e0f6dd/e0f6dd" width="16" height="16" alt="#e0f6dd"> | `diff-inserted` | `#e0f6dd` | Grove | 2.1 JND | persistent |
 | <img src="https://placehold.co/16x16/f4dde0/f4dde0" width="16" height="16" alt="#f4dde0"> | `diff-removed` | `#f4dde0` | Coral | 2.1 JND | persistent |
 
+### Changes and conflicts
+
+| Element | How it is drawn |
+|---|---|
+| Added or removed line | `diff-inserted` or `diff-removed`, with the full code colors |
+| Changed words inside such a line | A 1 px outline: Grove in an added line, Coral in a removed one. If the target has no outlines, an underline in the same color. No second background |
+| Merge conflict | A 3 px Orchid bar along the whole conflict. The lines that open, divide and close it are in Orchid's `accent-text`, and each side is named in words, such as *current* and *incoming* |
+| The two sides of a conflict | Canvas, like any code. Neither is an addition or a removal until it is chosen |
+
+A background for changed words would have to be stronger than its line, and the code colors are solved at their floor on the line itself, so any stronger background leaves them below it.
+
 ### Line structure
 
 | Element | Token |
@@ -400,10 +411,13 @@ The six chromatic normals are the six ANSI colors above. Each bright moves 0.38 
 | Bold | Ink |
 | Cursor | Afterglow `accent-focus` |
 | Text under cursor | Afterglow `on-accent` |
+| Dimmed text | Faint. Text in an ANSI color keeps that color, not dimmed |
 | Selection | `selection` |
 | Links | `accent-text` |
 
 Of black and white, the one that matches the background's polarity is a surface: Edge, as black in dark flavors and as white in light ones. Tools use it mostly as a background, so its contrast on Canvas is low by design. The other is a text level: Subtle as white in dark flavors, Body as black in light ones. Bright black is Faint and is readable as text.
+
+A terminal that dims by fading keeps the text whole instead: at half strength, Body falls below 4.5:1 on Canvas in both flavors, and the six ANSI hues start with less contrast than Body ([construction/color.md §10.4](../construction/color.md#104-gradients)).
 
 ## 11. Rules
 
@@ -424,7 +438,7 @@ Of black and white, the one that matches the background's polarity is a surface:
 15. **No gradients.** Each area the theme draws has one token; depth comes from tone. The blur of a shadow and the user's own content are not gradients of the theme ([§12.7](#127-content-and-gradients)).
 16. **Transparency only sets things apart.** Two things have it at rest: the shadow and the modal backdrop, with the values of rule 13. Two more have it only where a platform leaves no solid option: the layer over an image ([rule 17](#11-rules)) and a disabled control that can only be faded ([§12.5](#125-limited-targets)). An element also has it while it appears or leaves ([motion.md §4](motion.md#4-what-changes)). No surface blurs what is behind it.
 17. **Text over an image sits on a solid plate,** Canvas or Raised by [§12.1](#121-regions-by-function). If the platform allows no plate, a layer of Shell covers the image, at <!-- fact:dusk.alpha.image-layer -->84 %<!-- /fact --> in Dusk and <!-- fact:dawn.alpha.image-layer -->91 %<!-- /fact --> in Dawn, and the text is Ink.
-18. **An inactive window is not faded.** Its title goes from Ink to Faint; its content does not change.
+18. **An inactive window is not faded.** Its title goes from Ink to Faint; its content does not change. The validator checks both on the screens of [tests/interface](../../tests/interface/README.md).
 
 ## 12. Applying the system
 
@@ -470,6 +484,8 @@ Rows and items: lists, trees, menus, table rows, tabs in a strip.
 | Selected or keyboard-active, container focused | `selection` | `selection` |
 | Disabled | The parent surface, text in Control | The parent surface, text in Control |
 
+**Rows that show code**, such as those of a completion list, take the second column on any surface: hover is `selection-inactive`, never Raised. Code colors keep their floor on it (<!-- fact:dusk.code_hover -->7.12<!-- /fact -->:1 in Dusk, <!-- fact:dawn.code_hover -->4.59<!-- /fact -->:1 in Dawn). The selected row takes `selection`, where code falls under the limit of [§9](#9-background-states).
+
 Shell and Raised share a column because in light flavors they are less than 1 JND apart, so Raised cannot mark hover on Shell. On every parent, the fills its column allows are at least 1 JND from each other and from the parent ([§14](#14-guarantees)), and Faint keeps 4.5:1 on all of them.
 
 Buttons and other bounded controls:
@@ -483,6 +499,17 @@ Buttons and other bounded controls:
 | Checked or on | Unchanged; the check mark or knob is drawn in Body | Body | Control |
 | Invalid | Unchanged | Body, with a message ([rule 6](#11-rules)) | Coral |
 | Disabled | The parent surface, no hover or pressed state | Control | Edge |
+
+The main action:
+
+| State | Fill | Label | Boundary |
+|---|---|---|---|
+| Rest | `accent` | `on-accent` | `accent-focus` |
+| Hover, pressed | `accent-pressed` | `on-accent` | `accent-focus` |
+| Focused | As in its current state | `on-accent` | Adds the `accent-focus` ring, outside |
+| Disabled | The parent surface | Control | Edge |
+
+Hover and pressed share one fill, as neutral buttons do on Shell and Raised; the pointer already tells them apart. A disabled main action looks like any other disabled button and leaves the view without an accent fill: there is nothing to do there yet.
 
 On Shell or Raised, hover and pressed share Edge. Only Body, Ink and Subtle (for icons) sit on an Edge fill: Subtle keeps <!-- fact:min.subtle_edge -->5.26<!-- /fact -->:1 there, while Faint and Control fall below their levels.
 
@@ -537,6 +564,7 @@ A target that cannot express the whole system uses a subset of it. It never borr
 | One accent color for text and fills | `accent-text` for every mark and fill, with the chip label of §8 on it. Every accent keeps <!-- fact:min.accent_label -->5.46<!-- /fact -->:1 or more, and `accent-text` already meets the code floor of its category on every surface. |
 | Transparency only | [Rule 14](#11-rules). A disabled control that can only be faded: Body at <!-- fact:dusk.alpha.disabled -->40 %<!-- /fact --> in Dusk, <!-- fact:dawn.alpha.disabled -->52 %<!-- /fact --> in Dawn. |
 | A gradient that cannot be removed | Both ends take the same token, the one of that region. |
+| Text can only be dimmed by fading | Turn the fading off, or set it to 100 %. |
 | No borders | The effect is left out (§12.6). |
 | Sixteen terminal colors | The table below. |
 
@@ -547,6 +575,7 @@ A target that cannot express the whole system uses a subset of it. It never borr
 | Secondary text | White (Subtle) | Default foreground |
 | Metadata | Bright black (Faint) | Bright black (Faint) |
 | Highlighted row or panel | Black (Edge) as background, with the default foreground or bold | White (Edge) as background, with the default foreground or bold |
+| Colored text on a highlighted row or panel | The default foreground. A symbol, such as a check mark, keeps its color, which reaches 3:1 on Edge | The same |
 | States and markers | The ANSI slots of §6 | The same |
 | Active item | Bold or reverse video; there is no accent slot | The same |
 
@@ -602,7 +631,9 @@ Each misuse below breaks a role or a guarantee. Ports are checked against this t
 | Accent marks on two items of one container | The active item is no longer clear | Only the active item carries the mark |
 | An accent family other than Afterglow in a theme | Its color already codes syntax or a semantic state, so focus and active indicators would share a hue with content or meaning | Afterglow |
 | Tokens from two flavors, or two accent families, in one theme | Contrast and separation are solved within one flavor | One flavor and one accent family per theme |
-| Code on Raised | Code colors are solved on code surfaces only | Canvas with an Edge outline ([rule 1](#11-rules)) |
+| Code on Raised, also in a hovered row | Code colors are solved on code surfaces only | Canvas with an Edge outline ([rule 1](#11-rules)); `selection-inactive` for the hovered row (§12.3) |
+| A faded main button when it is disabled | The accent marks something that cannot be done, and its label has no solved contrast | The disabled state of §12.3 |
+| A stronger background for the changed words of a diff | Code falls below its floor | An outline (§9) |
 | A card or group filled with Raised | It reads as hovered | Its parent surface with an Edge outline (§12.2) |
 | Faint or Control text on Edge, or text on any fill not listed in §12.3 | The level falls below its minimum | Body, Ink, or Subtle for icons |
 | Faint for placeholders | A placeholder on Raised must stay readable | Subtle ([§4](#4-text-and-control-levels)) |

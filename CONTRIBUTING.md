@@ -4,7 +4,7 @@ Twilight Theme is at the definition stage. The palette, the rules and the docume
 
 ## What is useful right now
 
-- **Errors in the numbers.** If a value in [design-system/color.md](docs/design-system/color.md) or [palette/twilight.json](palette/twilight.json) does not meet the contrast it claims, open an issue with the two colors and the ratio you measured.
+- **Errors in the numbers.** If a value in the documents or in the token files of `palette/`, `typography/`, `shape/` or `motion/` is not what it claims, open an issue with what you measured and how. For a contrast, give the two colors and the ratio.
 - **Gaps in the rules.** If you tried to map Twilight Theme onto a tool and a region had no clear role, describe the region and the tool.
 - **Questions about the method.** If a step in [construction/color.md](docs/construction/color.md) is unclear or looks wrong, ask.
 
@@ -57,7 +57,7 @@ Twilight Crystal Mono's ligatures are added by [tools/ligaturizer](tools/ligatur
 
 1.24.0 is the one exception: it renamed typography tokens in a minor version, before the first release. Every later rename or removal is a major version.
 
-`palette/`, `typography/`, `shape/` and `motion/twilight.json` carry the version of the latest CHANGELOG entry.
+`palette/`, `typography/`, `shape/` and `motion/twilight.json` carry the version of the latest CHANGELOG entry. It covers the whole repository; documents have no version of their own.
 
 ## Releases
 

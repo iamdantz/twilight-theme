@@ -8,6 +8,9 @@ on:
     paths:
       - "remix/**"
       - "typography/**"
+      - "palette/**"
+      - "shape/**"
+      - "motion/**"
       - "tests/remix/**"
       - ".github/workflows/remix.yml"
   push:
@@ -15,6 +18,9 @@ on:
     paths:
       - "remix/**"
       - "typography/**"
+      - "palette/**"
+      - "shape/**"
+      - "motion/**"
       - "tests/remix/**"
       - ".github/workflows/remix.yml"
 

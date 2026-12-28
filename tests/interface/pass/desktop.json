@@ -4,8 +4,9 @@
   "elements": [
     {"id": "wallpaper", "role": "picture", "box": [0, 0, 1280, 800]},
     {"id": "bar", "role": "frame", "color": "shell", "box": [0, 0, 1280, 40]},
-    {"id": "left", "role": "tiled-window", "color": "canvas", "box": [8, 48, 620, 744]},
+    {"id": "left", "role": "tiled-window", "inactive": true, "color": "canvas", "box": [8, 48, 620, 744]},
     {"id": "left-title", "role": "frame", "color": "shell", "box": [8, 48, 620, 32], "in": "left"},
+    {"id": "left-name", "role": "text", "color": "faint", "box": [20, 54, 120, 20], "title": "left"},
     {"id": "left-tab", "role": "tab", "color": "canvas", "box": [8, 80, 140, 32], "in": "left"},
     {"id": "left-tab-line", "role": "line", "color": "accent-focus", "box": [8, 80, 140, 2], "in": "left"},
     {"id": "left-tab-ring", "role": "focus-ring", "color": "accent-focus", "box": [8, 80, 140, 32], "around": "left-tab", "stroke": 2},
@@ -14,6 +15,7 @@
     {"id": "terminal-shadow", "role": "shadow", "box": [680, 128, 560, 420], "alpha": "shadow", "blur": 24, "radius": 8, "around": "terminal"},
     {"id": "terminal", "role": "window", "color": "edge", "box": [680, 120, 560, 420], "radius": 8},
     {"id": "terminal-title", "role": "frame", "color": "shell", "box": [681, 121, 558, 32], "in": "terminal", "radius": [7, 7, 0, 0]},
+    {"id": "terminal-name", "role": "text", "color": "ink", "box": [700, 128, 120, 20], "in": "terminal", "title": "terminal"},
     {"id": "terminal-body", "role": "content", "color": "canvas", "box": [681, 153, 558, 386], "in": "terminal", "radius": [0, 0, 7, 7]},
     {"id": "terminal-cell", "role": "cell", "color": "body", "box": [684, 516, 9, 20], "in": "terminal"},
     {"id": "menu", "role": "menu", "color": "raised", "box": [300, 140, 220, 136], "radius": 8},

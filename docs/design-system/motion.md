@@ -1,6 +1,6 @@
 # Twilight Theme design system: motion
 
-Version 1.0 · Unit: ms
+Unit: ms
 
 This document defines what moves in an interface, for how long and why. It applies wherever the design controls change over time: a desktop, a web page, an editor, a presentation.
 
@@ -50,7 +50,7 @@ In CSS: `--twl-duration-state`, `--twl-duration-view`, `--twl-duration-screen` a
 ## 4. What changes
 
 - **Appearing and leaving are a change of opacity.**
-- **Only what is joined to an edge, or changes place, slides.** A side panel comes from its edge; a menu comes from nowhere.
+- **Only what is joined to an edge, or changes place, slides.** A side panel slides in from its edge; a menu only fades in.
 - **Nothing grows, shrinks or turns as it opens.**
 
 While it appears or leaves, an element may be partly transparent. When the transition ends it is solid ([color.md §11](color.md#11-rules), rule 16).
@@ -94,10 +94,10 @@ On the web, write the movement inside `@media (prefers-reduced-motion: no-prefer
 
 | Misuse | What breaks | Instead |
 |---|---|---|
-| A bounce, or a curve that passes its end | It moves after it has arrived | The curve of §3 |
-| An effect picked at random | It cannot be learned, so it tells nothing | One effect per event (§3) |
-| A focus ring that slides or fades | The keyboard waits for the picture | 0 ms (§2) |
-| An accent that pulses to ask for attention | The accent marks where to act; it already stands out by color | A badge or a notification |
+| A bounce, or a curve that passes its end | It keeps moving after it has arrived | The curve of §3 |
+| An effect picked at random | People cannot learn what it means | One effect per event (§3) |
+| A focus ring that slides or fades | Whoever uses the keyboard has to wait to see where they are | 0 ms (§2) |
+| An accent that pulses to ask for attention | Its color already stands out | A badge or a notification |
 | A shimmer over content that is loading | A loop, and a gradient ([color.md](color.md#11-rules), rule 15) | A still outline (§6) |
 | Parallax, or scrolling the page for the user | It moves without a function; it can cause dizziness | Content that moves with the scroll |
 | A control that grows on hover | Its neighbors move or are covered | The fills of [color.md §12.3](color.md#123-neutral-controls-and-rows) |

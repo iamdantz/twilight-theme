@@ -1,6 +1,6 @@
 # Twilight Theme design system: typography
 
-Version 1.2 · Fonts: Twilight Crystal (sans), Twilight Crystal Mono (mono)
+Fonts: Twilight Crystal (sans), Twilight Crystal Mono (mono)
 
 This document defines how Twilight Theme sets text: which fonts, at which sizes, weights and line heights, with what spacing and line length. The rules do not depend on the medium. They apply wherever type can be set: web pages and applications, documents, slides, images, editors and terminals. Each format reads the same rules in its own unit, and §5 says which values a format takes.
 
@@ -53,7 +53,7 @@ None of these faces has the [optional ligatures](../../fonts/README.md#optional-
 
 ## 3. Names
 
-Every typographic value has one name, used the same way in these rules, in [typography/twilight.json](../../typography/twilight.json), in CSS and in the styles of other tools. A name is a namespace and a key:
+Every value has one name, used the same way in these rules, in the token files ([typography](../../typography/twilight.json), [palette](../../palette/twilight.json), [shape](../../shape/twilight.json), [motion](../../motion/twilight.json)), in CSS and in the styles of other tools. A name is a namespace and a key:
 
 | Namespace | Keys | Example in CSS |
 |---|---|---|
@@ -62,8 +62,15 @@ Every typographic value has one name, used the same way in these rules, in [typo
 | `leading` | `default` (1.5), `tight` (1.3) | `--twl-leading`, `--twl-leading-tight` |
 | `spacing` | one line of body text (§9) | `--twl-spacing` |
 | `container` | `prose` (§10) | `--twl-container-prose` |
+| `color` | the tokens of [color.md](color.md#2-palette), such as `canvas` or `accent-focus`; `<color>-text`, the text variant of a semantic color; `shadow` | `--twl-color-canvas`, `--twl-color-coral-text` |
+| `radius` | `floating` ([shape.md §2](shape.md#2-corners)) | `--twl-radius-floating` |
+| `line` | `structure`, `active`, `state` ([shape.md §4](shape.md#4-lines)) | `--twl-line-active` |
+| `ring` | `gap` ([shape.md §5](shape.md#5-focus-rings-and-outlines)) | `--twl-ring-gap` |
+| `shadow` | `offset`, `blur` ([shape.md §6](shape.md#6-shadow)) | `--twl-shadow-blur` |
+| `duration` | `state`, `view`, `screen` ([motion.md §2](motion.md#2-durations)) | `--twl-duration-view` |
+| `ease` | `default` ([motion.md §3](motion.md#3-curve)) | `--twl-ease` |
 
-The steps are named as size modifiers usually are, from `xs` to `6xl`, with `base` for body text. A level is named after the HTML element it styles (`h1` to `h6`) or after its step (`body-lg` is body text one step up, at `lg`). The key `default` is left out of a name: `--twl-leading` is the default leading.
+The steps are named as size modifiers usually are, from `xs` to `6xl`, with `base` for body text. A level is named after the HTML element it styles (`h1` to `h6`) or after its step (`body-lg` is body text one step up, at `lg`). The key `default` is left out of a name: `--twl-leading` is the default leading. [Remix](../../remix/README.md#custom-properties) defines all of them.
 
 In CSS, every name starts with `twl`, Twilight's consonants, which no common framework uses (Tailwind CSS uses `--tw-` for its own), so the names stay apart from a framework's and a page's.
 

@@ -4,7 +4,9 @@
 //    remix/remix.css, with remix/remix.min.css, and with Tailwind CSS 4 and remix/remix-tailwind.css: on a
 //    desktop screen, a 320 px window, a handheld screen (coarse pointer) and in print.
 // 2. Rules. In the same page, sizes, weights and leading are the values of typography/twilight.json for
-//    each geometry; links are underlined in a paragraph and nowhere else; no element has outer spacing; placeholders are readable.
+//    each geometry; links are underlined in a paragraph and nowhere else; no element has outer spacing;
+//    placeholders are Subtle; colors are Dawn's by default and Dusk's in a dark color scheme; the focus ring
+//    has the thickness and gap of shape/twilight.json.
 // 3. Components. pages/components.html, with daisyUI, Flowbite and utility-class components (the way
 //    shadcn/ui and Nuxt UI write them), keeps every style its classes set when Remix is added: spacing,
 //    borders, display, colors, decoration, and the size, weight and line height of any element whose
@@ -22,6 +24,10 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..", "..");
 const BUILD = join(HERE, ".build");
 const T = JSON.parse(readFileSync(join(ROOT, "typography", "twilight.json"), "utf8"));
+const P = JSON.parse(readFileSync(join(ROOT, "palette", "twilight.json"), "utf8")).flavors;
+const SHAPE = JSON.parse(readFileSync(join(ROOT, "shape", "twilight.json"), "utf8"));
+const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const css = (hex) => `rgb(${rgb(hex).join(", ")})`;
 const failures = [];
 const fail = (msg) => failures.push(msg);
 mkdirSync(BUILD, { recursive: true });
@@ -197,15 +203,35 @@ for (const [mode, { els, rootSize, width }] of Object.entries(rendered)) {
   for (const e of els.filter(oneLine)) {
     check(close(px(e.style["line-height"]), px(e.style["font-size"]) * leading[T.levels.ui.leading]), `${e.path} line height ${e.style["line-height"]}`);
   }
-  // Black at the placeholder opacity over white: 255 × (1 − opacity), the gray that gives 4.5:1.
-  const want = Math.round(255 * (1 - 0.54));
+  const want = Math.min(...rgb(P.dawn.neutrals.subtle));
   rendered[mode].placeholders.forEach((d, i) => check(Math.abs(d - want) <= 6, `placeholder ${i} ink is ${d}, want ${want}`));
   for (const e of els.filter((e) => e.tag === "input" && e.type === "search")) check(e.style.appearance === "textfield", `${e.path} appearance`);
 }
 
+for (const [flavor, scheme] of [["dawn", "normal"], ["dusk", "dark"]]) {
+  for (const [label, url] of [["remix.css", vanillaDoc], ["remix-tailwind.css", tailwindDoc]]) {
+    const F = P[flavor], p = await browser.newPage();
+    await p.goto(url);
+    const got = await p.evaluate((scheme) => {
+      document.documentElement.style.colorScheme = scheme;
+      const s = (sel, pseudo) => getComputedStyle(document.querySelector(sel), pseudo);
+      return { canvas: s("html").backgroundColor, body: s("main").color, link: s("p a").color, nav: s("nav a").color,
+        placeholder: s("input", "::placeholder").color, mark: s("mark").backgroundColor, rule: s("hr").color };
+    }, scheme);
+    const want = { canvas: F.neutrals.canvas, body: F.neutrals.body, link: F.accents.afterglow["accent-text"], nav: F.neutrals.body,
+      placeholder: F.neutrals.subtle, mark: F.states["find-match"], rule: F.neutrals.edge };
+    for (const k of Object.keys(want)) if (got[k] !== css(want[k])) fail(`colors, ${flavor}, ${label}: ${k} is ${got[k]}, want ${css(want[k])}`);
+    await p.keyboard.press("Tab");
+    const ring = await p.evaluate(() => { const s = getComputedStyle(document.activeElement); return `${s.outlineWidth} ${s.outlineStyle} ${s.outlineColor} ${s.outlineOffset}`; });
+    const wantRing = `${SHAPE.line.active}px solid ${css(F.accents.afterglow["accent-focus"])} ${SHAPE.ring.gap}px`;
+    if (ring !== wantRing) fail(`focus ring, ${flavor}, ${label}: ${ring}, want ${wantRing}`);
+    await p.close();
+  }
+}
+
 // 3. Components ---------------------------------------------------------------------------------
 const STRICT = PROPS.filter((k) => !["font-family", "font-size", "font-weight", "line-height", "font-variant-ligatures",
-  "text-wrap-style", "font-variant-numeric", "max-width", "height"].includes(k));
+  "text-wrap-style", "font-variant-numeric", "max-width", "height", "color"].includes(k));
 for (const lib of Object.keys(LIBRARIES)) {
   const base = await styles(page(`components-${lib}`, components, [`${lib}.css`]), "desktop");
   const withT = await styles(page(`components-${lib}-remix`, components, [`${lib}-remix.css`]), "desktop");
@@ -214,10 +240,10 @@ for (const lib of Object.keys(LIBRARIES)) {
     for (const k of STRICT) {
       if (e.style[k] !== o.style[k]) fail(`components, ${lib}: ${e.path} ${k} is ${e.style[k]}, ${o.style[k]} with Remix`);
     }
-    // Size, weight and line height are kept wherever the element's own styles set them. Line height is
+    // Color, size, weight and line height are kept wherever the element's own styles set them. Line height is
     // compared as a ratio to the size, since a size inherited from Remix scales it.
     const ratio = (s) => s["line-height"] === "normal" ? "normal" : (px(s["line-height"]) / px(s["font-size"])).toFixed(3);
-    for (const k of ["font-size", "font-weight"]) {
+    for (const k of ["color", "font-size", "font-weight"]) {
       if (e.classed && e.style[k] !== e.parent[k] && e.style[k] !== o.style[k]) {
         fail(`components, ${lib}: ${e.path} ${k} is ${e.style[k]}, ${o.style[k]} with Remix`);
       }

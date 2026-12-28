@@ -1,0 +1,9 @@
+{
+  "name": "An inactive window whose title stays in Ink",
+  "size": [1280, 800],
+  "breaks": ["title"],
+  "elements": [
+    {"id": "notes", "role": "tiled-window", "inactive": true, "color": "canvas", "box": [0, 0, 640, 800]},
+    {"id": "notes-title", "role": "text", "color": "ink", "box": [12, 8, 120, 20], "title": "notes"}
+  ]
+}
