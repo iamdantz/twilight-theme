@@ -188,7 +188,7 @@ On the web, [Remix](remix/README.md), Twilight Theme's CSS reset, takes the plac
 ├── palette/
 │   └── twilight.json        all color values, machine-readable
 ├── shape/
-│   └── twilight.json        shape tokens: the radius of what floats
+│   └── twilight.json        shape tokens: corners, lines, focus ring, shadow
 ├── tests/calm/              screens that prove the accent rules, and screens that break them
 ├── tests/interface/         screens that prove the shape, solid-surface and gradient rules, and screens that break them
 ├── tests/motion/            motions that follow the rules, and motions that break them

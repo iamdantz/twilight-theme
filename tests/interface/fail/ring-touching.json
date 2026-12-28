@@ -1,0 +1,9 @@
+{
+  "name": "A focus ring that touches the button it goes around",
+  "size": [1280, 800],
+  "breaks": ["ring"],
+  "elements": [
+    {"id": "save", "role": "button", "color": "accent", "box": [100, 100, 120, 32]},
+    {"id": "ring", "role": "focus-ring", "color": "accent-focus", "box": [98, 98, 124, 36], "around": "save", "stroke": 2}
+  ]
+}

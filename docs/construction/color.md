@@ -1,6 +1,6 @@
 # Twilight Theme construction: color
 
-Version 1.27. How every value was derived, optimized and validated.
+Version 1.28. How every value was derived, optimized and validated.
 
 The companion document, [design-system/color.md](../design-system/color.md), defines the system and how to apply it. This one explains why each value is what it is. It is written so the full palette can be rebuilt from one seed and the rules below.
 
@@ -15,7 +15,7 @@ The companion document, [design-system/color.md](../design-system/color.md), def
 5. **The six hues are anchored to the ANSI standard** (RGB cube corners), lit by one shared "sunset" chroma law, and optimized jointly with a seventh hue (Ember) for distinguishability, including under color-vision deficiency.
 6. **The code floor is solved**: the base lightness is raised (Dusk) or lowered (Dawn) until the weakest code color meets exactly 7:1 or 4.5:1 on the most demanding code surface.
 7. **Syntax roles are fixed per category**: one color each, the same in both flavors, with Coral and Afterglow kept out of the code categories.
-8. **Background states are measured in just-noticeable differences**, bounded so no text level loses its guarantee, and kept 1 JND apart from each other wherever the bounds allow.
+8. **Background states are measured in just-noticeable differences**, bounded so no text level or accent variant loses its guarantee, and kept 1 JND apart from each other wherever the bounds allow.
 9. **Dawn is the light end of the same system**: one neutral curve, the same perceptual surface distances, the same text targets and rules, and the light category's β and chroma base.
 
 Designer decisions are listed in §12; everything else follows from them.
@@ -89,11 +89,11 @@ Placement: a 50-step bisection between Canvas and L 0.02 (darker) or L 0.999 (li
 |---|---|---|
 | below 1.30 | `word-highlight-write` short of its 3 JND target (1.67 at 1.15, 2.50 at 1.25) | a pair of states under 1 JND (0.61–0.96) |
 | 1.30 | every state target that Dusk reached before, plus `word-highlight-write` at 3.05 JND | inactive selection and removed diff 0.61 JND apart |
-| **1.3125** | the same; `find-match` 4.06 JND | **every pair of states ≥ 1 JND; `selection` 3.45 JND** |
+| **1.3125** | the same; `find-match` 4.06 JND | **every pair of states ≥ 1 JND; `selection` 3.34 JND** |
 | 1.325 | the same | the same |
 | 1.3375–1.40 | the same, Ink keeps falling | worst color-vision ΔE below 0.040 |
 
-r is the smallest value, on a 0.0125 grid, at which both flavors keep every guarantee and every pair of background states is at least 1 JND apart. The sweep was made with the fixed state targets used until 1.10; rebuilt with the strong and weak states of §9.1, Dawn still has a pair 0.61 JND apart at 1.30 and none at 1.3125, so r does not change. Dawn's results were the same with 10 and with 20 optimizer restarts, so the window is a property of the geometry, not of the search. Larger r moves Raised further from Canvas, which lowers Ink on Raised (Dusk 13.76 → 13.25:1, Dawn 13.36 → 12.84:1); the Ink color itself does not change. Code colors do not depend on r: they are solved against Canvas, which r does not move.
+r is the smallest value, on a 0.0125 grid, at which both flavors keep every guarantee and every pair of background states is at least 1 JND apart. The sweep was made with the fixed state targets used until 1.10; rebuilt with the states of §9.1 and the text bound of §9.2, Dawn at 1.2875 and at 1.30 keeps its states 1 JND apart, but Faint falls to 0.90 JND from a semantic color, below its minimum of 1 (§10.1). At 1.3125 every minimum holds, so r does not change. Dawn's results were the same with 10 and with 20 optimizer restarts, so the window is a property of the geometry, not of the search. Larger r moves Raised further from Canvas, which lowers Ink on Raised (Dusk 13.76 → 13.25:1, Dawn 13.36 → 12.84:1); the Ink color itself does not change. Code colors do not depend on r: they are solved against Canvas, which r does not move.
 
 ### 3.4 Rail: A half step
 
@@ -405,14 +405,24 @@ States come in pairs that share a hue. In each pair, the **strong** state marks 
 - A **strong** state takes the most visible color the bounds of §9.2 allow.
 - A **weak** state takes 2 JND, the visibility minimum of §10.1. Diff lines are weak because they are code surfaces and cover whole lines.
 
-No visibility is chosen by hand: the bounds set the strong states and the minimum sets the weak ones. Until 1.10 each state had a fixed target (4, 5, 3, 2.5 and 2 JND). Three were out of reach in some flavor, and Dusk's current match ended below its selection. With the rule above, Dusk's selection goes from 4.09 to 4.61 JND and the write highlight from 3.05 to 3.25 (Dusk) and 3.79 (Dawn); other matches go from about 2.6 to 2.0 JND. The mean visibility of the eight states stays within 0.03 JND, while every strong state ends at least as far from its weak partner as before.
+No visibility is chosen by hand: the bounds set the strong states and the minimum sets the weak ones. Until 1.10 each state had a fixed target (4, 5, 3, 2.5 and 2 JND). Three were out of reach in some flavor, and Dusk's current match ended below its selection. With the rule above, Dusk's selection goes from 4.09 to 4.61 JND and the write highlight from 3.05 to 3.24 (Dusk) and 3.76 (Dawn); other matches go from about 2.6 to 2.0 JND. The mean visibility of the eight states stays within 0.03 JND, while every strong state ends at least as far from its weak partner as before.
 
 ### 9.2 Bounds
 
-- **Transient states** may move in lightness, but Faint text must keep 4.5:1 on them, which also keeps every higher text level above its guarantee.
+- **Transient states** may move in lightness, but what is drawn on them keeps its own minimum: Control 3:1, Faint 4.5:1, Subtle 7:1, Body 10.89:1, `accent-text` 7:1 (Dusk) or 4.5:1 (Dawn) and `accent-focus` 3:1. Called the *text bound* below.
+
+  Until 1.27 the bound was Faint alone, on the assumption that every higher level followed. They nearly did: each level is solved with its own rounding, and the strongest states left Body at 10.888 and 10.851, Subtle at 6.996, Control at 2.996 and 2.993 and `accent-text` at 4.491. With the full bound every one meets its minimum. Four states move by 0.12 to 0.19 JND, and the strong ones lose at most 0.11 JND of visibility:
+
+  | State | Visibility before | After | New value |
+  |---|---|---|---|
+  | Dusk `word-highlight-write` | 3.25 JND | 3.24 JND | `#0e2928` |
+  | Dawn `selection` | 3.45 JND | 3.34 JND | `#e8d6cb` |
+  | Dawn `find-match` | 4.74 JND | 4.65 JND | `#ead9a7` |
+  | Dawn `word-highlight-write` | 3.79 JND | 3.76 JND | `#bfdfe8` |
+- **Code colors are not part of the bound** (§11). They keep their floor on Canvas and on the diff lines, where code is read; a transient state lasts while the reader acts on it.
 - **Persistent states (diff lines) are code surfaces.** The code floor is solved including them (§6.6).
-- **Lightness bounded by the surfaces.** Toward the text, the only limit is Faint at 4.5:1. Away from the text, the lightness scan stops at the outermost surface: L_Shell in Dusk, L_Canvas in Dawn. The bound applies in OKLCH before gamut mapping and 8-bit rounding, so a rendered state can sit up to ΔL 0.001 beyond it (Dawn `diff-inserted` L 0.950 against Canvas 0.949). Minimum chroma 0.010 so the hue is recognizable.
-- **Chroma bounded by Canvas.** A state's chroma never exceeds what sRGB holds at Canvas's lightness for its hue. A state is a tint that the background's own lightness can carry: without this bound the strongest states turn into saturated fills, such as Dawn's current match at 8.7 JND in a vivid yellow (`#ffd545`, chroma 0.160) instead of 4.74 JND (chroma 0.068).
+- **Lightness bounded by the surfaces.** Toward the text, the only limit is the text bound. Away from the text, the lightness scan stops at the outermost surface: L_Shell in Dusk, L_Canvas in Dawn. The bound applies in OKLCH before gamut mapping and 8-bit rounding, so a rendered state can sit up to ΔL 0.001 beyond it (Dawn `diff-inserted` L 0.950 against Canvas 0.949). Minimum chroma 0.010 so the hue is recognizable.
+- **Chroma bounded by Canvas.** A state's chroma never exceeds what sRGB holds at Canvas's lightness for its hue. A state is a tint that the background's own lightness can carry: without this bound the strongest states turn into saturated fills, such as Dawn's current match at 8.7 JND in a vivid yellow (`#ffd545`, chroma 0.160) instead of 4.65 JND (chroma 0.068).
 - **Strong states stop at these bounds** and keep their hue; they never fall back to a neutral. Every weak state reaches 2 JND inside them in both flavors.
 
 ### 9.3 Search
@@ -420,7 +430,7 @@ No visibility is chosen by hand: the bounds set the strong states and the minimu
 For each hue, chroma rises from 0.010 to 0.140 in steps of 0.001. For each chroma, lightness is
 scanned outward from Canvas in both directions in steps of 0.001. A scan stops at the lightness
 bounds (Dusk: L_Shell to 1.0; Dawn: 0 to L_Canvas), at the first out-of-gamut color, or at the first
-color on which Faint falls below 4.5:1.
+color that breaks the text bound.
 
 Because every scan starts at Canvas and stops at the first out-of-gamut color, a chroma that sRGB cannot hold at Canvas's lightness stops at its first step: the scan applies the chroma bound of §9.2.
 
@@ -441,7 +451,7 @@ find-match, find-match-other, word-highlight, word-highlight-write
 
 Visibility comes first. For a weak state, among the colors that reach 2 JND, the lowest-cost one that is 1 JND from every earlier state wins; if none is, the lowest-cost one wins, as in §9.3. A strong state takes the most visible color that keeps the separation, or the most visible color found when none keeps it.
 
-In Dusk this moves two states. `selection-inactive` goes from 2.1 to 2.9 JND. `word-highlight-write` was 0.80 JND from `word-highlight`, so a read and a write of the same variable looked the same. With the strong states of §9.1 it now sits at 3.25 JND from Canvas and 1.50 JND from the read highlight. The inactive selection and the removed diff go from 0.54 to 1.08 JND. With the surface distances of 1.4, Dawn had no color for the inactive selection that reached its target 1 JND from the selection; with those of §3.3, every pair of states in both flavors is at least 1 JND apart.
+In Dusk this moves two states. `selection-inactive` goes from 2.1 to 2.9 JND. `word-highlight-write` was 0.80 JND from `word-highlight`, so a read and a write of the same variable looked the same. With the strong states of §9.1 it now sits at 3.24 JND from Canvas and 1.45 JND from the read highlight. The inactive selection and the removed diff go from 0.54 to 1.08 JND. With the surface distances of 1.4, Dawn had no color for the inactive selection that reached its target 1 JND from the selection; with those of §3.3, every pair of states in both flavors is at least 1 JND apart.
 
 ---
 
@@ -474,7 +484,8 @@ Twilight Theme holds its flavors to two levels of floor.
 | The same, worst color-vision deficiency | ≥ 0.040 (2 JND) | the same |
 | Every background state from Canvas | ≥ 2 JND, the visibility of weak states (§9.1) | the same |
 | Every pair of background states | ≥ 1 JND (§9.4) | the same |
-| Faint on transient states | 4.5:1 (§9.2) | the same |
+| Control, Faint, Subtle, Body on transient states (§9.2) | 3, 4.5, 7, 10.89 | the same |
+| `accent-focus`, `accent-text` on transient states (§9.2) | 3, 7 | 3, 4.5 |
 | Subtle on an Edge fill | 4.5:1 | the same |
 | Chip label on `accent-text`, every accent | 4.5:1 | the same |
 | Other series (Control) from every series, every vision | ≥ 0.040 (2 JND) | the same |
@@ -553,7 +564,8 @@ Two cases do fail a measurement:
 | Limit | Reason |
 |---|---|
 | Dawn code colors are AA (4.5:1), not AAA | Tested with the full optimizer at 7:1: the worst color-vision separation falls from ΔE 0.040 to 0.023 and normal-vision separation from 0.088 to 0.056, with yellow turning olive and blue turning navy. AA keeps the code colors as distinct as Dusk's. |
-| Dawn `selection` is the least visible strong state (3.45 JND; Dusk's is 4.61) | Strong states stop at the bounds of §9.2. At Canvas's lightness, L 0.95, sRGB holds orange only up to chroma 0.029, and a darker tint would push Faint below 4.5:1. A search over every sRGB color confirms all six strong states at their ceiling within 0.02 JND (rendered hue within 1° to 2° of the state hue). |
+| Code colors on transient states: 6.00:1 in Dusk and 4.15:1 in Dawn at worst. Below their floor are Coral, Orchid and Sky in Dusk, and Grove, Gold and Sea Salt in Dawn | Three ways out were measured and rejected. States on which code keeps its floor: in Dawn the two selections end 0.30 JND apart (minimum 1), and in Dusk they turn darker than Canvas. Code colors solved on the states: Dawn's color-vision separation falls to ΔE 0.037 (minimum 0.040) and Faint to 0.49 JND from a semantic color (minimum 1). Selected text in Body: it meets every minimum, 10.89:1 or more, but the syntax colors are lost during the selection, so it is allowed and not required. The values are tracked as a limit and may not get worse. |
+| Dawn `selection` is the least visible strong state (3.34 JND; Dusk's is 4.61) | Strong states stop at the bounds of §9.2. At Canvas's lightness, L 0.95, sRGB holds orange only up to chroma 0.029, and a darker tint would break the text bound. A search over every sRGB color confirms all six strong states at their ceiling within 0.06 JND (rendered hue within 1° to 2° of the state hue). |
 | ANSI black (dark flavors) and white (light flavors) are about 1.6:1 on Canvas | Convention: the slot that matches the background is used mostly as a background, so it maps to Edge. The other is a text level, and bright black (Faint) is readable as text. |
 | Closest pairs under color-vision deficiency: Sky–Orchid, Gold–Grove and Sea Salt–Grove in Dusk (ΔE 0.061–0.062); Sea Salt–Grove and Orchid–Sea Salt in Dawn (ΔE 0.040–0.041) | No seven-hue palette separates every pair for every vision type. These are the smallest separations the joint optimization (§6.5) reaches. |
 | Faint is 1.05 JND from Grove under color-vision deficiency in Dawn (Sea Salt 1.17, Orchid 1.21) | In a light flavor the code floor and Faint are both 4.5:1, so they share luminance, the dimension color-vision deficiency keeps. Three ways out were measured and rejected: adding these pairs to the §6.5 objective (code separation falls to ΔE 0.024), raising the code floor to 4.75 or 5.0 (Faint comes closer, to 0.71 and 0.54 JND), and darkening Faint (at best 1.24 JND at 5.5:1, which breaks the 4.5, 7, 10.9 text steps). The six semantic colors span Faint's whole range of lightness. Version-control markers therefore carry a letter or an icon. |
@@ -583,6 +595,8 @@ Two cases do fail a measurement:
 | Shadow opacity (category) | dark: Shell at 60 %; light: Body at 20 % | Sets a floating layer apart; no text sits on it (§10.3) |
 | Solid surfaces | no alpha, no blur | What the guarantees leave for transparency does not show (§10.3) |
 | One token per area | no gradients | An intermediate tone names no region (§10.4) |
+| Accent on shapes | `accent-focus` for progress and for the 1 px boundary of the main button; `accent` only under a label | `accent` is not solved against surfaces: in Dawn it is 1.82:1 to 2.21:1 on them. The same rule in every flavor; in Dusk the two variants are one color, so nothing changes there |
+| Meaning of Coral | Removed items always; actions only when they cannot be undone | A removed item is a state, as in every diff; an action in Coral is a warning, and it stays one only if it is rare |
 | Calm limits | accent area 2 % desktop, 8 % handheld; small marks 24 px (§10.2) | Proposed: estimates that leave room for one main action and its marks |
 | Syntax roles | §8 | Keyword, string, function, type and constant by the ANSI convention; Coral and Afterglow out of the code categories |
 
@@ -595,7 +609,7 @@ These were searched over a range, and the published value is the one the guarant
 | Surface ratio (system) | r = 1.3125 at L_ref = 0.20, as ΔE_OK distances (§3.3) | The smallest r at which both flavors keep every guarantee and every pair of states is 1 JND apart (§3.3) |
 | Bright step (system) | 0.38 toward Ink | The step from 0.29 to 0.89, in steps of 0.005, that keeps every bright 2 JND from its normal and from Ink and gives the twelve chromatic ANSI colors the largest closest pair in every vision (§6.7) |
 | Neutral chroma amplitude (flavor, the same in every flavor) | 0.035 | The largest value at which Dusk reaches its best code-color separation, within the range where Dawn meets every minimum (0.020 to 0.0375), searched in steps of 0.0025 (§3.2) |
-| State visibility | strong states at the bound of §9.2; weak states at 2 JND | Set by the bounds and by the minimum of §10.1, with no number of its own (§9.1) |
+| State visibility | strong states at the text bound of §9.2; weak states at 2 JND | Set by the bounds and by the minimum of §10.1, with no number of its own (§9.1) |
 | Continuous scales | sequential: Ember, 5 steps; diverging: Sky and Gold, 2 steps each | The series color and pair with the most steps that keep the code colors' separation and an AA label in both flavors (§7.2) |
 | Uncolored code category | property (parameter takes Ember) | The free category with the larger screen share in the corpus study (§8) |
 | Hue freedom | ±24° from the ANSI anchors | The smallest, on a 1° grid, at which both flavors meet every minimum (§6.1) |

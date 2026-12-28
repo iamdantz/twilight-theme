@@ -126,6 +126,11 @@ Two levels of floor live in `validate.py`, and every change must meet both (cons
 | Min pairwise ΔE OKLab, 6 code colors + cursor, normal vision | ≥ 0.080 (4 JND) | ≥ 0.080 | ≥ 0.097 | ≥ 0.088 |
 | Same, worst of deuteranopia / protanopia / tritanopia (full severity) | ≥ 0.040 (2 JND) | ≥ 0.040 | ≥ 0.061 | ≥ 0.040 |
 | Faint on transient background states | ≥ 4.50 | ≥ 4.50 | ≥ 4.50 | ≥ 4.50 |
+| Body on transient background states | ≥ 10.89 | ≥ 10.89 | ≥ 10.89 | ≥ 10.89 |
+| Subtle on transient background states | ≥ 7.00 | ≥ 7.00 | ≥ 7.00 | ≥ 7.00 |
+| Control on transient background states | ≥ 3.00 | ≥ 3.00 | ≥ 3.00 | ≥ 3.00 |
+| `accent-text` on transient background states | ≥ 7.00 | ≥ 4.50 | ≥ 7.00 | ≥ 4.50 |
+| `accent-focus` on transient background states | ≥ 3.00 | ≥ 3.00 | ≥ 3.00 | ≥ 3.00 |
 | Ink over an image layer, on white and on black | ≥ 10.89 | ≥ 10.89 | ≥ 10.97 | ≥ 10.99 |
 | Every background state from Canvas | ≥ 2 JND | ≥ 2 JND | — | — |
 | Closest pair of background states | ≥ 1 JND | ≥ 1 JND | — | — |
@@ -144,7 +149,7 @@ Two levels of floor live in `validate.py`, and every change must meet both (cons
 
 Also: no `#000000` or `#ffffff`; everything inside sRGB, gamut-mapped by chroma reduction only; hues within ±24° of their ANSI anchors; Ember hue 45–70°. Contrast is WCAG 2.x on final 8-bit sRGB. Report contrast to two decimals and ΔE to three, each next to its floor.
 
-The known limits in construction/color.md §11 (JND of every background state, ANSI black/white contrast, background-state separation) are the minimums in `LIMIT_FLOORS` of `validate.py`. A limit below its minimum, or lowered without a Lower entry, is BLOCKING. Closest CVD pairs are reported in §11 and are covered by the CVD floor.
+The known limits in construction/color.md §11 (JND of every background state, ANSI black/white contrast, background-state separation, code colors on transient states) are the minimums in `LIMIT_FLOORS` of `validate.py`. A limit below its minimum, or lowered without a Lower entry, is BLOCKING. Closest CVD pairs are reported in §11 and are covered by the CVD floor.
 
 ### D. New flavors
 
@@ -177,7 +182,7 @@ The validator does not parse construction/color.md prose or CHANGELOG text. For 
 
 Covers design-system/shape.md, design-system/motion.md, their constructions, and rules 14 to 18 of design-system/color.md.
 
-- Every parameter is in the parameter table of its construction document (color.md §12, shape.md §5, motion.md §7) with its class and reason. Area A applies in full: a radius, a duration or a curve with neither a derivation nor a declared decision is BLOCKING.
+- Every parameter is in the parameter table of its construction document (color.md §12, shape.md §5, motion.md §7) with its class and reason. Area A applies in full: a radius, a width, a shadow, a duration or a curve with neither a derivation nor a declared decision is BLOCKING.
 - No rule here lowers a guarantee of area C. A rule that lets something through a surface, or draws text on an unsolved tone, is BLOCKING.
 - A new rule that can be measured has a check in `interface.py`, a file that passes and a file that fails. One that cannot is declared as a criterion in its construction document. A missing check or declaration is MAJOR.
 - Removing a rule from `SCREEN_RULES` or `MOTION_RULES`, a file from `fail/`, or a condition from a check is BLOCKING unless something strictly stronger replaces it. The validator does not compare these with the base: read the diff.

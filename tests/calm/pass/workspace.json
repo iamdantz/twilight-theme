@@ -57,14 +57,14 @@
       {"id": "bar-label-3", "role": "text", "color": "body", "box": [430, 406, 69, 25], "text": "Dialog", "font": 19},
       {"id": "search", "role": "surface", "color": "raised", "box": [328, 456, 320, 32]},
       {"id": "search-boundary", "role": "structure", "color": "control", "box": [328, 456, 320, 32], "stroke": 1},
-      {"id": "search-focus", "role": "focus-ring", "color": "accent-focus", "box": [326, 454, 324, 36], "stroke": 2},
+      {"id": "search-focus", "role": "focus-ring", "color": "accent-focus", "box": [324, 452, 328, 40], "stroke": 2},
       {"id": "search-text", "role": "text", "color": "subtle", "box": [340, 458, 217, 28], "text": "Search in this file", "font": 19},
       {"id": "cancel", "role": "control", "color": "control", "box": [328, 520, 104, 32], "stroke": 1},
       {"id": "cancel-label", "role": "text", "color": "body", "box": [345, 524, 69, 25], "text": "Cancel", "font": 19},
-      {"id": "publish", "role": "main-action", "color": "accent", "box": [444, 520, 120, 32]},
+      {"id": "publish", "role": "main-action", "color": "accent", "boundary": "accent-focus", "box": [444, 520, 120, 32]},
       {"id": "publish-label", "role": "text", "color": "on-accent", "box": [464, 524, 80, 25], "text": "Publish", "font": 19},
       {"id": "progress-track", "role": "structure", "color": "edge", "box": [328, 580, 320, 4]},
-      {"id": "progress", "role": "progress", "color": "accent", "box": [328, 580, 200, 4]},
+      {"id": "progress", "role": "progress", "color": "accent-focus", "box": [328, 580, 200, 4]},
       {"id": "status-bar", "role": "surface", "color": "shell", "box": [0, 776, 1280, 24]},
       {"id": "status", "role": "text", "color": "subtle", "box": [12, 777, 207, 22], "text": "main   UTF-8   Markdown", "font": 15}
     ]},
@@ -74,7 +74,7 @@
       {"id": "toast-text", "role": "text", "color": "body", "box": [952, 668, 263, 28], "text": "A new version is ready.", "font": 19},
       {"id": "toast-later", "role": "control", "color": "control", "box": [1048, 712, 88, 32], "stroke": 1},
       {"id": "toast-later-label", "role": "text", "color": "body", "box": [1063, 716, 57, 25], "text": "Later", "font": 19},
-      {"id": "toast-update", "role": "main-action", "color": "accent", "box": [1148, 712, 100, 32]},
+      {"id": "toast-update", "role": "main-action", "color": "accent", "boundary": "accent-focus", "box": [1148, 712, 100, 32]},
       {"id": "toast-update-label", "role": "text", "color": "on-accent", "box": [1163, 716, 69, 25], "text": "Update", "font": 19}
     ]}
   ]

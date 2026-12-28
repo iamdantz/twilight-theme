@@ -1,0 +1,9 @@
+{
+  "name": "A focus ring of one pixel",
+  "size": [1280, 800],
+  "breaks": ["ring"],
+  "elements": [
+    {"id": "save", "role": "button", "color": "accent", "box": [100, 100, 120, 32]},
+    {"id": "ring", "role": "focus-ring", "color": "accent-focus", "box": [96, 96, 128, 40], "around": "save", "stroke": 1}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "A shadow with no offset",
+  "size": [1280, 800],
+  "breaks": ["shadow"],
+  "elements": [
+    {"id": "shadow", "role": "shadow", "box": [300, 140, 220, 136], "alpha": "shadow", "blur": 24, "radius": 8, "around": "menu"},
+    {"id": "menu", "role": "menu", "color": "raised", "box": [300, 140, 220, 136], "radius": 8}
+  ]
+}

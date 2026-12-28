@@ -15,15 +15,17 @@ FOLDER = "tests/calm/"
 FAMILY = ("accent", "accent-text", "accent-pressed", "accent-focus")
 # §5, Where the accent goes: the roles that may carry it, and the variant each one takes.
 ACCENT_ROLES = {"focus-ring": ("accent-focus",), "active-indicator": ("accent-focus",), "cursor": ("accent-focus",),
-                "emblem": ("accent-focus",), "badge": ("accent",), "progress": ("accent",),
+                "emblem": ("accent-focus",), "badge": ("accent",), "progress": ("accent-focus",),
                 "main-action": ("accent", "accent-pressed"), "link": ("accent-text",), "match": ("accent-text",)}
+BOUNDARY = "accent-focus"                            # §5: what outlines a filled main action, and what an outlined one takes
+ONE_ACCENT = "accent-text"                           # §12.5: the only accent of a target that has one color for all of them
 # §5, Where it never goes: everything else a screen is made of.
 OTHER_ROLES = {"surface": "a surface", "control": "a control that is not the main action", "structure": "a line",
                "text": "content", "code": "content", "state": "a semantic state", "series": "a data series"}
 SMALL_MARKS = ("badge", "emblem", "cursor")          # marks by role, up to the small-mark limit
 TEXT_MARKS = ("link", "match")                       # marks by role, counted in the accent area by their line box
 VIEWS = ("window", "dialog", "notification")
-RULES = ("palette", "placement", "variant", "fill", "active-mark", "small-mark", "area")
+RULES = ("palette", "placement", "variant", "boundary", "fill", "active-mark", "small-mark", "area")
 
 
 class ScreenError(ValueError):
@@ -51,6 +53,7 @@ def check_format(screen, limits):
     whole = lambda xs, n: isinstance(xs, list) and len(xs) == n and all(type(x) is int for x in xs)
     need(f"accent area, {screen.get('geometry')}" in limits, f"unknown geometry {screen.get('geometry')!r}")
     need(whole(screen.get("size"), 2) and min(screen["size"]) > 0, "size must be two positive whole numbers")
+    need(screen.get("accents", "all") in ("all", "one"), "accents is \"all\" or \"one\"")
     views = screen.get("views") or []
     # Without this, a panel called a view would carry a fill of its own.
     need([v.get("kind") for v in views][:1] == ["window"] and all(v.get("kind") in VIEWS[1:] for v in views[1:]),
@@ -91,9 +94,20 @@ def accent_area(screen, F):
     d = ImageDraw.Draw(im)
     for e in (e for v in screen["views"] for e in v["elements"]):
         if (c := color(e["color"], F)) and ("text" not in e or is_accent(e)):
-            shape(d, e, c)
+            shape(d, outlined(e, F), c)
     family = {F["accents"]["afterglow"][t].lower() for t in FAMILY}
     return sum(n for n, rgb in im.getcolors(im.width * im.height) if "#%02x%02x%02x" % rgb in family)
+
+
+def outlined(e, F):
+    return {**e, "outline": color(e["boundary"], F)} if "boundary" in e else e
+
+
+def variants(e, screen):
+    """The accent variants an element may take."""
+    if screen.get("accents") == "one":
+        return (ONE_ACCENT,)
+    return (BOUNDARY,) if e["role"] == "main-action" and "stroke" in e else ACCENT_ROLES[e["role"]]
 
 
 def shape(d, e, c):
@@ -102,7 +116,7 @@ def shape(d, e, c):
     if "stroke" in e:
         d.rectangle(box, outline=c, width=e["stroke"])
     else:
-        d.rectangle(box, fill=c)
+        d.rectangle(box, fill=c, outline=e.get("outline"), width=e.get("scale", 1))
 
 
 def allowance(screen, limits):
@@ -126,8 +140,10 @@ def check(screen, F, limits):
             if role in OTHER_ROLES:
                 out.append(("placement", f"{e['id']}: the accent is on {OTHER_ROLES[role]}"))
                 continue
-            if e["color"] not in ACCENT_ROLES[role]:
-                out.append(("variant", f"{e['id']}: {role} takes {' or '.join(ACCENT_ROLES[role])}, not {e['color']}"))
+            if e["color"] not in (takes := variants(e, screen)):
+                out.append(("variant", f"{e['id']}: {role} takes {' or '.join(takes)}, not {e['color']}"))
+            if role == "main-action" and "stroke" not in e and screen.get("accents") != "one" and e.get("boundary") != BOUNDARY:
+                out.append(("boundary", f"{e['id']}: its fill needs a boundary in {BOUNDARY}, it has {e.get('boundary', 'none')}"))
             if role in SMALL_MARKS:
                 if thin > limits["small mark"]:
                     out.append(("small-mark", f"{e['id']}: {role} is {thin} px on its shorter side, limit {limits['small mark']}"))
@@ -186,5 +202,5 @@ def draw(screen, F, font, scale=2):
             if e["role"] == "link":
                 d.rectangle((box[0], box[1] + box[3] - scale, box[0] + box[2] - 1, box[1] + box[3] - 1), fill=c)
         else:
-            shape(d, {**e, "box": box, **({"stroke": scale * e["stroke"]} if "stroke" in e else {})}, c)
+            shape(d, {**outlined(e, F), "box": box, "scale": scale, **({"stroke": scale * e["stroke"]} if "stroke" in e else {})}, c)
     return im

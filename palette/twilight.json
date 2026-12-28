@@ -1,6 +1,6 @@
 {
   "name": "Twilight Theme",
-  "version": "1.27.1",
+  "version": "1.28.0",
   "series": {
     "order": ["sky", "ember", "gold", "sea-salt", "orchid", "grove"],
     "other": "control"
@@ -93,7 +93,7 @@
         "find-match": "#2c240b",
         "find-match-other": "#1b1606",
         "word-highlight": "#062221",
-        "word-highlight-write": "#0f2929",
+        "word-highlight-write": "#0e2928",
         "diff-inserted": "#0e1a09",
         "diff-removed": "#22110e"
       },
@@ -207,12 +207,12 @@
         }
       },
       "states": {
-        "selection": "#ead5c9",
+        "selection": "#e8d6cb",
         "selection-inactive": "#f5e0d4",
-        "find-match": "#ead8a6",
+        "find-match": "#ead9a7",
         "find-match-other": "#f8eed1",
         "word-highlight": "#ceeef8",
-        "word-highlight-write": "#c0dee8",
+        "word-highlight-write": "#bfdfe8",
         "diff-inserted": "#e0f6dd",
         "diff-removed": "#f4dde0"
       },

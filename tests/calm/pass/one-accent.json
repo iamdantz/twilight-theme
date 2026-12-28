@@ -1,0 +1,15 @@
+{
+  "name": "A target with one accent color for text and fills",
+  "accents": "one",
+  "geometry": "desktop",
+  "size": [1280, 800],
+  "views": [
+    {"id": "window", "kind": "window", "elements": [
+      {"id": "tabs", "role": "surface", "color": "rail", "box": [0, 0, 1280, 36]},
+      {"id": "tab-active", "role": "active-indicator", "color": "accent-text", "box": [0, 0, 160, 2], "in": "tabs"},
+      {"id": "link", "role": "link", "color": "accent-text", "box": [40, 60, 160, 28], "text": "Release notes", "font": 19},
+      {"id": "count", "role": "badge", "color": "accent-text", "box": [220, 64, 20, 20]},
+      {"id": "install", "role": "main-action", "color": "accent-text", "box": [40, 120, 120, 32]}
+    ]}
+  ]
+}

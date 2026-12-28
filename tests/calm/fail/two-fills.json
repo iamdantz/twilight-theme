@@ -3,7 +3,7 @@
   "breaks": ["fill"],
   "add": {
     "window": [
-      {"id": "save", "role": "main-action", "color": "accent", "box": [580, 520, 96, 32]}
+      {"id": "save", "role": "main-action", "color": "accent", "boundary": "accent-focus", "box": [580, 520, 96, 32]}
     ]
   }
 }

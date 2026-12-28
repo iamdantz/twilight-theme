@@ -4,7 +4,7 @@
 //    remix/remix.css, with remix/remix.min.css, and with Tailwind CSS 4 and remix/remix-tailwind.css: on a
 //    desktop screen, a 320 px window, a handheld screen (coarse pointer) and in print.
 // 2. Rules. In the same page, sizes, weights and leading are the values of typography/twilight.json for
-//    each geometry; no element has outer spacing; placeholders are readable.
+//    each geometry; links are underlined in a paragraph and nowhere else; no element has outer spacing; placeholders are readable.
 // 3. Components. pages/components.html, with daisyUI, Flowbite and utility-class components (the way
 //    shadcn/ui and Nuxt UI write them), keeps every style its classes set when Remix is added: spacing,
 //    borders, display, colors, decoration, and the size, weight and line height of any element whose
@@ -177,6 +177,10 @@ for (const [mode, { els, rootSize, width }] of Object.entries(rendered)) {
   for (const e of els.filter((e) => ["code", "kbd"].includes(e.tag) && e.parentTag !== "pre")) {
     check(e.style["font-size"] === e.parent["font-size"], `${e.path} is ${e.style["font-size"]} in text of ${e.parent["font-size"]}`);
     check(e.style["font-family"].startsWith(`"${T.fonts.mono.family}"`), `${e.path} font is ${e.style["font-family"]}`);
+  }
+  for (const e of els.filter((e) => e.tag === "a")) {
+    const want = e.parentTag === "p" ? "underline" : "none";
+    check(e.style["text-decoration-line"] === want, `${e.path} in ${e.parentTag} is ${e.style["text-decoration-line"]}, want ${want}`);
   }
   for (const e of els.filter((e) => e.tag === "small")) check(close(px(e.style["font-size"]), step(T.levels["body-sm"].size)), `${e.path} is ${e.style["font-size"]}`);
   for (const e of els.filter((e) => e.tag === "table")) check(e.style["font-variant-numeric"] === "tabular-nums", `${e.path} figures`);

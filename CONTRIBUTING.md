@@ -59,6 +59,12 @@ Twilight Crystal Mono's ligatures are added by [tools/ligaturizer](tools/ligatur
 
 `palette/`, `typography/`, `shape/` and `motion/twilight.json` carry the version of the latest CHANGELOG entry.
 
+## Releases
+
+A version is published by pushing a tag `v<version>` on `main` that matches `palette/twilight.json`. The [Release workflow](.github/workflows/release.yml) builds and checks the fonts, packages them and publishes them with the version's changelog entry. A published version cannot be taken back, so only the maintainer decides when to tag. Not every version is released.
+
+A branch is deleted once its pull request is merged.
+
 ## Building a theme for a tool
 
 Not accepted yet. When ports open, they will follow [Applying the system](docs/design-system/color.md#12-applying-the-system) and use the naming *Twilight {Flavor}*, with Afterglow as the accent.

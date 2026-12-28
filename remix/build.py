@@ -149,6 +149,10 @@ def blocks(T):
             ("sub", [("bottom", "-0.25em")]),
             ("sup", [("top", "-0.5em")]))),
 
+        ("Links in running text: underlined, since color alone does not tell them apart; a class overrides it", True, rules(
+            (":where(p, dd, blockquote, figcaption, caption) a:where([href]:not([class]))",
+             [("-webkit-text-decoration", "underline"), ("text-decoration", "underline")]))),
+
         ("Literal text: Twilight Crystal Mono at the size of the text around it, without ligatures", True, rules(
             ("code,\nkbd,\nsamp,\npre", [("font-family", use("font", L["code"]["font"])), ("font-size", "1em"),
                                        ("font-variant-ligatures", "none")]),
