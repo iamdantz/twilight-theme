@@ -46,6 +46,11 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
 
+      - name: Ports
+        run: |
+          python tests/ports/test_port.py
+          python .agents/skills/twilight-port/scripts/port.py check --all
+
       - name: Report
         if: always()
         run: |

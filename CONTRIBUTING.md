@@ -1,11 +1,12 @@
 # Contributing
 
-Twilight Theme is at the definition stage. The palette, the rules and the documents in this repository are what is being built. There are no application themes yet.
+This repository holds the definition of Twilight Theme (the palette, the rules and the documents) and its ports, the themes for applications.
 
 ## What is useful right now
 
 - **Errors in the numbers.** If a value in the documents or in the token files of `palette/`, `typography/`, `shape/` or `motion/` is not what it claims, open an issue with what you measured and how. For a contrast, give the two colors and the ratio.
 - **Gaps in the rules.** If you tried to map Twilight Theme onto a tool and a region had no clear role, describe the region and the tool.
+- **Ports.** A theme for a tool you use, as described in [Building a theme for a tool](#building-a-theme-for-a-tool).
 - **Questions about the method.** If a step in [construction/color.md](docs/construction/color.md) is unclear or looks wrong, ask.
 
 ## Proposing a change to a color
@@ -14,12 +15,13 @@ Colors are not adjusted by eye. A proposal should name the rule it changes, or t
 
 ## Before opening a pull request
 
-Run the `twilight-auditor` skill on your branch and include its report. It must return APPROVED. Palette, rules, documents, version and changelog are audited together; what it checks is defined in [the skill](.agents/skills/twilight-auditor/SKILL.md).
+For a change to the definition, run the `twilight-auditor` skill on your branch and include its report. It must return APPROVED. Palette, rules, documents, version and changelog are audited together; what it checks is defined in [the skill](.agents/skills/twilight-auditor/SKILL.md). A pull request that only touches `ports/` includes the output of `port.py check` instead.
 
 Every pull request to `main` also runs the [Validate workflow](.github/workflows/validate.yml):
 
 - **validate** runs the skill's validator against the base branch, rebuilding every flavor. It must pass before merging. The report is in the job summary.
 - **robust** rebuilds with twice the optimizer restarts when the change touches `construct.py`, `validate.py`, `requirements.txt` or the palette.
+- **validate** also checks every port and runs the tests of the port tools.
 - When the change edits the validator, the base branch's copy also runs on it. That step never blocks; a difference there needs a reviewer to confirm that no check was loosened.
 
 The same checks run locally with `python .agents/skills/twilight-auditor/scripts/validate.py --compare main`, adding `--robust` for construction changes. The workflow does not replace the audit. A passing validator is necessary but not sufficient.
@@ -59,6 +61,8 @@ Twilight Crystal Mono's ligatures are added by [tools/ligaturizer](tools/ligatur
 
 `palette/`, `typography/`, `shape/` and `motion/twilight.json` carry the version of the latest CHANGELOG entry. It covers the whole repository; documents have no version of their own.
 
+Each port has its own version and its own changelog, and states the version of Twilight Theme it was built from. A change to a port does not add an entry to the root CHANGELOG.
+
 ## Releases
 
 A version is published by pushing a tag `v<version>` on `main` that matches `palette/twilight.json`. The [Release workflow](.github/workflows/release.yml) builds and checks the fonts, packages them and publishes them with the version's changelog entry. A published version cannot be taken back, so only the maintainer decides when to tag. Not every version is released.
@@ -67,11 +71,20 @@ A branch is deleted once its pull request is merged.
 
 ## Building a theme for a tool
 
-Not accepted yet. When ports open, they will follow [Applying the system](docs/design-system/color.md#12-applying-the-system) and use the naming *Twilight {Flavor}*, with Afterglow as the accent.
+Ports follow [Applying the system](docs/design-system/color.md#12-applying-the-system). They are named *Twilight {Flavor}*, or *Twilight* where [one name covers both variants](docs/design-system/color.md#125-limited-targets), with Afterglow as the accent.
+
+They are made with the [`twilight-port` skill](.agents/skills/twilight-port/SKILL.md), so every port has the same structure, sources and checks ([ports/README.md](ports/README.md)). To be accepted, a port:
+
+- comes in its own pull request;
+- passes `python .agents/skills/twilight-port/scripts/port.py check ports/<target>`;
+- names the exact version of the tool and a source for every key;
+- states its limits, and what was tried in the tool and what was not.
+
+A port changes no color and no rule. If a tool shows that a rule is missing or wrong, open an issue.
 
 ## Licensing of contributions
 
-A contribution is licensed as the part of the repository it changes: the fonts and their design data under the SIL Open Font License 1.1, `tools/ligaturizer` under the GNU General Public License 3, everything else under the MIT License (see the [README](README.md#license)). By opening a pull request you agree to license your change that way.
+A contribution is licensed as the part of the repository it changes: the fonts and their design data under the SIL Open Font License 1.1, `tools/ligaturizer` under the GNU General Public License 3, everything else, ports included, under the MIT License (see the [README](README.md#license)). By opening a pull request you agree to license your change that way.
 
 ## Writing
 
