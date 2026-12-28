@@ -1,6 +1,6 @@
 ---
 name: twilight-auditor
-description: Use when reviewing, auditing or deciding whether to accept any change to the Twilight Theme definition (a branch, pull request, staged change or working-tree edit) that touches palette/twilight.json, typography/twilight.json, shape/twilight.json, motion/twilight.json, tests/interface, tests/motion, docs/construction/*.md, docs/design-system/*.md, README palette tables, CHANGELOG or version, assets/palette-*.png, or this skill's own scripts, or adds a new flavor. Also use when someone proposes changing a Twilight Theme color, rule, parameter or guarantee. Not for building ports or app themes from Twilight Theme.
+description: Use when reviewing, auditing or deciding whether to accept any change to the Twilight Theme definition (a branch, pull request, staged change or working-tree edit) that touches palette/twilight.json, typography/twilight.json, shape/twilight.json, motion/twilight.json, remix/, tests/calm, tests/interface, tests/motion, tests/remix, docs/construction/*.md, docs/design-system/*.md, README palette tables, CHANGELOG or version, assets/palette-*.png, or this skill's own scripts, or adds a new flavor. Also use when someone proposes changing a Twilight Theme color, rule, parameter or guarantee. Not for building ports or app themes from Twilight Theme.
 allowed-tools: Read, Grep, Glob, Bash
 ---
 
@@ -129,6 +129,17 @@ Two levels of floor live in `validate.py`, and every change must meet both (cons
 | Ink over an image layer, on white and on black | ≥ 10.89 | ≥ 10.89 | ≥ 10.97 | ≥ 10.99 |
 | Every background state from Canvas | ≥ 2 JND | ≥ 2 JND | — | — |
 | Closest pair of background states | ≥ 1 JND | ≥ 1 JND | — | — |
+| Subtle on an Edge fill | ≥ 4.50 | ≥ 4.50 | ≥ 5.26 | ≥ 5.42 |
+| Chip label on `accent-text`, every accent | ≥ 4.50 | ≥ 4.50 | ≥ 8.94 | ≥ 5.46 |
+| Other series (Control) from every series, every vision, ΔE | ≥ 0.040 | ≥ 0.040 | ≥ 0.158 | ≥ 0.078 |
+| Closest pair of neutral row and control states | ≥ 1 JND | ≥ 1 JND | — | — |
+| Semantic colors on every surface and on Edge | ≥ 3.00 | ≥ 3.00 | ≥ 4.50 | ≥ 3.19 |
+| Faint from every semantic color, every vision | ≥ 1 JND | ≥ 1 JND | — | — |
+| Twelve chromatic ANSI colors, closest pair, every vision, ΔE | ≥ 0.010 | ≥ 0.010 | ≥ 0.020 | ≥ 0.019 |
+| Ember from Afterglow, normal vision, ΔE | ≥ 0.080 | ≥ 0.080 | ≥ 0.216 | ≥ 0.360 |
+| Scale steps, closest pair, normal vision, ΔE | ≥ 0.080 | ≥ 0.080 | ≥ 0.114 | ≥ 0.095 |
+| Same, worst color-vision deficiency, ΔE | ≥ 0.040 | ≥ 0.040 | ≥ 0.078 | ≥ 0.052 |
+| Label on every colored scale step | ≥ 4.50 | ≥ 4.50 | ≥ 5.22 | ≥ 4.71 |
 | Bright ANSI = normal moved `BRIGHT_STEP` (0.38) toward Ink, same hue | exact | exact | exact | exact |
 
 Also: no `#000000` or `#ffffff`; everything inside sRGB, gamut-mapped by chroma reduction only; hues within ±24° of their ANSI anchors; Ember hue 45–70°. Contrast is WCAG 2.x on final 8-bit sRGB. Report contrast to two decimals and ΔE to three, each next to its floor.

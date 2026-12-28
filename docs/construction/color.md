@@ -14,7 +14,7 @@ The companion document, [design-system/color.md](../design-system/color.md), def
 4. **Neutral surfaces sit at fixed perceptual distances from Canvas**, taken from one geometric progression; each category sets their direction, and text levels are solved by contrast targets against the hardest surface.
 5. **The six hues are anchored to the ANSI standard** (RGB cube corners), lit by one shared "sunset" chroma law, and optimized jointly with a seventh hue (Ember) for distinguishability, including under color-vision deficiency.
 6. **The code floor is solved**: the base lightness is raised (Dusk) or lowered (Dawn) until the weakest code color meets exactly 7:1 or 4.5:1 on the most demanding code surface.
-7. **Syntax roles are fixed per category**: one color each, the same in both flavors, with Coral and Afterglow kept out of code.
+7. **Syntax roles are fixed per category**: one color each, the same in both flavors, with Coral and Afterglow kept out of the code categories.
 8. **Background states are measured in just-noticeable differences**, bounded so no text level loses its guarantee, and kept 1 JND apart from each other wherever the bounds allow.
 9. **Dawn is the light end of the same system**: one neutral curve, the same perceptual surface distances, the same text targets and rules, and the light category's β and chroma base.
 
@@ -151,7 +151,7 @@ Dawn is the same system read from the other end of the neutral curve. Every form
 
 **No chroma correction.** Before 1.2, Dawn copied the relative chroma of Dusk's surfaces to keep near-white surfaces from turning blue. On the shared curve that correction is unnecessary: chroma vanishes at both ends by construction (§3.2).
 
-**Two Dawn floors moved with Canvas.** Before 1.2, Dawn's Canvas sat at L 0.975 (`#f4f7f9`). At L 0.95 the light surfaces are closer to Ink, so Ink on Raised, the darkest surface text sits on, falls from 14.81:1 to 13.36:1, still above every text target. The hues were optimized again for the new surfaces and β: the normal-vision separation of the code colors rose from ΔE 0.077 to 0.088, and the worst color-vision case went from 0.041 to 0.040 (Sea Salt against Grove). Dawn's floors in [design-system/color.md](../design-system/color.md#14-guarantees) are these measured values.
+**Two Dawn floors moved with Canvas.** Before 1.2, Dawn's Canvas sat at L 0.975 (`#f4f7f9`). At L 0.95 the light surfaces are closer to Ink, so Ink on Raised, the darkest surface text sits on, fell from 14.81:1 to 13.36:1, still above every text target. The surface ratio of §3.3 later moved Raised further from Canvas, which gives today's 12.84:1. The hues were optimized again for the new surfaces and β: the normal-vision separation of the code colors rose from ΔE 0.077 to 0.088, and the worst color-vision case went from 0.041 to 0.040 (Sea Salt against Grove). Dawn's floors in [design-system/color.md](../design-system/color.md#14-guarantees) are the values measured today.
 
 Search ranges. Shell, Raised and Edge: §3.3. Text levels: the highest L in 0.05–0.95 that reaches the target against Raised (50 steps). Rail: §3.4, bisected between Shell and Canvas.
 
@@ -373,8 +373,8 @@ Each code category gets one color, the same in both flavors.
 
 Three rules hold the assignment in place:
 
-- Coral never colors code. It is reserved for errors, so an error always stands out.
-- Afterglow never colors code. It is the accent, and the accent never colors content.
+- Coral never colors a code category. In code it marks only what is invalid, an unmatched bracket or a deleted line, so an error always stands out.
+- Afterglow never colors a code category. It is the accent, and the only content the accent colors is a link.
 - No two categories share a color.
 
 **The first five follow the ANSI convention.** Terminals and editors already give keywords magenta, strings green, functions blue, types cyan and constants yellow, and the six colors are anchored to those slots (§6.1). Following the convention costs no guaranteed legibility: every pair of code colors keeps the separation of §10.1 whichever category it colors.
@@ -441,7 +441,7 @@ find-match, find-match-other, word-highlight, word-highlight-write
 
 Visibility comes first. For a weak state, among the colors that reach 2 JND, the lowest-cost one that is 1 JND from every earlier state wins; if none is, the lowest-cost one wins, as in §9.3. A strong state takes the most visible color that keeps the separation, or the most visible color found when none keeps it.
 
-In Dusk this moves two states. `selection-inactive` goes from 2.1 to 2.9 JND, and `word-highlight-write` from 2.7 to 2.5 JND with half the chroma. The two word highlights were 0.80 JND apart, so a read and a write of the same variable looked the same; they are now 1.23 JND apart. The inactive selection and the removed diff go from 0.54 to 1.08 JND. With the surface distances of 1.4, Dawn had no color for the inactive selection that reached its target 1 JND from the selection; with those of §3.3, every pair of states in both flavors is at least 1 JND apart.
+In Dusk this moves two states. `selection-inactive` goes from 2.1 to 2.9 JND. `word-highlight-write` was 0.80 JND from `word-highlight`, so a read and a write of the same variable looked the same. With the strong states of §9.1 it now sits at 3.25 JND from Canvas and 1.50 JND from the read highlight. The inactive selection and the removed diff go from 0.54 to 1.08 JND. With the surface distances of 1.4, Dawn had no color for the inactive selection that reached its target 1 JND from the selection; with those of §3.3, every pair of states in both flavors is at least 1 JND apart.
 
 ---
 
@@ -584,7 +584,7 @@ Two cases do fail a measurement:
 | Solid surfaces | no alpha, no blur | What the guarantees leave for transparency does not show (§10.3) |
 | One token per area | no gradients | An intermediate tone names no region (§10.4) |
 | Calm limits | accent area 2 % desktop, 8 % handheld; small marks 24 px (§10.2) | Proposed: estimates that leave room for one main action and its marks |
-| Syntax roles | §8 | Keyword, string, function, type and constant by the ANSI convention; Coral and Afterglow out of code |
+| Syntax roles | §8 | Keyword, string, function, type and constant by the ANSI convention; Coral and Afterglow out of the code categories |
 
 ### Resolved (searched against the guarantees)
 

@@ -19,14 +19,14 @@
 </p>
 
 <p align="center">
-  <a href="https://www.w3.org/TR/WCAG21/#contrast-enhanced"><img src="https://img.shields.io/badge/code-WCAG_AAA_(Dusk)-11171b?style=flat-square&labelColor=0a0e11&color=1a2329" alt="WCAG AAA in Dusk"></a>
+  <a href="https://www.w3.org/TR/WCAG22/#contrast-enhanced"><img src="https://img.shields.io/badge/code-WCAG_AAA_(Dusk)-11171b?style=flat-square&labelColor=0a0e11&color=1a2329" alt="WCAG AAA in Dusk"></a>
   <img src="https://img.shields.io/badge/color_space-OKLCH-11171b?style=flat-square&labelColor=0a0e11&color=1a2329" alt="OKLCH">
   <img src="https://img.shields.io/badge/license-MIT-11171b?style=flat-square&labelColor=0a0e11&color=1a2329" alt="MIT">
 </p>
 
 <br>
 
-Twilight Theme is a color theme specification: two flavors, ten neutrals, eight colors and the rules that connect them. None of the palette colors were picked by eye. One value was chosen as a seed; every color was calculated from it, and every pairing was checked for contrast and for color-vision deficiency.
+Twilight Theme is a theme specification: two flavors, ten neutrals, eight colors and the rules that connect them, together with rules for typography, corners and motion. None of the palette colors were picked by eye. One value was chosen as a seed; every color was calculated from it, and every pairing was checked for contrast and for color-vision deficiency.
 
 ## Why
 
@@ -52,7 +52,7 @@ Both flavors share every role, every rule and one neutral curve. Dawn's Canvas i
 
 ## Accent
 
-Afterglow, the most chromatic orange sRGB holds at the seed's hue, is the accent of every theme built from Twilight Theme. It marks focus, the cursor, active items, badges, links and the main action; it never colors content. Its variants for text, pressed and focus states are solved to the same contrast rules as everything else. See [Accent in the design system](docs/design-system/color.md#5-accents).
+Afterglow, the most chromatic orange sRGB holds at the seed's hue, is the accent of every theme built from Twilight Theme. It marks focus, the cursor, active items, badges, links and the main action; links are the only content it colors. Its variants for text, pressed and focus states are solved to the same contrast rules as everything else. See [Accent in the design system](docs/design-system/color.md#5-accents).
 
 A theme is named by its flavor: **Twilight Dusk**, **Twilight Dawn**.
 
@@ -147,7 +147,7 @@ Contrast is WCAG 2.x, measured on final sRGB values. The color-vision figure is 
 
 ## How it was built
 
-All math is done in OKLCH and checked in sRGB. Afterglow is the most chromatic orange sRGB holds at the seed's hue, and the neutrals sit at the exact complement of that hue. Dusk's surface lightness follows a geometric progression; Dawn keeps the same perceptual distances at the light end of the curve. Text levels are solved by contrast target. The six terminal hues are anchored to the ANSI standard, placed at each hue's natural lightness and lit by one shared warm chroma law. Those six and Ember were then optimized together for distinctness under four vision models. Each code category has one color, and Coral and Afterglow never color code.
+All math is done in OKLCH and checked in sRGB. Afterglow is the most chromatic orange sRGB holds at the seed's hue, and the neutrals sit at the exact complement of that hue. Dusk's surface lightness follows a geometric progression; Dawn keeps the same perceptual distances at the light end of the curve. Text levels are solved by contrast target. The six terminal hues are anchored to the ANSI standard, placed at each hue's natural lightness and lit by one shared warm chroma law. Those six and Ember were then optimized together for distinctness under four vision models. Each code category has one color, and none of them is Coral or Afterglow.
 
 The full derivation, with every formula and parameter, is in [construction/color.md](docs/construction/color.md).
 
@@ -208,7 +208,7 @@ Each part of the repository has its own license:
 
 | Part | License | Holder |
 | --- | --- | --- |
-| Palette, typography, shape and motion tokens, Remix, documents, images, workflows, build scripts (`palette/`, `typography/`, `shape/`, `motion/`, `remix/`, `docs/`, `assets/`, `fonts/scripts/`, the JSON files in `fonts/`) and future ports | [MIT](LICENSE) | José D. Gutiérrez |
+| Palette, typography, shape and motion tokens, Remix, documents, images, workflows, build scripts, the audit skill, tests (`palette/`, `typography/`, `shape/`, `motion/`, `remix/`, `docs/`, `assets/`, `fonts/scripts/`, the JSON files in `fonts/`, `.agents/`, `tests/`) and future ports | [MIT](LICENSE) | José D. Gutiérrez |
 | Twilight Crystal and Twilight Crystal Mono: the fonts in every release, [fonts/OFL.txt](fonts/OFL.txt), [fonts/FONTLOG.txt](fonts/FONTLOG.txt) | [SIL Open Font License 1.1](fonts/OFL.txt) | The Atkinson Hyperlegible Next and Mono Project Authors, the Fira Code Project Authors (Twilight Crystal Mono) and José D. Gutiérrez |
 | Upstream fonts kept unmodified in `fonts/upstream/` | Each one's own `OFL.txt` | Their authors |
 | [tools/ligaturizer](tools/ligaturizer), a fork of [Ligaturizer](https://github.com/ToxicFrog/Ligaturizer) | [GNU General Public License 3](tools/ligaturizer/LICENSE) | The Ligaturizer contributors and José D. Gutiérrez |
