@@ -28,7 +28,7 @@ How the values were derived is in [construction/color.md](../construction/color.
 1. **One seed, everything else derived.** The seed `#ee7a1f` is the only color chosen by hand. Afterglow is the most chromatic orange sRGB holds at the seed's hue, and the neutrals sit at the exact complement of that hue (232°).
 2. **Every color has a role.** If something is colored, the color carries meaning.
 3. **Contrast is solved against the hardest case.** Each text level, control boundary and code color is solved against the most demanding surface it can appear on, so it holds on all of them.
-4. **The accent is a detail.** It marks focus, activity and the main action. It never fills large areas and never colors content.
+4. **The accent is a detail.** It marks focus, activity and the main action. It never fills large areas, and the only content it colors is a link.
 5. **No pure black or white.** The darkest value is L <!-- fact:darkest -->0.15<!-- /fact --> and the lightest is L <!-- fact:lightest -->0.95<!-- /fact --> (Dawn `diff-inserted` renders at 0.950 after 8-bit rounding).
 6. **One system, two categories.** Every flavor is dark or light. All flavors share every role and rule and the same neutral curve; where a rule differs between dark and light, it says so, and every flavor of that category follows it. Dusk is dark; Dawn is light and uses the light end of the curve, with Dusk's Canvas and Ink in exchanged roles.
 
@@ -99,7 +99,7 @@ Five neutrals form the spatial structure of an interface.
 | **Shell** | Outer frame | Title bars, primary navigation strips, status bars, inactive tabs |
 | **Rail** | Docked panels, half a step between Shell and Canvas | Sidebars, trees and file lists, tab strips, bottom panel headers |
 | **Canvas** | Content | Documents, pages, code, terminal output, the active tab |
-| **Raised** | Floating layers without code | Menus, command palettes, dropdowns, dialogs, notifications, tooltips, text fields, hovered rows, inline hints |
+| **Raised** | Floating layers without code; the fill of fields and hovered rows, which stay in the flow | Menus, command palettes, dropdowns, dialogs, notifications, tooltips, text fields, hovered rows, inline hints |
 | **Edge** | One-pixel structure | Dividers, outlines of floating layers, current-line border, indent guides, scrollbar thumb at rest |
 
 In Dusk the surfaces get lighter as they come forward: <!-- fact:dusk.surfaces -->Shell (L 0.15), Rail (0.18), Canvas (0.20), Raised (0.26), Edge (0.34)<!-- /fact -->. In Dawn, Canvas is the lightest (L <!-- fact:dawn.canvas_L -->0.95<!-- /fact -->) and the others step down from it at the same perceptual distance from Canvas as in Dusk: <!-- fact:dawn.surfaces -->Rail (0.92), Shell (0.90), Raised (0.89), Edge (0.81)<!-- /fact -->.
@@ -201,7 +201,7 @@ Every variant keeps the hue and relative chroma of its color. Only lightness cha
 ### Where it never goes
 
 - Large fills: frames, toolbars, sidebars, backgrounds, headers
-- Content: code, terminal output, body text
+- Content: code, terminal output, body text. Links are the one exception, in `accent-text`
 - Semantic meaning: the accent never signals error, warning or success
 - Data series ([§12.4](#124-data-visualization))
 - Gradients or washes
@@ -243,7 +243,7 @@ Six of the eight colors fill the ANSI chromatic slots and are anchored to the co
 | Color | ANSI slot | Semantic meaning | Code role |
 |---|---|---|---|
 | **Afterglow** | none | Accent and cursor; tints selection | None |
-| **Coral** | red | Error, destructive, removed, invalid | Invalid code only |
+| **Coral** | red | Error, destructive, removed, invalid | Invalid code, unmatched brackets, deleted lines |
 | **Gold** | yellow | Warning, modified | Constants |
 | **Grove** | green | Success, added, untracked | Strings |
 | **Sea Salt** | cyan | Renamed, auxiliary information | Types |
@@ -404,12 +404,12 @@ Of black and white, the one that matches the background's polarity is a surface:
 ## 11. Rules
 
 1. **Content lives on Canvas.** Documents, code, terminal output and any floating layer that shows code (hovers, previews, completion lists) use Canvas with an Edge outline, never Raised.
-2. **Shell frames, Rail docks, Raised floats.** Title, navigation and status bars go on Shell. Side panels, trees and tab strips go on Rail. Menus, palettes, fields and notifications go on Raised.
+2. **Shell frames, Rail docks, Raised floats.** Title, navigation and status bars go on Shell. Side panels, trees and tab strips go on Rail. Menus, palettes and notifications go on Raised. Fields and hovered rows take Raised as a fill and do not float.
 3. **The active tab is Canvas.** It merges with its content and carries a 2 px `accent-focus` line on its top edge.
 4. **Text levels follow function.** Ink for titles and focus, Body for content, Subtle for secondary labels, icons and placeholders, Faint for metadata.
-5. **Every interactive control has a Control boundary** (3:1 or more on all surfaces) and an `accent-focus` ring when focused.
+5. **Every bounded control has a Control boundary** (3:1 or more on all surfaces): buttons, fields, selects, checkboxes and toggles. An invalid one takes Coral and a disabled one Edge ([§12.3](#123-neutral-controls-and-rows)). Rows, tabs and links have no boundary. Every interactive element has an `accent-focus` ring when focused.
 6. **Semantic states never rely on color alone.** Pair them with an icon, label or position. Links in prose follow the same principle: they are underlined or marked by an icon ([§5](#where-the-accent-goes)).
-7. **Coral only means danger.** Regular expressions use the string color; only invalid code is Coral.
+7. **Coral only means danger.** Regular expressions use the string color. In code, Coral marks only invalid syntax, an unmatched bracket and deleted lines.
 8. **The accent marks focus, activity, the main action and links,** and nothing else: one fill per view and one active mark per container ([§5](#how-much-accent-a-view-carries)).
 9. **No color without a role.** Status bars, labels and file-type tags use neutrals.
 10. **Terminals use only the sixteen ANSI colors.** Prompts and tools must not depend on others.
@@ -418,7 +418,7 @@ Of black and white, the one that matches the background's polarity is a surface:
 13. **Shadows use the darkest neutral with transparency:** Shell at <!-- fact:dusk.alpha.shadow -->60 %<!-- /fact --> in dark flavors, Body at <!-- fact:dawn.alpha.shadow -->20 %<!-- /fact --> in light ones.
 14. **Tokens are solid.** If a platform requires transparency, choose the alpha so that the result over the token behind it equals the solid token. If what is behind is not a token, the alpha is 100 %, or the highest the platform accepts.
 15. **No gradients.** Each area the theme draws has one token; depth comes from tone. The blur of a shadow and the user's own content are not gradients of the theme ([§12.7](#127-content-and-gradients)).
-16. **Transparency only sets things apart.** Two things have it at rest: the shadow and the modal backdrop, with the values of rule 13. An element also has it while it appears or leaves ([motion.md §4](motion.md#4-what-changes)). No surface blurs what is behind it.
+16. **Transparency only sets things apart.** Two things have it at rest: the shadow and the modal backdrop, with the values of rule 13. Two more have it only where a platform leaves no solid option: the layer over an image ([rule 17](#11-rules)) and a disabled control that can only be faded ([§12.5](#125-limited-targets)). An element also has it while it appears or leaves ([motion.md §4](motion.md#4-what-changes)). No surface blurs what is behind it.
 17. **Text over an image sits on a solid plate,** Canvas or Raised by [§12.1](#121-regions-by-function). If the platform allows no plate, a layer of Shell covers the image, at <!-- fact:dusk.alpha.image-layer -->84 %<!-- /fact --> in Dusk and <!-- fact:dawn.alpha.image-layer -->91 %<!-- /fact --> in Dawn, and the text is Ink.
 18. **An inactive window is not faded.** Its title goes from Ink to Faint; its content does not change.
 
@@ -443,7 +443,7 @@ Tables in content have no fill: headers in Ink, cells in Body, Edge between rows
 
 ### 12.2 Nesting and elevation
 
-There are two elevations. Shell, Rail and Canvas are in the flow; Raised floats. A free window floats as a whole, with an Edge outline and the shadow of [rule 13](#11-rules); inside, its regions follow §12.1. What floats has round corners and what is in the flow has square ones ([shape.md](shape.md)).
+There are two elevations. Shell, Rail and Canvas are in the flow; a layer on Raised floats. A field or a hovered row filled with Raised stays in the flow. A free window floats as a whole, with an Edge outline and the shadow of [rule 13](#11-rules); inside, its regions follow §12.1. What floats has round corners and what is in the flow has square ones ([shape.md](shape.md)).
 
 - A card or group inside content keeps its parent's surface and takes an Edge outline. Raised is the hover fill, so a card filled with it reads as hovered.
 - A floating layer over another one (a submenu, a dropdown inside a dialog) is Raised again. Its Edge outline and shadow separate it; there is no third surface.
