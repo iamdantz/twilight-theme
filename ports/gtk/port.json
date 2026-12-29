@@ -1,9 +1,9 @@
 {
   "target": "gtk",
   "name": "GTK",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "target-version": "adw-gtk3 6.5, libadwaita 1.8",
-  "twilight": "1.31.1",
+  "twilight": "1.34.0",
   "flavors": [
     "dusk",
     "dawn"
@@ -31,6 +31,13 @@
       "ref": "https://github.com/GNOME/libadwaita/blob/1.8.0/doc/css-variables.md, with src/stylesheet/_colors.scss",
       "version": "1.8.0",
       "consulted": "2026-12-29"
+    },
+    {
+      "id": "noctalia",
+      "kind": "docs",
+      "ref": "https://github.com/noctalia-dev/noctalia-docs, src/content/docs/noctalia/v5.8.0/theming/",
+      "version": "v5.8.0, commit 6b733b1",
+      "consulted": "2026-12-29"
     }
   ],
   "outputs": [
@@ -55,7 +62,20 @@
         "}[0]": "End of the variables",
         "}[1]": "End of a rule"
       }
+    },
+    {
+      "template": "template/noctalia.toml",
+      "path": "themes/gtk-noctalia.toml",
+      "format": "toml",
+      "fixed": {
+        "theme.templates.user.twilight_gtk3.input_path_modes.dark": "Where the file is",
+        "theme.templates.user.twilight_gtk3.input_path_modes.light": "Where the file is",
+        "theme.templates.user.twilight_gtk3.output_path": "Where the program reads it",
+        "theme.templates.user.twilight_gtk3.post_hook": "Picks the dark or the light base theme",
+        "theme.templates.user.twilight_gtk4.input_path_modes.dark": "Where the file is",
+        "theme.templates.user.twilight_gtk4.input_path_modes.light": "Where the file is",
+        "theme.templates.user.twilight_gtk4.output_path": "Where the program reads it"
+      }
     }
-  ],
-  "installed-with": "noctalia"
+  ]
 }

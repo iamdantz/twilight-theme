@@ -1,0 +1,11 @@
+# Twilight Theme for GTK 1.1.0: lets Noctalia change its colors with the mode. Optional.
+# Generated from Twilight Theme 1.34.0; do not edit.
+
+[theme.templates.user.twilight_gtk3]
+input_path_modes = { dark = "$XDG_CONFIG_HOME/noctalia/twilight/gtk3-dusk.css", light = "$XDG_CONFIG_HOME/noctalia/twilight/gtk3-dawn.css" }
+output_path = "$XDG_CONFIG_HOME/gtk-3.0/twilight.css"
+post_hook = 'grep -q "Twilight Dusk" "${XDG_CONFIG_HOME:-$HOME/.config}/gtk-3.0/twilight.css" && t=adw-gtk3-dark || t=adw-gtk3; gsettings set org.gnome.desktop.interface gtk-theme "$t"'
+
+[theme.templates.user.twilight_gtk4]
+input_path_modes = { dark = "$XDG_CONFIG_HOME/noctalia/twilight/gtk4-dusk.css", light = "$XDG_CONFIG_HOME/noctalia/twilight/gtk4-dawn.css" }
+output_path = "$XDG_CONFIG_HOME/gtk-4.0/twilight.css"

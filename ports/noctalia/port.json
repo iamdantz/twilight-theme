@@ -1,9 +1,9 @@
 {
   "target": "noctalia",
   "name": "Noctalia",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "target-version": "5.8.0",
-  "twilight": "1.33.0",
+  "twilight": "1.34.0",
   "flavors": [
     "dusk",
     "dawn"
@@ -103,20 +103,7 @@
         "theme.custom_palette": "Name of that palette",
         "theme.templates.user.twilight_noctalia.input_path_modes.dark": "Where the file is",
         "theme.templates.user.twilight_noctalia.input_path_modes.light": "Where the file is",
-        "theme.templates.user.twilight_noctalia.output_path": "Where the program reads it",
-        "theme.templates.user.twilight_niri.input_path_modes.dark": "Where the file is",
-        "theme.templates.user.twilight_niri.input_path_modes.light": "Where the file is",
-        "theme.templates.user.twilight_niri.output_path": "Where the program reads it",
-        "theme.templates.user.twilight_alacritty.input_path_modes.dark": "Where the file is",
-        "theme.templates.user.twilight_alacritty.input_path_modes.light": "Where the file is",
-        "theme.templates.user.twilight_alacritty.output_path": "Where the program reads it",
-        "theme.templates.user.twilight_gtk3.input_path_modes.dark": "Where the file is",
-        "theme.templates.user.twilight_gtk3.input_path_modes.light": "Where the file is",
-        "theme.templates.user.twilight_gtk3.output_path": "Where the program reads it",
-        "theme.templates.user.twilight_gtk3.post_hook": "Picks the dark or the light base theme",
-        "theme.templates.user.twilight_gtk4.input_path_modes.dark": "Where the file is",
-        "theme.templates.user.twilight_gtk4.input_path_modes.light": "Where the file is",
-        "theme.templates.user.twilight_gtk4.output_path": "Where the program reads it"
+        "theme.templates.user.twilight_noctalia.output_path": "Where the program reads it"
       }
     }
   ]

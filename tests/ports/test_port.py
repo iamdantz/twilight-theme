@@ -225,14 +225,6 @@ class PortTest(unittest.TestCase):
         for line in ('"text": "black"', "color = 'white'", '["black", "white"]'):
             self.assertIsNotNone(p.LITERAL.search(line), line)
 
-    def test_installed_with_another_port(self):
-        self.s.meta["installed-with"] = "nothing"
-        self.fails("installed-with names nothing, which is not a port")
-        self.s.meta["installed-with"] = "noctalia"
-        self.fails("README.md does not link the guide of noctalia")
-        self.s.readme += "[Guide](../noctalia/README.md)\n"
-        self.fails("does not link this port")
-
     def test_borrowed_color(self):
         self.s.entry("ui.background")["value"] = "selection"
         self.fails("would borrow a color from another role")

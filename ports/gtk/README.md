@@ -4,9 +4,11 @@ Colors for GTK 3 applications with the adw-gtk3 theme, and for GTK 4 application
 
 ## Install
 
-With Noctalia, follow [its guide](../noctalia/README.md#install): it changes the colors with the mode.
+This port needs only GTK, on any desktop. GTK 3 applications also need the `adw-gtk3` theme installed.
 
-Without it, install `adw-gtk3` and, from the root of this repository:
+Run the commands from the root of this repository.
+
+**1. Copy the files.** For Dawn, use the `dawn` files, `prefer-light` and `adw-gtk3`.
 
 ```
 mkdir -p ~/.config/gtk-3.0 ~/.config/gtk-4.0
@@ -16,11 +18,27 @@ gsettings set org.gnome.desktop.interface color-scheme prefer-dark
 gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3-dark
 ```
 
-For Dawn, use the `dawn` files, `prefer-light` and `adw-gtk3`. Put this line first in both `gtk.css` files, and open the applications again:
+**2. Import them.** Put this line first in `~/.config/gtk-3.0/gtk.css` and in `~/.config/gtk-4.0/gtk.css`. Create the files if they do not exist:
 
 ```
 @import url("twilight.css");
 ```
+
+**3. Open the applications again.** GTK reads its colors when it starts.
+
+**To remove it,** delete that line and both `twilight.css`, and choose another theme.
+
+### Optional: change with Noctalia's mode
+
+If you use Noctalia, with or without its Twilight port, it can write both `twilight.css` for the current mode: Dusk in dark mode, Dawn in light mode.
+
+```
+mkdir -p ~/.config/noctalia/twilight
+cp ports/gtk/themes/gtk*.css ~/.config/noctalia/twilight/
+cp ports/gtk/themes/gtk-noctalia.toml ~/.config/noctalia/twilight-gtk.toml
+```
+
+Take `gtk3` and `gtk4` out of `[theme.templates] builtin_ids` in Noctalia's configuration, and `@import url("noctalia.css");` out of both `gtk.css`, or its own templates will compete with this one. To undo it, delete `twilight-gtk.toml` and `twilight/gtk*.css`.
 
 ## Coverage
 
@@ -43,9 +61,9 @@ Tried in Dusk with the libadwaita 1.9.0 demo and the GTK 3 widget factory with a
 
 | | Version |
 | --- | --- |
-| This port | 1.0.0 |
+| This port | 1.1.0 |
 | GTK themes | adw-gtk3 6.5, libadwaita 1.8 |
-| Twilight Theme | 1.31.1 |
+| Twilight Theme | 1.34.0 |
 
 ## Sources
 
@@ -54,3 +72,4 @@ Tried in Dusk with the libadwaita 1.9.0 demo and the GTK 3 widget factory with a
 | Noctalia's GTK templates from an installed system, for structure only | Noctalia 5.8.0 | 2026-12-29 |
 | [adw-gtk3 styles](https://github.com/lassekongo83/adw-gtk3/tree/v6.5/src/sass) | v6.5 | 2026-12-29 |
 | [libadwaita CSS variables](https://github.com/GNOME/libadwaita/blob/1.8.0/doc/css-variables.md) | 1.8.0 | 2026-12-29 |
+| [Noctalia documentation](https://github.com/noctalia-dev/noctalia-docs), user templates | 5.8.0, commit 6b733b1 | 2026-12-29 |
