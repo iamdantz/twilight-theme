@@ -106,11 +106,16 @@ When a key serves two roles:
 
 1. Write the uses and the token each would take alone.
 2. Discard any option that breaks a minimum or a row of [How not to apply](../../../../docs/design-system/color.md#13-how-not-to-apply).
-3. Of the rest, prefer the one that keeps the use seen most, then the one that keeps text levels, then the neutral one.
+3. Of the rest, take the first that applies:
+   - The key that the target documents as its accent or primary color takes the accent of [§12.5](../../../../docs/design-system/color.md#125-limited-targets), whatever else it paints.
+   - A key with a semantic meaning takes the color of [§8](../../../../docs/design-system/color.md#8-semantic-states).
+   - Any other key takes the token of the function that its documentation names first.
+
+   What the result gets wrong is a declared limit, never a reason to change the token.
 4. Look at *Limited targets* and at the other ports before inventing an answer.
 5. Record the options and the argument in `reason`, and what is lost in `limit`.
 
-If two options are left and they look different at a glance, the identity is at stake: show both to the user with a recommendation.
+These steps leave one answer. If two are left, the rules have a gap: mark the key `unresolved` and report the gap with the text that would close it. Do not offer the user a choice of looks.
 
 Where the rules themselves do not answer, mark the key `unresolved`, leave the target's default, and report the gap. Do not write a new rule inside a port.
 

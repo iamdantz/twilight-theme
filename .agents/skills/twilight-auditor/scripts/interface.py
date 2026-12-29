@@ -237,7 +237,8 @@ def check_motions(screen, M, limits):
         if len(effects) > 1:
             out.append(("effect", f"{what}: {len(effects)} effects for one event"))
         used = {c for x in effects for c in x}
-        if bad := used - {*STILL, "position"}:
+        resized = {"size"} if f == "move" and m.get("by") == "user" else set()
+        if bad := used - {*STILL, "position"} - resized:
             out.append(("effect", f"{what}: changes {', '.join(sorted(bad))}"))
         if "position" in used and not (f in ("move", "screen") or f in ("appear", "leave") and m.get("joined")):
             out.append(("effect", f"{what}: it slides, but it neither changes place nor is joined to an edge"))

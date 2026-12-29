@@ -52,6 +52,7 @@ In CSS: `--twl-duration-state`, `--twl-duration-view`, `--twl-duration-screen` a
 - **Appearing and leaving are a change of opacity.**
 - **Only what is joined to an edge, or changes place, slides.** A side panel slides in from its edge; a menu only fades in.
 - **Nothing grows, shrinks or turns as it opens.**
+- An element that the user resizes may change size as it moves, with the duration of a move.
 
 While it appears or leaves, an element may be partly transparent. When the transition ends it is solid ([color.md §11](color.md#11-rules), rule 16).
 
