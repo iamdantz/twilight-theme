@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.34.1
+
+The first two wallpapers. No color, token, rule, guarantee or minimum changes.
+
+### Added
+- `wallpapers/`: Instrument for Dusk and Aperture for Dawn, at 1920x1080, with a folder per flavor and the size in each file name. Its README says how to add another.
+
 ## 1.34.0
 
 Every port installs on its own. No color, token, rule, guarantee or minimum changes.
