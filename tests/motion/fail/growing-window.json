@@ -1,0 +1,7 @@
+{
+  "name": "A window that grows as it moves, without the user resizing it",
+  "breaks": ["effect"],
+  "motions": [
+    {"id": "window", "function": "move", "ms": 200, "ease": [0, 0, 0.58, 1], "changes": ["position", "size"], "reduced": {"changes": ["opacity"]}}
+  ]
+}

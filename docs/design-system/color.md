@@ -288,13 +288,13 @@ Properties are uncolored because they cover more of the screen than any other ca
 | State | Color | Applies to |
 |---|---|---|
 | Error | Coral | Diagnostics, failed checks, actions that cannot be undone, items removed in a comparison or in version control |
-| Warning | Gold | Warnings, modified items |
+| Warning | Gold | Warnings, modified items, a reading past its threshold, such as temperature or battery |
 | Success | Grove | Passed checks, added and untracked items |
-| Information | Sky | Notices that carry content |
+| Information | Sky | Notices that carry content; a window, tab or workspace that asks for attention |
 | Hint | Faint | Low-priority suggestions |
 | Conflict | Orchid | Merge conflicts |
 | Renamed | Sea Salt | Renamed or moved items |
-| Ignored, inactive | Faint | Ignored files, dead code, disabled items |
+| Ignored, inactive | Faint | Ignored files, dead code, disabled items, a muted device |
 
 Version-control markers (gutter bars, file decorations) follow the same mapping: added Grove, modified Gold, removed Coral, renamed Sea Salt, ignored Faint, conflict Orchid. Every marker also carries a letter or an icon. Under color-vision deficiency, Faint sits only <!-- fact:dawn.faint_semantic -->1.05<!-- /fact --> JND from the nearest semantic color in Dawn (Dusk: <!-- fact:dusk.faint_semantic -->3.30<!-- /fact -->), so color alone cannot separate an ignored item from an added one ([construction/color.md §11](../construction/color.md#11-known-limits)).
 
@@ -562,6 +562,11 @@ A target that cannot express the whole system uses a subset of it. It never borr
 | Fewer surfaces | Canvas stays the content surface. Rail folds into Shell. A floating layer without a surface of its own uses Canvas with an Edge outline. |
 | Fewer text levels | A missing level takes the next stronger one: Faint becomes Subtle, Subtle becomes Body. Never a weaker one. |
 | One accent color for text and fills | `accent-text` for every mark and fill, with the chip label of §8 on it. Every accent keeps <!-- fact:min.accent_label -->5.46<!-- /fact -->:1 or more, and `accent-text` already meets the code floor of its category on every surface. |
+| The accent color also fills what is on, chosen or current | The accent stays. Each extra fill is a declared limit. Turn off the settings that add accent without a function, and keep the area of [§5](#how-much-accent-a-view-carries). |
+| One semantic color for text and fills | Its `accent-text`, with the chip label of §8 on it. |
+| One background for hovered rows and hovered buttons | Edge, with Ink text. |
+| One color for dividers, outlines and the edges of controls | Control, the only one that reaches 3:1. |
+| Text that the target always fades below its minimum | Leave that text out if a setting allows it. If not, it is a declared limit. |
 | Transparency only | [Rule 14](#11-rules). A disabled control that can only be faded: Body at <!-- fact:dusk.alpha.disabled -->40 %<!-- /fact --> in Dusk, <!-- fact:dawn.alpha.disabled -->52 %<!-- /fact --> in Dawn. |
 | A gradient that cannot be removed | Both ends take the same token, the one of that region. |
 | Text can only be dimmed by fading | Turn the fading off, or set it to 100 %. |

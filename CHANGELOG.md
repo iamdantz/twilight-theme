@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.32.0
+
+Rules for the cases that two sessions could settle in different ways. The first port found them. No color, token, guarantee or minimum changes.
+
+### Added
+- `docs/design-system/color.md` §12.5: an accent that also fills what is on or chosen, one semantic color for text and fills, one background for every hover, one color for every line, and text that the target always fades.
+- `docs/design-system/shape.md` §7: one outline width for active and inactive windows.
+- `docs/design-system/motion.md` §4: an element that the user resizes may change size. In `tests/motion`, the field `by` says so, and `growing-window` fails without it.
+
+### Changed
+- `docs/design-system/color.md` §8: Sky also marks what asks for attention, Gold a reading past its threshold, and Faint a muted device.
+- `twilight-port`: a conflict is settled in a fixed order that starts with the accent. If the rules leave two answers, the port reports the gap and does not offer a choice of looks.
+
 ## 1.31.1
 
 The fonts no longer hold back a release, and what they are is stated more exactly. No font, color, token, rule or guarantee changes.

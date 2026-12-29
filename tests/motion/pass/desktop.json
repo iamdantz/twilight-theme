@@ -10,6 +10,7 @@
     {"id": "side-panel-opens", "function": "appear", "ms": 200, "ease": [0, 0, 0.58, 1], "changes": ["position"], "joined": true, "reduced": {"changes": ["opacity"]}},
     {"id": "window-moves", "function": "move", "ms": 200, "ease": [0, 0, 0.58, 1], "changes": ["position"], "reduced": {"changes": ["opacity"]}},
     {"id": "window-moves-by-spring", "function": "move", "ms": 195, "changes": ["position"], "spring": {"damping-ratio": 1.0}, "reduced": {"changes": ["opacity"]}},
+    {"id": "window-resized", "function": "move", "by": "user", "ms": 200, "ease": [0, 0, 0.58, 1], "changes": ["position", "size"], "reduced": {"changes": ["opacity"]}},
     {"id": "wallpaper", "function": "screen", "ms": 400, "ease": [0, 0, 0.58, 1], "changes": ["opacity"], "reduced": {"changes": ["opacity"]}},
     {"id": "lock", "function": "screen", "ms": 400, "ease": [0, 0, 0.58, 1], "changes": ["opacity"], "reduced": {"changes": ["opacity"]}},
     {"id": "unlock", "function": "screen", "ms": 400, "ease": [0, 0, 0.58, 1], "changes": ["opacity"], "reduced": {"changes": ["opacity"]}},

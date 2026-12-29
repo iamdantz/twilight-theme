@@ -78,6 +78,7 @@ A floating layer has one shadow, in the color of [color.md rule 13](color.md#11-
 |---|---|
 | One radius for the whole interface | 0, or the smallest the platform accepts |
 | One radius for windows, tiled or free | 0 |
+| One outline width for active and inactive windows | 2 px, the width of the active one. The color still tells them apart. |
 | No round corners | Square. The Edge outline and the shadow still mark what floats |
 | The outline is drawn outside the element | The element keeps its radius; the outline follows §5 |
 | A focus ring with no gap | The ring inside the element, along its edge, except on an accent fill, where it goes outside |
