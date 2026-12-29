@@ -161,6 +161,8 @@ Where a tool also lets the theme choose corners and movement, the [shape rules](
 
 On the web, [Remix](remix/README.md), Twilight Theme's CSS reset, takes the place of normalize.css, a reset, Preflight or Reboot: it starts every element from Twilight Theme's rules, with any CSS framework or none.
 
+The [wallpapers](wallpapers/README.md) are sorted by flavor, with their sizes.
+
 ## Repository
 
 ```
@@ -201,6 +203,7 @@ On the web, [Remix](remix/README.md), Twilight Theme's CSS reset, takes the plac
 │   └── ligaturizer/         Fira Code ligatures for monospaced fonts (GPL-3.0)
 ├── typography/
 │   └── twilight.json        typography tokens: scales, levels, floors, code sizes
+├── wallpapers/              wallpapers, by flavor
 ├── CONTRIBUTING.md
 ├── CHANGELOG.md
 └── LICENSE
@@ -212,7 +215,7 @@ Each part of the repository has its own license:
 
 | Part | License | Holder |
 | --- | --- | --- |
-| Palette, typography, shape and motion tokens, Remix, documents, images, workflows, build scripts, skills, tests, ports (`palette/`, `typography/`, `shape/`, `motion/`, `remix/`, `docs/`, `assets/`, `fonts/scripts/`, the JSON files in `fonts/`, `.agents/`, `tests/`, `ports/`) | [MIT](LICENSE) | José D. Gutiérrez |
+| Palette, typography, shape and motion tokens, Remix, documents, images, wallpapers, workflows, build scripts, skills, tests, ports (`palette/`, `typography/`, `shape/`, `motion/`, `remix/`, `docs/`, `assets/`, `fonts/scripts/`, the JSON files in `fonts/`, `.agents/`, `tests/`, `ports/`, `wallpapers/`) | [MIT](LICENSE) | José D. Gutiérrez |
 | Twilight Crystal and Twilight Crystal Mono: the fonts in every release, [fonts/OFL.txt](fonts/OFL.txt), [fonts/FONTLOG.txt](fonts/FONTLOG.txt) | [SIL Open Font License 1.1](fonts/OFL.txt) | The Atkinson Hyperlegible Next and Mono Project Authors, the Fira Code Project Authors (Twilight Crystal Mono) and José D. Gutiérrez |
 | Upstream fonts kept unmodified in `fonts/upstream/` | Each one's own `OFL.txt` | Their authors |
 | [tools/ligaturizer](tools/ligaturizer), a fork of [Ligaturizer](https://github.com/ToxicFrog/Ligaturizer) | [GNU General Public License 3](tools/ligaturizer/LICENSE) | The Ligaturizer contributors and José D. Gutiérrez |
