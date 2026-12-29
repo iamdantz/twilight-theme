@@ -26,15 +26,17 @@ Twilight Crystal keeps that design: every letter, number and punctuation mark ke
 
 The static fonts are hinted as the originals are, and a check confirms on every build that alignment and sharpness from 9 to 20 pixels, and the distinction of those pairs from 9 to 14 pixels, are no worse than the originals'.
 
-## Made for terminals
+## Characters for terminals
 
-Twilight Crystal Mono draws the characters terminal programs build their screens with, in the same strokes as its letters:
+Twilight Crystal Mono has the characters terminal programs build their screens with, in the same strokes as its letters:
 
 - **Box drawing and block elements**, all 160 of U+2500–259F. Lines reach the edges of the cell, so they join with the next cell and the next row without gaps, in trees, tables and full-screen programs.
 - **Powerline separators**, filled, outlined and rounded, for prompts and status lines.
 - **Braille patterns**, all 256, on the grid of the cell, for the graphs of terminal monitors.
 
 In the static fonts these characters carry their own hinting: their lines land on whole pixel rows, at least one pixel thick, and no ink falls outside the cell, at 9 to 24 pixels.
+
+Many terminals draw some of these characters themselves and ignore the font's. By default, Windows Terminal, WezTerm, Alacritty and the terminal of VS Code do so with boxes, blocks and Powerline separators, and WezTerm and VS Code also with braille. The font's own characters show in terminals that leave them to the font, in code editors, and in web pages, documents and images.
 
 ## Optional ligatures
 
@@ -60,7 +62,7 @@ Both families add arrows (← ↑ → ↓ ↔ ↕ ↖ ↗ ↘ ↙ ↩ ↪ ↵ �
 
 ## Installing
 
-The fonts are published with every [release](https://github.com/iamdantz/twilight-theme/releases/latest), one archive per family. Each archive holds the variable fonts (`variable/`), static fonts (`ttf/`) and web fonts (`webfonts/`), with `OFL.txt` and `FONTLOG.txt`. For desktop use, install the variable fonts, or the static ones where an application does not list a variable font's weights.
+The fonts are published with every [release](https://github.com/iamdantz/twilight-theme/releases/latest), one archive per family. Each archive is named after the version of its family, which changes only when the fonts do, so a new version of Twilight Theme with the same archives needs no new installation. It holds the variable fonts (`variable/`), static fonts (`ttf/`) and web fonts (`webfonts/`), with `OFL.txt` and `FONTLOG.txt`. For desktop use, install the variable fonts, or the static ones where an application does not list a variable font's weights.
 
 ## If you prefer the originals
 
@@ -78,4 +80,4 @@ Twilight Crystal and Twilight Crystal Mono are licensed under the [SIL Open Font
 | [Atkinson Hyperlegible Mono](https://github.com/googlefonts/atkinson-hyperlegible-next-mono) 2.001 | The same | [OFL 1.1](upstream/atkinson-hyperlegible-next-mono/OFL.txt) |
 | [Fira Code](https://github.com/tonsky/FiraCode) 6.2, the ligatures of Twilight Crystal Mono | Nikita Prokopov, from Fira Mono by Mozilla and Telefonica | [OFL 1.1](upstream/firacode/OFL.txt) |
 
-Fira Mono is a trademark of The Mozilla Corporation.
+Twilight Crystal and Twilight Crystal Mono are independent derivatives. The Braille Institute, the authors of Atkinson Hyperlegible, the authors of Fira Code and Mozilla do not make, sponsor or endorse them. Atkinson Hyperlegible is a trademark of the Braille Institute of America. Fira Mono is a trademark of The Mozilla Corporation.

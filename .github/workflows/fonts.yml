@@ -94,6 +94,13 @@ jobs:
           set -o pipefail
           .venv-bakery/bin/python "$SCRIPTS/bakery.py" "$RUNNER_TEMP/reference" | tee bakery.txt
 
+      - name: A changed font has a new version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python "$SCRIPTS/published.py" fetch "$RUNNER_TEMP/published"
+          .venv-build/bin/python "$SCRIPTS/published.py" compare "$RUNNER_TEMP/published"
+
       - name: Package as a release would
         run: |
           version=$(python -c 'import json; print(json.load(open("palette/twilight.json"))["version"])')

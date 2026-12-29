@@ -49,6 +49,8 @@ python fonts/scripts/upstream.py reference /tmp/reference
 
 `check.py` fails on any difference from the upstream fonts that `fonts/changes.json` does not declare, `boxcheck.py` on a box drawing line that stops short of its cell edge or breaks between cells, `arrowcheck.py` on an arrow whose stroke, axis or spacing departs from the plus and equal signs, `symbolcheck.py` on a shape, derived sign or braille pattern that breaks its rule, `ligacheck.py` on an optional ligature that shapes unlike Fira Code, leaves the grid or departs from the hyphen's weight and axis, `hintcheck.py` on hinting worse than upstream's or box drawing that leaves its cell, and `bakery.py` on any Font Bakery failure the upstream fonts do not have. A step that adds characters declares their code points in `fonts/changes.json`, and one that adds an optional feature declares its tag there.
 
+Each family has its own version, in `fonts/upstream.json`. A change to the built fonts raises it and adds an entry to FONTLOG.txt; without a new version the change would never be released, so the Fonts workflow compares the build with the published archive (`published.py`) and fails if they differ. A new version of a build tool that changes the fonts counts as a change.
+
 Twilight Crystal Mono's ligatures are added by [tools/ligaturizer](tools/ligaturizer), under the GNU GPL 3, which the build runs as a separate program; `fonts/ligatures.json` chooses which of Fira Code's rules it takes. Code that changes the tool stays in its directory and under its license; Twilight Theme's own scripts must not import it.
 
 ## Versions
@@ -65,7 +67,7 @@ Each port has its own version and its own changelog, and states the version of T
 
 ## Releases
 
-A version is published by pushing a tag `v<version>` on `main` that matches `palette/twilight.json`. The [Release workflow](.github/workflows/release.yml) builds and checks the fonts, packages them and publishes them with the version's changelog entry. A published version cannot be taken back, so only the maintainer decides when to tag. Not every version is released.
+A version is published by pushing a tag `v<version>` on `main` that matches `palette/twilight.json`. The [Release workflow](.github/workflows/release.yml) publishes it with the version's changelog entry and the fonts. It takes from an earlier release each family whose version is already published, and builds and checks the fonts only when a family has a new one, so a problem in the font tools cannot stop a release that leaves the fonts alone. A published version cannot be taken back, so only the maintainer decides when to tag. Not every version is released.
 
 A branch is deleted once its pull request is merged.
 

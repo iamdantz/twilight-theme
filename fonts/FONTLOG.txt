@@ -35,6 +35,10 @@ are grafted by tools/ligaturizer, a separate program under the GNU General Publi
 that license covers the program, not the fonts, which receive only Fira Code's data from it.
 The rest of the Twilight Theme repository is licensed under the MIT License.
 
+Twilight Crystal and Twilight Crystal Mono are independent derivatives. The Braille Institute,
+the authors of Atkinson Hyperlegible, the authors of Fira Code and Mozilla do not make, sponsor
+or endorse them. Atkinson Hyperlegible is a trademark of the Braille Institute of America.
+
 
 ChangeLog
 ---------
