@@ -1,0 +1,43 @@
+// {{@name}} for niri {{@version}}: colors. Generated from Twilight Theme {{@twilight}}; do not edit.
+
+layout {
+    background-color "{{layout.background-color}}"
+
+    border {
+        active-color "{{layout.border.active-color}}"
+        inactive-color "{{layout.border.inactive-color}}"
+        urgent-color "{{layout.border.urgent-color}}"
+    }
+
+    focus-ring {
+        active-color "{{layout.focus-ring.active-color}}"
+        inactive-color "{{layout.focus-ring.inactive-color}}"
+        urgent-color "{{layout.focus-ring.urgent-color}}"
+    }
+
+    tab-indicator {
+        active-color "{{layout.tab-indicator.active-color}}"
+        inactive-color "{{layout.tab-indicator.inactive-color}}"
+        urgent-color "{{layout.tab-indicator.urgent-color}}"
+    }
+
+    insert-hint {
+        color "{{layout.insert-hint.color}}"
+    }
+
+    shadow {
+        color "{{layout.shadow.color}}"
+        inactive-color "{{layout.shadow.inactive-color}}"
+    }
+}
+
+overview {
+    backdrop-color "{{overview.backdrop-color}}"
+}
+
+recent-windows {
+    highlight {
+        active-color "{{recent-windows.highlight.active-color}}"
+        urgent-color "{{recent-windows.highlight.urgent-color}}"
+    }
+}

@@ -1,0 +1,15 @@
+# Twilight Theme for Alacritty 1.0.0: transparency, bell and cursor. The same for Dusk and Dawn.
+# Generated from Twilight Theme 1.31.1; do not edit.
+
+[window]
+opacity = 1.0
+blur = false
+
+[bell]
+duration = 0
+
+[cursor]
+unfocused_hollow = true
+
+[cursor.style]
+blinking = "Off"

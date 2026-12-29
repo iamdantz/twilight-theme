@@ -1,0 +1,7 @@
+{
+  "name": "The movement the port sets in Noctalia",
+  "motions": [
+    {"id": "wallpaper", "function": "screen", "ms": 400, "ease": [0, 0, 0.58, 1], "changes": ["opacity"], "reduced": {"changes": ["opacity"]}},
+    {"id": "lock-screen", "function": "screen", "ms": 400, "ease": [0, 0, 0.58, 1], "changes": ["opacity"], "reduced": {"changes": ["opacity"]}}
+  ]
+}

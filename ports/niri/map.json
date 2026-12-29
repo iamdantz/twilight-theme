@@ -1,0 +1,495 @@
+{
+  "entries": [
+    {
+      "keys": [
+        "layout.border.active-color",
+        "layout.focus-ring.active-color"
+      ],
+      "status": "assigned",
+      "function": "window.outline.active",
+      "role": "focus-ring",
+      "value": "accent-focus",
+      "on": [
+        "shell"
+      ],
+      "level": "focus",
+      "rule": "color.md#where-the-accent-goes"
+    },
+    {
+      "keys": [
+        "layout.border.inactive-color",
+        "layout.focus-ring.inactive-color"
+      ],
+      "status": "assigned",
+      "function": "window.outline.inactive",
+      "role": "structure",
+      "value": "edge",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "layout.border.urgent-color",
+        "layout.focus-ring.urgent-color",
+        "layout.tab-indicator.urgent-color"
+      ],
+      "status": "assigned",
+      "function": "window.attention",
+      "role": "state",
+      "value": "sky",
+      "on": [
+        "shell"
+      ],
+      "level": "marker",
+      "reason": "The window has a notice: Information. Not Coral, which only means danger or loss (rule 7); not the accent, which would read as the focused window.",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "layout.tab-indicator.active-color"
+      ],
+      "status": "assigned",
+      "function": "tab.active.indicator",
+      "role": "active-indicator",
+      "value": "accent-focus",
+      "on": [
+        "shell"
+      ],
+      "level": "focus",
+      "rule": "color.md#where-the-accent-goes"
+    },
+    {
+      "keys": [
+        "layout.tab-indicator.inactive-color"
+      ],
+      "status": "assigned",
+      "function": "tab.inactive.indicator",
+      "role": "structure",
+      "value": "control",
+      "reason": "A bare line that has to be seen to know how many tabs there are, so the structure color with 3:1.",
+      "rule": "shape.md#4-lines"
+    },
+    {
+      "keys": [
+        "layout.insert-hint.color"
+      ],
+      "status": "assigned",
+      "function": "drop.target",
+      "role": "background-state",
+      "value": "selection",
+      "reason": "A large area, so never the accent (§5); it is the place that is selected while dragging. Solid, by rule 14.",
+      "rule": "color.md#123-neutral-controls-and-rows"
+    },
+    {
+      "keys": [
+        "layout.shadow.color",
+        "layout.shadow.inactive-color"
+      ],
+      "status": "assigned",
+      "function": "floating.shadow",
+      "role": "shadow",
+      "value": {
+        "dusk": "shell",
+        "dawn": "body"
+      },
+      "opacity": "shadow",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "layout.background-color",
+        "overview.backdrop-color"
+      ],
+      "status": "assigned",
+      "function": "frame.background",
+      "role": "surface",
+      "value": "shell",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "recent-windows.highlight.active-color"
+      ],
+      "status": "assigned",
+      "function": "row.selected",
+      "role": "background-state",
+      "value": "selection",
+      "reason": "One color paints the outline and a fill behind the preview and its title. The accent would be a large fill, which §5 forbids; the selected item of a list with the focus takes `selection`.",
+      "limit": "niri draws the fill at half strength over its own black backdrop, so the selected window is marked less than a selected row elsewhere",
+      "rule": "color.md#123-neutral-controls-and-rows"
+    },
+    {
+      "keys": [
+        "recent-windows.highlight.urgent-color"
+      ],
+      "status": "assigned",
+      "function": "window.attention",
+      "role": "state",
+      "value": "sky",
+      "on": [
+        "shell"
+      ],
+      "level": "marker",
+      "limit": "niri fades it to a half, and to a fifth when the window is not selected",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "layout.border.gradients",
+        "layout.focus-ring.gradients",
+        "layout.tab-indicator.gradients",
+        "layout.insert-hint.gradient"
+      ],
+      "status": "omitted",
+      "reason": "Rule 15 has no gradients; without the key, the solid color is drawn"
+    },
+    {
+      "keys": [
+        "window-rule.colors",
+        "output.layout.colors"
+      ],
+      "status": "omitted",
+      "reason": "They repeat the keys of `layout` for some windows or one output; without them, `layout` applies"
+    },
+    {
+      "keys": [
+        "layout.border.on",
+        "layout.focus-ring.off"
+      ],
+      "status": "assigned",
+      "function": "window.outline.active",
+      "role": "setting",
+      "literal": "",
+      "reason": "One outline for each window. The border also marks the inactive ones, which the ring does not.",
+      "rule": "shape.md#4-lines"
+    },
+    {
+      "keys": [
+        "layout.border.width"
+      ],
+      "status": "assigned",
+      "function": "window.outline.width",
+      "role": "width",
+      "value": "shape:line.active",
+      "limit": "One width for every window: an inactive one has a 2 px Edge outline where the rules ask for 1 px",
+      "rule": "shape.md#4-lines"
+    },
+    {
+      "keys": [
+        "layout.focus-ring.width"
+      ],
+      "status": "omitted",
+      "reason": "The ring is off; the border does its work"
+    },
+    {
+      "keys": [
+        "layout.tab-indicator.width"
+      ],
+      "status": "assigned",
+      "function": "line.active",
+      "role": "width",
+      "value": "shape:line.active",
+      "rule": "shape.md#4-lines"
+    },
+    {
+      "keys": [
+        "layout.tab-indicator.corner-radius",
+        "recent-windows.highlight.corner-radius"
+      ],
+      "status": "assigned",
+      "function": "radius.flow",
+      "role": "radius",
+      "literal": 0,
+      "rule": "shape.md#2-corners"
+    },
+    {
+      "keys": [
+        "layout.tab-indicator.gap",
+        "layout.tab-indicator.length",
+        "layout.tab-indicator.position",
+        "layout.tab-indicator.gaps-between-tabs"
+      ],
+      "status": "omitted",
+      "reason": "Layout, which the rules leave to the user"
+    },
+    {
+      "keys": [
+        "layout.shadow.on"
+      ],
+      "status": "omitted",
+      "reason": "Off by default. A tiled window is in the flow and has no shadow (shape.md §1)"
+    },
+    {
+      "keys": [
+        "window-rule.floating.shadow.on"
+      ],
+      "status": "assigned",
+      "function": "floating.shadow",
+      "role": "setting",
+      "literal": "",
+      "rule": "shape.md#6-shadow"
+    },
+    {
+      "keys": [
+        "window-rule.floating.shadow.softness"
+      ],
+      "status": "assigned",
+      "function": "shadow.blur",
+      "role": "blur",
+      "value": "shape:shadow.blur",
+      "rule": "shape.md#6-shadow"
+    },
+    {
+      "keys": [
+        "window-rule.floating.shadow.offset.y"
+      ],
+      "status": "assigned",
+      "function": "shadow.offset",
+      "role": "offset",
+      "value": "shape:shadow.offset",
+      "rule": "shape.md#6-shadow"
+    },
+    {
+      "keys": [
+        "window-rule.floating.shadow.spread",
+        "window-rule.floating.shadow.offset.x"
+      ],
+      "status": "assigned",
+      "function": "shadow.offset",
+      "role": "offset",
+      "literal": 0,
+      "rule": "shape.md#6-shadow"
+    },
+    {
+      "keys": [
+        "window-rule.floating.geometry-corner-radius"
+      ],
+      "status": "assigned",
+      "function": "radius.floating",
+      "role": "radius",
+      "value": "shape:radius.floating",
+      "rule": "shape.md#2-corners"
+    },
+    {
+      "keys": [
+        "window-rule.geometry-corner-radius"
+      ],
+      "status": "assigned",
+      "function": "radius.flow",
+      "role": "radius",
+      "literal": 0,
+      "rule": "shape.md#2-corners"
+    },
+    {
+      "keys": [
+        "window-rule.clip-to-geometry"
+      ],
+      "status": "assigned",
+      "function": "radius.flow",
+      "role": "setting",
+      "literal": "true",
+      "reason": "A fill that passes the curve of its container shows outside the outline (shape.md §8).",
+      "rule": "shape.md#3-inside-a-floating-layer"
+    },
+    {
+      "keys": [
+        "window-rule.draw-border-with-background"
+      ],
+      "status": "assigned",
+      "function": "window.outline.active",
+      "role": "setting",
+      "literal": "false",
+      "reason": "Otherwise the accent fills the whole area behind a window that is not opaque.",
+      "rule": "color.md#where-the-accent-goes"
+    },
+    {
+      "keys": [
+        "window-rule.opacity"
+      ],
+      "status": "assigned",
+      "function": "opacity.surface",
+      "role": "opacity",
+      "literal": 1,
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "window-rule.background-effect.blur",
+        "layer-rule.background-effect.blur"
+      ],
+      "status": "assigned",
+      "function": "blur.behind",
+      "role": "setting",
+      "literal": "false",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "layer-rule.shadow",
+        "layer-rule.geometry-corner-radius"
+      ],
+      "status": "omitted",
+      "reason": "They act on the surface of a layer and not on what it draws in it, so they fit no layer that has margins. The program that draws the layer sets them"
+    },
+    {
+      "keys": [
+        "overview.workspace-shadow"
+      ],
+      "status": "assigned",
+      "function": "floating.shadow",
+      "role": "setting",
+      "literal": "off",
+      "reason": "A workspace is the screen itself, not something that floats on it.",
+      "rule": "shape.md#1-what-floats"
+    },
+    {
+      "keys": [
+        "recent-windows.highlight.padding"
+      ],
+      "status": "omitted",
+      "reason": "Layout, which the rules leave to the user"
+    },
+    {
+      "keys": [
+        "blur"
+      ],
+      "status": "omitted",
+      "reason": "Nothing is blurred (rule 16)"
+    },
+    {
+      "keys": [
+        "prefer-no-csd"
+      ],
+      "status": "assigned",
+      "function": "radius.flow",
+      "role": "setting",
+      "literal": "",
+      "reason": "Without it, applications round the corners of a tiled window themselves.",
+      "rule": "shape.md#2-corners"
+    },
+    {
+      "keys": [
+        "animations.workspace-switch"
+      ],
+      "status": "assigned",
+      "function": "motion.workspace",
+      "role": "duration",
+      "value": "motion:duration.screen",
+      "rule": "motion.md#5-the-whole-screen"
+    },
+    {
+      "keys": [
+        "animations.overview-open-close"
+      ],
+      "status": "assigned",
+      "function": "motion.screen",
+      "role": "duration",
+      "value": "motion:duration.screen",
+      "limit": "The overview always zooms: niri has no other effect for it",
+      "rule": "motion.md#5-the-whole-screen"
+    },
+    {
+      "keys": [
+        "animations.window-open"
+      ],
+      "status": "assigned",
+      "function": "motion.appear",
+      "role": "duration",
+      "value": "motion:duration.view",
+      "rule": "motion.md#2-durations"
+    },
+    {
+      "keys": [
+        "animations.window-close",
+        "animations.recent-windows-close"
+      ],
+      "status": "assigned",
+      "function": "motion.leave",
+      "role": "duration",
+      "value": "motion:duration.state",
+      "rule": "motion.md#2-durations"
+    },
+    {
+      "keys": [
+        "animations.window-open.custom-shader",
+        "animations.window-close.custom-shader"
+      ],
+      "status": "assigned",
+      "function": "motion.effect",
+      "role": "setting",
+      "literal": "",
+      "reason": "A shader that only changes the opacity: nothing grows or shrinks as it opens.",
+      "limit": "niri does not promise that custom shaders keep working in later versions; if one fails, the window grows from 50 % again",
+      "rule": "motion.md#4-what-changes"
+    },
+    {
+      "keys": [
+        "animations.horizontal-view-movement",
+        "animations.window-movement",
+        "animations.window-resize"
+      ],
+      "status": "assigned",
+      "function": "motion.move",
+      "role": "duration",
+      "value": "motion:duration.view",
+      "rule": "motion.md#2-durations"
+    },
+    {
+      "keys": [
+        "animations.config-notification-open-close",
+        "animations.exit-confirmation-open-close",
+        "animations.screenshot-ui-open"
+      ],
+      "status": "assigned",
+      "function": "motion.appear",
+      "role": "duration",
+      "value": "motion:duration.view",
+      "rule": "motion.md#2-durations"
+    },
+    {
+      "keys": [
+        "animations.curve"
+      ],
+      "status": "assigned",
+      "function": "motion.ease",
+      "role": "ease",
+      "value": "motion:ease.default",
+      "format": "{v[0]} {v[3]} {v[6]}{v[7]}{v[8]}{v[9]} {v[12]}",
+      "reason": "niri also has springs, but it takes the exact curve, so no spring is needed. `format` takes the characters of the value one by one, because KDL separates the four numbers with spaces and port.py with commas.",
+      "rule": "motion.md#3-curve"
+    },
+    {
+      "keys": [
+        "animations.slowdown"
+      ],
+      "status": "omitted",
+      "reason": "It would change the durations of the rules; without it they are exact"
+    },
+    {
+      "keys": [
+        "cursor.xcursor-theme",
+        "cursor.xcursor-size"
+      ],
+      "status": "omitted",
+      "reason": "A set of images and a size for the user to choose; the rules have none"
+    },
+    {
+      "keys": [
+        "layout.gaps",
+        "layout.struts"
+      ],
+      "status": "omitted",
+      "reason": "Layout, which the rules leave to the user"
+    },
+    {
+      "keys": [
+        "ui.hotkey-overlay",
+        "ui.exit-confirmation",
+        "ui.config-notification",
+        "ui.recent-windows-backdrop",
+        "ui.screenshot"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: the colors are constants in the code"
+    }
+  ]
+}

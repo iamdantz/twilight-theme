@@ -1,0 +1,1058 @@
+{
+  "entries": [
+    {
+      "keys": [
+        "accent_bg_color"
+      ],
+      "status": "assigned",
+      "function": "main-action.background",
+      "role": "main-action",
+      "value": "accent-text",
+      "reason": "One color fills the main action and every mark: §12.5, one accent color. In Dawn, `accent` would leave the marks at 1.82:1.",
+      "limit": "GTK fills switches, check boxes, sliders and progress with it, so a view can hold more than one accent fill; selected rows are a 25 % tint of it instead of `selection`",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "accent_fg_color"
+      ],
+      "status": "assigned",
+      "function": "main-action.text",
+      "role": "chip-label",
+      "value": {
+        "dusk": "shell",
+        "dawn": "canvas"
+      },
+      "on": [
+        "accent-text"
+      ],
+      "level": "chip-label",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "accent_color"
+      ],
+      "status": "assigned",
+      "function": "link",
+      "role": "link",
+      "value": "accent-text",
+      "on": [
+        "canvas",
+        "rail",
+        "shell",
+        "raised"
+      ],
+      "level": "accent-text",
+      "rule": "color.md#where-the-accent-goes"
+    },
+    {
+      "keys": [
+        "destructive_bg_color"
+      ],
+      "status": "assigned",
+      "function": "state.error",
+      "role": "state",
+      "value": "coral",
+      "on": [
+        "canvas",
+        "raised"
+      ],
+      "level": "marker",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "destructive_fg_color"
+      ],
+      "status": "assigned",
+      "function": "state.label",
+      "role": "chip-label",
+      "value": {
+        "dusk": "shell",
+        "dawn": "canvas"
+      },
+      "on": [
+        "coral"
+      ],
+      "level": "chip-label",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "destructive_color"
+      ],
+      "status": "assigned",
+      "function": "state.error.text",
+      "role": "state-text",
+      "value": "coral.accent-text",
+      "on": [
+        "canvas",
+        "rail",
+        "raised"
+      ],
+      "level": "accent-text",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "error_bg_color"
+      ],
+      "status": "assigned",
+      "function": "state.error",
+      "role": "state",
+      "value": "coral",
+      "on": [
+        "canvas",
+        "raised"
+      ],
+      "level": "marker",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "error_fg_color"
+      ],
+      "status": "assigned",
+      "function": "state.label",
+      "role": "chip-label",
+      "value": {
+        "dusk": "shell",
+        "dawn": "canvas"
+      },
+      "on": [
+        "coral"
+      ],
+      "level": "chip-label",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "error_color"
+      ],
+      "status": "assigned",
+      "function": "state.error.text",
+      "role": "state-text",
+      "value": "coral.accent-text",
+      "on": [
+        "canvas",
+        "rail",
+        "raised"
+      ],
+      "level": "accent-text",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "success_bg_color"
+      ],
+      "status": "assigned",
+      "function": "state.success",
+      "role": "state",
+      "value": "grove",
+      "on": [
+        "canvas",
+        "raised"
+      ],
+      "level": "marker",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "success_fg_color"
+      ],
+      "status": "assigned",
+      "function": "state.label",
+      "role": "chip-label",
+      "value": {
+        "dusk": "shell",
+        "dawn": "canvas"
+      },
+      "on": [
+        "grove"
+      ],
+      "level": "chip-label",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "success_color"
+      ],
+      "status": "assigned",
+      "function": "state.success.text",
+      "role": "state-text",
+      "value": "grove.accent-text",
+      "on": [
+        "canvas",
+        "rail",
+        "raised"
+      ],
+      "level": "accent-text",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "warning_bg_color"
+      ],
+      "status": "assigned",
+      "function": "state.warning",
+      "role": "state",
+      "value": "gold",
+      "on": [
+        "canvas",
+        "raised"
+      ],
+      "level": "marker",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "warning_fg_color"
+      ],
+      "status": "assigned",
+      "function": "state.label",
+      "role": "chip-label",
+      "value": {
+        "dusk": "shell",
+        "dawn": "canvas"
+      },
+      "on": [
+        "gold"
+      ],
+      "level": "chip-label",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "warning_color"
+      ],
+      "status": "assigned",
+      "function": "state.warning.text",
+      "role": "state-text",
+      "value": "gold.accent-text",
+      "on": [
+        "canvas",
+        "rail",
+        "raised"
+      ],
+      "level": "accent-text",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "window_bg_color"
+      ],
+      "status": "assigned",
+      "function": "content.background",
+      "role": "surface",
+      "value": "canvas",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "window_fg_color"
+      ],
+      "status": "assigned",
+      "function": "content.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "canvas"
+      ],
+      "level": "body",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "view_bg_color"
+      ],
+      "status": "assigned",
+      "function": "content.background",
+      "role": "surface",
+      "value": "canvas",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "view_fg_color"
+      ],
+      "status": "assigned",
+      "function": "content.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "canvas"
+      ],
+      "level": "body",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "headerbar_bg_color"
+      ],
+      "status": "assigned",
+      "function": "frame.background",
+      "role": "surface",
+      "value": "shell",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "headerbar_fg_color"
+      ],
+      "status": "assigned",
+      "function": "window.title.active",
+      "role": "text",
+      "value": "ink",
+      "on": [
+        "shell"
+      ],
+      "level": "ink",
+      "reason": "One color for the title (Ink) and the icons (Subtle): the stronger level, by §12.5.",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "headerbar_border_color"
+      ],
+      "status": "assigned",
+      "function": "content.divider",
+      "role": "text",
+      "value": "ink",
+      "on": [
+        "shell"
+      ],
+      "level": "ink",
+      "reason": "GTK mixes this color at 15 % into the title bar. Edge would disappear; Ink gives the line nearest to Edge.",
+      "limit": "The line is a 15 % mix of Ink and Shell, not Edge",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "headerbar_backdrop_color"
+      ],
+      "status": "assigned",
+      "function": "frame.background",
+      "role": "surface",
+      "value": "shell",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "headerbar_shade_color"
+      ],
+      "status": "assigned",
+      "function": "content.divider",
+      "role": "structure",
+      "value": "edge",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "headerbar_darker_shade_color"
+      ],
+      "status": "assigned",
+      "function": "content.divider",
+      "role": "structure",
+      "value": "edge",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "sidebar_bg_color"
+      ],
+      "status": "assigned",
+      "function": "panel.background",
+      "role": "surface",
+      "value": "rail",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "sidebar_fg_color"
+      ],
+      "status": "assigned",
+      "function": "panel.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "rail"
+      ],
+      "level": "body",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "sidebar_backdrop_color"
+      ],
+      "status": "assigned",
+      "function": "panel.background",
+      "role": "surface",
+      "value": "rail",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "sidebar_shade_color"
+      ],
+      "status": "assigned",
+      "function": "panel.divider",
+      "role": "structure",
+      "value": "edge",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "sidebar_border_color"
+      ],
+      "status": "assigned",
+      "function": "panel.divider",
+      "role": "structure",
+      "value": "edge",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "card_bg_color"
+      ],
+      "status": "assigned",
+      "function": "content.background",
+      "role": "surface",
+      "value": "canvas",
+      "limit": "A card inside a dialog is also Canvas, where the rules ask for the dialog's own Raised: GTK has one card color",
+      "rule": "color.md#122-nesting-and-elevation"
+    },
+    {
+      "keys": [
+        "card_fg_color"
+      ],
+      "status": "assigned",
+      "function": "content.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "canvas"
+      ],
+      "level": "body",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "card_shade_color"
+      ],
+      "status": "assigned",
+      "function": "card.outline",
+      "role": "structure",
+      "value": "edge",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "dialog_bg_color"
+      ],
+      "status": "assigned",
+      "function": "floating.background",
+      "role": "surface",
+      "value": "raised",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "dialog_fg_color"
+      ],
+      "status": "assigned",
+      "function": "floating.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "raised"
+      ],
+      "level": "body",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "popover_bg_color"
+      ],
+      "status": "assigned",
+      "function": "floating.background",
+      "role": "surface",
+      "value": "raised",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "popover_fg_color"
+      ],
+      "status": "assigned",
+      "function": "floating.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "raised"
+      ],
+      "level": "body",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "popover_shade_color"
+      ],
+      "status": "assigned",
+      "function": "floating.outline",
+      "role": "structure",
+      "value": "edge",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "thumbnail_bg_color"
+      ],
+      "status": "assigned",
+      "function": "content.background",
+      "role": "surface",
+      "value": "canvas",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "thumbnail_fg_color"
+      ],
+      "status": "assigned",
+      "function": "content.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "canvas"
+      ],
+      "level": "body",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "shade_color"
+      ],
+      "status": "assigned",
+      "function": "floating.shadow",
+      "role": "shadow",
+      "value": {
+        "dusk": "shell",
+        "dawn": "body"
+      },
+      "opacity": "shadow",
+      "format": "rgba({R}, {G}, {B}, {A})",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "scrollbar_outline_color"
+      ],
+      "status": "assigned",
+      "function": "content.background",
+      "role": "surface",
+      "value": "canvas",
+      "reason": "It separates the thumb from the content below, so it takes the color of that content's surface.",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "theme_fg_color"
+      ],
+      "status": "assigned",
+      "function": "content.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "canvas"
+      ],
+      "level": "body",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "theme_text_color"
+      ],
+      "status": "assigned",
+      "function": "content.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "canvas"
+      ],
+      "level": "body",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "theme_bg_color"
+      ],
+      "status": "assigned",
+      "function": "content.background",
+      "role": "surface",
+      "value": "canvas",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "theme_base_color"
+      ],
+      "status": "assigned",
+      "function": "content.background",
+      "role": "surface",
+      "value": "canvas",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "theme_selected_bg_color"
+      ],
+      "status": "assigned",
+      "function": "row.selected",
+      "role": "background-state",
+      "value": "selection",
+      "rule": "color.md#123-neutral-controls-and-rows"
+    },
+    {
+      "keys": [
+        "theme_selected_fg_color"
+      ],
+      "status": "assigned",
+      "function": "find.match.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "selection"
+      ],
+      "level": "body",
+      "rule": "color.md#9-background-states"
+    },
+    {
+      "keys": [
+        "theme_unfocused_fg_color"
+      ],
+      "status": "assigned",
+      "function": "content.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "canvas"
+      ],
+      "level": "body",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "theme_unfocused_text_color"
+      ],
+      "status": "assigned",
+      "function": "content.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "canvas"
+      ],
+      "level": "body",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "theme_unfocused_bg_color"
+      ],
+      "status": "assigned",
+      "function": "content.background",
+      "role": "surface",
+      "value": "canvas",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "theme_unfocused_base_color"
+      ],
+      "status": "assigned",
+      "function": "content.background",
+      "role": "surface",
+      "value": "canvas",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "theme_unfocused_selected_bg_color"
+      ],
+      "status": "assigned",
+      "function": "row.selected.inactive",
+      "role": "background-state",
+      "value": "selection-inactive",
+      "rule": "color.md#123-neutral-controls-and-rows"
+    },
+    {
+      "keys": [
+        "theme_unfocused_selected_fg_color"
+      ],
+      "status": "assigned",
+      "function": "find.match.other.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "selection-inactive"
+      ],
+      "level": "body",
+      "rule": "color.md#9-background-states"
+    },
+    {
+      "keys": [
+        "insensitive_bg_color"
+      ],
+      "status": "assigned",
+      "function": "content.background",
+      "role": "surface",
+      "value": "canvas",
+      "rule": "color.md#123-neutral-controls-and-rows"
+    },
+    {
+      "keys": [
+        "insensitive_fg_color"
+      ],
+      "status": "assigned",
+      "function": "button.text.disabled",
+      "role": "text",
+      "value": "control",
+      "on": [
+        "canvas"
+      ],
+      "level": "control",
+      "rule": "color.md#123-neutral-controls-and-rows"
+    },
+    {
+      "keys": [
+        "insensitive_base_color"
+      ],
+      "status": "assigned",
+      "function": "content.background",
+      "role": "surface",
+      "value": "canvas",
+      "rule": "color.md#123-neutral-controls-and-rows"
+    },
+    {
+      "keys": [
+        "unfocused_insensitive_color"
+      ],
+      "status": "assigned",
+      "function": "button.text.disabled",
+      "role": "text",
+      "value": "control",
+      "on": [
+        "canvas"
+      ],
+      "level": "control",
+      "rule": "color.md#123-neutral-controls-and-rows"
+    },
+    {
+      "keys": [
+        "borders"
+      ],
+      "status": "assigned",
+      "function": "content.divider",
+      "role": "structure",
+      "value": "edge",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "unfocused_borders"
+      ],
+      "status": "assigned",
+      "function": "content.divider",
+      "role": "structure",
+      "value": "edge",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "content_view_bg"
+      ],
+      "status": "assigned",
+      "function": "content.background",
+      "role": "surface",
+      "value": "canvas",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "text_view_bg"
+      ],
+      "status": "assigned",
+      "function": "content.background",
+      "role": "surface",
+      "value": "canvas",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "secondary_sidebar_bg_color"
+      ],
+      "status": "assigned",
+      "function": "panel.background",
+      "role": "surface",
+      "value": "rail",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "secondary_sidebar_fg_color"
+      ],
+      "status": "assigned",
+      "function": "panel.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "rail"
+      ],
+      "level": "body",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "secondary_sidebar_backdrop_color"
+      ],
+      "status": "assigned",
+      "function": "panel.background",
+      "role": "surface",
+      "value": "rail",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "secondary_sidebar_shade_color"
+      ],
+      "status": "assigned",
+      "function": "panel.divider",
+      "role": "structure",
+      "value": "edge",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "secondary_sidebar_border_color"
+      ],
+      "status": "assigned",
+      "function": "panel.divider",
+      "role": "structure",
+      "value": "edge",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "wm_title",
+        "wm_unfocused_title",
+        "wm_highlight",
+        "wm_borders_edge",
+        "wm_bg_a",
+        "wm_bg_b",
+        "wm_shadow",
+        "wm_border",
+        "wm_button_hover_color_a",
+        "wm_button_hover_color_b",
+        "wm_button_active_color_a",
+        "wm_button_active_color_b",
+        "wm_button_active_color_c"
+      ],
+      "status": "omitted",
+      "reason": "Only those two window managers read them, and each has a theme of its own; adw-gtk3 computes them from window_bg_color and window_fg_color, which are set"
+    },
+    {
+      "keys": [
+        "panel_bg_color"
+      ],
+      "status": "assigned",
+      "function": "frame.background",
+      "role": "surface",
+      "value": "shell",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "panel_fg_color"
+      ],
+      "status": "assigned",
+      "function": "frame.text",
+      "role": "text",
+      "value": "subtle",
+      "on": [
+        "shell"
+      ],
+      "level": "subtle",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "accent-color"
+      ],
+      "status": "assigned",
+      "function": "link",
+      "role": "link",
+      "value": "accent-text",
+      "on": [
+        "canvas",
+        "rail",
+        "raised"
+      ],
+      "level": "accent-text",
+      "rule": "color.md#where-the-accent-goes"
+    },
+    {
+      "keys": [
+        "destructive-color"
+      ],
+      "status": "assigned",
+      "function": "state.error.text",
+      "role": "state-text",
+      "value": "coral.accent-text",
+      "on": [
+        "canvas",
+        "rail",
+        "raised"
+      ],
+      "level": "accent-text",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "success-color"
+      ],
+      "status": "assigned",
+      "function": "state.success.text",
+      "role": "state-text",
+      "value": "grove.accent-text",
+      "on": [
+        "canvas",
+        "rail",
+        "raised"
+      ],
+      "level": "accent-text",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "warning-color"
+      ],
+      "status": "assigned",
+      "function": "state.warning.text",
+      "role": "state-text",
+      "value": "gold.accent-text",
+      "on": [
+        "canvas",
+        "rail",
+        "raised"
+      ],
+      "level": "accent-text",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "error-color"
+      ],
+      "status": "assigned",
+      "function": "state.error.text",
+      "role": "state-text",
+      "value": "coral.accent-text",
+      "on": [
+        "canvas",
+        "rail",
+        "raised"
+      ],
+      "level": "accent-text",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "overview-bg-color"
+      ],
+      "status": "assigned",
+      "function": "frame.background",
+      "role": "surface",
+      "value": "shell",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "overview-fg-color"
+      ],
+      "status": "assigned",
+      "function": "frame.text",
+      "role": "text",
+      "value": "subtle",
+      "on": [
+        "shell"
+      ],
+      "level": "subtle",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "active-toggle-bg-color"
+      ],
+      "status": "assigned",
+      "function": "row.selected",
+      "role": "background-state",
+      "value": "selection",
+      "rule": "color.md#123-neutral-controls-and-rows"
+    },
+    {
+      "keys": [
+        "active-toggle-fg-color"
+      ],
+      "status": "assigned",
+      "function": "find.match.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "selection"
+      ],
+      "level": "body",
+      "rule": "color.md#9-background-states"
+    },
+    {
+      "keys": [
+        "dim-opacity"
+      ],
+      "status": "assigned",
+      "function": "opacity.inactive",
+      "role": "opacity",
+      "literal": 1,
+      "reason": "Text can only be dimmed by fading: §12.5 sets it to 100 %.",
+      "limit": "Secondary text looks like the rest: GTK has no color for it",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "disabled-opacity"
+      ],
+      "status": "assigned",
+      "function": "opacity.disabled",
+      "role": "opacity",
+      "literal": {
+        "dusk": "40%",
+        "dawn": "52%"
+      },
+      "limit": "A disabled control can only be faded; the value is the palette's `disabled` opacity",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "border-opacity",
+        "border-color"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: a line is the current text color at one opacity, and no opacity gives Edge or Control over every surface"
+    },
+    {
+      "keys": [
+        "gtk3.radius",
+        "window-radius",
+        "gtk4.radius"
+      ],
+      "status": "omitted",
+      "reason": "No color. Corners are written in the rules of every widget, so squaring them means replacing the theme; the window manager cuts the windows"
+    }
+  ]
+}

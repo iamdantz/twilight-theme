@@ -1,0 +1,14 @@
+{
+  "name": "The animations of niri",
+  "motions": [
+    {"id": "workspace-switch", "function": "screen", "ms": 400, "ease": [0, 0, 0.58, 1], "changes": ["position"], "reduced": {"changes": ["opacity"]}},
+    {"id": "overview", "function": "screen", "ms": 400, "ease": [0, 0, 0.58, 1], "changes": ["size"], "reduced": {"changes": ["opacity"]}},
+    {"id": "window-open", "function": "appear", "ms": 200, "ease": [0, 0, 0.58, 1], "changes": ["opacity"], "reduced": {"changes": ["opacity"]}},
+    {"id": "config-notification", "function": "appear", "ms": 200, "ease": [0, 0, 0.58, 1], "changes": ["position"], "reduced": {"changes": ["opacity"]}, "joined": true},
+    {"id": "screenshot", "function": "appear", "ms": 200, "ease": [0, 0, 0.58, 1], "changes": ["opacity"], "reduced": {"changes": ["opacity"]}},
+    {"id": "window-close", "function": "leave", "ms": 100, "ease": [0, 0, 0.58, 1], "changes": ["opacity"], "reduced": {"changes": ["opacity"]}},
+    {"id": "view-movement", "function": "move", "ms": 200, "ease": [0, 0, 0.58, 1], "changes": ["position"], "reduced": {"changes": ["opacity"]}},
+    {"id": "window-movement", "function": "move", "ms": 200, "ease": [0, 0, 0.58, 1], "changes": ["position"], "reduced": {"changes": ["opacity"]}},
+    {"id": "window-resize", "function": "move", "ms": 200, "ease": [0, 0, 0.58, 1], "changes": ["position", "size"], "reduced": {"changes": ["opacity"]}}
+  ]
+}

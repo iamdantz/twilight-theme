@@ -1,0 +1,80 @@
+# Twilight Dawn for Alacritty 1.0.0: colors. Generated from Twilight Theme 1.31.1; do not edit.
+
+[window]
+decorations_theme_variant = "Light"
+
+[colors]
+transparent_background_colors = false
+draw_bold_text_with_bright_colors = true
+
+[colors.primary]
+background = "#eeeeef"
+foreground = "#1d262e"
+dim_foreground = "#4d6271"
+bright_foreground = "#11171b"
+
+[colors.cursor]
+text = "#11171b"
+cursor = "#c45e00"
+
+[colors.vi_mode_cursor]
+text = "#11171b"
+cursor = "#c45e00"
+
+[colors.search.matches]
+foreground = "#1d262e"
+background = "#f8eed1"
+
+[colors.search.focused_match]
+foreground = "#1d262e"
+background = "#ead9a7"
+
+[colors.hints.start]
+foreground = "#11171b"
+background = "#d6dadc"
+
+[colors.hints.end]
+foreground = "#1d262e"
+background = "#d6dadc"
+
+[colors.line_indicator]
+foreground = "#1d262e"
+background = "#d6dadc"
+
+[colors.footer_bar]
+foreground = "#1d262e"
+background = "#dcdee0"
+
+[colors.selection]
+text = "#1d262e"
+background = "#e8d6cb"
+
+[colors.normal]
+black = "#1d262e"
+red = "#8d3826"
+green = "#39713a"
+yellow = "#766014"
+blue = "#3f4880"
+magenta = "#813b67"
+cyan = "#176a7e"
+white = "#b8c1c6"
+
+[colors.bright]
+black = "#4d6271"
+red = "#6e1b08"
+green = "#17511b"
+yellow = "#52420b"
+blue = "#2a3167"
+magenta = "#631f4c"
+cyan = "#0d4958"
+white = "#d6dadc"
+
+[colors.dim]
+black = "#1d262e"
+red = "#8d3826"
+green = "#39713a"
+yellow = "#766014"
+blue = "#3f4880"
+magenta = "#813b67"
+cyan = "#176a7e"
+white = "#b8c1c6"

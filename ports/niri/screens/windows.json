@@ -1,0 +1,14 @@
+{
+  "name": "Two tiled windows, the second one active",
+  "geometry": "desktop",
+  "size": [1920, 1080],
+  "views": [
+    {"id": "desktop", "kind": "window", "elements": [
+      {"id": "background", "role": "surface", "color": "shell", "box": [0, 0, 1920, 1080]},
+      {"id": "window-1", "role": "surface", "color": "canvas", "box": [16, 50, 936, 1014]},
+      {"id": "window-1-border", "role": "structure", "color": "edge", "box": [16, 50, 936, 1014], "stroke": 2},
+      {"id": "window-2", "role": "surface", "color": "canvas", "box": [968, 50, 936, 1014]},
+      {"id": "window-2-border", "role": "active-indicator", "color": "accent-focus", "box": [968, 50, 936, 1014], "stroke": 2, "in": "background"}
+    ]}
+  ]
+}

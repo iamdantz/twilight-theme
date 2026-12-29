@@ -1,0 +1,131 @@
+// Twilight Theme for niri {{@version}}: corners, lines, shadow and movement. The same for Dusk and Dawn.
+// Generated from Twilight Theme {{@twilight}}; do not edit.
+
+prefer-no-csd{{prefer-no-csd}}
+
+layout {
+    border {
+        on{{layout.border.on}}
+        width {{layout.border.width}}
+    }
+
+    focus-ring {
+        off{{layout.focus-ring.off}}
+    }
+
+    tab-indicator {
+        width {{layout.tab-indicator.width}}
+        corner-radius {{layout.tab-indicator.corner-radius}}
+    }
+}
+
+// Every window: square, solid, with nothing blurred behind it.
+window-rule {
+    geometry-corner-radius {{window-rule.geometry-corner-radius}}
+    clip-to-geometry {{window-rule.clip-to-geometry}}
+    draw-border-with-background {{window-rule.draw-border-with-background}}
+    opacity {{window-rule.opacity}}.0
+
+    background-effect {
+        blur {{window-rule.background-effect.blur}}
+    }
+}
+
+// Only what floats has round corners and a shadow.
+window-rule {
+    match is-floating=true
+
+    geometry-corner-radius {{window-rule.floating.geometry-corner-radius}}
+
+    shadow {
+        on{{window-rule.floating.shadow.on}}
+        softness {{window-rule.floating.shadow.softness}}
+        spread {{window-rule.floating.shadow.spread}}
+        offset x={{window-rule.floating.shadow.offset.x}} y={{window-rule.floating.shadow.offset.y}}
+    }
+}
+
+// Bars, panels and notifications are never glass.
+layer-rule {
+    background-effect {
+        blur {{layer-rule.background-effect.blur}}
+    }
+}
+
+overview {
+    workspace-shadow {
+        {{overview.workspace-shadow}}
+    }
+}
+
+recent-windows {
+    highlight {
+        corner-radius {{recent-windows.highlight.corner-radius}}
+    }
+}
+
+animations {
+    // The whole screen changes.
+    workspace-switch {
+        duration-ms {{animations.workspace-switch}}
+        curve "cubic-bezier" {{animations.curve}}
+    }
+    overview-open-close {
+        duration-ms {{animations.overview-open-close}}
+        curve "cubic-bezier" {{animations.curve}}
+    }
+
+    // Something appears: only its opacity changes.
+    window-open {
+        duration-ms {{animations.window-open}}
+        curve "cubic-bezier" {{animations.curve}}
+        custom-shader r"
+            vec4 open_color(vec3 coords_geo, vec3 size_geo) {
+                vec3 coords_tex = niri_geo_to_tex * coords_geo;
+                return texture2D(niri_tex, coords_tex.st) * niri_clamped_progress;
+            }
+        {{animations.window-open.custom-shader}}"
+    }
+    config-notification-open-close {
+        duration-ms {{animations.config-notification-open-close}}
+        curve "cubic-bezier" {{animations.curve}}
+    }
+    exit-confirmation-open-close {
+        duration-ms {{animations.exit-confirmation-open-close}}
+        curve "cubic-bezier" {{animations.curve}}
+    }
+    screenshot-ui-open {
+        duration-ms {{animations.screenshot-ui-open}}
+        curve "cubic-bezier" {{animations.curve}}
+    }
+
+    // Something leaves.
+    window-close {
+        duration-ms {{animations.window-close}}
+        curve "cubic-bezier" {{animations.curve}}
+        custom-shader r"
+            vec4 close_color(vec3 coords_geo, vec3 size_geo) {
+                vec3 coords_tex = niri_geo_to_tex * coords_geo;
+                return texture2D(niri_tex, coords_tex.st) * (1.0 - niri_clamped_progress);
+            }
+        {{animations.window-close.custom-shader}}"
+    }
+    recent-windows-close {
+        duration-ms {{animations.recent-windows-close}}
+        curve "cubic-bezier" {{animations.curve}}
+    }
+
+    // Something changes place or size.
+    horizontal-view-movement {
+        duration-ms {{animations.horizontal-view-movement}}
+        curve "cubic-bezier" {{animations.curve}}
+    }
+    window-movement {
+        duration-ms {{animations.window-movement}}
+        curve "cubic-bezier" {{animations.curve}}
+    }
+    window-resize {
+        duration-ms {{animations.window-resize}}
+        curve "cubic-bezier" {{animations.curve}}
+    }
+}

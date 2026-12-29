@@ -1,0 +1,15 @@
+{
+  "name": "Panels, launcher and notification: corners, lines and opacity",
+  "size": [1920, 1080],
+  "elements": [
+    {"id": "bar", "role": "frame", "box": [0, 0, 1920, 34], "color": "shell"},
+    {"id": "panel", "role": "plate", "box": [662, 42, 595, 520], "color": "raised"},
+    {"id": "card", "role": "card", "box": [746, 100, 497, 201], "color": "control"},
+    {"id": "shortcut", "role": "button", "box": [1061, 395, 86, 70], "color": "control", "in": "panel"},
+    {"id": "field", "role": "field", "box": [668, 773, 584, 38], "color": "control"},
+    {"id": "field-ring", "role": "focus-ring", "box": [668, 773, 584, 38], "color": "accent-text", "around": "field", "stroke": 2},
+    {"id": "notification", "role": "notification", "box": [1540, 42, 360, 148], "color": "raised"},
+    {"id": "install", "role": "button", "box": [1609, 114, 136, 38], "color": "control", "in": "notification"},
+    {"id": "login-box", "role": "plate", "box": [555, 752, 810, 244], "color": "raised", "radius": 8}
+  ]
+}

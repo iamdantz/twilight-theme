@@ -1,0 +1,1533 @@
+{
+  "entries": [
+    {
+      "keys": [
+        "primary"
+      ],
+      "status": "assigned",
+      "function": "main-action.background",
+      "role": "link",
+      "value": "accent-text",
+      "on": [
+        "raised"
+      ],
+      "level": "accent-text",
+      "reason": "Noctalia has one accent for text and for fills: §12.5 gives `accent-text` for every mark and fill. The role is the strictest of its uses, text on Raised.",
+      "limit": "Noctalia fills everything that is chosen or on with it, so a panel can hold several accent fills where §5 allows one",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "secondary"
+      ],
+      "status": "assigned",
+      "function": "focus.ring",
+      "role": "focus-ring",
+      "value": "accent-text",
+      "on": [
+        "raised",
+        "shell"
+      ],
+      "level": "focus",
+      "reason": "Noctalia has one accent for text and for fills: §12.5 gives `accent-text` for every mark and fill. Noctalia documents this role as where the keyboard is, and tells its own code not to use it for anything else.",
+      "limit": "Some titles, a song's album and time, weekend days and the memory graph also take it, and are accented without being interactive. A switch or check box that is on does not show the focus, since both colors are the same",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "tertiary"
+      ],
+      "status": "assigned",
+      "function": "state.information.text",
+      "role": "state-text",
+      "value": "sky.accent-text",
+      "on": [
+        "raised",
+        "shell"
+      ],
+      "level": "accent-text",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "error"
+      ],
+      "status": "assigned",
+      "function": "state.error.text",
+      "role": "state-text",
+      "value": "coral.accent-text",
+      "on": [
+        "raised",
+        "shell"
+      ],
+      "level": "accent-text",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "on_primary"
+      ],
+      "status": "assigned",
+      "function": "main-action.text",
+      "role": "chip-label",
+      "value": {
+        "dusk": "shell",
+        "dawn": "canvas"
+      },
+      "on": [
+        "key:primary"
+      ],
+      "level": "chip-label",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "on_secondary"
+      ],
+      "status": "assigned",
+      "function": "main-action.text",
+      "role": "chip-label",
+      "value": {
+        "dusk": "shell",
+        "dawn": "canvas"
+      },
+      "on": [
+        "key:secondary"
+      ],
+      "level": "chip-label",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "on_tertiary"
+      ],
+      "status": "assigned",
+      "function": "state.label",
+      "role": "chip-label",
+      "value": {
+        "dusk": "shell",
+        "dawn": "canvas"
+      },
+      "on": [
+        "key:tertiary"
+      ],
+      "level": "chip-label",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "on_error"
+      ],
+      "status": "assigned",
+      "function": "state.label",
+      "role": "chip-label",
+      "value": {
+        "dusk": "shell",
+        "dawn": "canvas"
+      },
+      "on": [
+        "key:error"
+      ],
+      "level": "chip-label",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "surface"
+      ],
+      "status": "assigned",
+      "function": "floating.background",
+      "role": "surface",
+      "value": "raised",
+      "reason": "Every surface it paints floats, except the bar and the dock. The bar gets Shell from its own keys (colors file).",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "surface_container"
+      ],
+      "status": "assigned",
+      "function": "floating.background",
+      "role": "surface",
+      "value": "raised",
+      "reason": "A card, a field or a button inside a Raised layer keeps Raised and is carried by its outline.",
+      "rule": "color.md#122-nesting-and-elevation"
+    },
+    {
+      "keys": [
+        "on_surface"
+      ],
+      "status": "assigned",
+      "function": "floating.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "raised",
+        "shell"
+      ],
+      "level": "body",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "on_surface_variant"
+      ],
+      "status": "assigned",
+      "function": "panel.metadata",
+      "role": "text",
+      "value": "subtle",
+      "on": [
+        "raised",
+        "shell"
+      ],
+      "level": "subtle",
+      "rule": "color.md#4-text-and-control-levels"
+    },
+    {
+      "keys": [
+        "outline_variant"
+      ],
+      "status": "assigned",
+      "function": "button.boundary",
+      "role": "control",
+      "value": "control",
+      "on": [
+        "raised"
+      ],
+      "level": "control",
+      "reason": "It outlines controls, which need 3:1 (rule 5), and cards and dividers, which take Edge. The one with a minimum wins.",
+      "limit": "Cards, menus and dividers get a Control line where the rules give Edge",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "hover"
+      ],
+      "status": "assigned",
+      "function": "button.hover",
+      "role": "background-state",
+      "value": "edge",
+      "reason": "On Raised a hovered button takes Edge and a hovered row `selection-inactive`; one key paints both. Edge is the neutral one and holds Ink, Body and Subtle.",
+      "limit": "Hovered rows take Edge, and the main button also turns Edge under the pointer instead of `accent-pressed`",
+      "rule": "color.md#123-neutral-controls-and-rows"
+    },
+    {
+      "keys": [
+        "on_hover"
+      ],
+      "status": "assigned",
+      "function": "button.text",
+      "role": "text",
+      "value": "ink",
+      "on": [
+        "edge"
+      ],
+      "level": "ink",
+      "reason": "Ink and not Body, because Noctalia fades the second line of a row to 70 % on this fill.",
+      "rule": "color.md#123-neutral-controls-and-rows"
+    },
+    {
+      "keys": [
+        "terminal.normal.black"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.0",
+      "role": "terminal",
+      "value": "ansi.0",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal.normal.red"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.1",
+      "role": "terminal",
+      "value": "ansi.1",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal.normal.green"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.2",
+      "role": "terminal",
+      "value": "ansi.2",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal.normal.yellow"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.3",
+      "role": "terminal",
+      "value": "ansi.3",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal.normal.blue"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.4",
+      "role": "terminal",
+      "value": "ansi.4",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal.normal.magenta"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.5",
+      "role": "terminal",
+      "value": "ansi.5",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal.normal.cyan"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.6",
+      "role": "terminal",
+      "value": "ansi.6",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal.normal.white"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.7",
+      "role": "terminal",
+      "value": "ansi.7",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal.bright.black"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.8",
+      "role": "terminal",
+      "value": "ansi.8",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal.bright.red"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.9",
+      "role": "terminal",
+      "value": "ansi.9",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal.bright.green"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.10",
+      "role": "terminal",
+      "value": "ansi.10",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal.bright.yellow"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.11",
+      "role": "terminal",
+      "value": "ansi.11",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal.bright.blue"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.12",
+      "role": "terminal",
+      "value": "ansi.12",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal.bright.magenta"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.13",
+      "role": "terminal",
+      "value": "ansi.13",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal.bright.cyan"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.14",
+      "role": "terminal",
+      "value": "ansi.14",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal.bright.white"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.15",
+      "role": "terminal",
+      "value": "ansi.15",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal.foreground"
+      ],
+      "status": "assigned",
+      "function": "terminal.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "canvas"
+      ],
+      "level": "body",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal.background"
+      ],
+      "status": "assigned",
+      "function": "terminal.background",
+      "role": "surface",
+      "value": "canvas",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal.selection_fg"
+      ],
+      "status": "assigned",
+      "function": "terminal.selection.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "selection"
+      ],
+      "level": "body",
+      "rule": "color.md#9-background-states"
+    },
+    {
+      "keys": [
+        "terminal.selection_bg"
+      ],
+      "status": "assigned",
+      "function": "terminal.selection",
+      "role": "background-state",
+      "value": "selection",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal.cursor_text"
+      ],
+      "status": "assigned",
+      "function": "terminal.cursor.text",
+      "role": "chip-label",
+      "value": {
+        "dusk": "shell",
+        "dawn": "canvas"
+      },
+      "on": [
+        "key:terminal.cursor"
+      ],
+      "level": "chip-label",
+      "limit": "It follows the cursor, below",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "terminal.cursor"
+      ],
+      "status": "assigned",
+      "function": "terminal.cursor",
+      "role": "cursor",
+      "value": "accent-text",
+      "on": [
+        "canvas"
+      ],
+      "level": "focus",
+      "limit": "A terminal themed by one of Noctalia's own templates gets this cursor and not `accent-focus`; the Alacritty port has the exact one",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "bar.default.border"
+      ],
+      "status": "assigned",
+      "function": "frame.background",
+      "role": "surface",
+      "value": "shell",
+      "reason": "Noctalia has no key for the background of the bar: it takes `surface`. A border as thick as the bar allows paints all of it.",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "bar.default.border_width"
+      ],
+      "status": "assigned",
+      "function": "frame.background",
+      "role": "width",
+      "literal": 20,
+      "limit": "The bar is Shell only up to 40 px of thickness; a thicker one shows Raised in the middle",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "bar.default.color",
+        "bar.default.icon_color"
+      ],
+      "status": "assigned",
+      "function": "frame.text",
+      "role": "text",
+      "value": "subtle",
+      "on": [
+        "shell"
+      ],
+      "level": "subtle",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "bar.default.hover_highlight"
+      ],
+      "status": "assigned",
+      "function": "frame.background",
+      "role": "setting",
+      "literal": false,
+      "reason": "A shade made by blending is not a token.",
+      "rule": "color.md#13-how-not-to-apply"
+    },
+    {
+      "keys": [
+        "bar.default.capsule_fill",
+        "bar.default.capsule_foreground",
+        "bar.default.capsule_border"
+      ],
+      "status": "omitted",
+      "reason": "The port turns capsules off: they are round, filled shapes in the flow (shape.md §2)"
+    },
+    {
+      "keys": [
+        "widget.workspaces.focused_color",
+        "widget.taskbar.focused_color"
+      ],
+      "status": "assigned",
+      "function": "frame.current",
+      "role": "text",
+      "value": "ink",
+      "on": [
+        "shell"
+      ],
+      "level": "ink",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "widget.workspaces.occupied_color",
+        "widget.taskbar.occupied_color"
+      ],
+      "status": "assigned",
+      "function": "frame.text",
+      "role": "text",
+      "value": "subtle",
+      "on": [
+        "shell"
+      ],
+      "level": "subtle",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "widget.workspaces.hide_when_empty",
+        "widget.taskbar.hide_empty_workspaces"
+      ],
+      "status": "assigned",
+      "function": "frame.text",
+      "role": "setting",
+      "literal": true,
+      "reason": "Noctalia fades the label of an empty workspace to 55 %, and even Ink falls to 3.66:1 in Dawn. Fading cannot be turned off, so the label is left out.",
+      "limit": "Empty workspaces are not shown in the bar, except the current one; the keyboard still reaches them",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "widget.workspaces.empty_color",
+        "widget.taskbar.empty_color"
+      ],
+      "status": "omitted",
+      "reason": "Empty workspaces are hidden, so nothing takes this color"
+    },
+    {
+      "keys": [
+        "widget.workspaces.urgent_color",
+        "widget.taskbar.urgent_color"
+      ],
+      "status": "assigned",
+      "function": "window.attention.text",
+      "role": "state-text",
+      "value": "sky.accent-text",
+      "on": [
+        "shell"
+      ],
+      "level": "accent-text",
+      "reason": "A notice, so Information. Not Coral, which only means danger or loss (rule 7), and not the accent, which marks the focus.",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "widget.workspaces.separator_color"
+      ],
+      "status": "assigned",
+      "function": "panel.divider",
+      "role": "structure",
+      "value": "edge",
+      "rule": "shape.md#4-lines"
+    },
+    {
+      "keys": [
+        "widget.workspaces.change_color_on_hover"
+      ],
+      "status": "assigned",
+      "function": "frame.text",
+      "role": "setting",
+      "literal": false,
+      "reason": "`hover` is a fill (Edge). As text on Shell it would be 1.70:1 in Dusk.",
+      "rule": "color.md#123-neutral-controls-and-rows"
+    },
+    {
+      "keys": [
+        "widget.workspaces.style"
+      ],
+      "status": "assigned",
+      "function": "frame.current",
+      "role": "setting",
+      "literal": "minimal",
+      "reason": "The current item of a frame is told apart by Ink; `regular` fills it.",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "widget.taskbar.active_indicator_color"
+      ],
+      "status": "assigned",
+      "function": "navigation.active.indicator",
+      "role": "active-indicator",
+      "value": "accent-text",
+      "on": [
+        "shell"
+      ],
+      "level": "focus",
+      "rule": "color.md#where-the-accent-goes"
+    },
+    {
+      "keys": [
+        "widget.taskbar.workspace_group_active_border_color",
+        "widget.taskbar.workspace_group_inactive_border_color"
+      ],
+      "status": "assigned",
+      "function": "panel.divider",
+      "role": "structure",
+      "value": "edge",
+      "reason": "The group is only a frame; the line under the window already marks the active one.",
+      "rule": "shape.md#4-lines"
+    },
+    {
+      "keys": [
+        "widget.volume.mute_color",
+        "widget.input_volume.mute_color",
+        "widget.output_volume.mute_color"
+      ],
+      "status": "assigned",
+      "function": "state.ignored",
+      "role": "state-text",
+      "value": "faint",
+      "on": [
+        "shell"
+      ],
+      "level": "faint",
+      "reason": "Muted is inactive, not an error.",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "widget.sysmon.highlight_color",
+        "widget.cpu.highlight_color",
+        "widget.ram.highlight_color",
+        "widget.temp.highlight_color",
+        "widget.network_rx.highlight_color",
+        "widget.network_tx.highlight_color",
+        "widget.battery.warning_color"
+      ],
+      "status": "assigned",
+      "function": "state.warning.text",
+      "role": "state-text",
+      "value": "gold.accent-text",
+      "on": [
+        "shell"
+      ],
+      "level": "accent-text",
+      "reason": "A threshold that has been passed is a warning; nothing has failed or been lost.",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "widget.privacy.active_color"
+      ],
+      "status": "assigned",
+      "function": "state.information.text",
+      "role": "state-text",
+      "value": "sky.accent-text",
+      "on": [
+        "shell"
+      ],
+      "level": "accent-text",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "widget.privacy.inactive_color"
+      ],
+      "status": "assigned",
+      "function": "state.ignored",
+      "role": "state-text",
+      "value": "faint",
+      "on": [
+        "shell"
+      ],
+      "level": "faint",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "widget.audio_visualizer.color_1",
+        "widget.audio_visualizer.color_2"
+      ],
+      "status": "assigned",
+      "function": "visualizer",
+      "role": "icon",
+      "value": "subtle",
+      "on": [
+        "shell"
+      ],
+      "level": "subtle",
+      "reason": "A gradient that cannot be removed takes the same token at both ends (§12.5).",
+      "rule": "color.md#127-content-and-gradients"
+    },
+    {
+      "keys": [
+        "shell.panel.border_color",
+        "notification.border_color",
+        "osd.border_color",
+        "dock.border"
+      ],
+      "status": "assigned",
+      "function": "floating.outline",
+      "role": "structure",
+      "value": "edge",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "lockscreen.tint_color"
+      ],
+      "status": "assigned",
+      "function": "image.layer",
+      "role": "surface",
+      "value": "shell",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "lockscreen.tint_intensity"
+      ],
+      "status": "assigned",
+      "function": "image.layer",
+      "role": "image-layer",
+      "value": "shell",
+      "opacity": "image-layer",
+      "reason": "The clock and the date sit straight on the wallpaper, with no plate.",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "wallpaper.fill_color"
+      ],
+      "status": "assigned",
+      "function": "frame.background",
+      "role": "surface",
+      "value": "shell",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "shell.screenshot.region_dim_opacity"
+      ],
+      "status": "assigned",
+      "function": "modal.backdrop",
+      "role": "shadow",
+      "value": {
+        "dusk": "shell",
+        "dawn": "body"
+      },
+      "opacity": "shadow",
+      "limit": "Noctalia darkens with black; only the opacity is the one of the backdrop",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "desktop_widgets",
+        "bar.default.capsule_group",
+        "bar.default.monitor",
+        "shell.app_icon_color"
+      ],
+      "status": "omitted",
+      "reason": "They only exist when the user adds one, and take their defaults from the palette. An application's icon is content and keeps its colors (§12.7)"
+    },
+    {
+      "keys": [
+        "shell.corner_radius_scale"
+      ],
+      "status": "assigned",
+      "function": "radius.all",
+      "role": "radius",
+      "literal": 0,
+      "reason": "One radius for the whole interface: 0 (shape.md §7).",
+      "limit": "Panels, notifications and menus are square instead of having 8 px; switches, sliders and round marks keep their curve",
+      "rule": "shape.md#7-limited-targets"
+    },
+    {
+      "keys": [
+        "bar.default.radius",
+        "bar.default.radius_top_left",
+        "bar.default.radius_top_right",
+        "bar.default.radius_bottom_left",
+        "bar.default.radius_bottom_right",
+        "dock.radius",
+        "dock.radius_top_left",
+        "dock.radius_top_right",
+        "dock.radius_bottom_left",
+        "dock.radius_bottom_right"
+      ],
+      "status": "assigned",
+      "function": "radius.flow",
+      "role": "radius",
+      "literal": 0,
+      "rule": "shape.md#2-corners"
+    },
+    {
+      "keys": [
+        "bar.default.concave_edge_corners",
+        "dock.concave_edge_corners",
+        "shell.screen_corners.enabled"
+      ],
+      "status": "assigned",
+      "function": "radius.flow",
+      "role": "setting",
+      "literal": false,
+      "rule": "shape.md#8-how-not-to-apply"
+    },
+    {
+      "keys": [
+        "bar.default.margin_ends",
+        "bar.default.margin_edge"
+      ],
+      "status": "assigned",
+      "function": "frame.background",
+      "role": "width",
+      "literal": 0,
+      "reason": "A bar joined to its edge is a frame, in the flow. With margins it would float.",
+      "rule": "shape.md#1-what-floats"
+    },
+    {
+      "keys": [
+        "bar.default.capsule"
+      ],
+      "status": "assigned",
+      "function": "radius.flow",
+      "role": "setting",
+      "literal": false,
+      "rule": "shape.md#2-corners"
+    },
+    {
+      "keys": [
+        "bar.default.capsule_radius",
+        "bar.default.capsule_opacity",
+        "bar.default.capsule_border_width"
+      ],
+      "status": "omitted",
+      "reason": "There are no capsules"
+    },
+    {
+      "keys": [
+        "shell.panel.control_center_placement",
+        "shell.panel.session_placement",
+        "shell.panel.wallpaper_placement",
+        "shell.panel.launcher_placement",
+        "shell.panel.clipboard_placement",
+        "shell.panel.polkit_placement"
+      ],
+      "status": "assigned",
+      "function": "radius.floating",
+      "role": "setting",
+      "literal": "floating",
+      "reason": "Attached, a panel is drawn with concave corners at the joint.",
+      "rule": "shape.md#8-how-not-to-apply"
+    },
+    {
+      "keys": [
+        "shell.panel.borders",
+        "notification.border",
+        "osd.border",
+        "shell.popup_borders",
+        "shell.card_borders"
+      ],
+      "status": "assigned",
+      "function": "floating.outline",
+      "role": "setting",
+      "literal": true,
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "shell.button_borders",
+        "shell.input_borders"
+      ],
+      "status": "assigned",
+      "function": "button.boundary",
+      "role": "setting",
+      "literal": true,
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "shell.panel.border_width",
+        "notification.border_width",
+        "osd.border_width",
+        "dock.border_width"
+      ],
+      "status": "assigned",
+      "function": "line.structure",
+      "role": "width",
+      "value": "shape:line.structure",
+      "rule": "shape.md#4-lines"
+    },
+    {
+      "keys": [
+        "shell.screenshot.region_border_width"
+      ],
+      "status": "assigned",
+      "function": "line.active",
+      "role": "width",
+      "value": "shape:line.active",
+      "rule": "shape.md#4-lines"
+    },
+    {
+      "keys": [
+        "bar.default.background_opacity",
+        "dock.background_opacity",
+        "notification.background_opacity",
+        "osd.background_opacity",
+        "widget.tray.drawer_background_opacity"
+      ],
+      "status": "assigned",
+      "function": "opacity.surface",
+      "role": "opacity",
+      "literal": 1,
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "shell.panel.transparency_mode"
+      ],
+      "status": "assigned",
+      "function": "opacity.surface",
+      "role": "setting",
+      "literal": "solid",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "shell.settings_window_translucent"
+      ],
+      "status": "assigned",
+      "function": "opacity.surface",
+      "role": "setting",
+      "literal": false,
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "bar.default.compositor_blur",
+        "dock.compositor_blur",
+        "lockscreen.blurred_desktop"
+      ],
+      "status": "assigned",
+      "function": "blur.behind",
+      "role": "setting",
+      "literal": false,
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "lockscreen.blur_intensity",
+        "backdrop.blur_intensity"
+      ],
+      "status": "assigned",
+      "function": "blur.behind",
+      "role": "blur",
+      "literal": 0,
+      "rule": "color.md#127-content-and-gradients"
+    },
+    {
+      "keys": [
+        "backdrop.tint_intensity"
+      ],
+      "status": "assigned",
+      "function": "image.layer",
+      "role": "setting",
+      "literal": 0,
+      "reason": "The wallpaper is content and no text sits on it there.",
+      "rule": "color.md#127-content-and-gradients"
+    },
+    {
+      "keys": [
+        "bar.default.shadow",
+        "bar.default.contact_shadow",
+        "dock.shadow",
+        "dock.icon_shadow",
+        "shell.panel.shadow",
+        "shell.popup_shadows"
+      ],
+      "status": "assigned",
+      "function": "floating.shadow",
+      "role": "setting",
+      "literal": false,
+      "reason": "Shadows cannot be adjusted: no shadow.",
+      "limit": "What floats has its Edge outline and no shadow: Noctalia's is black, and its blur and offset are fixed",
+      "rule": "shape.md#7-limited-targets"
+    },
+    {
+      "keys": [
+        "shell.shadow.alpha",
+        "shell.shadow.direction"
+      ],
+      "status": "omitted",
+      "reason": "Every shadow is off"
+    },
+    {
+      "keys": [
+        "dock.active_opacity",
+        "dock.inactive_opacity",
+        "widget.taskbar.active_opacity",
+        "widget.taskbar.inactive_opacity",
+        "widget.taskbar.pinned_opacity"
+      ],
+      "status": "assigned",
+      "function": "opacity.inactive",
+      "role": "opacity",
+      "literal": 1,
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "dock.active_scale",
+        "dock.inactive_scale"
+      ],
+      "status": "assigned",
+      "function": "motion.effect",
+      "role": "setting",
+      "literal": 1,
+      "rule": "motion.md#4-what-changes"
+    },
+    {
+      "keys": [
+        "dock.magnification"
+      ],
+      "status": "assigned",
+      "function": "motion.effect",
+      "role": "setting",
+      "literal": false,
+      "rule": "motion.md#9-how-not-to-apply"
+    },
+    {
+      "keys": [
+        "dock.magnification_scale"
+      ],
+      "status": "omitted",
+      "reason": "Magnification is off"
+    },
+    {
+      "keys": [
+        "shell.animation.enabled"
+      ],
+      "status": "assigned",
+      "function": "motion.all",
+      "role": "setting",
+      "literal": true,
+      "rule": "motion.md#2-durations"
+    },
+    {
+      "keys": [
+        "shell.animation.speed"
+      ],
+      "status": "assigned",
+      "function": "motion.all",
+      "role": "setting",
+      "literal": 1,
+      "reason": "At this speed Noctalia's three durations are the 100, 200 and 400 ms of the rules.",
+      "limit": "Noctalia's curve is an ease-out cubic, faster at the start than the one of the rules, and some panels and notifications slide as they appear",
+      "rule": "motion.md#2-durations"
+    },
+    {
+      "keys": [
+        "wallpaper.transition",
+        "lockscreen.transition"
+      ],
+      "status": "assigned",
+      "function": "motion.effect",
+      "role": "effect",
+      "literal": "fade",
+      "rule": "motion.md#8-limited-targets"
+    },
+    {
+      "keys": [
+        "wallpaper.transition_duration",
+        "lockscreen.transition_duration"
+      ],
+      "status": "assigned",
+      "function": "motion.screen",
+      "role": "duration",
+      "value": "motion:duration.screen",
+      "rule": "motion.md#5-the-whole-screen"
+    },
+    {
+      "keys": [
+        "wallpaper.edge_smoothness",
+        "lockscreen.edge_smoothness"
+      ],
+      "status": "omitted",
+      "reason": "A fade has no edge"
+    },
+    {
+      "keys": [
+        "idle.pre_action_fade_seconds"
+      ],
+      "status": "omitted",
+      "reason": "It is not a transition between two screens: it warns that the screen is about to turn off, and the user sets how long"
+    },
+    {
+      "keys": [
+        "control_center.media.show_visualizer"
+      ],
+      "status": "assigned",
+      "function": "visualizer",
+      "role": "setting",
+      "literal": false,
+      "reason": "Its gradient is computed from `primary`: it would be an accent in motion, and no key changes it.",
+      "rule": "color.md#127-content-and-gradients"
+    },
+    {
+      "keys": [
+        "weather.effects"
+      ],
+      "status": "assigned",
+      "function": "motion.loop",
+      "role": "setting",
+      "literal": false,
+      "reason": "A loop that shows no work in progress.",
+      "rule": "motion.md#6-loops-and-the-accent"
+    },
+    {
+      "keys": [
+        "control_center.show_avatar_border"
+      ],
+      "status": "assigned",
+      "function": "emblem",
+      "role": "setting",
+      "literal": false,
+      "reason": "An accent ring that marks nothing.",
+      "rule": "color.md#how-much-accent-a-view-carries"
+    },
+    {
+      "keys": [
+        "control_center.width"
+      ],
+      "status": "omitted",
+      "reason": "Layout. With the default 700 and the six shortcuts on, the accent takes 1.96 % of a 1920×1080 screen, under the 2 % of color.md §5"
+    },
+    {
+      "keys": [
+        "shell.launcher.compact"
+      ],
+      "status": "assigned",
+      "function": "row.selected",
+      "role": "setting",
+      "literal": true,
+      "reason": "Noctalia draws the second line at 70 % on the selected row, where it falls to 3.06:1 in Dusk and 2.79:1 in Dawn.",
+      "limit": "Results have no second line",
+      "rule": "color.md#4-text-and-control-levels"
+    },
+    {
+      "keys": [
+        "shell.window_switcher.style"
+      ],
+      "status": "omitted",
+      "reason": "Layout, which the rules leave to the user"
+    },
+    {
+      "keys": [
+        "shell.font_family",
+        "bar.default.font_family",
+        "shell.accessibility.font_scale",
+        "bar.default.font_scale",
+        "bar.default.scale"
+      ],
+      "status": "omitted",
+      "reason": "The font and its size are the user's choice (typography.md §1); the README gives the recommended one"
+    },
+    {
+      "keys": [
+        "bar.default.font_weight"
+      ],
+      "status": "assigned",
+      "function": "font.weight.ui",
+      "role": "setting",
+      "literal": 400,
+      "reason": "UI text is Regular.",
+      "rule": "typography.md#7-levels"
+    },
+    {
+      "keys": [
+        "lockscreen_widgets.widget.lockscreen-login-box@OUTPUT.settings.background_color"
+      ],
+      "status": "assigned",
+      "function": "floating.background",
+      "role": "surface",
+      "value": "raised",
+      "format": "surface",
+      "reason": "`surface` is Raised in the palette; the name of the role follows the flavor.",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "lockscreen_widgets.widget.lockscreen-login-box@OUTPUT.settings.background_opacity",
+        "lockscreen_widgets.widget.lockscreen-login-box@OUTPUT.settings.input_opacity"
+      ],
+      "status": "assigned",
+      "function": "opacity.surface",
+      "role": "opacity",
+      "literal": 1,
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "lockscreen_widgets.widget.lockscreen-login-box@OUTPUT.settings.background_radius"
+      ],
+      "status": "assigned",
+      "function": "radius.floating",
+      "role": "radius",
+      "value": "shape:radius.floating",
+      "rule": "shape.md#2-corners"
+    },
+    {
+      "keys": [
+        "lockscreen_widgets.widget.lockscreen-login-box@OUTPUT.settings.input_radius"
+      ],
+      "status": "assigned",
+      "function": "radius.control",
+      "role": "radius",
+      "literal": 0,
+      "rule": "shape.md#2-corners"
+    },
+    {
+      "keys": [
+        "theme.pure_black_dark"
+      ],
+      "status": "assigned",
+      "function": "content.background",
+      "role": "setting",
+      "literal": false,
+      "rule": "color.md#13-how-not-to-apply"
+    },
+    {
+      "keys": [
+        "theme.terminal_colors"
+      ],
+      "status": "assigned",
+      "function": "terminal.background",
+      "role": "setting",
+      "literal": "palette",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "derived.source_color"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #ff944d in Dusk and #994900 in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.primary_container"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #604736 in Dusk and #c3ae9a in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.on_primary_container"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #ffa871 in Dusk and #703400 in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.primary_fixed"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #ffd1b3 in Dusk and #cc6100 in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.primary_fixed_dim"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #ffb280 in Dusk and #994900 in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.on_primary_fixed"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #2c2521 in Dusk and #191614 in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.on_primary_fixed_variant"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #3b312b in Dusk and #dfd8d3 in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.surface_tint"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #ff944d in Dusk and #994900 in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.secondary_container"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #604736 in Dusk and #c3ae9a in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.on_secondary_container"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #ffa871 in Dusk and #703400 in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.secondary_fixed"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #ffd1b3 in Dusk and #cc6100 in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.secondary_fixed_dim"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #ffb280 in Dusk and #994900 in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.on_secondary_fixed"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #2c2521 in Dusk and #191614 in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.on_secondary_fixed_variant"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #3b312b in Dusk and #dfd8d3 in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.tertiary_container"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #3b5065 in Dusk and #a8aec0 in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.on_tertiary_container"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #90c3f8 in Dusk and #363e75 in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.tertiary_fixed"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #bed8f4 in Dusk and #1f32ad in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.tertiary_fixed_dim"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #93beeb in Dusk and #1b297e in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.on_tertiary_fixed"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #21262c in Dusk and #e2e3e9 in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.on_tertiary_fixed_variant"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #2b333b in Dusk and #d3d5de in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.error_container"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #5c4849 in Dusk and #c0a9a5 in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.on_error_container"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #ffa699 in Dusk and #792614 in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.surface_variant"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #1d262d in Dusk and #d6dadc in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.surface_dim"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #151c21 in Dusk and #b5bcc0 in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.surface_bright"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #354552 in Dusk and #dee1e3 in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.surface_container_lowest"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #1d262d in Dusk and #d6dadc in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.surface_container_low"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #1d262d in Dusk and #d6dadc in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.surface_container_high"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #253039 in Dusk and #cbd0d3 in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.surface_container_highest"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #2d3b46 in Dusk and #c0c6c9 in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.outline"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #5a717f in Dusk and #697e8c in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.shadow"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #000000 in Dusk and #000000 in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.scrim"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #000000 in Dusk and #000000 in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.inverse_surface"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #e3e6e8 in Dusk and #232729 in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.inverse_on_surface"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #242628 in Dusk and #e4e6e7 in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.inverse_primary"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #b85514 in Dusk and #f0b075 in Dawn from the roles above"
+    },
+    {
+      "keys": [
+        "derived.background"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: no key sets it. Noctalia computes #1d262d in Dusk and #d6dadc in Dawn from the roles above"
+    }
+  ]
+}

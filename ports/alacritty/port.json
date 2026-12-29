@@ -1,0 +1,40 @@
+{
+  "target": "alacritty",
+  "name": "Alacritty",
+  "version": "1.0.0",
+  "target-version": "0.17.0",
+  "twilight": "1.31.1",
+  "flavors": [
+    "dusk",
+    "dawn"
+  ],
+  "naming": "flavor",
+  "sources": [
+    {
+      "id": "asset",
+      "kind": "asset",
+      "ref": "Noctalia's Alacritty template from an installed system, supplied by the user; read for structure only",
+      "version": "Noctalia 5.8.0",
+      "consulted": "2026-12-29"
+    },
+    {
+      "id": "man",
+      "kind": "docs",
+      "ref": "https://github.com/alacritty/alacritty/blob/v0.17.0/extra/man/alacritty.5.scd",
+      "version": "v0.17.0",
+      "consulted": "2026-12-29"
+    }
+  ],
+  "outputs": [
+    {
+      "template": "template/colors.toml",
+      "path": "themes/alacritty-colors-{flavor}.toml",
+      "format": "toml"
+    },
+    {
+      "template": "template/style.toml",
+      "path": "themes/alacritty-style.toml",
+      "format": "toml"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+// Twilight Dusk for niri 1.0.0: colors. Generated from Twilight Theme 1.31.1; do not edit.
+
+layout {
+    background-color "#090c0f"
+
+    border {
+        active-color "#ff7d00"
+        inactive-color "#2c3b46"
+        urgent-color "#78aee6"
+    }
+
+    focus-ring {
+        active-color "#ff7d00"
+        inactive-color "#2c3b46"
+        urgent-color "#78aee6"
+    }
+
+    tab-indicator {
+        active-color "#ff7d00"
+        inactive-color "#5a717f"
+        urgent-color "#78aee6"
+    }
+
+    insert-hint {
+        color "#391e0c"
+    }
+
+    shadow {
+        color "#090c0f99"
+        inactive-color "#090c0f99"
+    }
+}
+
+overview {
+    backdrop-color "#090c0f"
+}
+
+recent-windows {
+    highlight {
+        active-color "#391e0c"
+        urgent-color "#78aee6"
+    }
+}

@@ -1,0 +1,62 @@
+{
+  "target": "niri",
+  "name": "niri",
+  "version": "1.0.0",
+  "target-version": "26.04",
+  "twilight": "1.31.1",
+  "flavors": [
+    "dusk",
+    "dawn"
+  ],
+  "naming": "flavor",
+  "screen-limits": {
+    "motion.json": {
+      "effect: overview": "The overview always zooms: niri has no other effect for it",
+      "effect: window-resize": "The window changes size because the user asked for it; motion.md has no row for that"
+    }
+  },
+  "color-format": "#{r}{g}{b}",
+  "alpha-format": "#{r}{g}{b}{a}",
+  "sources": [
+    {
+      "id": "asset",
+      "kind": "asset",
+      "ref": "The default configuration and Noctalia's niri template from an installed system, supplied by the user; read for structure only",
+      "version": "niri 26.04",
+      "consulted": "2026-12-29"
+    },
+    {
+      "id": "docs",
+      "kind": "docs",
+      "ref": "https://github.com/niri-wm/niri/tree/v26.04/docs/wiki",
+      "version": "v26.04",
+      "consulted": "2026-12-29"
+    },
+    {
+      "id": "code",
+      "kind": "code",
+      "ref": "https://github.com/niri-wm/niri/tree/v26.04",
+      "version": "v26.04",
+      "consulted": "2026-12-29"
+    },
+    {
+      "id": "test",
+      "kind": "test",
+      "ref": "niri built from the v26.04 tag: `niri validate`",
+      "version": "26.04",
+      "consulted": "2026-12-29"
+    }
+  ],
+  "outputs": [
+    {
+      "template": "template/colors.kdl",
+      "path": "themes/niri-colors-{flavor}.kdl",
+      "format": "text"
+    },
+    {
+      "template": "template/style.kdl",
+      "path": "themes/niri-style.kdl",
+      "format": "text"
+    }
+  ]
+}
