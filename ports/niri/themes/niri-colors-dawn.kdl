@@ -1,0 +1,43 @@
+// Twilight Dawn for niri 1.0.0: colors. Generated from Twilight Theme 1.31.1; do not edit.
+
+layout {
+    background-color "#dcdee0"
+
+    border {
+        active-color "#c45e00"
+        inactive-color "#b8c1c6"
+        urgent-color "#3f4880"
+    }
+
+    focus-ring {
+        active-color "#c45e00"
+        inactive-color "#b8c1c6"
+        urgent-color "#3f4880"
+    }
+
+    tab-indicator {
+        active-color "#c45e00"
+        inactive-color "#697e8c"
+        urgent-color "#3f4880"
+    }
+
+    insert-hint {
+        color "#e8d6cb"
+    }
+
+    shadow {
+        color "#1d262e33"
+        inactive-color "#1d262e33"
+    }
+}
+
+overview {
+    backdrop-color "#dcdee0"
+}
+
+recent-windows {
+    highlight {
+        active-color "#e8d6cb"
+        urgent-color "#3f4880"
+    }
+}

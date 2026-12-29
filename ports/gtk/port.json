@@ -1,0 +1,60 @@
+{
+  "target": "gtk",
+  "name": "GTK",
+  "version": "1.0.0",
+  "target-version": "adw-gtk3 6.5, libadwaita 1.8",
+  "twilight": "1.31.1",
+  "flavors": [
+    "dusk",
+    "dawn"
+  ],
+  "naming": "flavor",
+  "one-accent": true,
+  "sources": [
+    {
+      "id": "asset",
+      "kind": "asset",
+      "ref": "Noctalia's GTK templates from an installed system, supplied by the user; read for structure only",
+      "version": "Noctalia 5.8.0, adw-gtk-theme 6.5",
+      "consulted": "2026-12-29"
+    },
+    {
+      "id": "gtk3",
+      "kind": "code",
+      "ref": "https://github.com/lassekongo83/adw-gtk3/tree/v6.5/src/sass",
+      "version": "v6.5",
+      "consulted": "2026-12-29"
+    },
+    {
+      "id": "gtk4",
+      "kind": "docs",
+      "ref": "https://github.com/GNOME/libadwaita/blob/1.8.0/doc/css-variables.md, with src/stylesheet/_colors.scss",
+      "version": "1.8.0",
+      "consulted": "2026-12-29"
+    }
+  ],
+  "outputs": [
+    {
+      "template": "template/gtk3.css",
+      "path": "themes/gtk3-{flavor}.css",
+      "format": "lines",
+      "comment": "/*",
+      "separator": ":\\s+| (?=#|rgba\\(|@)",
+      "fixed": {}
+    },
+    {
+      "template": "template/gtk4.css",
+      "path": "themes/gtk4-{flavor}.css",
+      "format": "lines",
+      "comment": "/*",
+      "separator": ":\\s+| (?=#|rgba\\(|@)",
+      "fixed": {
+        ":root {": "Start of the variables",
+        ".card, list.boxed-list, list.boxed-list-separate > row {": "The card outline: libadwaita draws a black one at 3 %",
+        "box-shadow": "The card outline: libadwaita draws a black one at 3 %",
+        "}[0]": "End of the variables",
+        "}[1]": "End of a rule"
+      }
+    }
+  ]
+}

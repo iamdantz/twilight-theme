@@ -1,0 +1,28 @@
+{
+  "name": "A notification with two buttons",
+  "accents": "one",
+  "geometry": "desktop",
+  "size": [1920, 1080],
+  "views": [
+    {"id": "desktop", "kind": "window", "elements": [
+      {"id": "wallpaper", "role": "surface", "color": "shell", "box": [0, 0, 1920, 1080]},
+      {"id": "bar", "role": "surface", "color": "shell", "box": [0, 0, 1920, 34]},
+      {"id": "workspace", "role": "text", "color": "ink", "box": [62, 8, 9, 20], "text": "1", "font": 15},
+      {"id": "clock", "role": "text", "color": "subtle", "box": [940, 8, 42, 20], "text": "05:18", "font": 15},
+      {"id": "unread", "role": "badge", "color": "accent-text", "box": [1737, 9, 7, 7]},
+      {"id": "window-1", "role": "surface", "color": "canvas", "box": [16, 50, 936, 1014]},
+      {"id": "window-1-border", "role": "structure", "color": "edge", "box": [16, 50, 936, 1014], "stroke": 2},
+      {"id": "window-2", "role": "surface", "color": "canvas", "box": [968, 50, 936, 1014]},
+      {"id": "window-2-border", "role": "structure", "color": "edge", "box": [968, 50, 936, 1014], "stroke": 2}
+    ]},
+    {"id": "notification", "kind": "notification", "elements": [
+      {"id": "card", "role": "surface", "color": "raised", "box": [1540, 42, 360, 148]},
+      {"id": "card-line", "role": "structure", "color": "edge", "box": [1540, 42, 360, 148], "stroke": 1},
+      {"id": "time-left", "role": "progress", "color": "accent-text", "box": [1543, 42, 354, 3]},
+      {"id": "title", "role": "text", "color": "body", "box": [1605, 58, 158, 20], "text": "12 updates ready", "font": 16},
+      {"id": "message", "role": "text", "color": "subtle", "box": [1605, 76, 275, 34], "text": "They will be installed", "font": 14},
+      {"id": "install", "role": "control", "color": "control", "box": [1609, 114, 136, 38], "stroke": 1},
+      {"id": "later", "role": "control", "color": "control", "box": [1749, 114, 136, 38], "stroke": 1}
+    ]}
+  ]
+}

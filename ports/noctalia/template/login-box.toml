@@ -1,0 +1,11 @@
+# Twilight Theme for Noctalia {{@version}}: values for the box on the lock screen.
+# Do not copy this file into Noctalia's folder: it would create a second box. Write the values in the entry Noctalia
+# already has in its settings.toml; the README says how. OUTPUT is the name of the monitor.
+# Generated from Twilight Theme {{@twilight}}; do not edit.
+
+[lockscreen_widgets.widget."lockscreen-login-box@OUTPUT".settings]
+background_color = "{{lockscreen_widgets.widget.lockscreen-login-box@OUTPUT.settings.background_color}}"
+background_opacity = {{lockscreen_widgets.widget.lockscreen-login-box@OUTPUT.settings.background_opacity}}
+input_opacity = {{lockscreen_widgets.widget.lockscreen-login-box@OUTPUT.settings.input_opacity}}
+background_radius = {{lockscreen_widgets.widget.lockscreen-login-box@OUTPUT.settings.background_radius}}
+input_radius = {{lockscreen_widgets.widget.lockscreen-login-box@OUTPUT.settings.input_radius}}

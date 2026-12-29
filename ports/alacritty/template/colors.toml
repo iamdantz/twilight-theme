@@ -1,0 +1,80 @@
+# {{@name}} for Alacritty {{@version}}: colors. Generated from Twilight Theme {{@twilight}}; do not edit.
+
+[window]
+decorations_theme_variant = "{{window.decorations_theme_variant}}"
+
+[colors]
+transparent_background_colors = {{colors.transparent_background_colors}}
+draw_bold_text_with_bright_colors = {{colors.draw_bold_text_with_bright_colors}}
+
+[colors.primary]
+background = "{{colors.primary.background}}"
+foreground = "{{colors.primary.foreground}}"
+dim_foreground = "{{colors.primary.dim_foreground}}"
+bright_foreground = "{{colors.primary.bright_foreground}}"
+
+[colors.cursor]
+text = "{{colors.cursor.text}}"
+cursor = "{{colors.cursor.cursor}}"
+
+[colors.vi_mode_cursor]
+text = "{{colors.vi_mode_cursor.text}}"
+cursor = "{{colors.vi_mode_cursor.cursor}}"
+
+[colors.search.matches]
+foreground = "{{colors.search.matches.foreground}}"
+background = "{{colors.search.matches.background}}"
+
+[colors.search.focused_match]
+foreground = "{{colors.search.focused_match.foreground}}"
+background = "{{colors.search.focused_match.background}}"
+
+[colors.hints.start]
+foreground = "{{colors.hints.start.foreground}}"
+background = "{{colors.hints.start.background}}"
+
+[colors.hints.end]
+foreground = "{{colors.hints.end.foreground}}"
+background = "{{colors.hints.end.background}}"
+
+[colors.line_indicator]
+foreground = "{{colors.line_indicator.foreground}}"
+background = "{{colors.line_indicator.background}}"
+
+[colors.footer_bar]
+foreground = "{{colors.footer_bar.foreground}}"
+background = "{{colors.footer_bar.background}}"
+
+[colors.selection]
+text = "{{colors.selection.text}}"
+background = "{{colors.selection.background}}"
+
+[colors.normal]
+black = "{{colors.normal.black}}"
+red = "{{colors.normal.red}}"
+green = "{{colors.normal.green}}"
+yellow = "{{colors.normal.yellow}}"
+blue = "{{colors.normal.blue}}"
+magenta = "{{colors.normal.magenta}}"
+cyan = "{{colors.normal.cyan}}"
+white = "{{colors.normal.white}}"
+
+[colors.bright]
+black = "{{colors.bright.black}}"
+red = "{{colors.bright.red}}"
+green = "{{colors.bright.green}}"
+yellow = "{{colors.bright.yellow}}"
+blue = "{{colors.bright.blue}}"
+magenta = "{{colors.bright.magenta}}"
+cyan = "{{colors.bright.cyan}}"
+white = "{{colors.bright.white}}"
+
+[colors.dim]
+black = "{{colors.dim.black}}"
+red = "{{colors.dim.red}}"
+green = "{{colors.dim.green}}"
+yellow = "{{colors.dim.yellow}}"
+blue = "{{colors.dim.blue}}"
+magenta = "{{colors.dim.magenta}}"
+cyan = "{{colors.dim.cyan}}"
+white = "{{colors.dim.white}}"

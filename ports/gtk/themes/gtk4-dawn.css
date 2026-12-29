@@ -1,0 +1,68 @@
+/* Twilight Dawn for GTK 4 1.0.0: colors. Generated from Twilight Theme 1.31.1; do not edit. */
+
+@define-color accent_bg_color #994900;
+@define-color accent_fg_color #eeeeef;
+@define-color accent_color #994900;
+@define-color destructive_bg_color #8d3826;
+@define-color destructive_fg_color #eeeeef;
+@define-color destructive_color #8d3826;
+@define-color error_bg_color #8d3826;
+@define-color error_fg_color #eeeeef;
+@define-color error_color #8d3826;
+@define-color success_bg_color #39713a;
+@define-color success_fg_color #eeeeef;
+@define-color success_color #366b37;
+@define-color warning_bg_color #766014;
+@define-color warning_fg_color #eeeeef;
+@define-color warning_color #735d13;
+@define-color window_bg_color #eeeeef;
+@define-color window_fg_color #1d262e;
+@define-color view_bg_color #eeeeef;
+@define-color view_fg_color #1d262e;
+@define-color headerbar_bg_color #dcdee0;
+@define-color headerbar_fg_color #11171b;
+@define-color headerbar_border_color #11171b;
+@define-color headerbar_backdrop_color #dcdee0;
+@define-color headerbar_shade_color #b8c1c6;
+@define-color headerbar_darker_shade_color #b8c1c6;
+@define-color sidebar_bg_color #e5e6e7;
+@define-color sidebar_fg_color #1d262e;
+@define-color sidebar_backdrop_color #e5e6e7;
+@define-color sidebar_shade_color #b8c1c6;
+@define-color sidebar_border_color #b8c1c6;
+@define-color card_bg_color #eeeeef;
+@define-color card_fg_color #1d262e;
+@define-color card_shade_color #b8c1c6;
+@define-color dialog_bg_color #d6dadc;
+@define-color dialog_fg_color #1d262e;
+@define-color popover_bg_color #d6dadc;
+@define-color popover_fg_color #1d262e;
+@define-color popover_shade_color #b8c1c6;
+@define-color thumbnail_bg_color #eeeeef;
+@define-color thumbnail_fg_color #1d262e;
+@define-color shade_color rgba(29, 38, 46, 0.2);
+@define-color scrollbar_outline_color #eeeeef;
+@define-color secondary_sidebar_bg_color #e5e6e7;
+@define-color secondary_sidebar_fg_color #1d262e;
+@define-color secondary_sidebar_backdrop_color #e5e6e7;
+@define-color secondary_sidebar_shade_color #b8c1c6;
+@define-color secondary_sidebar_border_color #b8c1c6;
+
+:root {
+    --accent-color: #994900;
+    --destructive-color: #8d3826;
+    --success-color: #366b37;
+    --warning-color: #735d13;
+    --error-color: #8d3826;
+    --overview-bg-color: #dcdee0;
+    --overview-fg-color: #344552;
+    --active-toggle-bg-color: #e8d6cb;
+    --active-toggle-fg-color: #1d262e;
+    --dim-opacity: 1;
+    --disabled-opacity: 52%;
+}
+
+/* A card has the surface around it and a 1 px Edge outline. */
+.card, list.boxed-list, list.boxed-list-separate > row {
+    box-shadow: 0 0 0 1px @card_shade_color;
+}

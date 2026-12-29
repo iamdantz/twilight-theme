@@ -1,0 +1,54 @@
+# Twilight Theme for Alacritty
+
+Colors, opacity, bell and cursor for Alacritty, in Dusk and Dawn.
+
+## Install
+
+With Noctalia, follow [its guide](../noctalia/README.md#install): it changes the colors with the mode.
+
+Without it, from the root of this repository:
+
+```
+mkdir -p ~/.config/alacritty/themes
+cp ports/alacritty/themes/alacritty-colors-dusk.toml ~/.config/alacritty/themes/twilight-colors.toml
+cp ports/alacritty/themes/alacritty-style.toml ~/.config/alacritty/themes/twilight-style.toml
+```
+
+For Dawn, copy `alacritty-colors-dawn.toml`. In `~/.config/alacritty/alacritty.toml`:
+
+```
+[general]
+import = ["~/.config/alacritty/themes/twilight-colors.toml", "~/.config/alacritty/themes/twilight-style.toml"]
+```
+
+What `alacritty.toml` sets itself wins over an import: remove its `[colors]`, and any `[window] opacity` or `[cursor]` that repeats the style file.
+
+The port sets no font. The recommended one is Twilight Crystal Mono at 14 px, 10.5 pt; [typography.md](../../docs/design-system/typography.md) names the alternatives. The choice is yours.
+
+## Coverage
+
+73 keys: 54 assigned, 19 omitted with a reason, none unresolved. The full table is in [MAP.md](MAP.md).
+
+The keys are those of the 0.17.0 documentation. They were tried in Alacritty 0.16.1, the version at hand: the 16 colors, bold, dim and the cursor in Dusk, and the background and cursor in Dawn. Search, hints and the vi mode were not opened.
+
+## Limits
+
+- **The current search match has no Gold outline:** a cell has no border.
+- **Bold text in a color takes its bright variant:** one switch does both.
+- **A title bar drawn by the window** has the toolkit's colors; only dark or light can be chosen.
+- **In Dawn, the letter under the block cursor has 4.26:1,** under 4.5:1. The palette sets it, not the port.
+
+## Versions
+
+| | Version |
+| --- | --- |
+| This port | 1.0.0 |
+| Alacritty | 0.17.0 |
+| Twilight Theme | 1.31.1 |
+
+## Sources
+
+| Source | Version | Consulted |
+| --- | --- | --- |
+| Noctalia's Alacritty template from an installed system, for structure only | Noctalia 5.8.0 | 2026-12-29 |
+| [Manual, `alacritty.5.scd`](https://github.com/alacritty/alacritty/tree/v0.17.0/extra/man) | v0.17.0 | 2026-12-29 |

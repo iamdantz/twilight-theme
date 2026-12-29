@@ -1,0 +1,9 @@
+{
+  "name": "A tiled and a floating window",
+  "size": [1920, 1080],
+  "elements": [
+    {"id": "tiled", "role": "tiled-window", "box": [16, 50, 936, 1014], "color": "canvas"},
+    {"id": "floating-shadow", "role": "shadow", "box": [1100, 308, 560, 420], "alpha": "shadow", "blur": 24, "radius": 8, "around": "floating"},
+    {"id": "floating", "role": "window", "box": [1100, 300, 560, 420], "color": "canvas", "radius": 8}
+  ]
+}

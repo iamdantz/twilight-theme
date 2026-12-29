@@ -1,0 +1,86 @@
+# Twilight for Noctalia 1.0.0, dusk: what the palette alone cannot give. Generated from Twilight Theme 1.31.1; do not edit.
+
+[bar.default]
+border = "#090c0f"
+border_width = 20
+color = "#a5b1b8"
+icon_color = "#a5b1b8"
+hover_highlight = false
+
+[dock]
+border = "#2c3b46"
+
+[lockscreen]
+tint_color = "#090c0f"
+tint_intensity = 0.84
+
+[notification]
+border_color = "#2c3b46"
+
+[osd]
+border_color = "#2c3b46"
+
+[shell.panel]
+border_color = "#2c3b46"
+
+[shell.screenshot]
+region_dim_opacity = 0.6
+
+[wallpaper]
+fill_color = "#090c0f"
+
+[widget.audio_visualizer]
+color_1 = "#a5b1b8"
+color_2 = "#a5b1b8"
+
+[widget.battery]
+warning_color = "#dbba50"
+
+[widget.cpu]
+highlight_color = "#dbba50"
+
+[widget.input_volume]
+mute_color = "#7a8e9a"
+
+[widget.network_rx]
+highlight_color = "#dbba50"
+
+[widget.network_tx]
+highlight_color = "#dbba50"
+
+[widget.output_volume]
+mute_color = "#7a8e9a"
+
+[widget.privacy]
+active_color = "#82b4e8"
+inactive_color = "#7a8e9a"
+
+[widget.ram]
+highlight_color = "#dbba50"
+
+[widget.sysmon]
+highlight_color = "#dbba50"
+
+[widget.taskbar]
+focused_color = "#eeeeef"
+occupied_color = "#a5b1b8"
+hide_empty_workspaces = true
+urgent_color = "#82b4e8"
+active_indicator_color = "#ff944d"
+workspace_group_active_border_color = "#2c3b46"
+workspace_group_inactive_border_color = "#2c3b46"
+
+[widget.temp]
+highlight_color = "#dbba50"
+
+[widget.volume]
+mute_color = "#7a8e9a"
+
+[widget.workspaces]
+focused_color = "#eeeeef"
+occupied_color = "#a5b1b8"
+hide_when_empty = true
+urgent_color = "#82b4e8"
+separator_color = "#2c3b46"
+change_color_on_hover = false
+style = "minimal"

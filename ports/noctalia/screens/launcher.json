@@ -1,0 +1,31 @@
+{
+  "name": "The launcher with a current result",
+  "accents": "one",
+  "geometry": "desktop",
+  "size": [1920, 1080],
+  "views": [
+    {"id": "desktop", "kind": "window", "elements": [
+      {"id": "wallpaper", "role": "surface", "color": "shell", "box": [0, 0, 1920, 1080]},
+      {"id": "bar", "role": "surface", "color": "shell", "box": [0, 0, 1920, 34]},
+      {"id": "workspace", "role": "text", "color": "ink", "box": [62, 8, 9, 20], "text": "1", "font": 15},
+      {"id": "clock", "role": "text", "color": "subtle", "box": [940, 8, 42, 20], "text": "05:18", "font": 15},
+      {"id": "window-1", "role": "surface", "color": "canvas", "box": [16, 50, 936, 1014]},
+      {"id": "window-1-border", "role": "structure", "color": "edge", "box": [16, 50, 936, 1014], "stroke": 2},
+      {"id": "window-2", "role": "surface", "color": "canvas", "box": [968, 50, 936, 1014]},
+      {"id": "window-2-border", "role": "structure", "color": "edge", "box": [968, 50, 936, 1014], "stroke": 2}
+    ]},
+    {"id": "launcher", "kind": "dialog", "elements": [
+      {"id": "panel", "role": "surface", "color": "raised", "box": [580, 230, 760, 620]},
+      {"id": "panel-line", "role": "structure", "color": "edge", "box": [580, 230, 760, 620], "stroke": 1},
+      {"id": "all", "role": "state", "color": "accent-text", "box": [602, 252, 52, 32]},
+      {"id": "categories", "role": "text", "color": "body", "box": [681, 258, 77, 20], "text": "Categories", "font": 14},
+      {"id": "current-row", "role": "state", "color": "primary_container", "box": [602, 292, 716, 32]},
+      {"id": "current-row-outline", "role": "focus-ring", "color": "accent-text", "box": [602, 292, 716, 32], "stroke": 2},
+      {"id": "result", "role": "text", "color": "body", "box": [646, 334, 68, 20], "text": "Alacritty", "font": 15},
+      {"id": "footer", "role": "structure", "color": "control", "box": [602, 756, 716, 72], "stroke": 1},
+      {"id": "user", "role": "emblem", "color": "accent-text", "box": [622, 776, 32, 32], "stroke": 3},
+      {"id": "search", "role": "control", "color": "control", "box": [668, 773, 584, 38], "stroke": 1},
+      {"id": "search-ring", "role": "focus-ring", "color": "accent-text", "box": [668, 773, 584, 38], "stroke": 2}
+    ]}
+  ]
+}

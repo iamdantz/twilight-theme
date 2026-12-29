@@ -1,0 +1,86 @@
+# {{@name}} for Noctalia {{@version}}, {{@flavor}}: what the palette alone cannot give. Generated from Twilight Theme {{@twilight}}; do not edit.
+
+[bar.default]
+border = "{{bar.default.border}}"
+border_width = {{bar.default.border_width}}
+color = "{{bar.default.color}}"
+icon_color = "{{bar.default.icon_color}}"
+hover_highlight = {{bar.default.hover_highlight}}
+
+[dock]
+border = "{{dock.border}}"
+
+[lockscreen]
+tint_color = "{{lockscreen.tint_color}}"
+tint_intensity = {{lockscreen.tint_intensity}}
+
+[notification]
+border_color = "{{notification.border_color}}"
+
+[osd]
+border_color = "{{osd.border_color}}"
+
+[shell.panel]
+border_color = "{{shell.panel.border_color}}"
+
+[shell.screenshot]
+region_dim_opacity = {{shell.screenshot.region_dim_opacity}}
+
+[wallpaper]
+fill_color = "{{wallpaper.fill_color}}"
+
+[widget.audio_visualizer]
+color_1 = "{{widget.audio_visualizer.color_1}}"
+color_2 = "{{widget.audio_visualizer.color_2}}"
+
+[widget.battery]
+warning_color = "{{widget.battery.warning_color}}"
+
+[widget.cpu]
+highlight_color = "{{widget.cpu.highlight_color}}"
+
+[widget.input_volume]
+mute_color = "{{widget.input_volume.mute_color}}"
+
+[widget.network_rx]
+highlight_color = "{{widget.network_rx.highlight_color}}"
+
+[widget.network_tx]
+highlight_color = "{{widget.network_tx.highlight_color}}"
+
+[widget.output_volume]
+mute_color = "{{widget.output_volume.mute_color}}"
+
+[widget.privacy]
+active_color = "{{widget.privacy.active_color}}"
+inactive_color = "{{widget.privacy.inactive_color}}"
+
+[widget.ram]
+highlight_color = "{{widget.ram.highlight_color}}"
+
+[widget.sysmon]
+highlight_color = "{{widget.sysmon.highlight_color}}"
+
+[widget.taskbar]
+focused_color = "{{widget.taskbar.focused_color}}"
+occupied_color = "{{widget.taskbar.occupied_color}}"
+hide_empty_workspaces = {{widget.taskbar.hide_empty_workspaces}}
+urgent_color = "{{widget.taskbar.urgent_color}}"
+active_indicator_color = "{{widget.taskbar.active_indicator_color}}"
+workspace_group_active_border_color = "{{widget.taskbar.workspace_group_active_border_color}}"
+workspace_group_inactive_border_color = "{{widget.taskbar.workspace_group_inactive_border_color}}"
+
+[widget.temp]
+highlight_color = "{{widget.temp.highlight_color}}"
+
+[widget.volume]
+mute_color = "{{widget.volume.mute_color}}"
+
+[widget.workspaces]
+focused_color = "{{widget.workspaces.focused_color}}"
+occupied_color = "{{widget.workspaces.occupied_color}}"
+hide_when_empty = {{widget.workspaces.hide_when_empty}}
+urgent_color = "{{widget.workspaces.urgent_color}}"
+separator_color = "{{widget.workspaces.separator_color}}"
+change_color_on_hover = {{widget.workspaces.change_color_on_hover}}
+style = "{{widget.workspaces.style}}"

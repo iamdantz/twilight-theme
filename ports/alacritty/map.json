@@ -1,0 +1,566 @@
+{
+  "entries": [
+    {
+      "keys": [
+        "colors.primary.background"
+      ],
+      "status": "assigned",
+      "function": "terminal.background",
+      "role": "surface",
+      "value": "canvas",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "colors.primary.foreground"
+      ],
+      "status": "assigned",
+      "function": "terminal.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "canvas"
+      ],
+      "level": "body",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "colors.primary.dim_foreground"
+      ],
+      "status": "assigned",
+      "function": "terminal.dim",
+      "role": "text",
+      "value": "faint",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "colors.primary.bright_foreground"
+      ],
+      "status": "assigned",
+      "function": "terminal.bold",
+      "role": "text",
+      "value": "ink",
+      "on": [
+        "canvas"
+      ],
+      "level": "ink",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "colors.cursor.text",
+        "colors.vi_mode_cursor.text"
+      ],
+      "status": "assigned",
+      "function": "terminal.cursor.text",
+      "role": "on-accent",
+      "value": "on-accent",
+      "on": [
+        "accent-focus"
+      ],
+      "level": "on-accent",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "colors.cursor.cursor",
+        "colors.vi_mode_cursor.cursor"
+      ],
+      "status": "assigned",
+      "function": "terminal.cursor",
+      "role": "cursor",
+      "value": "accent-focus",
+      "on": [
+        "canvas"
+      ],
+      "level": "focus",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "colors.search.matches.background"
+      ],
+      "status": "assigned",
+      "function": "find.match.other",
+      "role": "background-state",
+      "value": "find-match-other",
+      "rule": "color.md#9-background-states"
+    },
+    {
+      "keys": [
+        "colors.search.matches.foreground"
+      ],
+      "status": "assigned",
+      "function": "find.match.other.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "find-match-other"
+      ],
+      "level": "body",
+      "rule": "color.md#9-background-states"
+    },
+    {
+      "keys": [
+        "colors.search.focused_match.background"
+      ],
+      "status": "assigned",
+      "function": "find.match",
+      "role": "background-state",
+      "value": "find-match",
+      "limit": "Without the Gold outline of the current match: a cell has no border",
+      "rule": "color.md#9-background-states"
+    },
+    {
+      "keys": [
+        "colors.search.focused_match.foreground"
+      ],
+      "status": "assigned",
+      "function": "find.match.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "find-match"
+      ],
+      "level": "body",
+      "rule": "color.md#9-background-states"
+    },
+    {
+      "keys": [
+        "colors.hints.start.background",
+        "colors.hints.end.background"
+      ],
+      "status": "assigned",
+      "function": "floating.background",
+      "role": "surface",
+      "value": "raised",
+      "reason": "Labels laid over the text. Several show at once, so the accent, one mark for each container, does not fit.",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "colors.hints.start.foreground"
+      ],
+      "status": "assigned",
+      "function": "floating.current",
+      "role": "text",
+      "value": "ink",
+      "on": [
+        "raised"
+      ],
+      "level": "ink",
+      "reason": "The key to press next.",
+      "rule": "color.md#4-text-and-control-levels"
+    },
+    {
+      "keys": [
+        "colors.hints.end.foreground"
+      ],
+      "status": "assigned",
+      "function": "floating.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "raised"
+      ],
+      "level": "body",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "colors.line_indicator.background"
+      ],
+      "status": "assigned",
+      "function": "floating.background",
+      "role": "surface",
+      "value": "raised",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "colors.line_indicator.foreground"
+      ],
+      "status": "assigned",
+      "function": "floating.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "raised"
+      ],
+      "level": "body",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "colors.footer_bar.background"
+      ],
+      "status": "assigned",
+      "function": "frame.background",
+      "role": "surface",
+      "value": "shell",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "colors.footer_bar.foreground"
+      ],
+      "status": "assigned",
+      "function": "field.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "shell"
+      ],
+      "level": "body",
+      "reason": "It is a status bar (Subtle) and also where the search is typed (Body); a missing level takes the stronger one (§12.5).",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "colors.selection.background"
+      ],
+      "status": "assigned",
+      "function": "terminal.selection",
+      "role": "background-state",
+      "value": "selection",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "colors.selection.text"
+      ],
+      "status": "assigned",
+      "function": "terminal.selection.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "selection"
+      ],
+      "level": "body",
+      "rule": "color.md#9-background-states"
+    },
+    {
+      "keys": [
+        "colors.normal.black",
+        "colors.dim.black"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.0",
+      "role": "terminal",
+      "value": "ansi.0",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "colors.bright.black"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.8",
+      "role": "terminal",
+      "value": "ansi.8",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "colors.normal.red",
+        "colors.dim.red"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.1",
+      "role": "terminal",
+      "value": "ansi.1",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "colors.bright.red"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.9",
+      "role": "terminal",
+      "value": "ansi.9",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "colors.normal.green",
+        "colors.dim.green"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.2",
+      "role": "terminal",
+      "value": "ansi.2",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "colors.bright.green"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.10",
+      "role": "terminal",
+      "value": "ansi.10",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "colors.normal.yellow",
+        "colors.dim.yellow"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.3",
+      "role": "terminal",
+      "value": "ansi.3",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "colors.bright.yellow"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.11",
+      "role": "terminal",
+      "value": "ansi.11",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "colors.normal.blue",
+        "colors.dim.blue"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.4",
+      "role": "terminal",
+      "value": "ansi.4",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "colors.bright.blue"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.12",
+      "role": "terminal",
+      "value": "ansi.12",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "colors.normal.magenta",
+        "colors.dim.magenta"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.5",
+      "role": "terminal",
+      "value": "ansi.5",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "colors.bright.magenta"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.13",
+      "role": "terminal",
+      "value": "ansi.13",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "colors.normal.cyan",
+        "colors.dim.cyan"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.6",
+      "role": "terminal",
+      "value": "ansi.6",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "colors.bright.cyan"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.14",
+      "role": "terminal",
+      "value": "ansi.14",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "colors.normal.white",
+        "colors.dim.white"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.7",
+      "role": "terminal",
+      "value": "ansi.7",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "colors.bright.white"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.15",
+      "role": "terminal",
+      "value": "ansi.15",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "colors.indexed_colors"
+      ],
+      "status": "omitted",
+      "reason": "Terminals use only the sixteen ANSI colors (rule 10); without the key, 16 to 255 are the standard ones that programs expect"
+    },
+    {
+      "keys": [
+        "colors.transparent_background_colors"
+      ],
+      "status": "assigned",
+      "function": "opacity.surface",
+      "role": "setting",
+      "literal": false,
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "colors.draw_bold_text_with_bright_colors"
+      ],
+      "status": "assigned",
+      "function": "terminal.bold",
+      "role": "setting",
+      "literal": true,
+      "limit": "The same switch makes bold text in an ANSI color take its bright variant",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "bell.duration"
+      ],
+      "status": "assigned",
+      "function": "terminal.bell",
+      "role": "duration",
+      "literal": 0,
+      "reason": "A flash of the whole window cannot take the form the rules give a notice, so the effect is left out.",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "bell.animation",
+        "bell.color"
+      ],
+      "status": "omitted",
+      "reason": "The flash is off"
+    },
+    {
+      "keys": [
+        "window.opacity"
+      ],
+      "status": "assigned",
+      "function": "opacity.surface",
+      "role": "opacity",
+      "literal": 1,
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "window.blur"
+      ],
+      "status": "assigned",
+      "function": "blur.behind",
+      "role": "setting",
+      "literal": false,
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "window.decorations_theme_variant"
+      ],
+      "status": "assigned",
+      "function": "frame.background",
+      "role": "setting",
+      "literal": {
+        "dusk": "Dark",
+        "dawn": "Light"
+      },
+      "limit": "A title bar drawn by the window has the toolkit's colors; only its variant can be chosen",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "window.decorations",
+        "window.padding",
+        "window.dynamic_padding"
+      ],
+      "status": "omitted",
+      "reason": "Layout, which the rules leave to the user"
+    },
+    {
+      "keys": [
+        "cursor.style.blinking"
+      ],
+      "status": "assigned",
+      "function": "cursor.blink",
+      "role": "setting",
+      "literal": "Off",
+      "reason": "`Off` still lets a program or the user turn blinking on.",
+      "rule": "motion.md#6-loops-and-the-accent"
+    },
+    {
+      "keys": [
+        "cursor.blink_interval",
+        "cursor.blink_timeout"
+      ],
+      "status": "omitted",
+      "reason": "The cursor does not blink"
+    },
+    {
+      "keys": [
+        "cursor.style.shape",
+        "cursor.vi_mode_style",
+        "cursor.thickness"
+      ],
+      "status": "omitted",
+      "reason": "The rules accept any cursor shape; the choice is the user's"
+    },
+    {
+      "keys": [
+        "cursor.unfocused_hollow"
+      ],
+      "status": "assigned",
+      "function": "cursor",
+      "role": "setting",
+      "literal": true,
+      "reason": "One window has the focus, so one cursor is filled.",
+      "rule": "color.md#where-the-accent-goes"
+    },
+    {
+      "keys": [
+        "font.normal",
+        "font.bold",
+        "font.italic",
+        "font.bold_italic",
+        "font.size",
+        "font.offset",
+        "font.glyph_offset"
+      ],
+      "status": "omitted",
+      "reason": "The font and its size are the user's choice (typography.md §1, §7); the README gives the recommended ones"
+    },
+    {
+      "keys": [
+        "font.builtin_box_drawing"
+      ],
+      "status": "omitted",
+      "reason": "On by default, and it joins the lines with any font, which is what typography.md §9 asks for"
+    }
+  ]
+}

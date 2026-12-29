@@ -1,0 +1,37 @@
+{
+  "name": "The bar with the control center open and its six shortcuts on",
+  "accents": "one",
+  "geometry": "desktop",
+  "size": [1920, 1080],
+  "views": [
+    {"id": "desktop", "kind": "window", "elements": [
+      {"id": "wallpaper", "role": "surface", "color": "shell", "box": [0, 0, 1920, 1080]},
+      {"id": "bar", "role": "surface", "color": "shell", "box": [0, 0, 1920, 34]},
+      {"id": "workspace", "role": "text", "color": "ink", "box": [62, 8, 9, 20], "text": "1", "font": 15},
+      {"id": "clock", "role": "text", "color": "subtle", "box": [940, 8, 42, 20], "text": "05:18", "font": 15},
+      {"id": "window-1", "role": "surface", "color": "canvas", "box": [16, 50, 936, 1014]},
+      {"id": "window-1-border", "role": "structure", "color": "edge", "box": [16, 50, 936, 1014], "stroke": 2},
+      {"id": "window-2", "role": "surface", "color": "canvas", "box": [968, 50, 936, 1014]},
+      {"id": "window-2-border", "role": "structure", "color": "edge", "box": [968, 50, 936, 1014], "stroke": 2}
+    ]},
+    {"id": "control-center", "kind": "dialog", "elements": [
+      {"id": "panel", "role": "surface", "color": "raised", "box": [662, 42, 595, 520]},
+      {"id": "panel-line", "role": "structure", "color": "edge", "box": [662, 42, 595, 520], "stroke": 1},
+      {"id": "sidebar", "role": "structure", "color": "control", "box": [676, 56, 56, 492], "stroke": 1},
+      {"id": "page", "role": "state", "color": "accent-text", "box": [688, 68, 32, 32]},
+      {"id": "title", "role": "text", "color": "accent-text", "box": [746, 62, 53, 20], "text": "Home", "font": 16},
+      {"id": "user-card", "role": "structure", "color": "control", "box": [746, 100, 497, 201], "stroke": 1},
+      {"id": "user", "role": "text", "color": "body", "box": [884, 152, 42, 22], "text": "root", "font": 18},
+      {"id": "host", "role": "text", "color": "subtle", "box": [884, 176, 60, 16], "text": "root@vm", "font": 13},
+      {"id": "media-card", "role": "structure", "color": "control", "box": [746, 313, 303, 130], "stroke": 1},
+      {"id": "clock-card", "role": "structure", "color": "control", "box": [746, 455, 303, 92], "stroke": 1},
+      {"id": "time", "role": "text", "color": "accent-text", "box": [787, 486, 88, 30], "text": "05:18", "font": 27},
+      {"id": "shortcut-1", "role": "state", "color": "accent-text", "box": [1061, 313, 86, 70]},
+      {"id": "shortcut-2", "role": "state", "color": "accent-text", "box": [1158, 313, 85, 70]},
+      {"id": "shortcut-3", "role": "state", "color": "accent-text", "box": [1061, 395, 86, 70]},
+      {"id": "shortcut-4", "role": "state", "color": "accent-text", "box": [1158, 395, 85, 70]},
+      {"id": "shortcut-5", "role": "state", "color": "accent-text", "box": [1061, 477, 86, 70]},
+      {"id": "shortcut-6", "role": "state", "color": "accent-text", "box": [1158, 477, 85, 70]}
+    ]}
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "version": 2,
+  "dark": {
+    "primary": "{{dusk|primary}}",
+    "secondary": "{{dusk|secondary}}",
+    "tertiary": "{{dusk|tertiary}}",
+    "error": "{{dusk|error}}",
+    "on_primary": "{{dusk|on_primary}}",
+    "on_secondary": "{{dusk|on_secondary}}",
+    "on_tertiary": "{{dusk|on_tertiary}}",
+    "on_error": "{{dusk|on_error}}",
+    "surface": "{{dusk|surface}}",
+    "surface_container": "{{dusk|surface_container}}",
+    "on_surface": "{{dusk|on_surface}}",
+    "on_surface_variant": "{{dusk|on_surface_variant}}",
+    "outline_variant": "{{dusk|outline_variant}}",
+    "hover": "{{dusk|hover}}",
+    "on_hover": "{{dusk|on_hover}}",
+    "terminal": {
+      "normal": {
+        "black": "{{dusk|terminal.normal.black}}",
+        "red": "{{dusk|terminal.normal.red}}",
+        "green": "{{dusk|terminal.normal.green}}",
+        "yellow": "{{dusk|terminal.normal.yellow}}",
+        "blue": "{{dusk|terminal.normal.blue}}",
+        "magenta": "{{dusk|terminal.normal.magenta}}",
+        "cyan": "{{dusk|terminal.normal.cyan}}",
+        "white": "{{dusk|terminal.normal.white}}"
+      },
+      "bright": {
+        "black": "{{dusk|terminal.bright.black}}",
+        "red": "{{dusk|terminal.bright.red}}",
+        "green": "{{dusk|terminal.bright.green}}",
+        "yellow": "{{dusk|terminal.bright.yellow}}",
+        "blue": "{{dusk|terminal.bright.blue}}",
+        "magenta": "{{dusk|terminal.bright.magenta}}",
+        "cyan": "{{dusk|terminal.bright.cyan}}",
+        "white": "{{dusk|terminal.bright.white}}"
+      },
+      "foreground": "{{dusk|terminal.foreground}}",
+      "background": "{{dusk|terminal.background}}",
+      "selection_fg": "{{dusk|terminal.selection_fg}}",
+      "selection_bg": "{{dusk|terminal.selection_bg}}",
+      "cursor_text": "{{dusk|terminal.cursor_text}}",
+      "cursor": "{{dusk|terminal.cursor}}"
+    }
+  },
+  "light": {
+    "primary": "{{dawn|primary}}",
+    "secondary": "{{dawn|secondary}}",
+    "tertiary": "{{dawn|tertiary}}",
+    "error": "{{dawn|error}}",
+    "on_primary": "{{dawn|on_primary}}",
+    "on_secondary": "{{dawn|on_secondary}}",
+    "on_tertiary": "{{dawn|on_tertiary}}",
+    "on_error": "{{dawn|on_error}}",
+    "surface": "{{dawn|surface}}",
+    "surface_container": "{{dawn|surface_container}}",
+    "on_surface": "{{dawn|on_surface}}",
+    "on_surface_variant": "{{dawn|on_surface_variant}}",
+    "outline_variant": "{{dawn|outline_variant}}",
+    "hover": "{{dawn|hover}}",
+    "on_hover": "{{dawn|on_hover}}",
+    "terminal": {
+      "normal": {
+        "black": "{{dawn|terminal.normal.black}}",
+        "red": "{{dawn|terminal.normal.red}}",
+        "green": "{{dawn|terminal.normal.green}}",
+        "yellow": "{{dawn|terminal.normal.yellow}}",
+        "blue": "{{dawn|terminal.normal.blue}}",
+        "magenta": "{{dawn|terminal.normal.magenta}}",
+        "cyan": "{{dawn|terminal.normal.cyan}}",
+        "white": "{{dawn|terminal.normal.white}}"
+      },
+      "bright": {
+        "black": "{{dawn|terminal.bright.black}}",
+        "red": "{{dawn|terminal.bright.red}}",
+        "green": "{{dawn|terminal.bright.green}}",
+        "yellow": "{{dawn|terminal.bright.yellow}}",
+        "blue": "{{dawn|terminal.bright.blue}}",
+        "magenta": "{{dawn|terminal.bright.magenta}}",
+        "cyan": "{{dawn|terminal.bright.cyan}}",
+        "white": "{{dawn|terminal.bright.white}}"
+      },
+      "foreground": "{{dawn|terminal.foreground}}",
+      "background": "{{dawn|terminal.background}}",
+      "selection_fg": "{{dawn|terminal.selection_fg}}",
+      "selection_bg": "{{dawn|terminal.selection_bg}}",
+      "cursor_text": "{{dawn|terminal.cursor_text}}",
+      "cursor": "{{dawn|terminal.cursor}}"
+    }
+  }
+}

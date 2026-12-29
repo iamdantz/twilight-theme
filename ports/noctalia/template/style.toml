@@ -1,0 +1,111 @@
+# Twilight Theme for Noctalia {{@version}}: corners, lines, opacity, shadows and movement. The same for Dusk and Dawn.
+# Generated from Twilight Theme {{@twilight}}; do not edit.
+
+[backdrop]
+blur_intensity = {{backdrop.blur_intensity}}
+tint_intensity = {{backdrop.tint_intensity}}
+
+[bar.default]
+radius = {{bar.default.radius}}
+radius_top_left = {{bar.default.radius_top_left}}
+radius_top_right = {{bar.default.radius_top_right}}
+radius_bottom_left = {{bar.default.radius_bottom_left}}
+radius_bottom_right = {{bar.default.radius_bottom_right}}
+concave_edge_corners = {{bar.default.concave_edge_corners}}
+margin_ends = {{bar.default.margin_ends}}
+margin_edge = {{bar.default.margin_edge}}
+capsule = {{bar.default.capsule}}
+background_opacity = {{bar.default.background_opacity}}
+compositor_blur = {{bar.default.compositor_blur}}
+shadow = {{bar.default.shadow}}
+contact_shadow = {{bar.default.contact_shadow}}
+font_weight = {{bar.default.font_weight}}
+
+[control_center]
+show_avatar_border = {{control_center.show_avatar_border}}
+
+[control_center.media]
+show_visualizer = {{control_center.media.show_visualizer}}
+
+[dock]
+radius = {{dock.radius}}
+radius_top_left = {{dock.radius_top_left}}
+radius_top_right = {{dock.radius_top_right}}
+radius_bottom_left = {{dock.radius_bottom_left}}
+radius_bottom_right = {{dock.radius_bottom_right}}
+concave_edge_corners = {{dock.concave_edge_corners}}
+border_width = {{dock.border_width}}
+background_opacity = {{dock.background_opacity}}
+compositor_blur = {{dock.compositor_blur}}
+shadow = {{dock.shadow}}
+icon_shadow = {{dock.icon_shadow}}
+active_opacity = {{dock.active_opacity}}
+inactive_opacity = {{dock.inactive_opacity}}
+active_scale = {{dock.active_scale}}
+inactive_scale = {{dock.inactive_scale}}
+magnification = {{dock.magnification}}
+
+[lockscreen]
+blurred_desktop = {{lockscreen.blurred_desktop}}
+blur_intensity = {{lockscreen.blur_intensity}}
+transition = ["{{lockscreen.transition}}"]
+transition_duration = {{lockscreen.transition_duration}}
+
+[notification]
+border = {{notification.border}}
+border_width = {{notification.border_width}}
+background_opacity = {{notification.background_opacity}}
+
+[osd]
+border = {{osd.border}}
+border_width = {{osd.border_width}}
+background_opacity = {{osd.background_opacity}}
+
+[shell]
+corner_radius_scale = {{shell.corner_radius_scale}}
+popup_borders = {{shell.popup_borders}}
+card_borders = {{shell.card_borders}}
+button_borders = {{shell.button_borders}}
+input_borders = {{shell.input_borders}}
+settings_window_translucent = {{shell.settings_window_translucent}}
+popup_shadows = {{shell.popup_shadows}}
+
+[shell.animation]
+enabled = {{shell.animation.enabled}}
+speed = {{shell.animation.speed}}
+
+[shell.launcher]
+compact = {{shell.launcher.compact}}
+
+[shell.panel]
+control_center_placement = "{{shell.panel.control_center_placement}}"
+session_placement = "{{shell.panel.session_placement}}"
+wallpaper_placement = "{{shell.panel.wallpaper_placement}}"
+launcher_placement = "{{shell.panel.launcher_placement}}"
+clipboard_placement = "{{shell.panel.clipboard_placement}}"
+polkit_placement = "{{shell.panel.polkit_placement}}"
+borders = {{shell.panel.borders}}
+border_width = {{shell.panel.border_width}}
+transparency_mode = "{{shell.panel.transparency_mode}}"
+shadow = {{shell.panel.shadow}}
+
+[shell.screen_corners]
+enabled = {{shell.screen_corners.enabled}}
+
+[shell.screenshot]
+region_border_width = {{shell.screenshot.region_border_width}}
+
+[wallpaper]
+transition = ["{{wallpaper.transition}}"]
+transition_duration = {{wallpaper.transition_duration}}
+
+[weather]
+effects = {{weather.effects}}
+
+[widget.taskbar]
+active_opacity = {{widget.taskbar.active_opacity}}
+inactive_opacity = {{widget.taskbar.inactive_opacity}}
+pinned_opacity = {{widget.taskbar.pinned_opacity}}
+
+[widget.tray]
+drawer_background_opacity = {{widget.tray.drawer_background_opacity}}

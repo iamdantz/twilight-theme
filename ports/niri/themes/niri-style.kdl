@@ -1,0 +1,131 @@
+// Twilight Theme for niri 1.0.0: corners, lines, shadow and movement. The same for Dusk and Dawn.
+// Generated from Twilight Theme 1.31.1; do not edit.
+
+prefer-no-csd
+
+layout {
+    border {
+        on
+        width 2
+    }
+
+    focus-ring {
+        off
+    }
+
+    tab-indicator {
+        width 2
+        corner-radius 0
+    }
+}
+
+// Every window: square, solid, with nothing blurred behind it.
+window-rule {
+    geometry-corner-radius 0
+    clip-to-geometry true
+    draw-border-with-background false
+    opacity 1.0
+
+    background-effect {
+        blur false
+    }
+}
+
+// Only what floats has round corners and a shadow.
+window-rule {
+    match is-floating=true
+
+    geometry-corner-radius 8
+
+    shadow {
+        on
+        softness 24
+        spread 0
+        offset x=0 y=8
+    }
+}
+
+// Bars, panels and notifications are never glass.
+layer-rule {
+    background-effect {
+        blur false
+    }
+}
+
+overview {
+    workspace-shadow {
+        off
+    }
+}
+
+recent-windows {
+    highlight {
+        corner-radius 0
+    }
+}
+
+animations {
+    // The whole screen changes.
+    workspace-switch {
+        duration-ms 400
+        curve "cubic-bezier" 0 0 0.58 1
+    }
+    overview-open-close {
+        duration-ms 400
+        curve "cubic-bezier" 0 0 0.58 1
+    }
+
+    // Something appears: only its opacity changes.
+    window-open {
+        duration-ms 200
+        curve "cubic-bezier" 0 0 0.58 1
+        custom-shader r"
+            vec4 open_color(vec3 coords_geo, vec3 size_geo) {
+                vec3 coords_tex = niri_geo_to_tex * coords_geo;
+                return texture2D(niri_tex, coords_tex.st) * niri_clamped_progress;
+            }
+        "
+    }
+    config-notification-open-close {
+        duration-ms 200
+        curve "cubic-bezier" 0 0 0.58 1
+    }
+    exit-confirmation-open-close {
+        duration-ms 200
+        curve "cubic-bezier" 0 0 0.58 1
+    }
+    screenshot-ui-open {
+        duration-ms 200
+        curve "cubic-bezier" 0 0 0.58 1
+    }
+
+    // Something leaves.
+    window-close {
+        duration-ms 100
+        curve "cubic-bezier" 0 0 0.58 1
+        custom-shader r"
+            vec4 close_color(vec3 coords_geo, vec3 size_geo) {
+                vec3 coords_tex = niri_geo_to_tex * coords_geo;
+                return texture2D(niri_tex, coords_tex.st) * (1.0 - niri_clamped_progress);
+            }
+        "
+    }
+    recent-windows-close {
+        duration-ms 100
+        curve "cubic-bezier" 0 0 0.58 1
+    }
+
+    // Something changes place or size.
+    horizontal-view-movement {
+        duration-ms 200
+        curve "cubic-bezier" 0 0 0.58 1
+    }
+    window-movement {
+        duration-ms 200
+        curve "cubic-bezier" 0 0 0.58 1
+    }
+    window-resize {
+        duration-ms 200
+        curve "cubic-bezier" 0 0 0.58 1
+    }
+}

@@ -1,0 +1,111 @@
+# Twilight Theme for Noctalia 1.0.0: corners, lines, opacity, shadows and movement. The same for Dusk and Dawn.
+# Generated from Twilight Theme 1.31.1; do not edit.
+
+[backdrop]
+blur_intensity = 0
+tint_intensity = 0
+
+[bar.default]
+radius = 0
+radius_top_left = 0
+radius_top_right = 0
+radius_bottom_left = 0
+radius_bottom_right = 0
+concave_edge_corners = false
+margin_ends = 0
+margin_edge = 0
+capsule = false
+background_opacity = 1
+compositor_blur = false
+shadow = false
+contact_shadow = false
+font_weight = 400
+
+[control_center]
+show_avatar_border = false
+
+[control_center.media]
+show_visualizer = false
+
+[dock]
+radius = 0
+radius_top_left = 0
+radius_top_right = 0
+radius_bottom_left = 0
+radius_bottom_right = 0
+concave_edge_corners = false
+border_width = 1
+background_opacity = 1
+compositor_blur = false
+shadow = false
+icon_shadow = false
+active_opacity = 1
+inactive_opacity = 1
+active_scale = 1
+inactive_scale = 1
+magnification = false
+
+[lockscreen]
+blurred_desktop = false
+blur_intensity = 0
+transition = ["fade"]
+transition_duration = 400
+
+[notification]
+border = true
+border_width = 1
+background_opacity = 1
+
+[osd]
+border = true
+border_width = 1
+background_opacity = 1
+
+[shell]
+corner_radius_scale = 0
+popup_borders = true
+card_borders = true
+button_borders = true
+input_borders = true
+settings_window_translucent = false
+popup_shadows = false
+
+[shell.animation]
+enabled = true
+speed = 1
+
+[shell.launcher]
+compact = true
+
+[shell.panel]
+control_center_placement = "floating"
+session_placement = "floating"
+wallpaper_placement = "floating"
+launcher_placement = "floating"
+clipboard_placement = "floating"
+polkit_placement = "floating"
+borders = true
+border_width = 1
+transparency_mode = "solid"
+shadow = false
+
+[shell.screen_corners]
+enabled = false
+
+[shell.screenshot]
+region_border_width = 2
+
+[wallpaper]
+transition = ["fade"]
+transition_duration = 400
+
+[weather]
+effects = false
+
+[widget.taskbar]
+active_opacity = 1
+inactive_opacity = 1
+pinned_opacity = 1
+
+[widget.tray]
+drawer_background_opacity = 1

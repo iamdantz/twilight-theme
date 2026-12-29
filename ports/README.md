@@ -4,8 +4,10 @@ Themes for applications, built from the [design system](../docs/design-system/RE
 
 | Application | Version | Flavors | Port |
 | --- | --- | --- | --- |
-
-There are none yet.
+| Alacritty | 0.17.0 | Dusk, Dawn | [alacritty](alacritty/README.md) |
+| GTK | adw-gtk3 6.5, libadwaita 1.8 | Dusk, Dawn | [gtk](gtk/README.md) |
+| niri | 26.04 | Dusk, Dawn | [niri](niri/README.md) |
+| Noctalia | 5.8.0 | Dusk, Dawn | [noctalia](noctalia/README.md) |
 
 Every port is a folder with the same files:
 

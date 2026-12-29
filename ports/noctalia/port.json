@@ -1,0 +1,124 @@
+{
+  "target": "noctalia",
+  "name": "Noctalia",
+  "version": "1.0.0",
+  "target-version": "5.8.0",
+  "twilight": "1.31.1",
+  "flavors": [
+    "dusk",
+    "dawn"
+  ],
+  "naming": "single",
+  "screen-limits": {
+    "bar-and-panel.json": {
+      "placement: page": "Noctalia paints what is on or chosen with `primary`, and no key changes it",
+      "placement: shortcut-1": "Noctalia paints what is on or chosen with `primary`, and no key changes it",
+      "placement: shortcut-2": "Noctalia paints what is on or chosen with `primary`, and no key changes it",
+      "placement: shortcut-3": "Noctalia paints what is on or chosen with `primary`, and no key changes it",
+      "placement: shortcut-4": "Noctalia paints what is on or chosen with `primary`, and no key changes it",
+      "placement: shortcut-5": "Noctalia paints what is on or chosen with `primary`, and no key changes it",
+      "placement: shortcut-6": "Noctalia paints what is on or chosen with `primary`, and no key changes it",
+      "placement: title": "Noctalia paints page titles and this clock with `primary`, and no key changes it",
+      "placement: time": "Noctalia paints page titles and this clock with `primary`, and no key changes it"
+    },
+    "launcher.json": {
+      "placement: all": "Noctalia paints what is on or chosen with `primary`, and no key changes it",
+      "palette: current-row": "Noctalia mixes its background from Raised and `secondary`"
+    },
+    "shape.json": {
+      "radius: panel": "One multiplier for every corner",
+      "radius: notification": "One multiplier for every corner",
+      "ring: field-ring": "Noctalia recolors the border of the field: it has no gap, and shape.md §7 then draws the ring along the edge"
+    }
+  },
+  "one-accent": true,
+  "alpha-format": "{A}",
+  "sources": [
+    {
+      "id": "asset",
+      "kind": "asset",
+      "ref": "A palette, the original templates and the full configuration of an installed system, supplied by the user; read for structure only",
+      "version": "5.8.0",
+      "consulted": "2026-12-29"
+    },
+    {
+      "id": "docs",
+      "kind": "docs",
+      "ref": "https://github.com/noctalia-dev/noctalia-docs, src/content/docs/noctalia/v5.8.0/",
+      "version": "v5.8.0, commit 6b733b1",
+      "consulted": "2026-12-29"
+    },
+    {
+      "id": "code",
+      "kind": "code",
+      "ref": "https://github.com/noctalia-dev/noctalia/tree/v5.8.0",
+      "version": "v5.8.0, commit 102ad37",
+      "consulted": "2026-12-29"
+    },
+    {
+      "id": "test",
+      "kind": "test",
+      "ref": "Noctalia built from the v5.8.0 tag: `noctalia theme`, `noctalia config validate` and the shell itself",
+      "version": "5.8.0",
+      "consulted": "2026-12-29"
+    }
+  ],
+  "outputs": [
+    {
+      "template": "template/palette.json",
+      "path": "themes/Twilight.json",
+      "format": "json",
+      "variants": {
+        "dusk": "dark",
+        "dawn": "light"
+      },
+      "fixed": {
+        "version": "Version of the palette format"
+      },
+      "literals": {
+        "black": "Name of an ANSI slot",
+        "white": "Name of an ANSI slot"
+      }
+    },
+    {
+      "template": "template/colors.toml",
+      "path": "themes/noctalia-colors-{flavor}.toml",
+      "format": "toml"
+    },
+    {
+      "template": "template/style.toml",
+      "path": "themes/noctalia-style.toml",
+      "format": "toml"
+    },
+    {
+      "template": "template/login-box.toml",
+      "path": "themes/noctalia-login-box.toml",
+      "format": "toml"
+    },
+    {
+      "template": "template/theme.toml",
+      "path": "themes/noctalia-theme.toml",
+      "format": "toml",
+      "fixed": {
+        "theme.source": "Reads a palette from the user's folder",
+        "theme.custom_palette": "Name of that palette",
+        "theme.templates.user.twilight_noctalia.input_path_modes.dark": "Where the file is",
+        "theme.templates.user.twilight_noctalia.input_path_modes.light": "Where the file is",
+        "theme.templates.user.twilight_noctalia.output_path": "Where the program reads it",
+        "theme.templates.user.twilight_niri.input_path_modes.dark": "Where the file is",
+        "theme.templates.user.twilight_niri.input_path_modes.light": "Where the file is",
+        "theme.templates.user.twilight_niri.output_path": "Where the program reads it",
+        "theme.templates.user.twilight_alacritty.input_path_modes.dark": "Where the file is",
+        "theme.templates.user.twilight_alacritty.input_path_modes.light": "Where the file is",
+        "theme.templates.user.twilight_alacritty.output_path": "Where the program reads it",
+        "theme.templates.user.twilight_gtk3.input_path_modes.dark": "Where the file is",
+        "theme.templates.user.twilight_gtk3.input_path_modes.light": "Where the file is",
+        "theme.templates.user.twilight_gtk3.output_path": "Where the program reads it",
+        "theme.templates.user.twilight_gtk3.post_hook": "Picks the dark or the light base theme",
+        "theme.templates.user.twilight_gtk4.input_path_modes.dark": "Where the file is",
+        "theme.templates.user.twilight_gtk4.input_path_modes.light": "Where the file is",
+        "theme.templates.user.twilight_gtk4.output_path": "Where the program reads it"
+      }
+    }
+  ]
+}
