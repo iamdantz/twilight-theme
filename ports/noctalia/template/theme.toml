@@ -1,6 +1,6 @@
-# Twilight Theme for Noctalia {{@version}}: chooses the palette and hands each program the file of the current mode.
+# Twilight Theme for Noctalia {{@version}}: chooses the palette and follows the mode.
 # Generated from Twilight Theme {{@twilight}}; do not edit.
-# Dark mode is Dusk and light mode is Dawn. Remove the tables of the programs you do not use.
+# Dark mode is Dusk and light mode is Dawn.
 
 [theme]
 source = "custom"
@@ -11,20 +11,3 @@ terminal_colors = "{{theme.terminal_colors}}"
 [theme.templates.user.twilight_noctalia]
 input_path_modes = { dark = "$XDG_CONFIG_HOME/noctalia/twilight/noctalia-colors-dusk.toml", light = "$XDG_CONFIG_HOME/noctalia/twilight/noctalia-colors-dawn.toml" }
 output_path = "$XDG_CONFIG_HOME/noctalia/twilight-colors.toml"
-
-[theme.templates.user.twilight_niri]
-input_path_modes = { dark = "$XDG_CONFIG_HOME/noctalia/twilight/niri-colors-dusk.kdl", light = "$XDG_CONFIG_HOME/noctalia/twilight/niri-colors-dawn.kdl" }
-output_path = "$XDG_CONFIG_HOME/niri/twilight-colors.kdl"
-
-[theme.templates.user.twilight_alacritty]
-input_path_modes = { dark = "$XDG_CONFIG_HOME/noctalia/twilight/alacritty-colors-dusk.toml", light = "$XDG_CONFIG_HOME/noctalia/twilight/alacritty-colors-dawn.toml" }
-output_path = "$XDG_CONFIG_HOME/alacritty/themes/twilight-colors.toml"
-
-[theme.templates.user.twilight_gtk3]
-input_path_modes = { dark = "$XDG_CONFIG_HOME/noctalia/twilight/gtk3-dusk.css", light = "$XDG_CONFIG_HOME/noctalia/twilight/gtk3-dawn.css" }
-output_path = "$XDG_CONFIG_HOME/gtk-3.0/twilight.css"
-post_hook = 'grep -q "Twilight Dusk" "${XDG_CONFIG_HOME:-$HOME/.config}/gtk-3.0/twilight.css" && t=adw-gtk3-dark || t=adw-gtk3; gsettings set org.gnome.desktop.interface gtk-theme "$t"'
-
-[theme.templates.user.twilight_gtk4]
-input_path_modes = { dark = "$XDG_CONFIG_HOME/noctalia/twilight/gtk4-dusk.css", light = "$XDG_CONFIG_HOME/noctalia/twilight/gtk4-dawn.css" }
-output_path = "$XDG_CONFIG_HOME/gtk-4.0/twilight.css"

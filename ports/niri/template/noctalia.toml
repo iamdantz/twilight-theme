@@ -1,0 +1,6 @@
+# Twilight Theme for niri {{@version}}: lets Noctalia change its colors with the mode. Optional.
+# Generated from Twilight Theme {{@twilight}}; do not edit.
+
+[theme.templates.user.twilight_niri]
+input_path_modes = { dark = "$XDG_CONFIG_HOME/noctalia/twilight/niri-colors-dusk.kdl", light = "$XDG_CONFIG_HOME/noctalia/twilight/niri-colors-dawn.kdl" }
+output_path = "$XDG_CONFIG_HOME/niri/twilight-colors.kdl"

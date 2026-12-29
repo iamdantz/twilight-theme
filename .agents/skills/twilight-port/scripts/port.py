@@ -558,14 +558,6 @@ def check_documents(port, errs, notes):
     found = re.search(r"^## (\d+\.\d+\.\d+)", log.read_text() if log.exists() else "", re.M)
     if not found or found.group(1) != m["version"]:
         errs.append(f"CHANGELOG.md: its latest version is not {m['version']}")
-    if guide := m.get("installed-with"):
-        other = ROOT / "ports" / guide
-        if not (other / "port.json").exists():
-            errs.append(f"port.json: installed-with names {guide}, which is not a port")
-        elif f"../{guide}/README.md" not in text:
-            errs.append(f"README.md does not link the guide of {guide}, ../{guide}/README.md")
-        elif f"../{port.dir.resolve().name}/README.md" not in (other / "README.md").read_text():
-            errs.append(f"the README of {guide}, which has the guide, does not link this port")
     current = port.files["palette"]["version"]
     if m["twilight"] != current:
         notes.append(f"built from Twilight Theme {m['twilight']}, the repository is at {current}: if check passes, only port.json has to change")

@@ -16,7 +16,7 @@
 | Keys without an entry, entries without a key, assigned keys that no file writes, written keys the target does not list | Inventory, map and files. A file of format `text` cannot be read back: validate it in the target |
 | Files that differ from the map and the current values | A rebuild in memory |
 | Screens and motions that break a rule | `screens/`, with `calm.py` and `interface.py` |
-| A document without a section, a version or a source; a port installed with another whose guides do not link each other | `README.md`, `CHANGELOG.md`, `port.json` |
+| A document without a section, a version or a source | `README.md`, `CHANGELOG.md`, `port.json` |
 
 It also prints notes. An **inherited limit** is a pair below its level that no port can improve: code or semantic text on a selection or a search match, and the letter under the cursor in Dawn. Both are declared limits of the design system ([color.md §9](../../../../docs/design-system/color.md#9-background-states) and [§10](../../../../docs/design-system/color.md#10-terminal-colors)). The palette sets it, not the port. It goes to the port's limits; do not change a token to avoid it. A note about another port means one of the two is wrong: check both against the rules.
 

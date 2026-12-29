@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.34.0
+
+Every port installs on its own. No color, token, rule, guarantee or minimum changes.
+
+### Changed
+- `twilight-port`: each port has its own complete guide. It may recommend another one, as optional, and what connects two belongs to the port whose colors change.
+
+### Removed
+- `installed-with`, the field that named a port with a guide for several.
+
 ## 1.33.0
 
 `twilight-port` handles what the first ports had to work around. No color, token, rule, guarantee or minimum changes.

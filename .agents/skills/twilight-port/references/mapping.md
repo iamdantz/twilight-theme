@@ -20,7 +20,6 @@ All files are JSON in `ports/<target>/`. `<target>` is the application's name in
 | `twilight` | The Twilight Theme version it was built from |
 | `flavors`, `naming` | `naming` is `flavor` (*Twilight Dusk*, *Twilight Dawn*) or `single` (*Twilight*), for a target with one name for both variants |
 | `one-accent` | `true` if the target has one accent color for text and fills. Every mark and fill then takes `accent-text`, and each calm screen declares `"accents": "one"`. If only some keys are shared that way, the list of those keys: the rest take their exact variant, and each screen declares what it shows |
-| `installed-with` | The port whose README has the guide for a group, below |
 | `color-format` | `#{r}{g}{b}` by default. Fields: `{r}` hex pairs, `{R}` 0 to 255, `{fr}` 0 to 1; the same for green and blue; `{a}` and `{A}` for alpha |
 | `alpha-format` | The same, for entries with `opacity` |
 | `screen-limits` | What the target draws against a rule and no key can change: `{"window.json": {"radius: save": "why"}}`, by screen, rule and element. See [verification.md](verification.md#screens) |
@@ -40,7 +39,7 @@ An output:
 | `literals` | `{"text": "why"}`: text in the template that looks like a color and is not one. A key called `black` or `white` needs none |
 | `holes` | The marks of a hole, `["{{", "}}"]` by default. Name others, such as `["<<", ">>"]`, when the target uses those itself |
 
-**Several programs that are installed together,** such as a desktop. A port is one application, so each program has its own, with its version, map and limits. The guide goes in the README of the one that hands the files to the others, or of the one that is started first if none does. The others name it in `installed-with`, link it, and keep the steps to install them alone.
+**Several programs that are used together,** such as a desktop. A port is one application, so each program has its own, with its version, map, limits and a guide that installs it alone. What connects two of them, such as a file that lets one change the colors of the other, belongs to the port whose colors change, as an optional step. A guide may recommend another port, as optional, only if both were seen working apart and they are used together by nature, not by the user's choice of tools.
 
 A binary or packaged format needs its own step after `build`. Keep it in the port, and say so in its README.
 

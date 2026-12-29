@@ -4,9 +4,7 @@ Colors, opacity, bell and cursor for Alacritty, in Dusk and Dawn.
 
 ## Install
 
-With Noctalia, follow [its guide](../noctalia/README.md#install): it changes the colors with the mode.
-
-Without it, from the root of this repository:
+From the root of this repository:
 
 ```
 mkdir -p ~/.config/alacritty/themes
@@ -21,7 +19,9 @@ For Dawn, copy `alacritty-colors-dawn.toml`. In `~/.config/alacritty/alacritty.t
 import = ["~/.config/alacritty/themes/twilight-colors.toml", "~/.config/alacritty/themes/twilight-style.toml"]
 ```
 
-What `alacritty.toml` sets itself wins over an import: remove its `[colors]`, and any `[window] opacity` or `[cursor]` that repeats the style file.
+What `alacritty.toml` sets itself wins over an import: remove its `[colors]`, and any `[window] opacity` or `[cursor]` that repeats the style file. If another program writes your Alacritty colors, turn that off and remove its import.
+
+To remove it, delete the import and both files. Alacritty does not follow the dark or light mode of the desktop: to change flavor, copy the other file.
 
 The port sets no font. The recommended one is Twilight Crystal Mono at 14 px, 10.5 pt; [typography.md](../../docs/design-system/typography.md) names the alternatives. The choice is yours.
 
