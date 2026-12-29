@@ -1,4 +1,4 @@
-# Twilight for Noctalia 1.0.0, dusk: what the palette alone cannot give. Generated from Twilight Theme 1.31.1; do not edit.
+# Twilight for Noctalia 1.0.1, dusk: what the palette alone cannot give. Generated from Twilight Theme 1.33.0; do not edit.
 
 [bar.default]
 border = "#090c0f"
@@ -66,7 +66,7 @@ focused_color = "#eeeeef"
 occupied_color = "#a5b1b8"
 hide_empty_workspaces = true
 urgent_color = "#82b4e8"
-active_indicator_color = "#ff944d"
+active_indicator_color = "#ff7d00"
 workspace_group_active_border_color = "#2c3b46"
 workspace_group_inactive_border_color = "#2c3b46"
 

@@ -102,7 +102,7 @@ For the box on the lock screen, quit Noctalia and write the values of [`noctalia
 
 ## Coverage
 
-219 keys: 158 assigned, 61 omitted with a reason, none unresolved. The full table is in [MAP.md](MAP.md). Of the omitted ones, 36 are colors that Noctalia computes and no key sets.
+183 keys: 158 assigned, 25 omitted with a reason, none unresolved. The full table is in [MAP.md](MAP.md), with 36 more colors that Noctalia computes and no key sets.
 
 `primary` and `secondary` are `accent-text`, because Noctalia uses each of them for text and for fills. Panels are Raised and the bar is Shell. The current workspace is Ink, the others Subtle, and one that asks for attention is Sky.
 
@@ -142,15 +142,15 @@ What Noctalia prevents, and what is seen:
 - **Some panels and notifications slide as they appear,** with Noctalia's own curve. Only the speed can be set.
 - **Empty workspaces are hidden.** Noctalia fades them to 3.66:1 in Dawn. The keyboard still reaches them.
 - **A bar thicker than 40 px** shows Raised in the middle: it is painted Shell with its border, which goes up to 20 px on each side.
-- **A terminal themed by Noctalia's own template** gets `accent-text` in the cursor. The Alacritty port has the exact one.
+- **In Dawn, the letter under the block cursor of a terminal has 4.26:1,** under 4.5:1. The palette sets it, not the port.
 
 ## Versions
 
 | | Version |
 | --- | --- |
-| This port | 1.0.0 |
+| This port | 1.0.1 |
 | Noctalia | 5.8.0 |
-| Twilight Theme | 1.31.1 |
+| Twilight Theme | 1.33.0 |
 
 ## Sources
 

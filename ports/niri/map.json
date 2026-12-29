@@ -453,9 +453,9 @@
       "function": "motion.ease",
       "role": "ease",
       "value": "motion:ease.default",
-      "format": "{v[0]} {v[3]} {v[6]}{v[7]}{v[8]}{v[9]} {v[12]}",
-      "reason": "niri also has springs, but it takes the exact curve, so no spring is needed. `format` takes the characters of the value one by one, because KDL separates the four numbers with spaces and port.py with commas.",
-      "rule": "motion.md#3-curve"
+      "reason": "niri also has springs, but it takes the exact curve, so no spring is needed.",
+      "rule": "motion.md#3-curve",
+      "join": " "
     },
     {
       "keys": [

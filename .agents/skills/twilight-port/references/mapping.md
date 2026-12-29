@@ -19,7 +19,8 @@ All files are JSON in `ports/<target>/`. `<target>` is the application's name in
 | `target-version` | The exact version the inventory describes |
 | `twilight` | The Twilight Theme version it was built from |
 | `flavors`, `naming` | `naming` is `flavor` (*Twilight Dusk*, *Twilight Dawn*) or `single` (*Twilight*), for a target with one name for both variants |
-| `one-accent` | `true` only if the target has one accent color for text and fills. Every mark and fill then takes `accent-text`, and each calm screen declares `"accents": "one"` |
+| `one-accent` | `true` if the target has one accent color for text and fills. Every mark and fill then takes `accent-text`, and each calm screen declares `"accents": "one"`. If only some keys are shared that way, the list of those keys: the rest take their exact variant, and each screen declares what it shows |
+| `installed-with` | The port whose README has the guide for a group, below |
 | `color-format` | `#{r}{g}{b}` by default. Fields: `{r}` hex pairs, `{R}` 0 to 255, `{fr}` 0 to 1; the same for green and blue; `{a}` and `{A}` for alpha |
 | `alpha-format` | The same, for entries with `opacity` |
 | `screen-limits` | What the target draws against a rule and no key can change: `{"window.json": {"radius: save": "why"}}`, by screen, rule and element. See [verification.md](verification.md#screens) |
@@ -36,7 +37,10 @@ An output:
 | `split` | For `lines`: keys whose value holds several colors, as in `cursor=TEXT CURSOR`. Its parts are the keys `cursor[0]`, `cursor[1]` in the inventory |
 | `variants` | In a file with both flavors: `{"dusk": "themes[0]", "dawn": "themes[1]"}`, where each one's keys start |
 | `fixed` | `{"path": "why"}`: what the format needs and is not a theme choice, such as a name or a schema URL |
-| `literals` | `{"text": "why"}`: text in the template that looks like a color and is not one |
+| `literals` | `{"text": "why"}`: text in the template that looks like a color and is not one. A key called `black` or `white` needs none |
+| `holes` | The marks of a hole, `["{{", "}}"]` by default. Name others, such as `["<<", ">>"]`, when the target uses those itself |
+
+**Several programs that are installed together,** such as a desktop. A port is one application, so each program has its own, with its version, map and limits. The guide goes in the README of the one that hands the files to the others, or of the one that is started first if none does. The others name it in `installed-with`, link it, and keep the steps to install them alone.
 
 A binary or packaged format needs its own step after `build`. Keep it in the port, and say so in its README.
 
@@ -52,12 +56,13 @@ A binary or packaged format needs its own step after `build`. Keep it in the por
 | `acts` | What it paints or changes, from the source or a test, not from its name |
 | `source` | The `id` of a source |
 
-Look for five things while listing, in the code or by trying them:
+Look for six things while listing, in the code or by trying them:
 
 - **One key, several uses.** Note all of them in `acts`; they are the conflicts of the next step.
 - **Colors the target derives:** a hover it lightens, a border it fades, a text color it picks by luminance. The final color is what a reader sees, so it is what gets measured.
 - **What it does with a missing key:** its default, another key's value, or nothing. An omitted key that falls back to a foreign color is not neutral.
 - **Which variant it reads.** In a file with both flavors, a target may take some keys from the dark half while the light one is active. `check` cannot see it. Note it in `acts`, and declare it as a limit or give each flavor its own file.
+- **Colors that no key sets.** List them in `computed`, in the map, not here.
 - **What it draws only in one mode,** such as a dark cover during a search. It is not in the list of keys: read the drawing code or try the modes.
 
 ## Map
@@ -92,11 +97,22 @@ Tokens are named as in the palette: `canvas`, `coral`, `selection`, `accent-focu
 
 On an Edge fill, Ink, Body and Subtle have one minimum of their own, Subtle's ([§12.3](../../../../docs/design-system/color.md#123-neutral-controls-and-rows)). `check` applies it: give the text its real level and list `edge` in `on`.
 
-Roles for what is not a color: `radius`, `duration`, `ease`, `spring`, `opacity`, `blur`, `offset`, `effect`, `font`, `size`, `leading`, `width`, `setting`. They take a `value`, with `times` to change its unit, `plus` for the distance of a ring, and `format` (`{v}s`). `literal` is for what no value file holds: 0 or a switch. Any other literal needs a `limit`.
+Roles for what is not a color: `radius`, `duration`, `ease`, `spring`, `opacity`, `blur`, `offset`, `effect`, `font`, `size`, `leading`, `width`, `setting`. They take a `value`, with `times` to change its unit, `plus` for the distance of a ring, `format` (`{v}s`), and `join` for what separates the parts of a list, `", "` by default. `literal` is for what no value file holds: 0 or a switch. Any other literal needs a `limit`.
 
 **Transparency.** `opacity` is the name of an opacity of the palette (`shadow`, `image-layer`, `disabled`), or a number with `over` and `result`, the tokens behind and after the blend. `check` computes the blend ([rule 14](../../../../docs/design-system/color.md#11-rules)).
 
 **Colors the target computes.** `renders` gives the final hex per flavor, and `evidence` the formula in the source or the capture it was read from. Contrast is measured on it.
+
+A color that no key sets, such as a fill the target mixes from two others, goes in `computed`, a list next to `entries`:
+
+| Field | Content |
+|---|---|
+| `name` | How the target names it, or what it paints |
+| `renders`, `evidence` | As above |
+| `on`, `level` | For a foreground: its surfaces, which can also be `computed:NAME`, and its level |
+| `limit` | What is seen. Needed if the color is not a token or stays below its level: no key can change it, so `check` reports it as a limit of the target and not as an error |
+
+Do not use it for a color that some key can change.
 
 **An omission has a reason that a reader can check:** the key repeats another, the rules ask for nothing there, or the target cannot do what they ask. "Not needed" is not one. If the target's default already does what the rules ask, assign the key anyway: a default can change.
 

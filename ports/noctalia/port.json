@@ -1,9 +1,9 @@
 {
   "target": "noctalia",
   "name": "Noctalia",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "target-version": "5.8.0",
-  "twilight": "1.31.1",
+  "twilight": "1.33.0",
   "flavors": [
     "dusk",
     "dawn"
@@ -31,7 +31,10 @@
       "ring: field-ring": "Noctalia recolors the border of the field: it has no gap, and shape.md §7 then draws the ring along the edge"
     }
   },
-  "one-accent": true,
+  "one-accent": [
+    "primary",
+    "secondary"
+  ],
   "alpha-format": "{A}",
   "sources": [
     {
@@ -74,10 +77,6 @@
       },
       "fixed": {
         "version": "Version of the palette format"
-      },
-      "literals": {
-        "black": "Name of an ANSI slot",
-        "white": "Name of an ANSI slot"
       }
     },
     {

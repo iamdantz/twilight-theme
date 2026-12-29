@@ -174,6 +174,65 @@ class PortTest(unittest.TestCase):
         self.s.entry("ui.focus").update(value="accent-text")
         self.assertEqual(self.check()[0], [])
 
+    def test_one_accent_only_in_some_keys(self):
+        self.s.meta["one-accent"] = ["ui.button"]
+        self.fails("main-action takes accent-text, not accent")
+        self.s.entry("ui.button")["value"] = "accent-text"
+        self.passes()                                           # the focus ring keeps accent-focus
+        self.s.entry("ui.focus")["value"] = "accent-text"
+        self.fails("focus-ring takes accent-focus, not accent-text")
+        self.s.meta["one-accent"] = ["ui.ghost"]
+        self.fails("one-accent names ui.ghost")
+
+    def test_color_no_key_sets(self):
+        mixed = {"name": "chosen row", "renders": {"dusk": "#604736", "dawn": "#c3ae9a"}, "evidence": "code: mix"}
+        title = {"name": "its title", "renders": {"dusk": "#ffa871", "dawn": "#703400"}, "evidence": "code: moved",
+                 "on": ["computed:chosen row"], "level": "accent-text", "limit": "The target mixes it"}
+        self.s.map["computed"] = [mixed, title]
+        self.fails("computed chosen row, dusk: the target draws #604736, not a token")
+        mixed["limit"] = "The target mixes it"
+        self.passes("computed its title, dusk: 4.52:1 on computed:chosen row, its level needs 7.00 (limit of the target")
+        self.assertIn("## Computed by the target", (self.s.dir / "MAP.md").read_text())
+        title["renders"] = {"dusk": "#ff944d", "dawn": "#994900"}   # tokens, still too low, and nobody says so
+        del title["limit"]
+        self.fails("computed its title, dusk:")
+        title["on"] = ["computed:nothing"]
+        self.fails("cannot be measured")
+        del title["evidence"]
+        self.fails("computed its title: needs `renders`")
+
+    def test_list_separator(self):
+        self.s.entry("ui.fade").update(function="motion.ease", role="ease", value="motion:ease.default", rule="motion.md#3-curve", join=" ")
+        self.s.template = self.s.template.replace("{{ui.fade}}", '"{{ui.fade}}"')
+        self.passes()
+        self.assertIn('fade = "0 0 0.58 1"', (self.s.dir / "themes/twilight-dusk.toml").read_text())
+
+    def test_other_marks_for_holes(self):
+        o = self.s.meta["outputs"][0]
+        o["holes"] = ["<<", ">>"]
+        o["fixed"]["hook"] = "The target fills it"
+        self.s.template = 'hook = "{{ mode }}"\n' + self.s.template.replace("{{", "<<").replace("}}", ">>")
+        self.passes()
+        self.assertIn('hook = "{{ mode }}"', (self.s.dir / "themes/twilight-dusk.toml").read_text())
+        o["holes"] = ["<<"]
+        self.s.write()
+        with self.assertRaisesRegex(p.PortError, "the mark that opens a hole"):
+            p.build(self.s.dir)
+
+    def test_slot_called_black(self):
+        self.assertIsNone(p.LITERAL.search('"black": "{{terminal.black}}"'))
+        self.assertIsNone(p.LITERAL.search("'white' = 1"))
+        for line in ('"text": "black"', "color = 'white'", '["black", "white"]'):
+            self.assertIsNotNone(p.LITERAL.search(line), line)
+
+    def test_installed_with_another_port(self):
+        self.s.meta["installed-with"] = "nothing"
+        self.fails("installed-with names nothing, which is not a port")
+        self.s.meta["installed-with"] = "noctalia"
+        self.fails("README.md does not link the guide of noctalia")
+        self.s.readme += "[Guide](../noctalia/README.md)\n"
+        self.fails("does not link this port")
+
     def test_borrowed_color(self):
         self.s.entry("ui.background")["value"] = "selection"
         self.fails("would borrow a color from another role")

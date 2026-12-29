@@ -36,5 +36,6 @@
       "path": "themes/alacritty-style.toml",
       "format": "toml"
     }
-  ]
+  ],
+  "installed-with": "noctalia"
 }
