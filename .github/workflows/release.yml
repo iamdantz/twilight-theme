@@ -1,8 +1,10 @@
 name: Release
 
-# A tag v<version> on main, matching palette/twilight.json, publishes that version: the fonts are
-# built and checked exactly as in the Fonts workflow, packaged with their license, and attached
-# to a GitHub release whose notes are the version's CHANGELOG section.
+# A tag v<version> on main, matching palette/twilight.json, publishes that version as a
+# GitHub release whose notes are the version's CHANGELOG section, with the fonts attached. Fonts
+# whose version an earlier release already published are taken from it. Only when a family has a
+# new version are the fonts built and checked, exactly as in the Fonts workflow, and packaged with
+# their license.
 on:
   push:
     tags: ["v*"]
@@ -36,18 +38,28 @@ jobs:
         with:
           python-version: "3.13"
 
+      - name: Fonts already published
+        id: fonts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python "$SCRIPTS/published.py" fetch "$RUNNER_TEMP/published"
+
       - name: Environments
+        if: steps.fonts.outputs.complete != 'true'
         run: |
           python -m venv .venv-build && .venv-build/bin/pip install -r "$SCRIPTS/requirements.txt"
           python -m venv .venv-bakery && .venv-bakery/bin/pip install -r "$SCRIPTS/requirements-bakery.txt"
 
       - name: Upstream files unchanged
+        if: steps.fonts.outputs.complete != 'true'
         run: python "$SCRIPTS/upstream.py" verify
 
       - name: Build
+        if: steps.fonts.outputs.complete != 'true'
         run: .venv-build/bin/python "$SCRIPTS/build.py"
 
       - name: Checks
+        if: steps.fonts.outputs.complete != 'true'
         run: |
           set -e
           python "$SCRIPTS/upstream.py" reference "$RUNNER_TEMP/reference"
@@ -60,7 +72,7 @@ jobs:
           .venv-bakery/bin/python "$SCRIPTS/bakery.py" "$RUNNER_TEMP/reference"
 
       - name: Package
-        run: .venv-build/bin/python "$SCRIPTS/package.py" "$GITHUB_REF_NAME" dist
+        run: python "$SCRIPTS/package.py" "$GITHUB_REF_NAME" dist --published "$RUNNER_TEMP/published"
 
       - name: Publish
         env:

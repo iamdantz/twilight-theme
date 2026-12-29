@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.31.1
+
+The fonts no longer hold back a release, and what they are is stated more exactly. No font, color, token, rule or guarantee changes.
+
+### Changed
+- The Release workflow takes the fonts from an earlier release when their version is already published. It builds and checks them only when a family has a new version.
+- Font archives are named after the version of the font, such as `TwilightCrystal-1.003.zip`, not after the version of Twilight Theme.
+- The Fonts workflow fails when the built fonts differ from the published ones and their version is the same.
+- `fonts/README.md`: many terminals draw boxes and Powerline separators themselves; the page says where the font's own characters show. The section is now "Characters for terminals".
+- `README.md`, `fonts/README.md` and `fonts/FONTLOG.txt` state that Twilight Crystal is an independent derivative, neither sponsored nor endorsed by the authors of the fonts it comes from, and acknowledge the Atkinson Hyperlegible trademark.
+
 ## 1.31.0
 
 Ports are open, with a skill to make them. No color, token, guarantee or minimum changes.
