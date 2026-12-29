@@ -9,13 +9,14 @@
 | A color that is not a token of its flavor, pure black or white | The map, the templates and `renders` |
 | Two flavors in one theme | The holes of each file; in a file with both, each half |
 | Text, icons, boundaries and marks below the minimum of their level | Each `on` surface, with the minimums of twilight-auditor's `validate.py` |
+| A color of `computed` that is not a token, or is below its level, without a `limit` | Its `renders`, on each `on` |
 | An accent variant in the wrong role, or the accent where it never goes | The role table of `calm.py` |
 | A token of another role | The role of the entry |
 | A radius, opacity, duration, curve or blur the system does not have | The value files and `MOTION_LIMITS` |
 | Keys without an entry, entries without a key, assigned keys that no file writes, written keys the target does not list | Inventory, map and files. A file of format `text` cannot be read back: validate it in the target |
 | Files that differ from the map and the current values | A rebuild in memory |
 | Screens and motions that break a rule | `screens/`, with `calm.py` and `interface.py` |
-| A document without a section, a version or a source | `README.md`, `CHANGELOG.md`, `port.json` |
+| A document without a section, a version or a source; a port installed with another whose guides do not link each other | `README.md`, `CHANGELOG.md`, `port.json` |
 
 It also prints notes. An **inherited limit** is a pair below its level that no port can improve: code or semantic text on a selection or a search match, and the letter under the cursor in Dawn. Both are declared limits of the design system ([color.md §9](../../../../docs/design-system/color.md#9-background-states) and [§10](../../../../docs/design-system/color.md#10-terminal-colors)). The palette sets it, not the port. It goes to the port's limits; do not change a token to avoid it. A note about another port means one of the two is wrong: check both against the rules.
 

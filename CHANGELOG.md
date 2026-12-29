@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.33.0
+
+`twilight-port` handles what the first ports had to work around. No color, token, rule, guarantee or minimum changes.
+
+### Added
+- `computed`, in the map: the colors that the target mixes and no key sets. They are measured, and one below its level needs a declared limit.
+- `one-accent` takes a list of keys, for a target where only some of them share one accent. The rest take their exact variant.
+- `join`, what separates the parts of a list, and `holes`, other marks for a template whose target uses `{{ }}`.
+- `installed-with`: the port that has the guide for programs that are installed together. `check` asks for the links in both directions.
+
+### Changed
+- A template key called `black` or `white` no longer counts as a color written by hand. As a value it still does.
+
 ## 1.32.0
 
 Rules for the cases that two sessions could settle in different ways. The first port found them. No color, token, guarantee or minimum changes.

@@ -55,9 +55,9 @@ MEASURED = {"text": TEXT, "icon": TEXT, "code": ("code", "faint", "subtle", "bod
             "focus-ring": ("focus",), "active-indicator": ("focus",), "cursor": ("focus",), "emblem": ("focus",),
             "progress": ("focus",), "main-action-boundary": ("focus",)}
 TEXT_ON_EDGE = ("ink", "body", "subtle")          # the levels an Edge fill holds, all with Subtle's minimum there (color.md §12.3)
-HOLE = re.compile(r"\{\{\s*(?:(\w+)\|)?(.+?)\s*\}\}")
+HOLES = ("{{", "}}")                              # an output whose target uses them itself names others in `holes`
 LITERAL = re.compile(r"(?<![\w&])#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})\b|\b0x[0-9a-f]{6,8}\b|(?<![\w#])[0-9a-f]{6}(?:[0-9a-f]{2})?\b"
-                     r"|\b(?:rgb|hsl|hwb|lab|lch|oklab|oklch)a?\(|(?<=[\"'])(?:black|white)(?=[\"'])", re.I)
+                     r"|\b(?:rgb|hsl|hwb|lab|lch|oklab|oklch)a?\(|(?<=[\"'])(?:black|white)(?=[\"'](?!\s*[:=]))", re.I)       # as a value; as a key it only names a slot
 
 
 class PortError(ValueError):
@@ -93,6 +93,8 @@ class Port:
         self.entries = self.map["entries"]
         for i, e in enumerate(self.entries):
             need(isinstance(e.get("keys"), list) and e["keys"], f"map.json: entry {i} has no keys")
+        self.computed = {x.get("name"): x for x in self.map.get("computed", [])}
+        need(None not in self.computed and len(self.computed) == len(self.map.get("computed", [])), "map.json: every color in `computed` needs a name of its own")
         self.by_key = {key: e for e in self.entries for key in e["keys"]}
 
     def category(self, f):
@@ -102,6 +104,12 @@ class Port:
 # Values ---------------------------------------------------------------------------------
 def per_flavor(value, f):
     return value.get(f) if isinstance(value, dict) else value
+
+
+def one_accent(port, e):
+    """Whether the target has a single accent for the keys of this entry: in all of it, or in the keys `one-accent` lists."""
+    x = port.meta.get("one-accent", False)
+    return any(key in x for key in e["keys"]) if isinstance(x, list) else bool(x)
 
 
 def token(name, F):
@@ -158,14 +166,14 @@ def rendered(port, e, f):
             x = round(x * e.get("times", 1) + e.get("plus", 0), 6)
             x = f"{x:g}"
         elif isinstance(x, list):
-            x = ", ".join(f"{n:g}" for n in x)
+            x = e.get("join", ", ").join(f"{n:g}" for n in x)
         return e.get("format", "{v}").format(v=x)
     a = opacity(e, F)
     hexes = [token(x, F) for x in (value if isinstance(value, list) else [value])]
     if None in hexes or a is None:
         raise PortError(f"{e['keys'][0]}: {value!r} is not a color token of {f}")
     fmt = e.get("format") or (port.meta.get("alpha-format") if a != 1 else None) or port.meta.get("color-format", "#{r}{g}{b}")
-    return ", ".join(as_color(h, a, fmt) for h in hexes)
+    return e.get("join", ", ").join(as_color(h, a, fmt) for h in hexes)
 
 
 def theme_name(port, f):
@@ -177,7 +185,16 @@ def special(port, name, f):
             "@twilight": port.meta["twilight"], "@category": port.category(f) if f else ""}.get(name)
 
 
-def fill(port, template, flavor):
+def holes(o):
+    """The pattern of a hole in one output: `{{key}}`, or the marks it names."""
+    marks = o.get("holes", HOLES)
+    need(isinstance(marks, (list, tuple)) and len(marks) == 2 and all(isinstance(x, str) and x for x in marks),
+         f"{o['template']}: `holes` is the mark that opens a hole and the one that closes it")
+    start, end = map(re.escape, marks)
+    return re.compile(rf"{start}\s*(?:(\w+)\|)?(.+?)\s*{end}")
+
+
+def fill(port, template, flavor, pattern):
     """A template with every hole filled. `{{key}}` is the flavor of the file; `{{dusk|key}}` names one."""
     def hole(m):
         named, key = m.groups()
@@ -193,7 +210,7 @@ def fill(port, template, flavor):
         out = {rendered(port, e, x) for x in ([f] if f else port.flavors)}
         need(len(out) == 1, f"{{{{{key}}}}} differs between flavors; name one: {{{{{port.flavors[0]}|{key}}}}}")
         return out.pop()
-    return HOLE.sub(hole, template)
+    return pattern.sub(hole, template)
 
 
 def outputs(port):
@@ -203,13 +220,15 @@ def outputs(port):
         template = port.dir / o["template"]
         need(template.exists(), f"{o['template']} is missing")
         for f in port.flavors if "{flavor}" in o["path"] else [None]:
-            out[o["path"].replace("{flavor}", f or "")] = (fill(port, template.read_text(), f), o, f)
+            out[o["path"].replace("{flavor}", f or "")] = (fill(port, template.read_text(), f, holes(o)), o, f)
     return out
 
 
 # Measurements ------------------------------------------------------------------------------
 def surface(port, name, f):
-    """The hex under a foreground: a token, or `key:NAME`, the final color of another key of the map."""
+    """The hex under a foreground: a token, `key:NAME`, the final color of another key of the map, or `computed:NAME`."""
+    if name.startswith("computed:"):
+        return (port.computed.get(name[9:], {}).get("renders") or {}).get(f)
     if not name.startswith("key:"):
         return token(name, port.P[f])
     e = port.by_key.get(name[4:], {})
@@ -310,7 +329,7 @@ def check_files(port, errs, notes):
         got = read_back(text, o)
         if got is None:
             opaque.append(path)
-            placed |= {m[1] for m in HOLE.findall((port.dir / o["template"]).read_text())}
+            placed |= {m[1] for m in holes(o).findall((port.dir / o["template"]).read_text())}
             continue
         fixed, by_path = o.get("fixed", {}), {x.get("path", key): key for key, x in port.keys.items()}
         for leaf, value in got.items():
@@ -334,7 +353,7 @@ def check_files(port, errs, notes):
                     errs.append(f"{path}: {leaf} is {value}, the map gives {' or '.join(sorted(want))}")
     for o in port.meta["outputs"]:
         for no, line in enumerate((port.dir / o["template"]).read_text().splitlines(), 1):
-            for m in LITERAL.finditer(HOLE.sub("", line)):
+            for m in LITERAL.finditer(holes(o).sub("", line)):
                 if m.group(0) not in o.get("literals", {}):
                     pure = " (pure black or white)" if re.fullmatch(r"(#|0x)?(0{3,8}|f{3,8})|black|white", m.group(0), re.I) else ""
                     errs.append(f"{o['template']}:{no}: {m.group(0)} is a color written by hand{pure}, not a token of the map")
@@ -360,7 +379,7 @@ def check_rule(rule):
 
 
 def check_color(port, e, errs):
-    what, role, one_accent = e["keys"][0], e["role"], port.meta.get("one-accent", False)
+    what, role = e["keys"][0], e["role"]
     for f in port.flavors:
         F = port.P[f]
         value = per_flavor(e.get("value"), f)
@@ -375,7 +394,7 @@ def check_color(port, e, errs):
                 continue
             accent = t in calm.FAMILY or t == "afterglow"
             if role in ACCENT_ROLES:
-                ok = (calm.ONE_ACCENT,) if one_accent else ACCENT_ROLES[role]
+                ok = (calm.ONE_ACCENT,) if one_accent(port, e) else ACCENT_ROLES[role]
                 if t not in ok:
                     errs.append(f"{what}, {f}: {role} takes {' or '.join(ok)}, not {t}")
             elif accent:
@@ -445,6 +464,9 @@ def check_map(port, errs, notes):
     errs += [f"{key} is in the inventory but not in the map" for key in port.keys if key not in seen]
     errs += [f"{key} is in the map but not in the inventory" for key in dict.fromkeys(seen) if key not in port.keys]
     errs += [f"{key} is mapped {seen.count(key)} times" for key in dict.fromkeys(seen) if seen.count(key) > 1]
+    single = port.meta.get("one-accent")
+    errs += [f"port.json: one-accent names {key}, which the map does not assign" for key in (single if isinstance(single, list) else [])
+             if port.by_key.get(key, {}).get("status") != "assigned"]
     for e in port.entries:
         what, status = e["keys"][0], e.get("status")
         if status not in STATUS:
@@ -482,6 +504,33 @@ def inherited(port):
     return [f"{f} on {s}: {', '.join(x)}" for (f, s), x in groups.items()]
 
 
+def check_computed(port, errs, notes):
+    """The colors no key sets. A key that breaks a minimum has an input to change; these do not, so `limit` declares them."""
+    for name, c in port.computed.items():
+        what, limit = f"computed {name}", c.get("limit")
+        renders = c.get("renders") or {}
+        bad = [f for f in port.flavors if not re.fullmatch(r"#[0-9a-f]{6}", str(renders.get(f)))]
+        if bad or not c.get("evidence"):
+            errs.append(f"{what}: needs `renders`, a #rrggbb for each flavor, and `evidence`")
+            continue
+        if bool(c.get("on")) != bool(c.get("level")):
+            errs.append(f"{what}: `on` and `level` go together")
+            continue
+        for f in port.flavors:
+            hx, F, mins = renders[f], port.P[f], v.MINIMUMS[port.category(f)]
+            if hx not in {h.lower() for h in v.all_hexes(F)} and not limit:
+                errs.append(f"{what}, {f}: the target draws {hx}, not a token; declare a `limit`")
+            for s in c.get("on", []):
+                bg, level = surface(port, s, f), per_flavor(c["level"], f)
+                if not bg or level not in LEVELS:
+                    errs.append(f"{what}, {f}: {level!r} on {s} cannot be measured")
+                    continue
+                ratio, low = k.contrast(hx, bg), mins[LEVELS[level]]
+                if ratio < low:
+                    (notes if limit else errs).append(f"{what}, {f}: {ratio:.2f}:1 on {s}, its level needs {low:.2f}"
+                                                      + (f" (limit of the target: {limit})" if limit else ""))
+
+
 def check_contrast(port, errs, notes):
     for key, f, s, ratio, low, verdict in contrasts(port):
         if verdict == "unknown":
@@ -509,6 +558,14 @@ def check_documents(port, errs, notes):
     found = re.search(r"^## (\d+\.\d+\.\d+)", log.read_text() if log.exists() else "", re.M)
     if not found or found.group(1) != m["version"]:
         errs.append(f"CHANGELOG.md: its latest version is not {m['version']}")
+    if guide := m.get("installed-with"):
+        other = ROOT / "ports" / guide
+        if not (other / "port.json").exists():
+            errs.append(f"port.json: installed-with names {guide}, which is not a port")
+        elif f"../{guide}/README.md" not in text:
+            errs.append(f"README.md does not link the guide of {guide}, ../{guide}/README.md")
+        elif f"../{port.dir.resolve().name}/README.md" not in (other / "README.md").read_text():
+            errs.append(f"the README of {guide}, which has the guide, does not link this port")
     current = port.files["palette"]["version"]
     if m["twilight"] != current:
         notes.append(f"built from Twilight Theme {m['twilight']}, the repository is at {current}: if check passes, only port.json has to change")
@@ -532,7 +589,7 @@ def check_screens(port, errs, notes):
         except (ValueError, KeyError, TypeError, OSError) as e:
             errs.append(f"screens/{path.name}: cannot be read: {e!r}")
             continue
-        if "views" in raw and (raw.get("accents") == "one") != bool(port.meta.get("one-accent")):
+        if "views" in raw and not isinstance(port.meta.get("one-accent"), list) and (raw.get("accents") == "one") != bool(port.meta.get("one-accent")):
             errs.append(f"screens/{path.name}: \"accents\": \"one\" goes with one-accent in port.json, both or neither")
         forced = (port.meta.get("screen-limits") or {}).get(path.name, {})         # {"radius: save-button": "why"}
         used = set()
@@ -579,7 +636,18 @@ def map_document(port):
     for s in ("omitted", "unresolved"):
         out += ["", f"## {s.capitalize()}", ""] + (["| Key | Reason |", "| --- | --- |"] if by[s] else ["None."])
         out += [f"| {cell(', '.join(f'`{x}`' for x in e['keys']))} | {cell(e['reason'])} |" for e in by[s]]
+    if port.computed:
+        out += ["", "## Computed by the target", "", "| Color | How | " + " | ".join(f.capitalize() for f in port.flavors) + " | Contrast |",
+                "| --- | --- |" + " --- |" * (len(port.flavors) + 1)]
+        for name, c in port.computed.items():
+            ratios = [f"{s}: " + ", ".join(f"{k.contrast(c['renders'][f], surface(port, s, f)):.2f}" for f in port.flavors) for s in c.get("on", [])]
+            out.append(f"| {cell(name)} | {cell(c['evidence'])} | " + " | ".join(f"`{c['renders'][f]}`" for f in port.flavors) + f" | {cell('; '.join(ratios) or '–')} |")
     notes = [f"`{e['keys'][0]}`: {e['limit']}" for e in by["assigned"] if e.get("limit")]
+    said = {}
+    for name, c in port.computed.items():
+        if c.get("limit"):
+            said.setdefault(c["limit"], []).append(name)
+    notes += [f"{', '.join(names)}: {limit}" for limit, names in said.items()]
     notes += [f"Below their level, which the palette sets and not the port, {x}" for x in inherited(port)]
     out += ["", "## Limits", ""] + ([f"- {cell(x)}" for x in notes] or ["None."])
     return "\n".join(out) + "\n"
@@ -590,6 +658,7 @@ def build(folder):
     port = Port(folder)
     errs = []
     check_map(port, errs, [])                       # a file is never written from a map that breaks a rule
+    check_computed(port, errs, [])
     need(not errs, "the map has errors, nothing was written:\n  - " + "\n  - ".join(errs))
     files = {**{p: text for p, (text, _, _) in outputs(port).items()}, "MAP.md": map_document(port)}
     for path, text in files.items():
@@ -604,6 +673,7 @@ def check(folder):
     check_map(port, errs, notes)
     broken = bool(errs)
     check_contrast(port, errs, notes)
+    check_computed(port, errs, notes)
     if broken:                                      # as in build: a map that breaks a rule gives no files to compare
         notes.append("the files were not checked: fix the map first")
     else:

@@ -440,17 +440,13 @@
       ],
       "status": "assigned",
       "function": "terminal.cursor.text",
-      "role": "chip-label",
-      "value": {
-        "dusk": "shell",
-        "dawn": "canvas"
-      },
+      "role": "on-accent",
+      "value": "on-accent",
       "on": [
         "key:terminal.cursor"
       ],
-      "level": "chip-label",
-      "limit": "It follows the cursor, below",
-      "rule": "color.md#125-limited-targets"
+      "level": "on-accent",
+      "rule": "color.md#10-terminal-colors"
     },
     {
       "keys": [
@@ -459,13 +455,12 @@
       "status": "assigned",
       "function": "terminal.cursor",
       "role": "cursor",
-      "value": "accent-text",
+      "value": "accent-focus",
       "on": [
         "canvas"
       ],
       "level": "focus",
-      "limit": "A terminal themed by one of Noctalia's own templates gets this cursor and not `accent-focus`; the Alacritty port has the exact one",
-      "rule": "color.md#125-limited-targets"
+      "rule": "color.md#10-terminal-colors"
     },
     {
       "keys": [
@@ -630,7 +625,7 @@
       "status": "assigned",
       "function": "navigation.active.indicator",
       "role": "active-indicator",
-      "value": "accent-text",
+      "value": "accent-focus",
       "on": [
         "shell"
       ],
@@ -1276,258 +1271,366 @@
       "role": "setting",
       "literal": "palette",
       "rule": "color.md#10-terminal-colors"
+    }
+  ],
+  "computed": [
+    {
+      "name": "source_color",
+      "renders": {
+        "dusk": "#ff944d",
+        "dawn": "#994900"
+      },
+      "evidence": "A copy of `primary` (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.source_color"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #ff944d in Dusk and #994900 in Dawn from the roles above"
+      "name": "primary_container",
+      "renders": {
+        "dusk": "#604736",
+        "dawn": "#c3ae9a"
+      },
+      "evidence": "Raised mixed 30 % with the role (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.primary_container"
+      "name": "on_primary_container",
+      "renders": {
+        "dusk": "#ffa871",
+        "dawn": "#703400"
+      },
+      "evidence": "The role on its container, moved until it reaches 4.5:1 (src/theme/fixed_palette.cpp)",
+      "limit": "The title of the chosen result in the launcher is on a brown that Noctalia mixes, not on `selection`",
+      "on": [
+        "computed:primary_container"
       ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #604736 in Dusk and #c3ae9a in Dawn from the roles above"
+      "level": "accent-text"
     },
     {
-      "keys": [
-        "derived.on_primary_container"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #ffa871 in Dusk and #703400 in Dawn from the roles above"
+      "name": "primary_fixed",
+      "renders": {
+        "dusk": "#ffd1b3",
+        "dawn": "#cc6100"
+      },
+      "evidence": "Fixed role: the same family in both modes (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.primary_fixed"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #ffd1b3 in Dusk and #cc6100 in Dawn from the roles above"
+      "name": "primary_fixed_dim",
+      "renders": {
+        "dusk": "#ffb280",
+        "dawn": "#994900"
+      },
+      "evidence": "Fixed role: the same family in both modes (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.primary_fixed_dim"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #ffb280 in Dusk and #994900 in Dawn from the roles above"
+      "name": "on_primary_fixed",
+      "renders": {
+        "dusk": "#2c2521",
+        "dawn": "#191614"
+      },
+      "evidence": "Fixed role: the same family in both modes (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.on_primary_fixed"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #2c2521 in Dusk and #191614 in Dawn from the roles above"
+      "name": "on_primary_fixed_variant",
+      "renders": {
+        "dusk": "#3b312b",
+        "dawn": "#dfd8d3"
+      },
+      "evidence": "Fixed role: the same family in both modes (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.on_primary_fixed_variant"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #3b312b in Dusk and #dfd8d3 in Dawn from the roles above"
+      "name": "surface_tint",
+      "renders": {
+        "dusk": "#ff944d",
+        "dawn": "#994900"
+      },
+      "evidence": "A copy of `primary` (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.surface_tint"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #ff944d in Dusk and #994900 in Dawn from the roles above"
+      "name": "secondary_container",
+      "renders": {
+        "dusk": "#604736",
+        "dawn": "#c3ae9a"
+      },
+      "evidence": "Raised mixed 30 % with the role (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.secondary_container"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #604736 in Dusk and #c3ae9a in Dawn from the roles above"
+      "name": "on_secondary_container",
+      "renders": {
+        "dusk": "#ffa871",
+        "dawn": "#703400"
+      },
+      "evidence": "The role on its container, moved until it reaches 4.5:1 (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.on_secondary_container"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #ffa871 in Dusk and #703400 in Dawn from the roles above"
+      "name": "secondary_fixed",
+      "renders": {
+        "dusk": "#ffd1b3",
+        "dawn": "#cc6100"
+      },
+      "evidence": "Fixed role: the same family in both modes (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.secondary_fixed"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #ffd1b3 in Dusk and #cc6100 in Dawn from the roles above"
+      "name": "secondary_fixed_dim",
+      "renders": {
+        "dusk": "#ffb280",
+        "dawn": "#994900"
+      },
+      "evidence": "Fixed role: the same family in both modes (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.secondary_fixed_dim"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #ffb280 in Dusk and #994900 in Dawn from the roles above"
+      "name": "on_secondary_fixed",
+      "renders": {
+        "dusk": "#2c2521",
+        "dawn": "#191614"
+      },
+      "evidence": "Fixed role: the same family in both modes (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.on_secondary_fixed"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #2c2521 in Dusk and #191614 in Dawn from the roles above"
+      "name": "on_secondary_fixed_variant",
+      "renders": {
+        "dusk": "#3b312b",
+        "dawn": "#dfd8d3"
+      },
+      "evidence": "Fixed role: the same family in both modes (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.on_secondary_fixed_variant"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #3b312b in Dusk and #dfd8d3 in Dawn from the roles above"
+      "name": "tertiary_container",
+      "renders": {
+        "dusk": "#3b5065",
+        "dawn": "#a8aec0"
+      },
+      "evidence": "Raised mixed 30 % with the role (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.tertiary_container"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #3b5065 in Dusk and #a8aec0 in Dawn from the roles above"
+      "name": "on_tertiary_container",
+      "renders": {
+        "dusk": "#90c3f8",
+        "dawn": "#363e75"
+      },
+      "evidence": "The role on its container, moved until it reaches 4.5:1 (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.on_tertiary_container"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #90c3f8 in Dusk and #363e75 in Dawn from the roles above"
+      "name": "tertiary_fixed",
+      "renders": {
+        "dusk": "#bed8f4",
+        "dawn": "#1f32ad"
+      },
+      "evidence": "Fixed role: the same family in both modes (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.tertiary_fixed"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #bed8f4 in Dusk and #1f32ad in Dawn from the roles above"
+      "name": "tertiary_fixed_dim",
+      "renders": {
+        "dusk": "#93beeb",
+        "dawn": "#1b297e"
+      },
+      "evidence": "Fixed role: the same family in both modes (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.tertiary_fixed_dim"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #93beeb in Dusk and #1b297e in Dawn from the roles above"
+      "name": "on_tertiary_fixed",
+      "renders": {
+        "dusk": "#21262c",
+        "dawn": "#e2e3e9"
+      },
+      "evidence": "Fixed role: the same family in both modes (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.on_tertiary_fixed"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #21262c in Dusk and #e2e3e9 in Dawn from the roles above"
+      "name": "on_tertiary_fixed_variant",
+      "renders": {
+        "dusk": "#2b333b",
+        "dawn": "#d3d5de"
+      },
+      "evidence": "Fixed role: the same family in both modes (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.on_tertiary_fixed_variant"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #2b333b in Dusk and #d3d5de in Dawn from the roles above"
+      "name": "error_container",
+      "renders": {
+        "dusk": "#5c4849",
+        "dawn": "#c0a9a5"
+      },
+      "evidence": "Raised mixed 30 % with the role (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.error_container"
+      "name": "on_error_container",
+      "renders": {
+        "dusk": "#ffa699",
+        "dawn": "#792614"
+      },
+      "evidence": "The role on its container, moved until it reaches 4.5:1 (src/theme/fixed_palette.cpp)",
+      "limit": "The text of an error notice is on a red that Noctalia mixes",
+      "on": [
+        "computed:error_container"
       ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #5c4849 in Dusk and #c0a9a5 in Dawn from the roles above"
+      "level": "accent-text"
     },
     {
-      "keys": [
-        "derived.on_error_container"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #ffa699 in Dusk and #792614 in Dawn from the roles above"
+      "name": "surface_variant",
+      "renders": {
+        "dusk": "#1d262d",
+        "dawn": "#d6dadc"
+      },
+      "evidence": "Raised, moved lighter or darker (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.surface_variant"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #1d262d in Dusk and #d6dadc in Dawn from the roles above"
+      "name": "surface_dim",
+      "renders": {
+        "dusk": "#151c21",
+        "dawn": "#b5bcc0"
+      },
+      "evidence": "Raised, moved lighter or darker (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.surface_dim"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #151c21 in Dusk and #b5bcc0 in Dawn from the roles above"
+      "name": "surface_bright",
+      "renders": {
+        "dusk": "#354552",
+        "dawn": "#dee1e3"
+      },
+      "evidence": "Raised, moved lighter or darker (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.surface_bright"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #354552 in Dusk and #dee1e3 in Dawn from the roles above"
+      "name": "surface_container_lowest",
+      "renders": {
+        "dusk": "#1d262d",
+        "dawn": "#d6dadc"
+      },
+      "evidence": "Raised, moved lighter or darker (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.surface_container_lowest"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #1d262d in Dusk and #d6dadc in Dawn from the roles above"
+      "name": "surface_container_low",
+      "renders": {
+        "dusk": "#1d262d",
+        "dawn": "#d6dadc"
+      },
+      "evidence": "Raised, moved lighter or darker (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.surface_container_low"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #1d262d in Dusk and #d6dadc in Dawn from the roles above"
+      "name": "surface_container_high",
+      "renders": {
+        "dusk": "#253039",
+        "dawn": "#cbd0d3"
+      },
+      "evidence": "Raised, moved lighter or darker (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.surface_container_high"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #253039 in Dusk and #cbd0d3 in Dawn from the roles above"
+      "name": "surface_container_highest",
+      "renders": {
+        "dusk": "#2d3b46",
+        "dawn": "#c0c6c9"
+      },
+      "evidence": "Raised, moved lighter or darker (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.surface_container_highest"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #2d3b46 in Dusk and #c0c6c9 in Dawn from the roles above"
+      "name": "outline",
+      "renders": {
+        "dusk": "#5a717f",
+        "dawn": "#697e8c"
+      },
+      "evidence": "A copy of `outline_variant` (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.outline"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #5a717f in Dusk and #697e8c in Dawn from the roles above"
+      "name": "shadow",
+      "renders": {
+        "dusk": "#000000",
+        "dawn": "#000000"
+      },
+      "evidence": "Pure black, always (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.shadow"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #000000 in Dusk and #000000 in Dawn from the roles above"
+      "name": "scrim",
+      "renders": {
+        "dusk": "#000000",
+        "dawn": "#000000"
+      },
+      "evidence": "Pure black, always (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.scrim"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #000000 in Dusk and #000000 in Dawn from the roles above"
+      "name": "inverse_surface",
+      "renders": {
+        "dusk": "#e3e6e8",
+        "dawn": "#232729"
+      },
+      "evidence": "Inverse of the surface family (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.inverse_surface"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #e3e6e8 in Dusk and #232729 in Dawn from the roles above"
+      "name": "inverse_on_surface",
+      "renders": {
+        "dusk": "#242628",
+        "dawn": "#e4e6e7"
+      },
+      "evidence": "Inverse of the surface family (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.inverse_on_surface"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #242628 in Dusk and #e4e6e7 in Dawn from the roles above"
+      "name": "inverse_primary",
+      "renders": {
+        "dusk": "#b85514",
+        "dawn": "#f0b075"
+      },
+      "evidence": "Inverse of the surface family (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.inverse_primary"
-      ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #b85514 in Dusk and #f0b075 in Dawn from the roles above"
+      "name": "background",
+      "renders": {
+        "dusk": "#1d262d",
+        "dawn": "#d6dadc"
+      },
+      "evidence": "A copy of `surface` (src/theme/fixed_palette.cpp)",
+      "limit": "Noctalia computes it from the roles above and no key sets it"
     },
     {
-      "keys": [
-        "derived.background"
+      "name": "hint text in a field",
+      "renders": {
+        "dusk": "#79848b",
+        "dawn": "#68757f"
+      },
+      "evidence": "Read from a capture of the launcher and Settings, 5.8.0",
+      "on": [
+        "raised"
       ],
-      "status": "omitted",
-      "reason": "The target cannot do it: no key sets it. Noctalia computes #1d262d in Dusk and #d6dadc in Dawn from the roles above"
+      "level": "faint",
+      "limit": "Noctalia fades it"
+    },
+    {
+      "name": "accent text on a hovered row",
+      "renders": {
+        "dusk": "#ff944d",
+        "dawn": "#994900"
+      },
+      "evidence": "`primary` on `hover`",
+      "on": [
+        "key:hover"
+      ],
+      "level": "accent-text",
+      "limit": "Noctalia keeps the accent on text while the row under it turns Edge"
     }
   ]
 }

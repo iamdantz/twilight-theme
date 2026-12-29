@@ -42,7 +42,7 @@
       "selection_fg": "#d6dadb",
       "selection_bg": "#391e0c",
       "cursor_text": "#090c0f",
-      "cursor": "#ff944d"
+      "cursor": "#ff7d00"
     }
   },
   "light": {
@@ -86,8 +86,8 @@
       "background": "#eeeeef",
       "selection_fg": "#1d262e",
       "selection_bg": "#e8d6cb",
-      "cursor_text": "#eeeeef",
-      "cursor": "#994900"
+      "cursor_text": "#11171b",
+      "cursor": "#c45e00"
     }
   }
 }

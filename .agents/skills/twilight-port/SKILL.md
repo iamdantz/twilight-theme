@@ -40,7 +40,7 @@ Each step has a result that can be checked. Stop where it says so, and ask one q
 
 | # | Step | Result | Stop when |
 |---|---|---|---|
-| 1 | **Scope.** Application, exact version, flavors (both unless the user says otherwise), what is in and out | `port.json`, copied from `assets/port/` to `ports/<target>/` | The version is unknown and the format depends on it |
+| 1 | **Scope.** Application (one port each, also in [a group installed together](references/mapping.md#port)), exact version, flavors (both unless the user says otherwise), what is in and out | `port.json`, copied from `assets/port/` to `ports/<target>/` | The version is unknown and the format depends on it |
 | 2 | **Gather sources.** See [sources.md](references/sources.md) | `sources` in `port.json`, each with its reference, version and date | Asset and documentation disagree and the installed version is unknown; no source gives the format |
 | 3 | **Inventory** every key for color, type, corners, transparency, shadows and movement, and where it acts. See [mapping.md](references/mapping.md#inventory) | `inventory.json` | A key's effect is unknown and it cannot be read in the source or tried |
 | 4 | **Map** key → function → role → token or value → rule. See [mapping.md](references/mapping.md#map) | `map.json`, with every key assigned, omitted with a reason, or unresolved | – |
