@@ -1,0 +1,18 @@
+{
+  "name": "Tabs, search box and dialog: corners, lines, opacity and margin",
+  "size": [1120, 720],
+  "elements": [
+    {"id": "window", "role": "window", "box": [10, 10, 1100, 700], "color": "canvas", "radius": 8},
+    {"id": "header", "role": "frame", "box": [10, 10, 1100, 39], "color": "shell", "radius": [8, 8, 0, 0], "in": "window"},
+    {"id": "title", "role": "text", "box": [541, 22, 38, 16], "color": "ink", "title": "window"},
+    {"id": "tab", "role": "tab", "box": [562, 49, 538, 40], "color": "canvas", "in": "window"},
+    {"id": "tab-line", "role": "line", "box": [562, 49, 538, 2], "color": "accent-focus"},
+    {"id": "split", "role": "line", "box": [560, 89, 1, 621], "color": "edge"},
+    {"id": "terminal", "role": "text", "box": [13, 92, 544, 615], "color": "body", "in": "window"},
+    {"id": "backdrop", "role": "backdrop", "box": [0, 0, 1120, 720], "alpha": "shadow"},
+    {"id": "dialog-shadow", "role": "shadow", "box": [403, 255, 314, 226], "radius": 8, "alpha": "shadow", "blur": 24, "around": "dialog"},
+    {"id": "dialog", "role": "dialog", "box": [403, 247, 314, 226], "color": "raised", "radius": 8},
+    {"id": "field", "role": "field", "box": [427, 350, 266, 34], "color": "control", "in": "dialog"},
+    {"id": "ok", "role": "button", "box": [566, 405, 127, 44], "color": "accent", "in": "dialog"}
+  ]
+}

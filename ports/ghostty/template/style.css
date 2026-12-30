@@ -1,0 +1,313 @@
+/* {{@name}} for Ghostty {{@version}}: GTK interface, Linux only. Generated from Twilight Theme {{@twilight}}; do not edit. */
+
+:root {
+  --window-bg-color: {{css.window.background}};
+  --window-fg-color: {{css.window.text}};
+  --view-bg-color: {{css.window.background}};
+  --view-fg-color: {{css.window.text}};
+  --headerbar-bg-color: {{css.headerbar.background}};
+  --headerbar-backdrop-color: {{css.headerbar.background}};
+  --headerbar-fg-color: {{css.headerbar.title}};
+  --headerbar-shade-color: {{css.headerbar.line}};
+  --overview-bg-color: {{css.headerbar.background}};
+  --overview-fg-color: {{css.overview.text}};
+  --thumbnail-bg-color: {{css.window.background}};
+  --thumbnail-fg-color: {{css.window.text}};
+  --popover-bg-color: {{css.floating.background}};
+  --popover-fg-color: {{css.floating.text}};
+  --popover-shade-color: {{css.floating.outline}};
+  --dialog-bg-color: {{css.floating.background}};
+  --dialog-fg-color: {{css.floating.text}};
+  --accent-color: {{css.accent.text}};
+  --accent-bg-color: {{css.main-action.background}};
+  --accent-fg-color: {{css.main-action.text}};
+  --success-color: {{css.success.text}};
+  --success-bg-color: {{css.success.background}};
+  --success-fg-color: {{css.state.label}};
+  --warning-color: {{css.warning.text}};
+  --warning-bg-color: {{css.warning.background}};
+  --warning-fg-color: {{css.state.label}};
+  --error-color: {{css.error.text}};
+  --error-bg-color: {{css.error.background}};
+  --error-fg-color: {{css.state.label}};
+  --destructive-color: {{css.error.text}};
+  --destructive-bg-color: {{css.error.background}};
+  --destructive-fg-color: {{css.state.label}};
+  --dim-opacity: {{css.dim.opacity}};
+  --window-radius: {{css.floating.radius}}px;
+}
+
+/* A window without focus keeps its content; only its title goes to Faint. */
+headerbar:backdrop > windowhandle,
+tabbar .box:backdrop > scrolledwindow,
+tabbar .box:backdrop > .start-action,
+tabbar .box:backdrop > .end-action {
+  filter: none;
+}
+
+headerbar:backdrop windowtitle {
+  color: {{css.headerbar.title.inactive}};
+}
+
+/* One Edge line under each bar, and none between the active tab and its content. */
+toolbarview > .top-bar,
+toolbarview > .bottom-bar {
+  border: none;
+  box-shadow: none;
+}
+
+toolbarview > .top-bar .collapse-spacing,
+toolbarview > .bottom-bar .collapse-spacing {
+  padding: 0;
+}
+
+headerbar {
+  box-shadow: inset 0 -{{css.line.width}}px {{css.headerbar.line}};
+}
+
+/* Tabs: a square strip on Rail. The active tab is Canvas, with a line on its top edge. */
+tabbar .box,
+tabbar .box:backdrop {
+  background: {{css.tabs.background}};
+  padding: 0;
+  box-shadow: inset 0 -{{css.line.width}}px {{css.headerbar.line}};
+}
+
+tabbar tabbox {
+  padding: 0;
+}
+
+tabbar tabbox > tabboxchild,
+tabbar tab {
+  border-radius: {{css.control.radius}};
+}
+
+tabbar tab {
+  color: {{css.tabs.text}};
+  min-height: 32px;
+}
+
+tabbar tab:hover {
+  background: {{css.tabs.hover}};
+}
+
+tabbar tab:selected,
+tabbar tab:selected:hover,
+tabbar tab:selected:active {
+  background: {{css.tab.active.background}};
+  color: {{css.tab.active.text}};
+  box-shadow: inset 0 {{css.tab.active.line.width}}px {{css.tab.active.line}};
+}
+
+/* The overview of tabs: square pages, and Sky on the one that asks for attention. */
+tabthumbnail,
+tabthumbnail .card,
+tabthumbnail .card picture,
+tabthumbnail button,
+tabthumbnail button.image-button > image {
+  border-radius: {{css.control.radius}};
+}
+
+tabthumbnail .card picture {
+  outline: {{css.line.width}}px solid {{css.headerbar.line}};
+  outline-offset: -{{css.line.width}}px;
+}
+
+tabthumbnail .needs-attention > widget {
+  background: {{css.bell}};
+  border-radius: {{css.control.radius}};
+  box-shadow: none;
+}
+
+/* What floats: Raised, an outline, round corners and one shadow. */
+popover > contents,
+floating-sheet > sheet,
+toast,
+.search-overlay,
+.key-state-overlay,
+label.resize-overlay,
+.surface .readonly_overlay {
+  background: {{css.floating.background}};
+  color: {{css.floating.text}};
+  border-radius: {{css.floating.radius}}px;
+  outline: none;
+  box-shadow: 0 0 0 {{css.line.width}}px {{css.floating.outline}}, 0 {{css.shadow.offset}}px {{css.shadow.blur}}px {{css.shadow.color}};
+}
+
+floating-sheet > dimming {
+  background: {{css.shadow.color}};
+}
+
+/* A dialog is one surface, title included. */
+floating-sheet headerbar,
+floating-sheet headerbar:backdrop,
+floating-sheet windowhandle,
+floating-sheet windowhandle:backdrop,
+floating-sheet toolbarview,
+floating-sheet .body-scrolled-window,
+floating-sheet .response-area {
+  background: {{css.floating.background}};
+  box-shadow: none;
+}
+
+/* The address of a link sits in a corner of the window: only its free corner is round. */
+label.url-overlay {
+  background: {{css.floating.background}};
+  color: {{css.floating.text}};
+  outline: {{css.line.width}}px solid {{css.floating.outline}};
+}
+
+label.url-overlay.left {
+  border-radius: 0 {{css.floating.radius}}px 0 0;
+}
+
+label.url-overlay.right {
+  border-radius: {{css.floating.radius}}px 0 0 0;
+}
+
+/* Controls are square. */
+button,
+splitbutton,
+entry,
+row,
+.keycap,
+windowcontrols > button > image {
+  border-radius: {{css.control.radius}};
+}
+
+.search-overlay entry,
+.search-overlay button,
+entry.command-palette-search,
+floating-sheet entry,
+floating-sheet button.text-button {
+  background: {{css.floating.background}};
+  color: {{css.floating.text}};
+  box-shadow: inset 0 0 0 {{css.line.width}}px {{css.control.boundary}};
+}
+
+.search-overlay button:hover,
+.search-overlay button:active,
+floating-sheet button.text-button:hover,
+floating-sheet button.text-button:active {
+  background: {{css.button.hover}};
+}
+
+entry > text > placeholder {
+  color: {{css.placeholder}};
+  opacity: {{css.dim.opacity}};
+}
+
+entry > text > selection {
+  background: {{css.row.selected}};
+  color: {{css.floating.text}};
+}
+
+button.suggested-action,
+floating-sheet button.text-button.suggested-action {
+  background: {{css.main-action.background}};
+  color: {{css.main-action.text}};
+  box-shadow: inset 0 0 0 {{css.line.width}}px {{css.main-action.boundary}};
+}
+
+button.suggested-action:hover,
+button.suggested-action:active,
+floating-sheet button.text-button.suggested-action:hover,
+floating-sheet button.text-button.suggested-action:active {
+  background: {{css.main-action.pressed}};
+}
+
+entry:focus-within,
+button:focus-visible,
+tabboxchild:focus-within:focus-visible {
+  outline: {{css.ring.width}}px solid {{css.ring}};
+  outline-offset: -{{css.ring.width}}px;
+}
+
+.dim-label,
+.dimmed {
+  color: {{css.floating.metadata}};
+  opacity: {{css.dim.opacity}};
+}
+
+/* Command palette. */
+listview.command-palette-view {
+  background: {{css.floating.background}};
+  color: {{css.floating.text}};
+}
+
+listview.command-palette-view > row {
+  border-color: {{css.floating.outline}};
+}
+
+listview.command-palette-view > row:hover {
+  background: {{css.row.hover}};
+}
+
+listview.command-palette-view > row:selected {
+  background: {{css.row.selected}};
+}
+
+listview.command-palette-view .subtitle {
+  color: {{css.floating.metadata}};
+  opacity: {{css.dim.opacity}};
+}
+
+listview.command-palette-view .keycap {
+  background: {{css.floating.background}};
+  color: {{css.floating.text}};
+  box-shadow: 0 0 0 {{css.line.width}}px {{css.floating.outline}};
+}
+
+/* The terminal. */
+scrollbar > range > trough > slider {
+  background-color: {{css.scrollbar}};
+}
+
+scrollbar > range > trough > slider:hover,
+scrollbar > range > trough > slider:active {
+  background-color: {{css.scrollbar.hover}};
+}
+
+.surface progressbar > trough {
+  background: {{css.progress.track}};
+}
+
+.surface progressbar > trough > progress {
+  background: {{css.progress}};
+}
+
+.surface progressbar.error > trough > progress {
+  background: {{css.error.background}};
+}
+
+.child-exited.normal revealer > widget {
+  background: {{css.success.background}};
+  color: {{css.state.label}};
+}
+
+.child-exited.abnormal revealer > widget {
+  background: {{css.error.background}};
+  color: {{css.state.label}};
+}
+
+.surface .bell-overlay {
+  background: none;
+  border: {{css.bell.width}}px solid {{css.bell}};
+}
+
+/* Where a dragged split will land: one solid half. */
+.drop-overlay.drop-left {
+  background: linear-gradient(to left, transparent 50%, {{css.drop}} 50%);
+}
+
+.drop-overlay.drop-right {
+  background: linear-gradient(to right, transparent 50%, {{css.drop}} 50%);
+}
+
+.drop-overlay.drop-top {
+  background: linear-gradient(to top, transparent 50%, {{css.drop}} 50%);
+}
+
+.drop-overlay.drop-bottom {
+  background: linear-gradient(to bottom, transparent 50%, {{css.drop}} 50%);
+}

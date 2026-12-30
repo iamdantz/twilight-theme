@@ -1,0 +1,64 @@
+# Twilight Dawn for Ghostty 1.0.0. Generated from Twilight Theme 1.34.1; do not edit.
+# What your own configuration sets wins over this file.
+
+# Terminal colors
+background = #eeeeef
+foreground = #1d262e
+bold-color = #11171b
+palette = 0=#1d262e
+palette = 1=#8d3826
+palette = 2=#39713a
+palette = 3=#766014
+palette = 4=#3f4880
+palette = 5=#813b67
+palette = 6=#176a7e
+palette = 7=#b8c1c6
+palette = 8=#4d6271
+palette = 9=#6e1b08
+palette = 10=#17511b
+palette = 11=#52420b
+palette = 12=#2a3167
+palette = 13=#631f4c
+palette = 14=#0d4958
+palette = 15=#d6dadc
+palette-generate = false
+minimum-contrast = 1
+faint-opacity = 1
+window-colorspace = srgb
+
+# Selection and search
+selection-background = #e8d6cb
+selection-foreground = #1d262e
+search-background = #f8eed1
+search-foreground = #1d262e
+search-selected-background = #ead9a7
+search-selected-foreground = #1d262e
+
+# Cursor
+cursor-color = #c45e00
+cursor-text = #11171b
+cursor-opacity = 1
+cursor-style-blink = false
+
+# Transparency
+background-opacity = 1
+background-opacity-cells = false
+background-blur = false
+background-image-opacity = 0.09
+
+# Window, tabs and splits
+split-divider-color = #b8c1c6
+unfocused-split-opacity = 1
+window-padding-color = background
+window-padding-x = 3
+window-padding-y = 3
+window-theme = ghostty
+window-titlebar-background = #dcdee0
+window-titlebar-foreground = #11171b
+gtk-toolbar-style = raised-border
+gtk-custom-css = ?twilight/twilight-dawn.css
+macos-titlebar-style = transparent
+
+# Bell and movement
+bell-features = no-border
+quick-terminal-animation-duration = 0.1

@@ -1,0 +1,1395 @@
+{
+  "entries": [
+    {
+      "keys": [
+        "background"
+      ],
+      "status": "assigned",
+      "function": "terminal.background",
+      "role": "surface",
+      "value": "canvas",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "foreground"
+      ],
+      "status": "assigned",
+      "function": "terminal.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "canvas"
+      ],
+      "level": "body",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "bold-color"
+      ],
+      "status": "assigned",
+      "function": "terminal.bold",
+      "role": "text",
+      "value": "ink",
+      "on": [
+        "canvas"
+      ],
+      "level": "ink",
+      "limit": "The same option makes bold text in an ANSI color take its bright variant",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "palette.0"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.0",
+      "role": "terminal",
+      "value": "ansi.0",
+      "format": "0=#{r}{g}{b}",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "palette.1"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.1",
+      "role": "terminal",
+      "value": "ansi.1",
+      "format": "1=#{r}{g}{b}",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "palette.2"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.2",
+      "role": "terminal",
+      "value": "ansi.2",
+      "format": "2=#{r}{g}{b}",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "palette.3"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.3",
+      "role": "terminal",
+      "value": "ansi.3",
+      "format": "3=#{r}{g}{b}",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "palette.4"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.4",
+      "role": "terminal",
+      "value": "ansi.4",
+      "format": "4=#{r}{g}{b}",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "palette.5"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.5",
+      "role": "terminal",
+      "value": "ansi.5",
+      "format": "5=#{r}{g}{b}",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "palette.6"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.6",
+      "role": "terminal",
+      "value": "ansi.6",
+      "format": "6=#{r}{g}{b}",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "palette.7"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.7",
+      "role": "terminal",
+      "value": "ansi.7",
+      "format": "7=#{r}{g}{b}",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "palette.8"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.8",
+      "role": "terminal",
+      "value": "ansi.8",
+      "format": "8=#{r}{g}{b}",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "palette.9"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.9",
+      "role": "terminal",
+      "value": "ansi.9",
+      "format": "9=#{r}{g}{b}",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "palette.10"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.10",
+      "role": "terminal",
+      "value": "ansi.10",
+      "format": "10=#{r}{g}{b}",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "palette.11"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.11",
+      "role": "terminal",
+      "value": "ansi.11",
+      "format": "11=#{r}{g}{b}",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "palette.12"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.12",
+      "role": "terminal",
+      "value": "ansi.12",
+      "format": "12=#{r}{g}{b}",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "palette.13"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.13",
+      "role": "terminal",
+      "value": "ansi.13",
+      "format": "13=#{r}{g}{b}",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "palette.14"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.14",
+      "role": "terminal",
+      "value": "ansi.14",
+      "format": "14=#{r}{g}{b}",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "palette.15"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.15",
+      "role": "terminal",
+      "value": "ansi.15",
+      "format": "15=#{r}{g}{b}",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "palette.16-255"
+      ],
+      "status": "omitted",
+      "reason": "Terminals use only the sixteen ANSI colors (rule 10); without the key, 16 to 255 are the standard ones that programs expect"
+    },
+    {
+      "keys": [
+        "palette-generate"
+      ],
+      "status": "assigned",
+      "function": "terminal.extended",
+      "role": "setting",
+      "literal": false,
+      "reason": "Interpolated colors have no derivation, and programs that use 16 to 255 expect the standard ones.",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "palette-harmonious"
+      ],
+      "status": "omitted",
+      "reason": "It has no effect while palette-generate is off"
+    },
+    {
+      "keys": [
+        "minimum-contrast"
+      ],
+      "status": "assigned",
+      "function": "terminal.text",
+      "role": "setting",
+      "literal": 1,
+      "reason": "The palette is already solved for contrast. Any higher value draws text in #ffffff or #000000.",
+      "rule": "color.md#1-principles"
+    },
+    {
+      "keys": [
+        "faint-opacity"
+      ],
+      "status": "assigned",
+      "function": "terminal.dim",
+      "role": "opacity",
+      "literal": 1,
+      "reason": "Text can only be dimmed by fading: §12.5 turns the fading off.",
+      "limit": "Dimmed text looks like the rest: Ghostty has no color for it, so it cannot be Faint",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "window-colorspace"
+      ],
+      "status": "assigned",
+      "function": "terminal.background",
+      "role": "setting",
+      "literal": "srgb",
+      "reason": "The tokens are sRGB; in Display P3 the same numbers are other colors.",
+      "rule": "color.md#14-guarantees"
+    },
+    {
+      "keys": [
+        "selection-background"
+      ],
+      "status": "assigned",
+      "function": "terminal.selection",
+      "role": "background-state",
+      "value": "selection",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "selection-foreground"
+      ],
+      "status": "assigned",
+      "function": "terminal.selection.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "selection"
+      ],
+      "level": "body",
+      "rule": "color.md#9-background-states"
+    },
+    {
+      "keys": [
+        "search-background"
+      ],
+      "status": "assigned",
+      "function": "find.match.other",
+      "role": "background-state",
+      "value": "find-match-other",
+      "rule": "color.md#9-background-states"
+    },
+    {
+      "keys": [
+        "search-foreground"
+      ],
+      "status": "assigned",
+      "function": "find.match.other.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "find-match-other"
+      ],
+      "level": "body",
+      "rule": "color.md#9-background-states"
+    },
+    {
+      "keys": [
+        "search-selected-background"
+      ],
+      "status": "assigned",
+      "function": "find.match",
+      "role": "background-state",
+      "value": "find-match",
+      "limit": "Without the Gold outline of the current match: a cell has no border",
+      "rule": "color.md#9-background-states"
+    },
+    {
+      "keys": [
+        "search-selected-foreground"
+      ],
+      "status": "assigned",
+      "function": "find.match.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "find-match"
+      ],
+      "level": "body",
+      "rule": "color.md#9-background-states"
+    },
+    {
+      "keys": [
+        "theme"
+      ],
+      "status": "omitted",
+      "reason": "The user chooses it, and a theme file cannot set it"
+    },
+    {
+      "keys": [
+        "cursor-color"
+      ],
+      "status": "assigned",
+      "function": "terminal.cursor",
+      "role": "cursor",
+      "value": "accent-focus",
+      "on": [
+        "canvas"
+      ],
+      "level": "focus",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "cursor-text"
+      ],
+      "status": "assigned",
+      "function": "terminal.cursor.text",
+      "role": "on-accent",
+      "value": "on-accent",
+      "on": [
+        "accent-focus"
+      ],
+      "level": "on-accent",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "cursor-opacity"
+      ],
+      "status": "assigned",
+      "function": "opacity.surface",
+      "role": "opacity",
+      "literal": 1,
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "cursor-style-blink"
+      ],
+      "status": "assigned",
+      "function": "cursor.blink",
+      "role": "setting",
+      "literal": false,
+      "limit": "A program can still ask for blinking with DECSCUSR, but no longer with DEC mode 12",
+      "rule": "motion.md#6-loops-and-the-accent"
+    },
+    {
+      "keys": [
+        "cursor-style",
+        "adjust-cursor-thickness",
+        "adjust-cursor-height"
+      ],
+      "status": "omitted",
+      "reason": "The rules accept any cursor shape; the choice is the user's"
+    },
+    {
+      "keys": [
+        "background-opacity"
+      ],
+      "status": "assigned",
+      "function": "opacity.surface",
+      "role": "opacity",
+      "literal": 1,
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "background-opacity-cells"
+      ],
+      "status": "assigned",
+      "function": "opacity.surface",
+      "role": "setting",
+      "literal": false,
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "background-blur"
+      ],
+      "status": "assigned",
+      "function": "blur.behind",
+      "role": "setting",
+      "literal": false,
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "background-image",
+        "background-image-position",
+        "background-image-fit",
+        "background-image-repeat"
+      ],
+      "status": "omitted",
+      "reason": "An image is the user's content (§12.7), and there is none by default"
+    },
+    {
+      "keys": [
+        "background-image-opacity"
+      ],
+      "status": "assigned",
+      "function": "image.layer",
+      "role": "opacity",
+      "literal": {
+        "dusk": 0.16,
+        "dawn": 0.09
+      },
+      "reason": "Rule 17: a layer covers the image at 84 % in Dusk and 91 % in Dawn. The option is what the layer lets through.",
+      "limit": "With a background image, the layer over it is Canvas and not Shell, and the text keeps its colors instead of being Ink, so contrast is not guaranteed",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "split-divider-color"
+      ],
+      "status": "assigned",
+      "function": "content.divider",
+      "role": "structure",
+      "value": "edge",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "unfocused-split-opacity"
+      ],
+      "status": "assigned",
+      "function": "opacity.inactive",
+      "role": "opacity",
+      "literal": 1,
+      "reason": "Rule 18, for a split: its content does not change. The cursor tells which one has the focus: filled there, an outline in the rest.",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "unfocused-split-fill"
+      ],
+      "status": "omitted",
+      "reason": "It is not drawn while unfocused-split-opacity is 1"
+    },
+    {
+      "keys": [
+        "window-padding-color"
+      ],
+      "status": "assigned",
+      "function": "terminal.background",
+      "role": "setting",
+      "literal": "background",
+      "reason": "One surface, one token; the other values stretch the colors of a program to the edge.",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "window-padding-x",
+        "window-padding-y"
+      ],
+      "status": "assigned",
+      "function": "floating.inset",
+      "role": "setting",
+      "literal": 3,
+      "reason": "A free window floats, and cells keep 2.3 px or more from its round corners. Ghostty takes whole points, and its default of 2 is 2 px on macOS.",
+      "rule": "shape.md#3-inside-a-floating-layer"
+    },
+    {
+      "keys": [
+        "window-padding-balance"
+      ],
+      "status": "omitted",
+      "reason": "Layout, which the rules leave to the user"
+    },
+    {
+      "keys": [
+        "window-theme"
+      ],
+      "status": "assigned",
+      "function": "frame.background",
+      "role": "setting",
+      "literal": "ghostty",
+      "reason": "The only value that takes colors. With `dark` or `light`, a pair of themes would stop following the system.",
+      "limit": "On macOS it is the same as `system`: the interface has the colors of the system",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "window-titlebar-background"
+      ],
+      "status": "assigned",
+      "function": "frame.background",
+      "role": "surface",
+      "value": "shell",
+      "limit": "Without the style sheet, menus are also Shell and not Raised: one color paints both",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "window-titlebar-foreground"
+      ],
+      "status": "assigned",
+      "function": "window.title.active",
+      "role": "text",
+      "value": "ink",
+      "on": [
+        "shell"
+      ],
+      "level": "ink",
+      "reason": "One color for the title (Ink) and the icons (Subtle): the stronger level, by §12.5.",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "gtk-toolbar-style"
+      ],
+      "status": "assigned",
+      "function": "content.divider",
+      "role": "setting",
+      "literal": "raised-border",
+      "reason": "The bar is in the flow, so it has no shadow; an Edge line where the frame meets content.",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "macos-titlebar-style"
+      ],
+      "status": "assigned",
+      "function": "frame.background",
+      "role": "setting",
+      "literal": "transparent",
+      "reason": "The one that keeps a title bar and adds no color of the system.",
+      "limit": "On macOS the title bar is Canvas and not Shell",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "macos-window-shadow"
+      ],
+      "status": "omitted",
+      "reason": "The target cannot do it: macOS neither adjusts the shadow nor lets a theme draw the Edge outline that would replace it (shape.md §7), so turning it off would leave a free window without an edge"
+    },
+    {
+      "keys": [
+        "window-decoration",
+        "window-subtitle",
+        "window-show-tab-bar",
+        "gtk-titlebar",
+        "gtk-titlebar-style",
+        "gtk-titlebar-hide-when-maximized",
+        "gtk-tabs-location",
+        "gtk-tabs-inverted",
+        "gtk-wide-tabs",
+        "macos-window-buttons",
+        "macos-titlebar-proxy-icon",
+        "macos-non-native-fullscreen"
+      ],
+      "status": "omitted",
+      "reason": "Layout, which the rules leave to the user"
+    },
+    {
+      "keys": [
+        "scrollbar",
+        "drag-handle",
+        "resize-overlay",
+        "resize-overlay-position",
+        "link-previews",
+        "progress-style",
+        "app-notifications",
+        "macos-secure-input-indication"
+      ],
+      "status": "omitted",
+      "reason": "Behavior: the port colors these elements but does not decide if they appear"
+    },
+    {
+      "keys": [
+        "macos-icon",
+        "macos-custom-icon",
+        "macos-icon-frame",
+        "macos-icon-ghost-color",
+        "macos-icon-screen-color"
+      ],
+      "status": "omitted",
+      "reason": "The icon is Ghostty's own mark, content that keeps its shape and colors (shape.md §2, color.md §12.7)"
+    },
+    {
+      "keys": [
+        "custom-shader",
+        "custom-shader-animation"
+      ],
+      "status": "omitted",
+      "reason": "The rules ask for no effect over the text"
+    },
+    {
+      "keys": [
+        "quick-terminal-animation-duration"
+      ],
+      "status": "assigned",
+      "function": "motion.all",
+      "role": "duration",
+      "value": "motion:duration.state",
+      "times": 0.001,
+      "reason": "One duration for entering and leaving.",
+      "limit": "The quick terminal of macOS moves with an ease-in curve, which no option changes",
+      "rule": "motion.md#8-limited-targets"
+    },
+    {
+      "keys": [
+        "resize-overlay-duration"
+      ],
+      "status": "omitted",
+      "reason": "The rules set how long a change takes, not how long a notice stays"
+    },
+    {
+      "keys": [
+        "bell-features"
+      ],
+      "status": "assigned",
+      "function": "terminal.bell",
+      "role": "setting",
+      "literal": "no-border",
+      "reason": "Only the border is appearance. It is translucent and in the accent of the system, and on macOS it pulses. The rest keeps its defaults.",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "bell-audio-path",
+        "bell-audio-volume"
+      ],
+      "status": "omitted",
+      "reason": "Sound, which the rules do not cover"
+    },
+    {
+      "keys": [
+        "font-family",
+        "font-family-bold",
+        "font-family-italic",
+        "font-family-bold-italic",
+        "font-style",
+        "font-style-bold",
+        "font-style-italic",
+        "font-style-bold-italic",
+        "font-size",
+        "font-variation",
+        "font-variation-bold",
+        "font-variation-italic",
+        "font-variation-bold-italic",
+        "font-codepoint-map",
+        "window-title-font-family"
+      ],
+      "status": "omitted",
+      "reason": "The font and its size are the user's choice (typography.md §1, §7); the README gives the recommended ones"
+    },
+    {
+      "keys": [
+        "font-feature",
+        "font-shaping-break"
+      ],
+      "status": "omitted",
+      "reason": "Ligatures are for the user to turn on (typography.md §4)"
+    },
+    {
+      "keys": [
+        "font-synthetic-style",
+        "font-thicken",
+        "font-thicken-strength",
+        "alpha-blending",
+        "freetype-load-flags",
+        "grapheme-width-method"
+      ],
+      "status": "omitted",
+      "reason": "The rules name faces and sizes, not how a screen draws them; it depends on the font and the screen"
+    },
+    {
+      "keys": [
+        "adjust-cell-width",
+        "adjust-cell-height",
+        "adjust-font-baseline",
+        "adjust-underline-position",
+        "adjust-underline-thickness",
+        "adjust-strikethrough-position",
+        "adjust-strikethrough-thickness",
+        "adjust-overline-position",
+        "adjust-overline-thickness",
+        "adjust-box-thickness",
+        "adjust-icon-height"
+      ],
+      "status": "omitted",
+      "reason": "The line height of a terminal is the font's own (typography.md §9), and so are the rest of its measures"
+    },
+    {
+      "keys": [
+        "gtk-custom-css"
+      ],
+      "status": "assigned",
+      "function": "frame.background",
+      "role": "setting",
+      "literal": {
+        "dusk": "?twilight/twilight-dusk.css",
+        "dawn": "?twilight/twilight-dawn.css"
+      },
+      "reason": "The only way to reach what Ghostty draws with GTK: the accent of the system, gray outlines and round buttons. The question mark makes it optional.",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "css.window.background"
+      ],
+      "status": "assigned",
+      "function": "content.background",
+      "role": "surface",
+      "value": "canvas",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "css.window.text"
+      ],
+      "status": "assigned",
+      "function": "content.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "canvas"
+      ],
+      "level": "body",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "css.headerbar.background"
+      ],
+      "status": "assigned",
+      "function": "frame.background",
+      "role": "surface",
+      "value": "shell",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "css.headerbar.title"
+      ],
+      "status": "assigned",
+      "function": "window.title.active",
+      "role": "text",
+      "value": "ink",
+      "on": [
+        "shell"
+      ],
+      "level": "ink",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "css.headerbar.title.inactive"
+      ],
+      "status": "assigned",
+      "function": "window.title.inactive",
+      "role": "text",
+      "value": "faint",
+      "on": [
+        "shell"
+      ],
+      "level": "faint",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "css.headerbar.line"
+      ],
+      "status": "assigned",
+      "function": "content.divider",
+      "role": "structure",
+      "value": "edge",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "css.overview.text"
+      ],
+      "status": "assigned",
+      "function": "frame.text",
+      "role": "text",
+      "value": "subtle",
+      "on": [
+        "shell"
+      ],
+      "level": "subtle",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "css.tabs.background"
+      ],
+      "status": "assigned",
+      "function": "tab.inactive.background",
+      "role": "surface",
+      "value": "rail",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "css.tabs.text"
+      ],
+      "status": "assigned",
+      "function": "tab.inactive.text",
+      "role": "text",
+      "value": "faint",
+      "on": [
+        "rail",
+        "raised"
+      ],
+      "level": "faint",
+      "rule": "color.md#4-text-and-control-levels"
+    },
+    {
+      "keys": [
+        "css.tabs.hover"
+      ],
+      "status": "assigned",
+      "function": "row.hover",
+      "role": "background-state",
+      "value": "raised",
+      "rule": "color.md#123-neutral-controls-and-rows"
+    },
+    {
+      "keys": [
+        "css.tab.active.background"
+      ],
+      "status": "assigned",
+      "function": "tab.active.background",
+      "role": "surface",
+      "value": "canvas",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "css.tab.active.text"
+      ],
+      "status": "assigned",
+      "function": "frame.current",
+      "role": "text",
+      "value": "ink",
+      "on": [
+        "canvas"
+      ],
+      "level": "ink",
+      "rule": "color.md#4-text-and-control-levels"
+    },
+    {
+      "keys": [
+        "css.tab.active.line"
+      ],
+      "status": "assigned",
+      "function": "tab.active.indicator",
+      "role": "active-indicator",
+      "value": "accent-focus",
+      "on": [
+        "canvas",
+        "rail"
+      ],
+      "level": "focus",
+      "rule": "color.md#where-the-accent-goes"
+    },
+    {
+      "keys": [
+        "css.tab.active.line.width"
+      ],
+      "status": "assigned",
+      "function": "line.active",
+      "role": "width",
+      "value": "shape:line.active",
+      "rule": "shape.md#4-lines"
+    },
+    {
+      "keys": [
+        "css.floating.background"
+      ],
+      "status": "assigned",
+      "function": "floating.background",
+      "role": "surface",
+      "value": "raised",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "css.floating.text"
+      ],
+      "status": "assigned",
+      "function": "floating.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "raised",
+        "selection",
+        "selection-inactive",
+        "edge"
+      ],
+      "level": "body",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "css.floating.metadata"
+      ],
+      "status": "assigned",
+      "function": "floating.metadata",
+      "role": "text",
+      "value": "faint",
+      "on": [
+        "raised",
+        "selection",
+        "selection-inactive"
+      ],
+      "level": "faint",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "css.floating.outline"
+      ],
+      "status": "assigned",
+      "function": "floating.outline",
+      "role": "structure",
+      "value": "edge",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "css.floating.radius"
+      ],
+      "status": "assigned",
+      "function": "radius.floating",
+      "role": "radius",
+      "value": "shape:radius.floating",
+      "rule": "shape.md#2-corners"
+    },
+    {
+      "keys": [
+        "css.shadow.color"
+      ],
+      "status": "assigned",
+      "function": "floating.shadow",
+      "role": "shadow",
+      "value": {
+        "dusk": "shell",
+        "dawn": "body"
+      },
+      "opacity": "shadow",
+      "format": "rgba({R}, {G}, {B}, {A})",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "css.shadow.offset"
+      ],
+      "status": "assigned",
+      "function": "shadow.offset",
+      "role": "offset",
+      "value": "shape:shadow.offset",
+      "rule": "shape.md#6-shadow"
+    },
+    {
+      "keys": [
+        "css.shadow.blur"
+      ],
+      "status": "assigned",
+      "function": "shadow.blur",
+      "role": "blur",
+      "value": "shape:shadow.blur",
+      "rule": "shape.md#6-shadow"
+    },
+    {
+      "keys": [
+        "css.line.width"
+      ],
+      "status": "assigned",
+      "function": "line.structure",
+      "role": "width",
+      "value": "shape:line.structure",
+      "rule": "shape.md#4-lines"
+    },
+    {
+      "keys": [
+        "css.control.radius"
+      ],
+      "status": "assigned",
+      "function": "radius.control",
+      "role": "radius",
+      "literal": 0,
+      "rule": "shape.md#2-corners"
+    },
+    {
+      "keys": [
+        "css.control.boundary"
+      ],
+      "status": "assigned",
+      "function": "button.boundary",
+      "role": "control",
+      "value": "control",
+      "on": [
+        "raised"
+      ],
+      "level": "control",
+      "rule": "color.md#123-neutral-controls-and-rows"
+    },
+    {
+      "keys": [
+        "css.button.hover"
+      ],
+      "status": "assigned",
+      "function": "button.hover",
+      "role": "background-state",
+      "value": "edge",
+      "rule": "color.md#123-neutral-controls-and-rows"
+    },
+    {
+      "keys": [
+        "css.placeholder"
+      ],
+      "status": "assigned",
+      "function": "field.placeholder",
+      "role": "text",
+      "value": "subtle",
+      "on": [
+        "raised"
+      ],
+      "level": "subtle",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "css.row.hover"
+      ],
+      "status": "assigned",
+      "function": "row.hover",
+      "role": "background-state",
+      "value": "selection-inactive",
+      "rule": "color.md#123-neutral-controls-and-rows"
+    },
+    {
+      "keys": [
+        "css.row.selected"
+      ],
+      "status": "assigned",
+      "function": "row.selected",
+      "role": "background-state",
+      "value": "selection",
+      "rule": "color.md#123-neutral-controls-and-rows"
+    },
+    {
+      "keys": [
+        "css.accent.text"
+      ],
+      "status": "assigned",
+      "function": "link",
+      "role": "link",
+      "value": "accent-text",
+      "on": [
+        "canvas",
+        "rail",
+        "raised"
+      ],
+      "level": "accent-text",
+      "rule": "color.md#where-the-accent-goes"
+    },
+    {
+      "keys": [
+        "css.main-action.background"
+      ],
+      "status": "assigned",
+      "function": "main-action.background",
+      "role": "main-action",
+      "value": "accent",
+      "rule": "color.md#where-the-accent-goes"
+    },
+    {
+      "keys": [
+        "css.main-action.text"
+      ],
+      "status": "assigned",
+      "function": "main-action.text",
+      "role": "on-accent",
+      "value": "on-accent",
+      "on": [
+        "accent",
+        "accent-pressed"
+      ],
+      "level": "on-accent",
+      "rule": "color.md#where-the-accent-goes"
+    },
+    {
+      "keys": [
+        "css.main-action.boundary"
+      ],
+      "status": "assigned",
+      "function": "main-action.boundary",
+      "role": "main-action-boundary",
+      "value": "accent-focus",
+      "on": [
+        "raised",
+        "shell"
+      ],
+      "level": "focus",
+      "rule": "color.md#where-the-accent-goes"
+    },
+    {
+      "keys": [
+        "css.main-action.pressed"
+      ],
+      "status": "assigned",
+      "function": "main-action.pressed",
+      "role": "main-action",
+      "value": "accent-pressed",
+      "rule": "color.md#where-the-accent-goes"
+    },
+    {
+      "keys": [
+        "css.ring"
+      ],
+      "status": "assigned",
+      "function": "focus.ring",
+      "role": "focus-ring",
+      "value": "accent-focus",
+      "on": [
+        "raised",
+        "rail",
+        "canvas",
+        "shell"
+      ],
+      "level": "focus",
+      "rule": "color.md#where-the-accent-goes"
+    },
+    {
+      "keys": [
+        "css.ring.width"
+      ],
+      "status": "assigned",
+      "function": "ring.width",
+      "role": "width",
+      "value": "shape:line.active",
+      "rule": "shape.md#5-focus-rings-and-outlines"
+    },
+    {
+      "keys": [
+        "css.dim.opacity"
+      ],
+      "status": "assigned",
+      "function": "opacity.inactive",
+      "role": "opacity",
+      "literal": 1,
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "css.success.background"
+      ],
+      "status": "assigned",
+      "function": "state.success",
+      "role": "state",
+      "value": "grove",
+      "on": [
+        "canvas",
+        "raised"
+      ],
+      "level": "marker",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "css.success.text"
+      ],
+      "status": "assigned",
+      "function": "state.success.text",
+      "role": "state-text",
+      "value": "grove.accent-text",
+      "on": [
+        "canvas",
+        "raised"
+      ],
+      "level": "accent-text",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "css.warning.background"
+      ],
+      "status": "assigned",
+      "function": "state.warning",
+      "role": "state",
+      "value": "gold",
+      "on": [
+        "canvas",
+        "raised"
+      ],
+      "level": "marker",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "css.warning.text"
+      ],
+      "status": "assigned",
+      "function": "state.warning.text",
+      "role": "state-text",
+      "value": "gold.accent-text",
+      "on": [
+        "canvas",
+        "raised"
+      ],
+      "level": "accent-text",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "css.error.background"
+      ],
+      "status": "assigned",
+      "function": "state.error",
+      "role": "state",
+      "value": "coral",
+      "on": [
+        "canvas",
+        "raised"
+      ],
+      "level": "marker",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "css.error.text"
+      ],
+      "status": "assigned",
+      "function": "state.error.text",
+      "role": "state-text",
+      "value": "coral.accent-text",
+      "on": [
+        "canvas",
+        "raised"
+      ],
+      "level": "accent-text",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "css.state.label"
+      ],
+      "status": "assigned",
+      "function": "state.label",
+      "role": "chip-label",
+      "value": {
+        "dusk": "shell",
+        "dawn": "canvas"
+      },
+      "rule": "color.md#8-semantic-states",
+      "on": [
+        "key:css.success.background",
+        "key:css.warning.background",
+        "key:css.error.background"
+      ],
+      "level": "chip-label"
+    },
+    {
+      "keys": [
+        "css.scrollbar"
+      ],
+      "status": "assigned",
+      "function": "scrollbar.thumb",
+      "role": "structure",
+      "value": "edge",
+      "rule": "color.md#line-structure"
+    },
+    {
+      "keys": [
+        "css.scrollbar.hover"
+      ],
+      "status": "assigned",
+      "function": "scrollbar.thumb.hover",
+      "role": "structure",
+      "value": "control",
+      "rule": "color.md#line-structure"
+    },
+    {
+      "keys": [
+        "css.progress"
+      ],
+      "status": "assigned",
+      "function": "progress",
+      "role": "progress",
+      "value": "accent-focus",
+      "on": [
+        "canvas"
+      ],
+      "level": "focus",
+      "rule": "color.md#where-the-accent-goes"
+    },
+    {
+      "keys": [
+        "css.progress.track"
+      ],
+      "status": "assigned",
+      "function": "progress.track",
+      "role": "structure",
+      "value": "edge",
+      "rule": "color.md#where-the-accent-goes"
+    },
+    {
+      "keys": [
+        "css.bell"
+      ],
+      "status": "assigned",
+      "function": "window.attention",
+      "role": "state",
+      "value": "sky",
+      "on": [
+        "canvas"
+      ],
+      "level": "marker",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "css.bell.width"
+      ],
+      "status": "assigned",
+      "function": "line.state",
+      "role": "width",
+      "value": "shape:line.state",
+      "rule": "shape.md#4-lines"
+    },
+    {
+      "keys": [
+        "css.drop"
+      ],
+      "status": "assigned",
+      "function": "drop.target",
+      "role": "background-state",
+      "value": "selection",
+      "rule": "color.md#123-neutral-controls-and-rows"
+    }
+  ]
+}
