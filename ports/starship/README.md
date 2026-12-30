@@ -3,7 +3,7 @@
 A two-line prompt for any shell that Starship supports, for Dusk and Dawn. The styles name the sixteen colors of the terminal and no hex value, so one file serves both flavors and follows the terminal's theme.
 
 ```
-~/projects/shop  git main  1 modified 1 new • +25 -16  1m34s  aws prod (eu-west-1)
+~/projects/shop  git main  1 new 1 modified • +25 -16  1m34s  aws prod (eu-west-1)
 ›
 ```
 
@@ -19,6 +19,8 @@ The first line is the context and the second one is for the command:
 | Active environment: Python, Conda, Nix and similar | While it is active |
 | User and host | Over SSH. The user also shows as root |
 | Container | Inside one |
+
+The file states go from what most needs a look to what least does: conflicted, deleted, new, modified, renamed and staged. So when a tool or an agent wrote the changes, the first word says whether there is something to decide, and the lines say how much there is to review.
 
 `›` becomes `×` after a command that fails, so the error does not depend on color.
 

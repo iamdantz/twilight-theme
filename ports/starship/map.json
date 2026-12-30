@@ -658,7 +658,7 @@
       "function": "content.metadata",
       "role": "text",
       "value": "faint",
-      "format": "( [$ahead_behind]($style))(  [](bright-black)$conflicted$modified$typechanged$deleted$renamed$staged$untracked)",
+      "format": "( [$ahead_behind]($style))(  [](bright-black)$conflicted$deleted$untracked$modified$typechanged$renamed$staged)",
       "on": [
         "canvas"
       ],
@@ -794,7 +794,7 @@
       "function": "content.metadata",
       "role": "text",
       "value": "faint",
-      "format": "$conflicted$description$immutable(  [](bright-black)$added$copied$deleted$modified$renamed)",
+      "format": "$conflicted$description$immutable(  [](bright-black)$deleted$added$copied$modified$renamed)",
       "on": [
         "canvas"
       ],

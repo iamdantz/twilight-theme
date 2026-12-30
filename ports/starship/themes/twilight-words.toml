@@ -95,7 +95,7 @@ am = 'applying mail'
 am_or_rebase = 'applying mail or rebasing'
 
 [git_status]
-format = '( [$ahead_behind]($style))( $conflicted$modified$typechanged$deleted$renamed$staged$untracked)'
+format = '( [$ahead_behind]($style))( $conflicted$deleted$untracked$modified$typechanged$renamed$staged)'
 style = 'none'
 conflicted = ' [$count conflicted](purple)'
 modified = ' [$count modified](yellow)'
@@ -126,7 +126,7 @@ prefix_style = 'bold'
 suffix_style = 'bright-black'
 
 [jj_status]
-format = '$conflicted$description$immutable( $added$copied$deleted$modified$renamed)'
+format = '$conflicted$description$immutable( $deleted$added$copied$modified$renamed)'
 style = 'none'
 conflicted = ' [conflict](purple)'
 added = ' [$count new](green)'

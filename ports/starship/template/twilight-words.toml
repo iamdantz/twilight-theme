@@ -95,7 +95,7 @@ am = '{{git_state.am}}'
 am_or_rebase = '{{git_state.am_or_rebase}}'
 
 [git_status]
-format = '( [$ahead_behind]($style))( $conflicted$modified$typechanged$deleted$renamed$staged$untracked)'
+format = '( [$ahead_behind]($style))( $conflicted$deleted$untracked$modified$typechanged$renamed$staged)'
 style = '{{git_status.style}}'
 conflicted = '{{git_status.conflicted}}'
 modified = '{{git_status.modified}}'
@@ -126,7 +126,7 @@ prefix_style = '{{jj_change.prefix_style}}'
 suffix_style = '{{jj_change.suffix_style}}'
 
 [jj_status]
-format = '$conflicted$description$immutable( $added$copied$deleted$modified$renamed)'
+format = '$conflicted$description$immutable( $deleted$added$copied$modified$renamed)'
 style = '{{jj_status.style}}'
 conflicted = '{{jj_status.conflicted}}'
 added = '{{jj_status.added}}'
