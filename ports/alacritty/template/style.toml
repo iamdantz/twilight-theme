@@ -1,9 +1,10 @@
-# Twilight Theme for Alacritty {{@version}}: transparency, bell and cursor. The same for Dusk and Dawn.
+# Twilight Theme for Alacritty {{@version}}: transparency, margin, bell and cursor. The same for Dusk and Dawn.
 # Generated from Twilight Theme {{@twilight}}; do not edit.
 
 [window]
 opacity = {{window.opacity}}.0
 blur = {{window.blur}}
+padding = { x = {{window.padding.x}}, y = {{window.padding.y}} }
 
 [bell]
 duration = {{bell.duration}}
