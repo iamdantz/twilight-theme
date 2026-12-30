@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.36.0
+
+Editors and terminals get a margin and more space between lines. No color, guarantee or minimum changes.
+
+### Added
+- `docs/design-system/typography.md` §9: the margin of editors and terminals is half a line of their text, 11 px at 14 px and 12 px at 16 px, in tiled, free and split windows. It also says what to do in tools that take only whole numbers, percentages or cells.
+- `typography/twilight.json`: `editors.margin`, `editors.word-gap` and `editors.leading-font-drawn`.
+- `tests/interface`: the rules `margin` and `leading`, and the role `grid` for the text of an editor or a terminal.
+- `twilight-port`: the functions `margin.editor` and `leading.editor`.
+
+### Changed
+- `docs/design-system/typography.md` §9: the leading of editors and terminals goes from 1.3 to 1.5. The old reason, that box drawing joins only at the font's own line, does not hold in terminals that draw it themselves, and most do. A terminal that takes it from the font keeps 1.3. Code blocks do not change.
+- The validator keeps the check of the font's own line for box drawing taken from the font, and adds four: a leading of 1.5 or more, whole pixels at both sizes, a margin wider than the gap between two words, and two margins that add up to one line.
+- `docs/construction/typography.md` §10.1 and §10.2: the trials, the evidence and the derivation.
+
+The ports do not change here. Those of Ghostty and Alacritty still set 3 px and the font's own line.
+
 ## 1.34.1
 
 The first two wallpapers. No color, token, rule, guarantee or minimum changes.

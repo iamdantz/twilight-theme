@@ -38,6 +38,9 @@ data repository, pinned by SHA-256 and downloaded on first use.
    x-height, cell and line all land within 2 % of whole pixels. Optimal: at least the x-height of
    the default editor font and size on every system, then the size, up to desktop body text,
    whose x-height, cell and line land closest to whole pixels.
+9. Margin. The white between two words of literal text, per language, without the space before the
+   first letter of the second: what a margin needs to keep a letter as far from the edge as one word
+   is from the next. The margin is the smallest space of the rules, in lines, that reaches it.
 
 With --write, the measurements and the rules below become typography/twilight.json, the
 typography tokens; --check reports whether that file matches the fonts and rules.
@@ -152,6 +155,8 @@ LEVELS = {
 DISPLAY_LEVELS = ("display-1", "display-2")
 SPACING = {"block": 1, "list-item": 0, "list-item-with-paragraphs": 0.5, "before-heading": 2,
            "after-heading": 0.5}    # in units of spacing: one line of body text
+# Editors and terminals: the leading of their text, and the one where the program takes box drawing from the font
+EDITOR_LEADING = {"leading": "default", "leading-font-drawn": "tight"}
 # Tools that take the scale in their own unit: geometry, factor to the tool's unit, grain
 TOOLS = {"Word, Google Docs, Pages, PDFs": ("page", 1, 0.5, "pt"),
          "PowerPoint, 16:9 (7.5 in high)": ("slide", 5.4, 0.5, "pt"),
@@ -242,7 +247,8 @@ def tokens(out):
         "levels": {k: {"use": use, "size": s, "weight": w, "leading": lh, "font": fam,
                        **({"weights": "any at or above its lowest step"} if k in DISPLAY_LEVELS else {})}
                    for k, (use, s, w, lh, fam) in LEVELS.items()},
-        "editors": {"font-size": {"default": c["minimum (px)"], "lg": c["optimal (px)"]}, "leading": "tight", "font": "mono",
+        "editors": {"font-size": {"default": c["minimum (px)"], "lg": c["optimal (px)"]}, **EDITOR_LEADING, "font": "mono",
+                    "margin": out["margin"]["lines"], "word-gap": {k: q(v) for k, v in out["margin"]["word gap (em)"].items()},
                     "grid-rounding": {str(k): q(v) for k, v in c["worst rounding to whole pixels"].items()},
                     "defaults": {k: {"font": v["font"], "size": v["size (px)"], "x-height": q(v["x-height (px)"], 2)}
                                  for k, v in c["editor defaults"].items()}},
@@ -412,13 +418,13 @@ def measure():
         docs["body text"] * PX_PER_PT)
 
     # Code in editors and terminals: at least the x-height of each system's default editor, then the
-    # size up to body text whose x-height, cell and line (1.3) land closest to whole pixels.
+    # size up to body text whose x-height, cell and line (at both leadings) land closest to whole pixels.
     mono = out["facts"]["Twilight Crystal Mono"]
     cell = 0.632
     comfort = max(size * x for _, size, x in EDITOR_DEFAULTS.values()) / mono["x-height"]
     grid = {}
     for size in range(pixel_floor, int(geometries["desktop"]["body text"]) + 1):
-        worst = max(abs(round(v) - v) / v for v in (size * mono["x-height"], size * cell, size * mono["natural line"]))
+        worst = max(abs(round(v) - v) / v for v in (size * mono["x-height"], size * cell, *(size * LEADING[k] for k in EDITOR_LEADING.values())))
         grid[size] = worst
     optimal = min((s for s in grid if s >= comfort), key=lambda s: (grid[s], s))
     minimum = min(s for s in grid if grid[s] < GRID_TOLERANCE)
@@ -444,6 +450,22 @@ def measure():
     out["upper bounds"] = {"fluent top, desktop (px)": top_px, "widest word": widest[1], "widest word (em)": widest[0],
                            f"largest size that fits {NARROWEST} px (px)": (NARROWEST - 2 * GUTTER) / widest[0],
                            "fits width W at size": f"(W - {2 * GUTTER}px) / {widest[0]:.2f}"}
+
+    # 9. Margin of editors and terminals
+    font = TTFont(static("TwilightCrystalMono", "Regular"))
+    glyphs, cmap, upm = font.getGlyphSet(), font.getBestCmap(), font["head"].unitsPerEm
+
+    def right(ch):
+        """The advance of a character past its ink."""
+        pen = BoundsPen(glyphs)
+        glyphs[cmap[ord(ch)]].draw(pen)
+        return glyphs[cmap[ord(ch)]].width - pen.bounds[2]
+    gap = {}
+    for lang, t in text.items():
+        last = [a for a, b in zip(t, t[1:]) if b == " " and a != " "]
+        gap[lang] = cell + sum(map(right, last)) / len(last) / upm
+    out["margin"] = {"word gap (em)": gap,
+                     "lines": min(s for s in SPACING.values() if s * LEADING[EDITOR_LEADING["leading"]] >= max(gap.values()))}
 
     # 7. Measure
     regular = shaper(static("TwilightCrystal", "Regular"))
@@ -504,6 +526,7 @@ def main():
     print(f"\nEditor: comfort bound {r(c['comfort bound (px)'], 2)} px; worst rounding "
           + ", ".join(f"{k}: {r(v * 100, 1)} %" for k, v in c["worst rounding to whole pixels"].items())
           + f"; {c['minimum (px)']} px, or {c['optimal (px)']} px to reduce fatigue")
+    print("\nMargin:", {k: r(v) for k, v in out["margin"]["word gap (em)"].items()}, "em;", out["margin"]["lines"], "lines")
     print("\nUpper bounds:", {k: (r(v, 2) if isinstance(v, float) else v) for k, v in out["upper bounds"].items()})
     m = out["measure"]
     print("\nMeasure:", {k: (r(v) if isinstance(v, float) else {a: r(b, 2) for a, b in v.items()}) for k, v in m.items()})

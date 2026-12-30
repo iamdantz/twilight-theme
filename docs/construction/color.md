@@ -519,7 +519,7 @@ Three limits are decided. They are ceilings, set on the two screens of `tests/ca
 |---|---|---|
 | Accent area, desktop | 2 % (20480 px at 1280 × 800) | An editor with every kind of mark, one main action and a notification with its own measures 1.54 %, so 1 % and 1.5 % would reject it. |
 | Accent area, handheld | 8 % (26333 px at 390 × 844) | A full-width 358 × 48 px button alone is 5.2 %; with a badge, a tab line and a link, the screen measures 6.6 %, so 6 % would reject it. |
-| Badge, emblem or cursor | 24 px, shorter side | One line of `xs` text, the size of counts and badges, is 12 px × 1.5 = 18 px, plus 3 px of padding on each side. A block cursor on 16 px code is 16 × 1.3 = 20.8 px tall and fits. It is also the smallest target of WCAG 2.2 SC 2.5.8, so a mark is never larger than the smallest button. |
+| Badge, emblem or cursor | 24 px, shorter side | One line of `xs` text, the size of counts and badges, is 12 px × 1.5 = 18 px, plus 3 px of padding on each side. A block cursor on 16 px code is at most one line tall, 16 × 1.5 = 24 px, and fits. It is also the smallest target of WCAG 2.2 SC 2.5.8, so a mark is never larger than the smallest button. |
 
 The area limits were chosen so that both screens pass, and so that a phone screen with a second full-width button fails: two buttons alone are 10.4 %. They show that the limits can be met, not that they are the best values: no real interface has been measured. The first ports will give screens to measure. A limit then goes down freely, and goes up only through a Lower entry.
 

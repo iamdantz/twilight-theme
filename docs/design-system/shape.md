@@ -45,7 +45,7 @@ In CSS the value is `--twl-radius-floating`, named as in [typography.md §3](typ
 The distance from a corner is the larger of the distances to its two sides.
 
 - A control, a card or a badge keeps <!-- fact:s.radius -->8 px<!-- /fact --> or more from each corner. At that distance a square corner is the right one: the radius that would follow the curve is 0.
-- Text and terminal cells keep <!-- fact:s.inset -->2.3 px<!-- /fact --> or more.
+- Text and terminal cells keep <!-- fact:s.inset -->2.3 px<!-- /fact --> or more. It is what the curve needs, not a margin: the text of an editor or a terminal keeps the larger one of [typography.md §9](typography.md#editors-and-terminals), in every window.
 - A region that reaches the corner, such as a title bar or a row, follows it: radius = max(0, outer radius − distance).
 
 A menu with <!-- fact:s.radius -->8 px<!-- /fact --> of space above its first row and below its last one can fill its rows from side to side.

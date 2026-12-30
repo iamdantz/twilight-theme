@@ -210,5 +210,7 @@
   "font.size.editor": "typography.md#15-setting-up-tools",
   "font.size.ui": "typography.md#15-setting-up-tools",
   "leading.code": "typography.md#9-leading-and-spacing",
+  "leading.editor": "typography.md#editors-and-terminals",
+  "margin.editor": "typography.md#editors-and-terminals",
   "leading.text": "typography.md#9-leading-and-spacing"
 }

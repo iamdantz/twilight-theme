@@ -1,14 +1,15 @@
 """Twilight Theme shape and motion: tokens, document figures, and the rules measured on screens and motion lists.
 
 Shape (design-system/shape.md: corners, lines, focus rings and shadows) and the solid-surface and gradient rules of design-system/color.md §11 are measured on
-screens, in the format of tests/interface/README.md. Motion (design-system/motion.md) is measured on lists of motions,
+screens, in the format of tests/interface/README.md, and so are the margin and the leading of editors and terminals
+(design-system/typography.md §9). Motion (design-system/motion.md) is measured on lists of motions,
 in the format of tests/motion/README.md. validate.py holds the limits (MOTION_LIMITS), runs every file of both folders,
 and checks any other one with `validate.py --screen FILE`. docs.py writes the figures.
 """
 import json
 import re
 
-SHAPE, MOTION = "shape/twilight.json", "motion/twilight.json"
+SHAPE, MOTION, TYPE = "shape/twilight.json", "motion/twilight.json", "typography/twilight.json"
 DOCS = ("docs/design-system/shape.md", "docs/construction/shape.md", "docs/design-system/motion.md", "docs/construction/motion.md")
 FACT = re.compile(r"<!-- fact:([sm]\.[\w.-]+) -->(.*?)<!-- /fact -->")
 SCREENS, MOTIONS = "tests/interface/", "tests/motion/"
@@ -86,10 +87,10 @@ FLOATING = ("window", "menu", "dialog", "notification", "tooltip", "plate")
 REGIONS = ("frame", "panel", "content", "tab", "row")                       # they follow the corner they touch
 CONTROLS = ("card", "button", "field", "checkbox", "badge", "bar")         # square, so they keep clear of the corner
 FREE = ("picture", "icon")                                                 # content keeps its own shape
-OTHER = ("tiled-window", "line", "cell", "text", "radio", "focus-ring", "shadow", "backdrop", "image-layer")
+OTHER = ("tiled-window", "line", "cell", "text", "grid", "radio", "focus-ring", "shadow", "backdrop", "image-layer")
 ROLES = FLOATING + REGIONS + CONTROLS + FREE + OTHER
 ALPHA = {"shadow": "shadow", "backdrop": "shadow", "image-layer": "image-layer", "text": "disabled"}   # role → its alpha
-SCREEN_RULES = ("radius", "nested", "solid", "gradient", "line", "ring", "shadow", "title")
+SCREEN_RULES = ("radius", "nested", "solid", "gradient", "line", "ring", "shadow", "title", "margin", "leading")
 INSIDE = ("tab", "row")                                                    # they may take the focus ring inside
 SEMANTIC = ("coral", "gold", "grove", "sea-salt", "sky", "orchid")         # design-system/color.md §8
 SIDES = ("top", "right", "bottom", "left")
@@ -128,11 +129,28 @@ def check_screen_format(screen, tokens):
         need(e["role"] != "focus-ring" or ("around" in e and number(e.get("stroke"))), f"{what}: a focus ring names what it goes \"around\" and its stroke")
         need(e["role"] != "shadow" or e.get("around") in ids, f"{what}: a shadow names the element it belongs to in \"around\"")
         need("title" not in e or (e["role"] == "text" and e["title"] in ids[:i]), f"{what}: title is a text and names its window, drawn before it")
+        need(e["role"] != "grid" or ("in" in e and all(number(e.get(k)) and e[k] for k in ("font-size", "line"))
+                                     and e.get("boxes", "program") in ("program", "font")),
+             f"{what}: a grid names what it is \"in\", its font-size, its line, and who draws its boxes: program or font")
         for key in ("in", "around"):
             need(key not in e or e["role"] == "shadow" or e[key] in ids[:i], f"{what}: {key} names an element drawn before it")
 
 
-def check_screen(screen, S, tokens):
+def check_grid(e, parent, T):
+    """The text of an editor or a terminal: its margin on every side with nothing of its own beside it, and its line."""
+    E, size, line, out = T["editors"], e["font-size"], e["line"], []
+    least = size * T["leading"][E["leading"]] * E["margin"]
+    for side, g in gaps(e, parent).items():
+        if side not in e.get("joined", ()) and g < least - 0.05:
+            out.append(("margin", f"{e['id']}: {g:g} px from the {side} of {parent['id']}, text of {size:g} px keeps {least:g}"))
+    want = size * T["leading"][E["leading-font-drawn" if e.get("boxes") == "font" else "leading"]]
+    low = round(want) if e.get("boxes") == "font" else want                   # a font's own line is rounded by the program
+    if not low - 0.05 <= line < want + 1:
+        out.append(("leading", f"{e['id']}: a line of {line:g} px, text of {size:g} px takes {want:g}"))
+    return out
+
+
+def check_screen(screen, S, tokens, T=None):
     """Every rule the screen breaks, as (rule, message). No rule here depends on the flavor."""
     check_screen_format(screen, tokens)
     R, out = S["radius"]["floating"], []
@@ -155,15 +173,17 @@ def check_screen(screen, S, tokens):
                 out.append(("ring", f"{e['id']}: {e['stroke']} px thick, a focus ring takes {stroke}"))
             if sides != {S["ring"]["gap"] + stroke} and not (sides == {0} and target["role"] in INSIDE):
                 out.append(("ring", f"{e['id']}: its outer edge is {sorted(sides)} px from {target['id']}, it takes {S['ring']['gap'] + stroke}"))
-        elif parent and parent["role"] in FLOATING and role in REGIONS + CONTROLS + ("text", "cell"):
+        elif parent and parent["role"] in FLOATING and role in REGIONS + CONTROLS + ("text", "cell", "grid"):
             g, outer = gaps(e, parent), corners(parent)
             near = [max(g[a], g[b]) for a, b in CORNERS]   # a corner is clear when either side is far enough
             if role in REGIONS:
                 want = [max(0, r - n) for r, n in zip(outer, near)]
             else:
-                least = [r * INSET if role in ("text", "cell") else r for r in outer]
+                least = [r * INSET if role in ("text", "cell", "grid") else r for r in outer]
                 if any(n < m - 0.05 for n, m in zip(near, least)):
                     out.append(("nested", f"{e['id']}: {min(near):g} px from the corner of {parent['id']}, it needs {max(least):.1f}"))
+        if role == "grid":
+            out += check_grid(e, parent, T)
         if role == "shadow":
             target, y, blur = by_id[e["around"]], S["shadow"]["offset"], S["shadow"]["blur"]
             x0, y0, w, h = target["box"]
@@ -252,8 +272,8 @@ def check_motions(screen, M, limits):
 # Suites ------------------------------------------------------------------------------------
 def check(screen, tokens, limits):
     """The rules one file breaks: a motion list if it has "motions", a screen otherwise."""
-    S, M, names = tokens
-    return check_motions(screen, M, limits) if "motions" in screen else check_screen(screen, S, names)
+    S, M, names, T = tokens
+    return check_motions(screen, M, limits) if "motions" in screen else check_screen(screen, S, names, T)
 
 
 def suite(files, read, tokens, limits):

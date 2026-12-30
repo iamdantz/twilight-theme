@@ -1,0 +1,9 @@
+{
+  "name": "Box drawing taken from the font, with lines too far apart for it to join",
+  "size": [1280, 800],
+  "breaks": ["leading"],
+  "elements": [
+    {"id": "terminal", "role": "tiled-window", "color": "canvas", "box": [8, 8, 632, 784]},
+    {"id": "text", "role": "grid", "color": "body", "in": "terminal", "box": [19, 19, 610, 762], "font-size": 14, "line": 21, "boxes": "font"}
+  ]
+}

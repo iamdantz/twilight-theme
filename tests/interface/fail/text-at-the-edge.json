@@ -1,0 +1,9 @@
+{
+  "name": "The text of a terminal 3 px from the edge of its window",
+  "size": [1280, 800],
+  "breaks": ["margin"],
+  "elements": [
+    {"id": "terminal", "role": "tiled-window", "color": "canvas", "box": [8, 8, 632, 784]},
+    {"id": "text", "role": "grid", "color": "body", "in": "terminal", "box": [11, 11, 626, 778], "font-size": 14, "line": 21}
+  ]
+}

@@ -157,7 +157,7 @@ A **level** is a kind of text. Each has one step, weight and leading, the same i
 - **Body text is never set below `base`.** `body-sm` and `body-xs` carry short text: a label, a caption or a note of one sentence at most. Anything longer is `body`.
 - **Emphasis** is italic, **strong emphasis** Bold. `body-xs` has no italic (§8).
 - **Literal text in a sentence** takes the sentence's level, in `mono`.
-- **Code editors and terminals** are not a level and have no name: their font size is a setting of the application, chosen by its user. These rules give two sizes for it. <!-- fact:t.editors.size -->14 px<!-- /fact --> (<!-- fact:t.editors.size-pt -->10.5 pt<!-- /fact -->) is the smallest at which the Mono grid (x-height, cell and line) lands on whole pixels; it is the usual size and meets the rules. <!-- fact:t.editors.size-lg -->16 px<!-- /fact --> (<!-- fact:t.editors.size-lg-pt -->12 pt<!-- /fact -->) is at least as large as code in the default editor of every system, on the cleanest grid of all, and less tiring over long sessions, for anyone who prefers larger text. Line height is 1.3, the font's own line, in both.
+- **Code editors and terminals** are not a level and have no name: their font size is a setting of the application, chosen by its user. These rules give two sizes for it. <!-- fact:t.editors.size -->14 px<!-- /fact --> (<!-- fact:t.editors.size-pt -->10.5 pt<!-- /fact -->) is the smallest at which the Mono grid (x-height, cell and line) lands on whole pixels; it is the usual size and meets the rules. <!-- fact:t.editors.size-lg -->16 px<!-- /fact --> (<!-- fact:t.editors.size-lg-pt -->12 pt<!-- /fact -->) is at least as large as code in the default editor of every system, on the cleanest grid of all, and less tiring over long sessions, for anyone who prefers larger text. Their line height and their margin are in [§9](#editors-and-terminals).
 - `display-1` and `display-2` are for the one title of a page, a cover or a slide, and no more than one per view.
 
 ## 8. Weights and styles
@@ -182,8 +182,8 @@ The levels of §7 use Regular and Bold, and italic from `sm` up. The other weigh
 
 **Leading** is the line height, a multiple of the size of the text:
 
-- **`default`, 1.5**, for body text and for any text that wraps to more than one line (WCAG 1.4.8).
-- **`tight`, 1.3**, for headings, display, one-line UI text, code, editors and terminals. It is the fonts' own line: box drawing and blocks in a terminal join from one line to the next only at this height.
+- **`default`, 1.5**, for body text, for any text that wraps to more than one line (WCAG 1.4.8), and for editors and terminals.
+- **`tight`, 1.3**, for headings, display, one-line UI text and code blocks. It is the fonts' own line: box drawing and blocks taken from the font join from one line to the next only at this height.
 - Nothing below `tight`. Below <!-- fact:t.touching -->1.153<!-- /fact --> an accent can touch the line above.
 
 **Spacing** between blocks is counted in lines of body text, `base` × 1.5: <!-- fact:t.desktop.spacing -->28.5 px<!-- /fact --> on `desktop`, <!-- fact:t.handheld.spacing -->24 px<!-- /fact --> on `handheld`, <!-- fact:t.page.spacing -->18 pt<!-- /fact --> on `page` and <!-- fact:t.slide.spacing -->6.35 %<!-- /fact --> of the slide's height on `slide`.
@@ -199,6 +199,37 @@ The levels of §7 use Regular and Bold, and italic from `sm` up. The other weigh
 A heading sits closer to the text it introduces than to the text before it. One line between paragraphs puts their baselines 2 lines apart, more than the 1.5 WCAG 1.4.8 asks for.
 
 **Tracking** (letter spacing) is 0 everywhere: the fonts' own spacing and kerning are kept, at every size, in capitals as well. Text is not set in capitals as a style; acronyms keep their capitals.
+
+### Editors and terminals
+
+Two measures belong to the text itself, so they follow its size.
+
+**Leading** is `default`, 1.5: a line of <!-- fact:t.editors.line -->21 px<!-- /fact --> at <!-- fact:t.editors.size -->14 px<!-- /fact --> and of <!-- fact:t.editors.line-lg -->24 px<!-- /fact --> at <!-- fact:t.editors.size-lg -->16 px<!-- /fact -->. A terminal shows sentences as much as commands, and an editor shows comments, documents and messages next to code.
+
+- **Who draws the boxes decides.** Most terminals draw box drawing, blocks and Powerline separators themselves, as tall as the cell, so they join at any leading. If the terminal has a setting for this, it is on.
+- **A terminal that takes them from the font** uses `tight`, where they join. An editor keeps `default`: its boxes are rare, and only the vertical lines of a drawing in a comment show gaps.
+- **Code blocks** in prose, pages and slides stay `tight` (§7). There the boxes always come from the font.
+
+**Margin** is half a line, <!-- fact:t.editors.margin-em -->0.75 em<!-- /fact -->, between the text and each side of the area that holds it: <!-- fact:t.editors.margin -->11 px<!-- /fact --> at <!-- fact:t.editors.size -->14 px<!-- /fact --> and <!-- fact:t.editors.margin-lg -->12 px<!-- /fact --> at <!-- fact:t.editors.size-lg -->16 px<!-- /fact -->. It has the color of the content. It keeps the first letter as far from the edge as one word is from the next, and two texts side by side end up one line apart, like any two blocks.
+
+| Where | Margin |
+|---|---|
+| Tiled, maximized or full-screen window | Half a line on the four sides |
+| Free window | The same. It clears round corners of up to <!-- fact:t.editors.radius -->35 px<!-- /fact -->; for a larger radius, the distance of [shape.md §3](shape.md#3-inside-a-floating-layer) |
+| Tabs, title bar or status bar | Half a line from the bar |
+| Split | Half a line in each pane, on both sides of the divider |
+| A side with a gutter, a minimap or a scroll bar | None there: what stands beside the text already separates it |
+| Space left when the window is not a whole number of cells | Added to the margin, never taken from it |
+
+Tools that take only some values:
+
+| The tool takes | Leading | Margin |
+|---|---|---|
+| Whole pixels or points | The line rounded up. As extra space over the font's own line, 2 or 3 px at both sizes, by how the program rounds that line | Rounded up |
+| A percentage or a multiple of the font's own line | 1.5 ÷ the font's own line, <!-- fact:t.editors.percent -->116 %<!-- /fact --> with Twilight Crystal Mono. The right value is the smallest whose cell is at least 1.5 × the size | – |
+| One number that does not follow the font size | The one for <!-- fact:t.editors.size-lg -->16 px<!-- /fact --> | <!-- fact:t.editors.margin-lg -->12 px<!-- /fact --> or <!-- fact:t.editors.margin-pt -->9 pt<!-- /fact -->, which covers both sizes |
+| Cells | – | Half a cell above and below. At the sides, the next value from <!-- fact:t.editors.margin-em -->0.75 em<!-- /fact --> |
+| Nothing | The font's own line | The one it has |
 
 Layouts must not break when a reader raises line height to 1.5, paragraph spacing to 2 × the size, letter spacing to 0.12 × and word spacing to 0.16 × the size (WCAG 1.4.12): containers of text grow with it and do not clip it.
 
@@ -247,7 +278,7 @@ Where a tool does not take the exact value, round up to the nearest value it tak
 | Web | Sizes in rem from §6: `desktop` unless the primary pointer is coarse (`@media (pointer: coarse)`), `page` in `@media print`. [Remix](../../remix/README.md), the CSS reset, applies the rules for elements, with the names of §3 |
 | iOS, Android | `handheld`: pt on iOS, sp on Android, equal to the px of §6 |
 | Figma, Photoshop, Illustrator | px of the geometry where the design will be shown; in a 72 ppi document, 1 pt = 1 px |
-| Code editors and terminals | In the application's settings: font size <!-- fact:t.editors.size -->14 px<!-- /fact -->, or <!-- fact:t.editors.size-lg -->16 px<!-- /fact --> to reduce fatigue (<!-- fact:t.editors.size-pt -->10.5 pt<!-- /fact --> or <!-- fact:t.editors.size-lg-pt -->12 pt<!-- /fact --> in applications sized in points); line height 1.3 |
+| Code editors and terminals | In the application's settings: font size <!-- fact:t.editors.size -->14 px<!-- /fact -->, or <!-- fact:t.editors.size-lg -->16 px<!-- /fact --> to reduce fatigue (<!-- fact:t.editors.size-pt -->10.5 pt<!-- /fact --> or <!-- fact:t.editors.size-lg-pt -->12 pt<!-- /fact --> in applications sized in points); line height 1.5 and margin half a line, with the exceptions of [§9](#editors-and-terminals) |
 
 Documents and slides take the steps in points, rounded up to what each tool accepts:
 
@@ -271,7 +302,10 @@ Each level of §7 becomes a named style in tools that have them (paragraph and c
 | A weight or italic below its lowest step | Strokes or counters fall under a pixel and the text shows less contrast than its color guarantees | §8 |
 | Twilight Crystal Mono for headings, labels, numbers or style | Mono stops marking literal text | `sans`; tabular figures for numbers |
 | Literal text set smaller than the sentence around it | It drops below the size the sentence needs | The sentence's size; the fonts already match |
-| A leading below `tight`, or below `default` for body text | Accents touch, terminals show gaps, WCAG 1.4.8 fails | §9 |
+| A leading below `tight`, or below `default` for body text | Accents touch, WCAG 1.4.8 fails | §9 |
+| A terminal at the font's own line when it draws its boxes itself | Sentences are read at less than 1.5 for a reason that no longer holds | `default` ([§9](#editors-and-terminals)) |
+| A terminal at `default` when it takes its boxes from the font | Tables, trees and bars break between lines | The setting that makes the terminal draw them, or `tight` |
+| The text of an editor or a terminal against its edge | The first letter is closer to the frame, the focus outline or the next window than to the next word | Half a line (§9) |
 | Tracking, or capitals as a style | The fonts' spacing is lost; capitals read slower | Tracking 0; the case of the language |
 | Justified or hyphenated body text | Uneven word spaces; WCAG 1.4.8 | Text aligned to the start |
 | A line limit of 80ch | About 120 characters per line | The `prose` container, <!-- fact:t.prose.em -->34.6 em<!-- /fact --> |
