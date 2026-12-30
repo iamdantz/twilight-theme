@@ -38,6 +38,16 @@ In the static fonts these characters carry their own hinting: their lines land o
 
 Many terminals draw some of these characters themselves and ignore the font's. By default, Windows Terminal, WezTerm, Alacritty and the terminal of VS Code do so with boxes, blocks and Powerline separators, and WezTerm and VS Code also with braille. The font's own characters show in terminals that leave them to the font, in code editors, and in web pages, documents and images.
 
+## Icons
+
+Twilight Crystal Mono has the 81 icons that Twilight Theme's [ports](../ports/README.md) use, for files, git states, languages, tools and services, so a prompt such as [Starship's](../ports/starship/README.md) needs no second font. They sit at the code points of [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) 3, where any program that expects its icons finds them.
+
+- **One cell wide**, and about as tall as a capital, so an icon never covers the next column.
+- **The same in every weight**, and upright in the italic: an icon is a picture, not a letter.
+- **Only these 81**, listed in [icons.json](icons.json). Nerd Fonts has thousands more. If a program shows an empty box, add Symbols Nerd Font as a second font of the terminal: it fills in what this one lacks.
+
+There is one version of the font, with the icons in it. They change no letter, and a program that does not use them never shows them.
+
 ## Optional ligatures
 
 Twilight Crystal Mono includes Fira Code's programming ligatures, off by default in stylistic set 1. Turned on, `->`, `!==`, `<=`, `&&`, `|>` and the rest of Fira Code's set join, and arrows and rows of `-`, `=`, `#` and `_` join at any length. Each sequence keeps one cell per character, so columns and the cursor do not move. The glyphs are Fira Code 6.2's, fitted to this font's cell, weight, math axis and italic angle. Fira Code's contextual forms of single characters (× in `0xFF`, punctuation raised next to capitals) are left out, and a double hyphen before a letter (`--watch`) stays plain.
@@ -62,7 +72,7 @@ Both families add arrows (← ↑ → ↓ ↔ ↕ ↖ ↗ ↘ ↙ ↩ ↪ ↵ �
 
 ## Installing
 
-The fonts are published with every [release](https://github.com/iamdantz/twilight-theme/releases/latest), one archive per family. Each archive is named after the version of its family, which changes only when the fonts do, so a new version of Twilight Theme with the same archives needs no new installation. It holds the variable fonts (`variable/`), static fonts (`ttf/`) and web fonts (`webfonts/`), with `OFL.txt` and `FONTLOG.txt`. For desktop use, install the variable fonts, or the static ones where an application does not list a variable font's weights.
+The fonts are published with every [release](https://github.com/iamdantz/twilight-theme/releases/latest), one archive per family. Each archive is named after the version of its family, which changes only when the fonts do, so a new version of Twilight Theme with the same archives needs no new installation. It holds the variable fonts (`variable/`), static fonts (`ttf/`) and web fonts (`webfonts/`), with `OFL.txt` and `FONTLOG.txt`, and `ICONS.txt` in Twilight Crystal Mono's. For desktop use, install the variable fonts, or the static ones where an application does not list a variable font's weights.
 
 ## If you prefer the originals
 
@@ -79,5 +89,6 @@ Twilight Crystal and Twilight Crystal Mono are licensed under the [SIL Open Font
 | [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next) 2.001 | Applied Design Works and Letters from Sweden, for the Braille Institute | [OFL 1.1](upstream/atkinson-hyperlegible-next/OFL.txt) |
 | [Atkinson Hyperlegible Mono](https://github.com/googlefonts/atkinson-hyperlegible-next-mono) 2.001 | The same | [OFL 1.1](upstream/atkinson-hyperlegible-next-mono/OFL.txt) |
 | [Fira Code](https://github.com/tonsky/FiraCode) 6.2, the ligatures of Twilight Crystal Mono | Nikita Prokopov, from Fira Mono by Mozilla and Telefonica | [OFL 1.1](upstream/firacode/OFL.txt) |
+| [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) 3.5.1, the icons of Twilight Crystal Mono | Seti UI, Devicons, Font Awesome, Font Logos, Octicons, Material Design Icons and Nerd Fonts | MIT, CC BY 4.0, Unlicense and Apache 2.0, by set: [ICONS.txt](ICONS.txt) |
 
-Twilight Crystal and Twilight Crystal Mono are independent derivatives. The Braille Institute, the authors of Atkinson Hyperlegible, the authors of Fira Code and Mozilla do not make, sponsor or endorse them. Atkinson Hyperlegible is a trademark of the Braille Institute of America. Fira Mono is a trademark of The Mozilla Corporation.
+Twilight Crystal and Twilight Crystal Mono are independent derivatives. The Braille Institute, the authors of Atkinson Hyperlegible, the authors of Fira Code, Mozilla and the authors of the icons do not make, sponsor or endorse them. Atkinson Hyperlegible is a trademark of the Braille Institute of America. Fira Mono is a trademark of The Mozilla Corporation. The logos among the icons are trademarks of their owners.

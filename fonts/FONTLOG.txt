@@ -22,11 +22,15 @@ Reserved Font Name:
   contextual rules of Fira Code 6.2, scaled and placed to fit (see 1.005 below). Twilight
   Crystal has none.
   https://github.com/tonsky/FiraCode
+- Twilight Crystal Mono's icons come from several projects by way of Nerd Fonts 3.5.1, scaled to
+  fit (see 1.007 below). ICONS.txt lists the projects and their licenses. Twilight Crystal has
+  none.
+  https://github.com/ryanoasis/nerd-fonts
 
 The upstream design sources and license files are kept unmodified in fonts/upstream/, pinned
 to one commit and verified by SHA-256 (fonts/upstream.json); for Fira Code, its 6.2 variable
 font, license and authors, and the contextual rules and one glyph class of its design source
-at that tag. Every change below is applied by fonts/scripts/build.py when the fonts are built;
+at that tag; for Nerd Fonts, one of its fonts cut down to the icons used. Every change below is applied by fonts/scripts/build.py when the fonts are built;
 nothing is edited by hand.
 
 Twilight Crystal and Twilight Crystal Mono are licensed under the SIL Open Font License 1.1
@@ -42,6 +46,19 @@ or endorse them. Atkinson Hyperlegible is a trademark of the Braille Institute o
 
 ChangeLog
 ---------
+
+Twilight Crystal Mono 1.007 (Twilight Theme 1.35.0)
+- Added 81 icons at the code points of Nerd Fonts 3, the ones that Twilight Theme's ports use:
+  files, git states, languages, tools and services. fonts/icons.json lists them by source and
+  license.
+- The outlines are those of Symbols Nerd Font Mono 3.5.1, scaled by one factor to the 632-unit
+  cell and centered on half the cap height (fonts/scripts/icons.py). An icon is at most as wide
+  as the cell and 632 units tall, next to the capitals' 668. Icons are the same in every weight
+  and upright in the italic.
+- fonts/scripts/iconcheck.py verifies the outlines and the cell at every named instance and in
+  every static font. No other character changed.
+- The copyright string (name ID 0) credits the authors of the icons, and ICONS.txt, new in the
+  archive, has the full notices.
 
 Twilight Crystal 1.003 and Twilight Crystal Mono 1.006 (Twilight Theme 1.20.0)
 - Metadata only: the manufacturer URL and the copyright line point to the renamed repository,
@@ -134,6 +151,10 @@ Telefonica S.A.; its AUTHORS.txt is kept in fonts/upstream/firacode/.
 The method of grafting its ligatures onto another font comes from Ligaturizer, by Ilya
 Skriblovsky, Navid Rojiani, ToxicFrog and its contributors.
 https://github.com/ToxicFrog/Ligaturizer
+
+The icons were made by Jesse Weed (Seti UI), konpa and contributors (Devicons), Fonticons (Font
+Awesome), Lukas W. and contributors (Font Logos), GitHub (Octicons), the Pictogrammers (Material
+Design Icons) and Nerd Fonts, by Ryan L McIntyre and contributors, which gathered them.
 
 Twilight Crystal and Twilight Crystal Mono are maintained by José D. Gutiérrez as part of
 Twilight Theme.

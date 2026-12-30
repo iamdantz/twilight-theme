@@ -4,10 +4,11 @@ For a version (the palette's, which must match the tag being released), writes i
 directory:
 
 - one archive per family, <File>-<font version>.zip, holding a folder of the same name with the
-  variable, static and web fonts as built (variable/, ttf/, webfonts/), OFL.txt and FONTLOG.txt:
-  the SIL Open Font License requires the license and the copyright notices with every copy. The
-  version is the family's own, from fonts/upstream.json. With --published, an archive that
-  published.py found in an earlier release is copied as it is, and needs no build;
+  variable, static and web fonts as built (variable/, ttf/, webfonts/), OFL.txt and FONTLOG.txt,
+  and ICONS.txt for the family with icons: the SIL Open Font License and the licenses of the
+  icons require the license and the copyright notices with every copy. The version is the
+  family's own, from fonts/upstream.json. With --published, an archive that published.py found
+  in an earlier release is copied as it is, and needs no build;
 - SHA256SUMS.txt, the SHA-256 of each archive;
 - notes.md, the version's section of CHANGELOG.md, as the release notes.
 
@@ -32,6 +33,7 @@ ROOT = upstream.ROOT
 BUILD = ROOT / "fonts" / "build"
 FOLDERS = ("variable", "ttf", "webfonts")
 NOTICES = (ROOT / "fonts" / "OFL.txt", ROOT / "fonts" / "FONTLOG.txt")
+MORE_NOTICES = {"TwilightCrystalMono": (ROOT / "fonts" / "ICONS.txt",)}
 FIXED = (2026, 1, 1, 0, 0, 0)  # every entry gets one timestamp, so the same build zips the same bytes
 
 
@@ -44,13 +46,17 @@ def notes(version):
     return m.group(1).strip() + "\n"
 
 
+def notices(family):
+    return NOTICES + MORE_NOTICES.get(family["file"], ())
+
+
 def members(family):
     """The files of a family's archive, by their path in it."""
     fonts = BUILD / family["file"] / "fonts"
     files = [p for folder in FOLDERS for p in sorted((fonts / folder).glob("*")) if p.is_file()]
     if not files:
         sys.exit(f"{family['family']} is not built")
-    return {p.relative_to(fonts).as_posix(): p for p in files} | {p.name: p for p in NOTICES}
+    return {p.relative_to(fonts).as_posix(): p for p in files} | {p.name: p for p in notices(family)}
 
 
 def archive(family, out_dir):
@@ -62,7 +68,7 @@ def archive(family, out_dir):
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
             z.writestr(info, p.read_bytes())
-    return path, len(found) - len(NOTICES)
+    return path, len(found) - len(notices(family))
 
 
 def main():
@@ -84,7 +90,7 @@ def main():
             print(f"{path.name}: as already published")
         else:
             path, count = archive(family, out_dir)
-            print(f"{path.name}: {count} fonts, OFL.txt, FONTLOG.txt")
+            print(f"{path.name}: {count} fonts, " + ", ".join(p.name for p in notices(family)))
         sums.append(f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.name}")
     (out_dir / "SHA256SUMS.txt").write_text("\n".join(sums) + "\n", encoding="utf-8")
     (out_dir / "notes.md").write_text(notes(version), encoding="utf-8")

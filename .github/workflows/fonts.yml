@@ -73,6 +73,11 @@ jobs:
           set -o pipefail
           .venv-build/bin/python "$SCRIPTS/symbolcheck.py" | tee symbolcheck.txt
 
+      - name: Icons
+        run: |
+          set -o pipefail
+          .venv-build/bin/python "$SCRIPTS/iconcheck.py" | tee iconcheck.txt
+
       - name: Ligatures
         run: |
           set -o pipefail
@@ -109,7 +114,7 @@ jobs:
       - name: Report
         if: always()
         run: |
-          for f in check.txt boxcheck.txt arrowcheck.txt symbolcheck.txt ligacheck.txt hintcheck.txt typography.txt bakery.txt; do
+          for f in check.txt boxcheck.txt arrowcheck.txt symbolcheck.txt iconcheck.txt ligacheck.txt hintcheck.txt typography.txt bakery.txt; do
             [ -f "$f" ] || continue
             { echo '```'; cat "$f"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           done
@@ -122,3 +127,4 @@ jobs:
             fonts/build/*/fonts/
             fonts/OFL.txt
             fonts/FONTLOG.txt
+            fonts/ICONS.txt

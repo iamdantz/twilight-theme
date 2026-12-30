@@ -25,6 +25,7 @@ import arrows  # noqa: E402
 import boxdraw  # noqa: E402
 import braille  # noqa: E402
 import cellhint  # noqa: E402
+import icons  # noqa: E402
 import symbols  # noqa: E402
 import upstream  # noqa: E402
 
@@ -160,6 +161,17 @@ def add_braille(font):
     add_glyphs(font, braille.CODEPOINTS, braille.glyph_name, draw)
 
 
+def add_icons(font):
+    """Icons of Nerd Fonts (fonts/scripts/icons.py), the same in every master."""
+    wanted = icons.selection()
+    sets = {(layer(font, "bar", m).width, m.capHeight) for m in font.masters}
+    if len(sets) != 1:
+        raise SystemExit(f"the masters differ in cell or cap height: {sorted(sets)}")
+    (cell, cap), = sets
+    drawn = icons.Icons(cell, cap)
+    add_glyphs(font, wanted, icons.glyph_name, lambda master, cp: (cell, drawn.contours(cp)))
+
+
 def hint_cells(fonts):
     """Replace the autohinter's instructions on the glyphs drawn on the cell (box drawing,
     blocks, Powerline separators) in the static fonts with instructions made for the cell
@@ -205,7 +217,7 @@ def ligaturize(source, family):
 
 # Changes beyond the rename, per family, in the order they apply.
 STEPS = {"TwilightCrystal": [add_arrows, add_symbols],
-         "TwilightCrystalMono": [add_box_drawing, add_arrows, add_symbols, add_braille]}
+         "TwilightCrystalMono": [add_box_drawing, add_arrows, add_symbols, add_braille, add_icons]}
 
 
 def rename(src, dst, family):
@@ -214,7 +226,10 @@ def rename(src, dst, family):
         step(font)
     meta = metadata(family)
     font.familyName = family["family"]
-    prop(font, "copyrights", meta["copyright"].format(original=prop(font, "copyrights").rstrip(".") + "."))
+    notice = meta["copyright"].format(original=prop(font, "copyrights").rstrip(".") + ".")
+    if add_icons in STEPS[family["file"]]:
+        notice += " " + icons.notice()
+    prop(font, "copyrights", notice)
     prop(font, "manufacturers", meta["manufacturer"])
     prop(font, "manufacturerURL", meta["manufacturerURL"])
     prop(font, "descriptions", meta["description"].format(designers=prop(font, "designers")))

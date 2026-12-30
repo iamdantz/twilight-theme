@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.35.0
+
+Twilight Crystal Mono 1.007 has the icons that the ports use. No color, token, rule, guarantee or minimum changes, and no letter does.
+
+### Added
+- 81 icons in Twilight Crystal Mono, at the code points of Nerd Fonts 3: one cell wide, the same in every weight. `fonts/icons.json` lists them by source and license, and `fonts/ICONS.txt`, included in the font's archive, has the notices.
+- `fonts/scripts/icons.py`, which places them, and `iconcheck.py`, which compares every font with their source.
+
 ## 1.34.1
 
 The first two wallpapers. No color, token, rule, guarantee or minimum changes.
