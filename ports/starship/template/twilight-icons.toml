@@ -1,0 +1,715 @@
+# {{@name}} for Starship {{@version}}. Generated from Twilight Theme {{@twilight}}; do not edit.
+# Its icons need a font that has them, such as Symbols Nerd Font.
+# Colors are names of the terminal's sixteen, so one file serves Dusk and Dawn.
+# A module with `disabled = true` is ready to use: change it to `false`.
+
+"$schema" = 'https://starship.rs/config-schema.json'
+add_newline = true
+format = """\
+$username$hostname$localip$shlvl$container$singularity$netns\
+$directory\
+$vcsh$vcs\
+$cmd_duration$status$jobs\
+$aws$gcloud$azure$openstack$scaleway$kubernetes$nats$docker_context$terraform$pulumi\
+$python$conda$pixi$spack$meson$nix_shell$guix_shell$direnv$mise\
+$package$buf$bun$c$cmake$cobol$cpp$crystal$daml$dart$deno$dotnet$elixir$elm$erlang$fennel$fortran\
+$gleam$golang$gradle$haskell$haxe$helm$java$julia$kotlin$lua$maven$mojo$nim$nodejs$ocaml$odin$opa\
+$perl$php$purescript$quarto$raku$red$rlang$ruby$rust$scala$solidity$swift$typst$vagrant$vlang$xmake\
+$zig\
+$env_var$custom\
+$memory_usage$battery$sudo$shell$os$time\
+$line_break$character"""
+continuation_prompt = '{{continuation_prompt}}'
+
+[username]
+format = '{{username.format}}'
+style_user = '{{username.style_user}}'
+style_root = '{{username.style_root}}'
+
+[hostname]
+format = '{{hostname.format}}'
+ssh_symbol = '{{hostname.ssh_symbol}}'
+style = '{{hostname.style}}'
+
+[localip]
+disabled = true
+format = '{{localip.format}}'
+style = '{{localip.style}}'
+
+[shlvl]
+disabled = true
+format = '{{shlvl.format}}'
+style = '{{shlvl.style}}'
+symbol = '{{shlvl.symbol}}'
+
+[container]
+format = '{{container.format}}'
+style = '{{container.style}}'
+symbol = '{{container.symbol}}'
+
+[singularity]
+format = '{{singularity.format}}'
+style = '{{singularity.style}}'
+symbol = '{{singularity.symbol}}'
+
+[netns]
+format = '{{netns.format}}'
+style = '{{netns.style}}'
+symbol = '{{netns.symbol}}'
+
+[directory]
+truncation_length = 0
+truncate_to_repo = false
+format = '{{directory.format}}'
+read_only = '{{directory.read_only}}'
+read_only_style = '{{directory.read_only_style}}'
+style = '{{directory.style}}'
+
+[vcsh]
+format = '{{vcsh.format}}'
+style = '{{vcsh.style}}'
+symbol = '{{vcsh.symbol}}'
+
+[vcs]
+git_modules = '$git_branch$git_commit$git_state$git_status$git_metrics'
+jj_modules = '$jj_bookmark$jj_change$jj_status$jj_metrics'
+
+[git_branch]
+format = '{{git_branch.format}}'
+style = '{{git_branch.style}}'
+symbol = '{{git_branch.symbol}}'
+
+[git_commit]
+format = '{{git_commit.format}}'
+style = '{{git_commit.style}}'
+
+[git_state]
+format = '{{git_state.format}}'
+style = '{{git_state.style}}'
+rebase = '{{git_state.rebase}}'
+merge = '{{git_state.merge}}'
+revert = '{{git_state.revert}}'
+cherry_pick = '{{git_state.cherry_pick}}'
+bisect = '{{git_state.bisect}}'
+am = '{{git_state.am}}'
+am_or_rebase = '{{git_state.am_or_rebase}}'
+
+[git_status]
+format = '{{git_status.format}}'
+style = '{{git_status.style}}'
+conflicted = '{{git_status.conflicted}}'
+deleted = '{{git_status.deleted}}'
+untracked = '{{git_status.untracked}}'
+modified = '{{git_status.modified}}'
+typechanged = '{{git_status.typechanged}}'
+renamed = '{{git_status.renamed}}'
+staged = '{{git_status.staged}}'
+ahead = '{{git_status.ahead}}'
+behind = '{{git_status.behind}}'
+diverged = '{{git_status.diverged}}'
+
+[git_metrics]
+disabled = false
+added_style = '{{git_metrics.added_style}}'
+deleted_style = '{{git_metrics.deleted_style}}'
+format = '{{git_metrics.format}}'
+
+[jj_bookmark]
+format = '{{jj_bookmark.format}}'
+style = '{{jj_bookmark.style}}'
+symbol = '{{jj_bookmark.symbol}}'
+
+[jj_change]
+change_offset_style = '{{jj_change.change_offset_style}}'
+format = '{{jj_change.format}}'
+prefix_style = '{{jj_change.prefix_style}}'
+suffix_style = '{{jj_change.suffix_style}}'
+
+[jj_status]
+format = '{{jj_status.format}}'
+style = '{{jj_status.style}}'
+conflicted = '{{jj_status.conflicted}}'
+deleted = '{{jj_status.deleted}}'
+added = '{{jj_status.added}}'
+copied = '{{jj_status.copied}}'
+modified = '{{jj_status.modified}}'
+renamed = '{{jj_status.renamed}}'
+description_empty = '{{jj_status.description_empty}}'
+immutable = '{{jj_status.immutable}}'
+
+[jj_metrics]
+added_style = '{{jj_metrics.added_style}}'
+deleted_style = '{{jj_metrics.deleted_style}}'
+format = '{{jj_metrics.format}}'
+
+[hg_branch]
+disabled = true
+format = '{{hg_branch.format}}'
+style = '{{hg_branch.style}}'
+symbol = '{{hg_branch.symbol}}'
+
+[hg_state]
+disabled = true
+format = '{{hg_state.format}}'
+style = '{{hg_state.style}}'
+merge = '{{hg_state.merge}}'
+rebase = '{{hg_state.rebase}}'
+update = '{{hg_state.update}}'
+bisect = '{{hg_state.bisect}}'
+shelve = '{{hg_state.shelve}}'
+graft = '{{hg_state.graft}}'
+transplant = '{{hg_state.transplant}}'
+histedit = '{{hg_state.histedit}}'
+
+[fossil_branch]
+disabled = true
+format = '{{fossil_branch.format}}'
+style = '{{fossil_branch.style}}'
+symbol = '{{fossil_branch.symbol}}'
+
+[fossil_metrics]
+disabled = true
+added_style = '{{fossil_metrics.added_style}}'
+deleted_style = '{{fossil_metrics.deleted_style}}'
+format = '{{fossil_metrics.format}}'
+
+[pijul_channel]
+disabled = true
+format = '{{pijul_channel.format}}'
+style = '{{pijul_channel.style}}'
+symbol = '{{pijul_channel.symbol}}'
+
+[cmd_duration]
+format = '{{cmd_duration.format}}'
+style = '{{cmd_duration.style}}'
+
+[status]
+disabled = true
+format = '{{status.format}}'
+not_executable_symbol = '{{status.not_executable_symbol}}'
+not_found_symbol = '{{status.not_found_symbol}}'
+sigint_symbol = '{{status.sigint_symbol}}'
+signal_symbol = '{{status.signal_symbol}}'
+style = '{{status.style}}'
+symbol = '{{status.symbol}}'
+
+[jobs]
+disabled = true
+number_threshold = 1
+format = '{{jobs.format}}'
+style = '{{jobs.style}}'
+symbol = '{{jobs.symbol}}'
+
+[aws]
+expiration_symbol = '{{aws.expiration_symbol}}'
+format = '{{aws.format}}'
+style = '{{aws.style}}'
+symbol = '{{aws.symbol}}'
+
+[gcloud]
+disabled = true
+format = '{{gcloud.format}}'
+style = '{{gcloud.style}}'
+symbol = '{{gcloud.symbol}}'
+
+[azure]
+disabled = true
+format = '{{azure.format}}'
+style = '{{azure.style}}'
+symbol = '{{azure.symbol}}'
+
+[openstack]
+disabled = true
+format = '{{openstack.format}}'
+style = '{{openstack.style}}'
+symbol = '{{openstack.symbol}}'
+
+[scaleway]
+disabled = true
+format = '{{scaleway.format}}'
+style = '{{scaleway.style}}'
+symbol = '{{scaleway.symbol}}'
+
+[kubernetes]
+disabled = true
+format = '{{kubernetes.format}}'
+style = '{{kubernetes.style}}'
+symbol = '{{kubernetes.symbol}}'
+
+[nats]
+disabled = true
+format = '{{nats.format}}'
+style = '{{nats.style}}'
+symbol = '{{nats.symbol}}'
+
+[docker_context]
+disabled = true
+format = '{{docker_context.format}}'
+style = '{{docker_context.style}}'
+symbol = '{{docker_context.symbol}}'
+
+[terraform]
+disabled = true
+format = '{{terraform.format}}'
+style = '{{terraform.style}}'
+symbol = '{{terraform.symbol}}'
+
+[pulumi]
+disabled = true
+format = '{{pulumi.format}}'
+style = '{{pulumi.style}}'
+symbol = '{{pulumi.symbol}}'
+
+[python]
+format = '{{python.format}}'
+style = '{{python.style}}'
+
+[conda]
+format = '{{conda.format}}'
+style = '{{conda.style}}'
+symbol = '{{conda.symbol}}'
+
+[pixi]
+format = '{{pixi.format}}'
+style = '{{pixi.style}}'
+
+[spack]
+format = '{{spack.format}}'
+style = '{{spack.style}}'
+symbol = '{{spack.symbol}}'
+
+[meson]
+format = '{{meson.format}}'
+style = '{{meson.style}}'
+symbol = '{{meson.symbol}}'
+
+[nix_shell]
+format = '{{nix_shell.format}}'
+style = '{{nix_shell.style}}'
+symbol = '{{nix_shell.symbol}}'
+
+[guix_shell]
+format = '{{guix_shell.format}}'
+style = '{{guix_shell.style}}'
+symbol = '{{guix_shell.symbol}}'
+
+[direnv]
+disabled = true
+format = '{{direnv.format}}'
+style = '{{direnv.style}}'
+symbol = '{{direnv.symbol}}'
+
+[mise]
+disabled = true
+format = '{{mise.format}}'
+style = '{{mise.style}}'
+symbol = '{{mise.symbol}}'
+
+[package]
+disabled = true
+format = '{{package.format}}'
+style = '{{package.style}}'
+symbol = '{{package.symbol}}'
+
+[buf]
+disabled = true
+format = '{{buf.format}}'
+style = '{{buf.style}}'
+symbol = '{{buf.symbol}}'
+
+[bun]
+disabled = true
+format = '{{bun.format}}'
+style = '{{bun.style}}'
+symbol = '{{bun.symbol}}'
+
+[c]
+disabled = true
+format = '{{c.format}}'
+style = '{{c.style}}'
+symbol = '{{c.symbol}}'
+
+[cmake]
+disabled = true
+format = '{{cmake.format}}'
+style = '{{cmake.style}}'
+symbol = '{{cmake.symbol}}'
+
+[cobol]
+disabled = true
+format = '{{cobol.format}}'
+style = '{{cobol.style}}'
+symbol = '{{cobol.symbol}}'
+
+[cpp]
+disabled = true
+format = '{{cpp.format}}'
+style = '{{cpp.style}}'
+symbol = '{{cpp.symbol}}'
+
+[crystal]
+disabled = true
+format = '{{crystal.format}}'
+style = '{{crystal.style}}'
+symbol = '{{crystal.symbol}}'
+
+[daml]
+disabled = true
+format = '{{daml.format}}'
+style = '{{daml.style}}'
+symbol = '{{daml.symbol}}'
+
+[dart]
+disabled = true
+format = '{{dart.format}}'
+style = '{{dart.style}}'
+symbol = '{{dart.symbol}}'
+
+[deno]
+disabled = true
+format = '{{deno.format}}'
+style = '{{deno.style}}'
+symbol = '{{deno.symbol}}'
+
+[dotnet]
+disabled = true
+format = '{{dotnet.format}}'
+style = '{{dotnet.style}}'
+symbol = '{{dotnet.symbol}}'
+
+[elixir]
+disabled = true
+format = '{{elixir.format}}'
+style = '{{elixir.style}}'
+symbol = '{{elixir.symbol}}'
+
+[elm]
+disabled = true
+format = '{{elm.format}}'
+style = '{{elm.style}}'
+symbol = '{{elm.symbol}}'
+
+[erlang]
+disabled = true
+format = '{{erlang.format}}'
+style = '{{erlang.style}}'
+symbol = '{{erlang.symbol}}'
+
+[fennel]
+disabled = true
+format = '{{fennel.format}}'
+style = '{{fennel.style}}'
+symbol = '{{fennel.symbol}}'
+
+[fortran]
+disabled = true
+format = '{{fortran.format}}'
+style = '{{fortran.style}}'
+symbol = '{{fortran.symbol}}'
+
+[gleam]
+disabled = true
+format = '{{gleam.format}}'
+style = '{{gleam.style}}'
+symbol = '{{gleam.symbol}}'
+
+[golang]
+disabled = true
+format = '{{golang.format}}'
+not_capable_style = '{{golang.not_capable_style}}'
+style = '{{golang.style}}'
+symbol = '{{golang.symbol}}'
+
+[gradle]
+disabled = true
+format = '{{gradle.format}}'
+style = '{{gradle.style}}'
+symbol = '{{gradle.symbol}}'
+
+[haskell]
+disabled = true
+format = '{{haskell.format}}'
+style = '{{haskell.style}}'
+symbol = '{{haskell.symbol}}'
+
+[haxe]
+disabled = true
+format = '{{haxe.format}}'
+style = '{{haxe.style}}'
+symbol = '{{haxe.symbol}}'
+
+[helm]
+disabled = true
+format = '{{helm.format}}'
+style = '{{helm.style}}'
+symbol = '{{helm.symbol}}'
+
+[java]
+disabled = true
+format = '{{java.format}}'
+style = '{{java.style}}'
+symbol = '{{java.symbol}}'
+
+[julia]
+disabled = true
+format = '{{julia.format}}'
+style = '{{julia.style}}'
+symbol = '{{julia.symbol}}'
+
+[kotlin]
+disabled = true
+format = '{{kotlin.format}}'
+style = '{{kotlin.style}}'
+symbol = '{{kotlin.symbol}}'
+
+[lua]
+disabled = true
+format = '{{lua.format}}'
+style = '{{lua.style}}'
+symbol = '{{lua.symbol}}'
+
+[maven]
+disabled = true
+format = '{{maven.format}}'
+style = '{{maven.style}}'
+symbol = '{{maven.symbol}}'
+
+[mojo]
+disabled = true
+format = '{{mojo.format}}'
+style = '{{mojo.style}}'
+symbol = '{{mojo.symbol}}'
+
+[nim]
+disabled = true
+format = '{{nim.format}}'
+style = '{{nim.style}}'
+symbol = '{{nim.symbol}}'
+
+[nodejs]
+disabled = true
+format = '{{nodejs.format}}'
+not_capable_style = '{{nodejs.not_capable_style}}'
+style = '{{nodejs.style}}'
+symbol = '{{nodejs.symbol}}'
+
+[ocaml]
+disabled = true
+format = '{{ocaml.format}}'
+style = '{{ocaml.style}}'
+symbol = '{{ocaml.symbol}}'
+
+[odin]
+disabled = true
+format = '{{odin.format}}'
+style = '{{odin.style}}'
+symbol = '{{odin.symbol}}'
+
+[opa]
+disabled = true
+format = '{{opa.format}}'
+style = '{{opa.style}}'
+symbol = '{{opa.symbol}}'
+
+[perl]
+disabled = true
+format = '{{perl.format}}'
+style = '{{perl.style}}'
+symbol = '{{perl.symbol}}'
+
+[php]
+disabled = true
+format = '{{php.format}}'
+style = '{{php.style}}'
+symbol = '{{php.symbol}}'
+
+[purescript]
+disabled = true
+format = '{{purescript.format}}'
+style = '{{purescript.style}}'
+symbol = '{{purescript.symbol}}'
+
+[quarto]
+disabled = true
+format = '{{quarto.format}}'
+style = '{{quarto.style}}'
+symbol = '{{quarto.symbol}}'
+
+[raku]
+disabled = true
+format = '{{raku.format}}'
+style = '{{raku.style}}'
+symbol = '{{raku.symbol}}'
+
+[red]
+disabled = true
+format = '{{red.format}}'
+style = '{{red.style}}'
+symbol = '{{red.symbol}}'
+
+[rlang]
+disabled = true
+format = '{{rlang.format}}'
+style = '{{rlang.style}}'
+symbol = '{{rlang.symbol}}'
+
+[ruby]
+disabled = true
+format = '{{ruby.format}}'
+style = '{{ruby.style}}'
+symbol = '{{ruby.symbol}}'
+
+[rust]
+disabled = true
+format = '{{rust.format}}'
+style = '{{rust.style}}'
+symbol = '{{rust.symbol}}'
+
+[scala]
+disabled = true
+format = '{{scala.format}}'
+style = '{{scala.style}}'
+symbol = '{{scala.symbol}}'
+
+[solidity]
+disabled = true
+format = '{{solidity.format}}'
+style = '{{solidity.style}}'
+symbol = '{{solidity.symbol}}'
+
+[swift]
+disabled = true
+format = '{{swift.format}}'
+style = '{{swift.style}}'
+symbol = '{{swift.symbol}}'
+
+[typst]
+disabled = true
+format = '{{typst.format}}'
+style = '{{typst.style}}'
+symbol = '{{typst.symbol}}'
+
+[vagrant]
+disabled = true
+format = '{{vagrant.format}}'
+style = '{{vagrant.style}}'
+symbol = '{{vagrant.symbol}}'
+
+[vlang]
+disabled = true
+format = '{{vlang.format}}'
+style = '{{vlang.style}}'
+symbol = '{{vlang.symbol}}'
+
+[xmake]
+disabled = true
+format = '{{xmake.format}}'
+style = '{{xmake.style}}'
+symbol = '{{xmake.symbol}}'
+
+[zig]
+disabled = true
+format = '{{zig.format}}'
+style = '{{zig.style}}'
+symbol = '{{zig.symbol}}'
+
+[memory_usage]
+disabled = true
+format = '{{memory_usage.format}}'
+style = '{{memory_usage.style}}'
+symbol = '{{memory_usage.symbol}}'
+
+[battery]
+disabled = true
+charging_symbol = '{{battery.charging_symbol}}'
+discharging_symbol = '{{battery.discharging_symbol}}'
+empty_symbol = '{{battery.empty_symbol}}'
+format = '{{battery.format}}'
+full_symbol = '{{battery.full_symbol}}'
+paused_symbol = '{{battery.paused_symbol}}'
+unknown_symbol = '{{battery.unknown_symbol}}'
+
+[[battery.display]]
+threshold = 10
+style = '{{battery.display[0].style}}'
+
+[sudo]
+disabled = true
+format = '{{sudo.format}}'
+style = '{{sudo.style}}'
+symbol = '{{sudo.symbol}}'
+
+[shell]
+disabled = true
+format = '{{shell.format}}'
+style = '{{shell.style}}'
+
+[os]
+disabled = true
+format = '{{os.format}}'
+style = '{{os.style}}'
+
+[time]
+disabled = true
+format = '{{time.format}}'
+style = '{{time.style}}'
+
+[character]
+error_symbol = '{{character.error_symbol}}'
+success_symbol = '{{character.success_symbol}}'
+vimcmd_replace_one_symbol = '{{character.vimcmd_replace_one_symbol}}'
+vimcmd_replace_symbol = '{{character.vimcmd_replace_symbol}}'
+vimcmd_symbol = '{{character.vimcmd_symbol}}'
+vimcmd_visual_symbol = '{{character.vimcmd_visual_symbol}}'
+
+[fill]
+style = '{{fill.style}}'
+symbol = '{{fill.symbol}}'
+
+[claude_model]
+format = '{{claude_model.format}}'
+style = '{{claude_model.style}}'
+symbol = '{{claude_model.symbol}}'
+
+[claude_context]
+format = '{{claude_context.format}}'
+symbol = '{{claude_context.symbol}}'
+
+[[claude_context.display]]
+threshold = 0.0
+hidden = true
+style = '{{claude_context.display[0].style}}'
+
+[[claude_context.display]]
+threshold = 30.0
+hidden = false
+style = '{{claude_context.display[1].style}}'
+
+[[claude_context.display]]
+threshold = 60.0
+hidden = false
+style = '{{claude_context.display[2].style}}'
+
+[[claude_context.display]]
+threshold = 80.0
+hidden = false
+style = '{{claude_context.display[3].style}}'
+
+[claude_cost]
+format = '{{claude_cost.format}}'
+symbol = '{{claude_cost.symbol}}'
+
+[[claude_cost.display]]
+threshold = 0.0
+hidden = true
+style = '{{claude_cost.display[0].style}}'
+
+[[claude_cost.display]]
+threshold = 1.0
+hidden = false
+style = '{{claude_cost.display[1].style}}'
+
+[[claude_cost.display]]
+threshold = 5.0
+hidden = false
+style = '{{claude_cost.display[2].style}}'

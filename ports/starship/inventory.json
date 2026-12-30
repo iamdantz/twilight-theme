@@ -1,0 +1,2981 @@
+{
+  "target-version": "1.28.1",
+  "keys": [
+    {
+      "key": "continuation_prompt",
+      "type": "text",
+      "acts": "Text or glyph: continuation_prompt. Default: '[∙](bright-black) '",
+      "source": "schema"
+    },
+    {
+      "key": "palette",
+      "type": "text",
+      "acts": "Text or glyph: palette. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "palettes",
+      "type": "text",
+      "acts": "Text or glyph: palettes. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "aws.expiration_symbol",
+      "type": "text",
+      "acts": "Text or glyph: expiration_symbol. Default: 'X'",
+      "source": "schema"
+    },
+    {
+      "key": "aws.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'on [$symbol($profile )(\\\\($region\\\\) )(\\\\[$duration\\\\] )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "aws.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold yellow'",
+      "source": "schema"
+    },
+    {
+      "key": "aws.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '☁️  '",
+      "source": "schema"
+    },
+    {
+      "key": "azure.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'on [$symbol($subscription)]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "azure.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'blue bold'",
+      "source": "schema"
+    },
+    {
+      "key": "azure.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '\\U000f0805 '",
+      "source": "schema"
+    },
+    {
+      "key": "battery.charging_symbol",
+      "type": "text",
+      "acts": "Text or glyph: charging_symbol. Default: '\\U000f0084 '",
+      "source": "schema"
+    },
+    {
+      "key": "battery.discharging_symbol",
+      "type": "text",
+      "acts": "Text or glyph: discharging_symbol. Default: '\\U000f0083 '",
+      "source": "schema"
+    },
+    {
+      "key": "battery.empty_symbol",
+      "type": "text",
+      "acts": "Text or glyph: empty_symbol. Default: '\\U000f008e '",
+      "source": "schema"
+    },
+    {
+      "key": "battery.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: '[$symbol$percentage]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "battery.full_symbol",
+      "type": "text",
+      "acts": "Text or glyph: full_symbol. Default: '\\U000f0079 '",
+      "source": "schema"
+    },
+    {
+      "key": "battery.paused_symbol",
+      "type": "text",
+      "acts": "Text or glyph: paused_symbol. Default: '\\U000f179c '",
+      "source": "schema"
+    },
+    {
+      "key": "battery.unknown_symbol",
+      "type": "text",
+      "acts": "Text or glyph: unknown_symbol. Default: '\\U000f0091 '",
+      "source": "schema"
+    },
+    {
+      "key": "buf.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'with [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "buf.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold blue'",
+      "source": "schema"
+    },
+    {
+      "key": "buf.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🐃 '",
+      "source": "schema"
+    },
+    {
+      "key": "bun.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "bun.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold red'",
+      "source": "schema"
+    },
+    {
+      "key": "bun.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🥟 '",
+      "source": "schema"
+    },
+    {
+      "key": "c.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version(-$name) )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "c.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: '149 bold'",
+      "source": "schema"
+    },
+    {
+      "key": "c.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: 'C '",
+      "source": "schema"
+    },
+    {
+      "key": "character.error_symbol",
+      "type": "text",
+      "acts": "Text or glyph: error_symbol. Default: '[❯](bold red)'",
+      "source": "schema"
+    },
+    {
+      "key": "character.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: '$symbol '",
+      "source": "schema"
+    },
+    {
+      "key": "character.success_symbol",
+      "type": "text",
+      "acts": "Text or glyph: success_symbol. Default: '[❯](bold green)'",
+      "source": "schema"
+    },
+    {
+      "key": "character.vimcmd_replace_one_symbol",
+      "type": "text",
+      "acts": "Text or glyph: vimcmd_replace_one_symbol. Default: '[❮](bold purple)'",
+      "source": "schema"
+    },
+    {
+      "key": "character.vimcmd_replace_symbol",
+      "type": "text",
+      "acts": "Text or glyph: vimcmd_replace_symbol. Default: '[❮](bold purple)'",
+      "source": "schema"
+    },
+    {
+      "key": "character.vimcmd_symbol",
+      "type": "text",
+      "acts": "Text or glyph: vimcmd_symbol. Default: '[❮](bold green)'",
+      "source": "schema"
+    },
+    {
+      "key": "character.vimcmd_visual_symbol",
+      "type": "text",
+      "acts": "Text or glyph: vimcmd_visual_symbol. Default: '[❮](bold yellow)'",
+      "source": "schema"
+    },
+    {
+      "key": "claude_context.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: '[$gauge $percentage]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "claude_context.gauge_empty_symbol",
+      "type": "text",
+      "acts": "Text or glyph: gauge_empty_symbol. Default: '░'",
+      "source": "schema"
+    },
+    {
+      "key": "claude_context.gauge_full_symbol",
+      "type": "text",
+      "acts": "Text or glyph: gauge_full_symbol. Default: '█'",
+      "source": "schema"
+    },
+    {
+      "key": "claude_context.gauge_partial_symbol",
+      "type": "text",
+      "acts": "Text or glyph: gauge_partial_symbol. Default: '▒'",
+      "source": "schema"
+    },
+    {
+      "key": "claude_context.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: ''",
+      "source": "schema"
+    },
+    {
+      "key": "claude_cost.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: '[$symbol(\\\\$$cost)]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "claude_cost.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '💰 '",
+      "source": "schema"
+    },
+    {
+      "key": "claude_model.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: '[$symbol$model]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "claude_model.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold blue'",
+      "source": "schema"
+    },
+    {
+      "key": "claude_model.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🤖 '",
+      "source": "schema"
+    },
+    {
+      "key": "cmake.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "cmake.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold blue'",
+      "source": "schema"
+    },
+    {
+      "key": "cmake.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '△ '",
+      "source": "schema"
+    },
+    {
+      "key": "cmd_duration.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'took [$duration]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "cmd_duration.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'yellow bold'",
+      "source": "schema"
+    },
+    {
+      "key": "cobol.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "cobol.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold blue'",
+      "source": "schema"
+    },
+    {
+      "key": "cobol.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '⚙️ '",
+      "source": "schema"
+    },
+    {
+      "key": "conda.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol$environment]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "conda.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'green bold'",
+      "source": "schema"
+    },
+    {
+      "key": "conda.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🅒 '",
+      "source": "schema"
+    },
+    {
+      "key": "container.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: '[$symbol \\\\[$name\\\\]]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "container.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'red bold dimmed'",
+      "source": "schema"
+    },
+    {
+      "key": "container.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '⬢'",
+      "source": "schema"
+    },
+    {
+      "key": "cpp.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version(-$name) )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "cpp.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: '149 bold'",
+      "source": "schema"
+    },
+    {
+      "key": "cpp.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: 'C++ '",
+      "source": "schema"
+    },
+    {
+      "key": "crystal.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "crystal.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold red'",
+      "source": "schema"
+    },
+    {
+      "key": "crystal.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🔮 '",
+      "source": "schema"
+    },
+    {
+      "key": "daml.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "daml.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold cyan'",
+      "source": "schema"
+    },
+    {
+      "key": "daml.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: 'Λ '",
+      "source": "schema"
+    },
+    {
+      "key": "dart.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "dart.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold blue'",
+      "source": "schema"
+    },
+    {
+      "key": "dart.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🎯 '",
+      "source": "schema"
+    },
+    {
+      "key": "deno.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "deno.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'green bold'",
+      "source": "schema"
+    },
+    {
+      "key": "deno.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🦕 '",
+      "source": "schema"
+    },
+    {
+      "key": "directory.before_repo_root_style",
+      "type": "style",
+      "acts": "Style: before_repo_root_style. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "directory.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: '[$path]($style)[$read_only]($read_only_style) '",
+      "source": "schema"
+    },
+    {
+      "key": "directory.read_only",
+      "type": "text",
+      "acts": "Text or glyph: read_only. Default: '🔒'",
+      "source": "schema"
+    },
+    {
+      "key": "directory.read_only_style",
+      "type": "style",
+      "acts": "Style: read_only_style. Default: 'red'",
+      "source": "schema"
+    },
+    {
+      "key": "directory.repo_root_format",
+      "type": "format",
+      "acts": "Text or glyph: repo_root_format. Default: '[$before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) '",
+      "source": "schema"
+    },
+    {
+      "key": "directory.repo_root_style",
+      "type": "style",
+      "acts": "Style: repo_root_style. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "directory.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'cyan bold'",
+      "source": "schema"
+    },
+    {
+      "key": "directory.truncation_symbol",
+      "type": "text",
+      "acts": "Text or glyph: truncation_symbol. Default: ''",
+      "source": "schema"
+    },
+    {
+      "key": "direnv.allowed_msg",
+      "type": "text",
+      "acts": "Text or glyph: allowed_msg. Default: 'allowed'",
+      "source": "schema"
+    },
+    {
+      "key": "direnv.denied_msg",
+      "type": "text",
+      "acts": "Text or glyph: denied_msg. Default: 'denied'",
+      "source": "schema"
+    },
+    {
+      "key": "direnv.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: '[$symbol$loaded/$allowed]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "direnv.loaded_msg",
+      "type": "text",
+      "acts": "Text or glyph: loaded_msg. Default: 'loaded'",
+      "source": "schema"
+    },
+    {
+      "key": "direnv.not_allowed_msg",
+      "type": "text",
+      "acts": "Text or glyph: not_allowed_msg. Default: 'not allowed'",
+      "source": "schema"
+    },
+    {
+      "key": "direnv.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold bright-yellow'",
+      "source": "schema"
+    },
+    {
+      "key": "direnv.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: 'direnv '",
+      "source": "schema"
+    },
+    {
+      "key": "direnv.unloaded_msg",
+      "type": "text",
+      "acts": "Text or glyph: unloaded_msg. Default: 'not loaded'",
+      "source": "schema"
+    },
+    {
+      "key": "docker_context.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol$context]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "docker_context.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'blue bold'",
+      "source": "schema"
+    },
+    {
+      "key": "docker_context.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🐳 '",
+      "source": "schema"
+    },
+    {
+      "key": "dotnet.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )(🎯 $tfm )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "dotnet.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'blue bold'",
+      "source": "schema"
+    },
+    {
+      "key": "dotnet.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '.NET '",
+      "source": "schema"
+    },
+    {
+      "key": "elixir.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "elixir.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold purple'",
+      "source": "schema"
+    },
+    {
+      "key": "elixir.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '💧 '",
+      "source": "schema"
+    },
+    {
+      "key": "elm.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "elm.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'cyan bold'",
+      "source": "schema"
+    },
+    {
+      "key": "elm.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🌳 '",
+      "source": "schema"
+    },
+    {
+      "key": "erlang.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "erlang.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold red'",
+      "source": "schema"
+    },
+    {
+      "key": "erlang.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '\\ue7b1 '",
+      "source": "schema"
+    },
+    {
+      "key": "fennel.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "fennel.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold green'",
+      "source": "schema"
+    },
+    {
+      "key": "fennel.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🧅 '",
+      "source": "schema"
+    },
+    {
+      "key": "fill.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold black'",
+      "source": "schema"
+    },
+    {
+      "key": "fill.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '.'",
+      "source": "schema"
+    },
+    {
+      "key": "fortran.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version(-$name) )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "fortran.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold purple'",
+      "source": "schema"
+    },
+    {
+      "key": "fortran.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🅵  '",
+      "source": "schema"
+    },
+    {
+      "key": "fossil_branch.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'on [$symbol$branch]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "fossil_branch.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold purple'",
+      "source": "schema"
+    },
+    {
+      "key": "fossil_branch.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '\\ue0a0 '",
+      "source": "schema"
+    },
+    {
+      "key": "fossil_branch.truncation_symbol",
+      "type": "text",
+      "acts": "Text or glyph: truncation_symbol. Default: '…'",
+      "source": "schema"
+    },
+    {
+      "key": "fossil_metrics.added_style",
+      "type": "style",
+      "acts": "Style: added_style. Default: 'bold green'",
+      "source": "schema"
+    },
+    {
+      "key": "fossil_metrics.deleted_style",
+      "type": "style",
+      "acts": "Style: deleted_style. Default: 'bold red'",
+      "source": "schema"
+    },
+    {
+      "key": "fossil_metrics.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: '([+$added]($added_style) )([-$deleted]($deleted_style) )'",
+      "source": "schema"
+    },
+    {
+      "key": "gcloud.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'on [$symbol$account(@$domain)(\\\\($region\\\\))]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "gcloud.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold blue'",
+      "source": "schema"
+    },
+    {
+      "key": "gcloud.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '☁️  '",
+      "source": "schema"
+    },
+    {
+      "key": "git_branch.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'on [$symbol$branch(:$remote_branch)]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "git_branch.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold purple'",
+      "source": "schema"
+    },
+    {
+      "key": "git_branch.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '\\ue0a0 '",
+      "source": "schema"
+    },
+    {
+      "key": "git_branch.truncation_symbol",
+      "type": "text",
+      "acts": "Text or glyph: truncation_symbol. Default: '…'",
+      "source": "schema"
+    },
+    {
+      "key": "git_commit.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: '[\\\\($hash$tag\\\\)]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "git_commit.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'green bold'",
+      "source": "schema"
+    },
+    {
+      "key": "git_commit.tag_symbol",
+      "type": "text",
+      "acts": "Text or glyph: tag_symbol. Default: ' 🏷  '",
+      "source": "schema"
+    },
+    {
+      "key": "git_metrics.added_style",
+      "type": "style",
+      "acts": "Style: added_style. Default: 'bold green'",
+      "source": "schema"
+    },
+    {
+      "key": "git_metrics.deleted_style",
+      "type": "style",
+      "acts": "Style: deleted_style. Default: 'bold red'",
+      "source": "schema"
+    },
+    {
+      "key": "git_metrics.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: '([+$added]($added_style) )([-$deleted]($deleted_style) )'",
+      "source": "schema"
+    },
+    {
+      "key": "git_state.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: '\\\\([$state( $progress_current/$progress_total)]($style)\\\\) '",
+      "source": "schema"
+    },
+    {
+      "key": "git_state.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold yellow'",
+      "source": "schema"
+    },
+    {
+      "key": "git_status.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: '([\\\\[$all_status$ahead_behind\\\\]]($style) )'",
+      "source": "schema"
+    },
+    {
+      "key": "git_status.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'red bold'",
+      "source": "schema"
+    },
+    {
+      "key": "gleam.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "gleam.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold #FFAFF3'",
+      "source": "schema"
+    },
+    {
+      "key": "gleam.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '⭐ '",
+      "source": "schema"
+    },
+    {
+      "key": "golang.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "golang.not_capable_style",
+      "type": "style",
+      "acts": "Style: not_capable_style. Default: 'bold red'",
+      "source": "schema"
+    },
+    {
+      "key": "golang.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold cyan'",
+      "source": "schema"
+    },
+    {
+      "key": "golang.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🐹 '",
+      "source": "schema"
+    },
+    {
+      "key": "gradle.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "gradle.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold bright-cyan'",
+      "source": "schema"
+    },
+    {
+      "key": "gradle.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🅶 '",
+      "source": "schema"
+    },
+    {
+      "key": "guix_shell.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "guix_shell.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'yellow bold'",
+      "source": "schema"
+    },
+    {
+      "key": "guix_shell.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🐃 '",
+      "source": "schema"
+    },
+    {
+      "key": "haskell.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "haskell.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold purple'",
+      "source": "schema"
+    },
+    {
+      "key": "haskell.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: 'λ '",
+      "source": "schema"
+    },
+    {
+      "key": "haxe.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "haxe.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold fg:202'",
+      "source": "schema"
+    },
+    {
+      "key": "haxe.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '⌘ '",
+      "source": "schema"
+    },
+    {
+      "key": "helm.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "helm.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold white'",
+      "source": "schema"
+    },
+    {
+      "key": "helm.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '⎈ '",
+      "source": "schema"
+    },
+    {
+      "key": "hg_branch.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'on [$symbol$branch(:$topic)]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "hg_branch.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold purple'",
+      "source": "schema"
+    },
+    {
+      "key": "hg_branch.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '\\ue0a0 '",
+      "source": "schema"
+    },
+    {
+      "key": "hg_branch.truncation_symbol",
+      "type": "text",
+      "acts": "Text or glyph: truncation_symbol. Default: '…'",
+      "source": "schema"
+    },
+    {
+      "key": "hg_state.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: '\\\\([$state]($style)\\\\) '",
+      "source": "schema"
+    },
+    {
+      "key": "hg_state.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold yellow'",
+      "source": "schema"
+    },
+    {
+      "key": "hostname.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: '[$ssh_symbol$hostname]($style) in '",
+      "source": "schema"
+    },
+    {
+      "key": "hostname.ssh_symbol",
+      "type": "text",
+      "acts": "Text or glyph: ssh_symbol. Default: '🌐 '",
+      "source": "schema"
+    },
+    {
+      "key": "hostname.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'green dimmed bold'",
+      "source": "schema"
+    },
+    {
+      "key": "java.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "java.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'red dimmed'",
+      "source": "schema"
+    },
+    {
+      "key": "java.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '☕ '",
+      "source": "schema"
+    },
+    {
+      "key": "jj_bookmark.diverged_symbol",
+      "type": "text",
+      "acts": "Text or glyph: diverged_symbol. Default: '*'",
+      "source": "schema"
+    },
+    {
+      "key": "jj_bookmark.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'on [$symbol$bookmark(@$remote)$diverged( \\\\(+$overflow_count others\\\\))]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "jj_bookmark.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold purple'",
+      "source": "schema"
+    },
+    {
+      "key": "jj_bookmark.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '\\ue0a0 '",
+      "source": "schema"
+    },
+    {
+      "key": "jj_bookmark.truncation_symbol",
+      "type": "text",
+      "acts": "Text or glyph: truncation_symbol. Default: '…'",
+      "source": "schema"
+    },
+    {
+      "key": "jj_change.change_offset_style",
+      "type": "style",
+      "acts": "Style: change_offset_style. Default: 'bold'",
+      "source": "schema"
+    },
+    {
+      "key": "jj_change.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: '$change '",
+      "source": "schema"
+    },
+    {
+      "key": "jj_change.prefix_style",
+      "type": "style",
+      "acts": "Style: prefix_style. Default: 'green bold'",
+      "source": "schema"
+    },
+    {
+      "key": "jj_change.suffix_style",
+      "type": "style",
+      "acts": "Style: suffix_style. Default: 'dimmed'",
+      "source": "schema"
+    },
+    {
+      "key": "jj_metrics.added_style",
+      "type": "style",
+      "acts": "Style: added_style. Default: 'bold green'",
+      "source": "schema"
+    },
+    {
+      "key": "jj_metrics.deleted_style",
+      "type": "style",
+      "acts": "Style: deleted_style. Default: 'bold red'",
+      "source": "schema"
+    },
+    {
+      "key": "jj_metrics.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: '([+$added]($added_style) )([-$deleted]($deleted_style) )'",
+      "source": "schema"
+    },
+    {
+      "key": "jj_status.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: '([\\\\[$all\\\\]]($style) )'",
+      "source": "schema"
+    },
+    {
+      "key": "jj_status.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold red'",
+      "source": "schema"
+    },
+    {
+      "key": "jobs.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: '[$symbol$number]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "jobs.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold blue'",
+      "source": "schema"
+    },
+    {
+      "key": "jobs.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '✦'",
+      "source": "schema"
+    },
+    {
+      "key": "julia.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "julia.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold purple'",
+      "source": "schema"
+    },
+    {
+      "key": "julia.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: 'ஃ '",
+      "source": "schema"
+    },
+    {
+      "key": "kotlin.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "kotlin.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold blue'",
+      "source": "schema"
+    },
+    {
+      "key": "kotlin.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🅺 '",
+      "source": "schema"
+    },
+    {
+      "key": "kubernetes.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: '[$symbol$context( \\\\($namespace\\\\))]($style) in '",
+      "source": "schema"
+    },
+    {
+      "key": "kubernetes.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'cyan bold'",
+      "source": "schema"
+    },
+    {
+      "key": "kubernetes.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '☸ '",
+      "source": "schema"
+    },
+    {
+      "key": "localip.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: '[$localipv4]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "localip.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'yellow bold'",
+      "source": "schema"
+    },
+    {
+      "key": "lua.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "lua.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold blue'",
+      "source": "schema"
+    },
+    {
+      "key": "lua.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🌙 '",
+      "source": "schema"
+    },
+    {
+      "key": "maven.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "maven.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold bright-cyan'",
+      "source": "schema"
+    },
+    {
+      "key": "maven.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🅼 '",
+      "source": "schema"
+    },
+    {
+      "key": "memory_usage.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via $symbol[$ram( | $swap)]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "memory_usage.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'white bold dimmed'",
+      "source": "schema"
+    },
+    {
+      "key": "memory_usage.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🐏 '",
+      "source": "schema"
+    },
+    {
+      "key": "meson.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol$project]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "meson.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'blue bold'",
+      "source": "schema"
+    },
+    {
+      "key": "meson.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '⬢ '",
+      "source": "schema"
+    },
+    {
+      "key": "meson.truncation_symbol",
+      "type": "text",
+      "acts": "Text or glyph: truncation_symbol. Default: '…'",
+      "source": "schema"
+    },
+    {
+      "key": "mise.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'on [$symbol$health]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "mise.healthy_symbol",
+      "type": "text",
+      "acts": "Text or glyph: healthy_symbol. Default: 'healthy'",
+      "source": "schema"
+    },
+    {
+      "key": "mise.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold purple'",
+      "source": "schema"
+    },
+    {
+      "key": "mise.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: 'mise '",
+      "source": "schema"
+    },
+    {
+      "key": "mise.unhealthy_symbol",
+      "type": "text",
+      "acts": "Text or glyph: unhealthy_symbol. Default: 'unhealthy'",
+      "source": "schema"
+    },
+    {
+      "key": "mojo.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'with [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "mojo.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold 208'",
+      "source": "schema"
+    },
+    {
+      "key": "mojo.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🔥 '",
+      "source": "schema"
+    },
+    {
+      "key": "nats.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: '[$symbol($name )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "nats.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold purple'",
+      "source": "schema"
+    },
+    {
+      "key": "nats.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '✉️ '",
+      "source": "schema"
+    },
+    {
+      "key": "netns.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: '[$symbol \\\\[$name\\\\]]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "netns.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'blue bold dimmed'",
+      "source": "schema"
+    },
+    {
+      "key": "netns.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🛜'",
+      "source": "schema"
+    },
+    {
+      "key": "nim.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "nim.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'yellow bold'",
+      "source": "schema"
+    },
+    {
+      "key": "nim.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '👑 '",
+      "source": "schema"
+    },
+    {
+      "key": "nix_shell.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol$state( \\\\($name\\\\))]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "nix_shell.impure_msg",
+      "type": "text",
+      "acts": "Text or glyph: impure_msg. Default: 'impure'",
+      "source": "schema"
+    },
+    {
+      "key": "nix_shell.pure_msg",
+      "type": "text",
+      "acts": "Text or glyph: pure_msg. Default: 'pure'",
+      "source": "schema"
+    },
+    {
+      "key": "nix_shell.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold blue'",
+      "source": "schema"
+    },
+    {
+      "key": "nix_shell.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '❄️  '",
+      "source": "schema"
+    },
+    {
+      "key": "nix_shell.unknown_msg",
+      "type": "text",
+      "acts": "Text or glyph: unknown_msg. Default: ''",
+      "source": "schema"
+    },
+    {
+      "key": "nodejs.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "nodejs.not_capable_style",
+      "type": "style",
+      "acts": "Style: not_capable_style. Default: 'bold red'",
+      "source": "schema"
+    },
+    {
+      "key": "nodejs.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold green'",
+      "source": "schema"
+    },
+    {
+      "key": "nodejs.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '\\ue718 '",
+      "source": "schema"
+    },
+    {
+      "key": "ocaml.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )(\\\\($switch_indicator$switch_name\\\\) )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "ocaml.global_switch_indicator",
+      "type": "text",
+      "acts": "Text or glyph: global_switch_indicator. Default: ''",
+      "source": "schema"
+    },
+    {
+      "key": "ocaml.local_switch_indicator",
+      "type": "text",
+      "acts": "Text or glyph: local_switch_indicator. Default: '*'",
+      "source": "schema"
+    },
+    {
+      "key": "ocaml.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold yellow'",
+      "source": "schema"
+    },
+    {
+      "key": "ocaml.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🐫 '",
+      "source": "schema"
+    },
+    {
+      "key": "odin.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "odin.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold bright-blue'",
+      "source": "schema"
+    },
+    {
+      "key": "odin.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: 'Ø '",
+      "source": "schema"
+    },
+    {
+      "key": "opa.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "opa.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold blue'",
+      "source": "schema"
+    },
+    {
+      "key": "opa.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🪖 '",
+      "source": "schema"
+    },
+    {
+      "key": "openstack.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'on [$symbol$cloud(\\\\($project\\\\))]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "openstack.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold yellow'",
+      "source": "schema"
+    },
+    {
+      "key": "openstack.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '☁️  '",
+      "source": "schema"
+    },
+    {
+      "key": "os.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: '[$symbol]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "os.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold white'",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.AIX",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Alpaquita",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.AlmaLinux",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Alpine",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.ALTLinux",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Amazon",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Android",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.AOSC",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Arch",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Artix",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Bazzite",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Bluefin",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.CachyOS",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.CentOS",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Debian",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Elementary",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.DragonFly",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Emscripten",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.EndeavourOS",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Fedora",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.FreeBSD",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Garuda",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Gentoo",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.HardenedBSD",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Hurd",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Illumos",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Ios",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.InstantOS",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Kali",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.KDENeon",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Linux",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Mabox",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Macos",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Manjaro",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Mariner",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.MidnightBSD",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Mint",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.NetBSD",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.NixOS",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Nobara",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.OpenBSD",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.OpenCloudOS",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.openEuler",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.openSUSE",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.OracleLinux",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.PikaOS",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Pop",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Raspbian",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Redhat",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.RedHatEnterprise",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.RockyLinux",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Redox",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Solus",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.SUSE",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Ubuntu",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Ultramarine",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Unknown",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Uos",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Void",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Windows",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "os.symbols.Zorin",
+      "type": "text",
+      "acts": "Emoji of this system. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "package.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'is [$symbol$version]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "package.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: '208 bold'",
+      "source": "schema"
+    },
+    {
+      "key": "package.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '📦 '",
+      "source": "schema"
+    },
+    {
+      "key": "perl.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "perl.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: '149 bold'",
+      "source": "schema"
+    },
+    {
+      "key": "perl.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🐪 '",
+      "source": "schema"
+    },
+    {
+      "key": "php.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "php.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: '147 bold'",
+      "source": "schema"
+    },
+    {
+      "key": "php.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🐘 '",
+      "source": "schema"
+    },
+    {
+      "key": "pijul_channel.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'on [$symbol$channel]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "pijul_channel.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold purple'",
+      "source": "schema"
+    },
+    {
+      "key": "pijul_channel.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '\\ue0a0 '",
+      "source": "schema"
+    },
+    {
+      "key": "pijul_channel.truncation_symbol",
+      "type": "text",
+      "acts": "Text or glyph: truncation_symbol. Default: '…'",
+      "source": "schema"
+    },
+    {
+      "key": "pixi.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )(\\\\($environment\\\\) )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "pixi.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'yellow bold'",
+      "source": "schema"
+    },
+    {
+      "key": "pixi.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🧚 '",
+      "source": "schema"
+    },
+    {
+      "key": "pulumi.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($username@)$stack]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "pulumi.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold 5'",
+      "source": "schema"
+    },
+    {
+      "key": "pulumi.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '\\uf1b2 '",
+      "source": "schema"
+    },
+    {
+      "key": "purescript.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "purescript.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold white'",
+      "source": "schema"
+    },
+    {
+      "key": "purescript.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '<=> '",
+      "source": "schema"
+    },
+    {
+      "key": "python.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [${symbol}${pyenv_prefix}(${version} )(\\\\($virtualenv\\\\) )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "python.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'yellow bold'",
+      "source": "schema"
+    },
+    {
+      "key": "python.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🐍 '",
+      "source": "schema"
+    },
+    {
+      "key": "quarto.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "quarto.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold #75AADB'",
+      "source": "schema"
+    },
+    {
+      "key": "quarto.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '⨁ '",
+      "source": "schema"
+    },
+    {
+      "key": "raku.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version-$vm_version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "raku.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: '149 bold'",
+      "source": "schema"
+    },
+    {
+      "key": "raku.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🦋 '",
+      "source": "schema"
+    },
+    {
+      "key": "red.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "red.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'red bold'",
+      "source": "schema"
+    },
+    {
+      "key": "red.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🔺 '",
+      "source": "schema"
+    },
+    {
+      "key": "rlang.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "rlang.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'blue bold'",
+      "source": "schema"
+    },
+    {
+      "key": "rlang.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '📐 '",
+      "source": "schema"
+    },
+    {
+      "key": "ruby.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "ruby.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold red'",
+      "source": "schema"
+    },
+    {
+      "key": "ruby.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '💎 '",
+      "source": "schema"
+    },
+    {
+      "key": "rust.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "rust.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold red'",
+      "source": "schema"
+    },
+    {
+      "key": "rust.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🦀 '",
+      "source": "schema"
+    },
+    {
+      "key": "scala.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "scala.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'red bold'",
+      "source": "schema"
+    },
+    {
+      "key": "scala.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🆂 '",
+      "source": "schema"
+    },
+    {
+      "key": "scaleway.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'on [$symbol($profile )(\\\\($zone\\\\) )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "scaleway.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'purple'",
+      "source": "schema"
+    },
+    {
+      "key": "scaleway.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '☁️  '",
+      "source": "schema"
+    },
+    {
+      "key": "shell.bash_indicator",
+      "type": "text",
+      "acts": "Text or glyph: bash_indicator. Default: 'bsh'",
+      "source": "schema"
+    },
+    {
+      "key": "shell.cmd_indicator",
+      "type": "text",
+      "acts": "Text or glyph: cmd_indicator. Default: 'cmd'",
+      "source": "schema"
+    },
+    {
+      "key": "shell.elvish_indicator",
+      "type": "text",
+      "acts": "Text or glyph: elvish_indicator. Default: 'esh'",
+      "source": "schema"
+    },
+    {
+      "key": "shell.fish_indicator",
+      "type": "text",
+      "acts": "Text or glyph: fish_indicator. Default: 'fsh'",
+      "source": "schema"
+    },
+    {
+      "key": "shell.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: '[$indicator]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "shell.ion_indicator",
+      "type": "text",
+      "acts": "Text or glyph: ion_indicator. Default: 'ion'",
+      "source": "schema"
+    },
+    {
+      "key": "shell.nu_indicator",
+      "type": "text",
+      "acts": "Text or glyph: nu_indicator. Default: 'nu'",
+      "source": "schema"
+    },
+    {
+      "key": "shell.powershell_indicator",
+      "type": "text",
+      "acts": "Text or glyph: powershell_indicator. Default: 'psh'",
+      "source": "schema"
+    },
+    {
+      "key": "shell.pwsh_indicator",
+      "type": "text",
+      "acts": "Text or glyph: pwsh_indicator. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "shell.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'white bold'",
+      "source": "schema"
+    },
+    {
+      "key": "shell.tcsh_indicator",
+      "type": "text",
+      "acts": "Text or glyph: tcsh_indicator. Default: 'tsh'",
+      "source": "schema"
+    },
+    {
+      "key": "shell.unknown_indicator",
+      "type": "text",
+      "acts": "Text or glyph: unknown_indicator. Default: ''",
+      "source": "schema"
+    },
+    {
+      "key": "shell.xonsh_indicator",
+      "type": "text",
+      "acts": "Text or glyph: xonsh_indicator. Default: 'xsh'",
+      "source": "schema"
+    },
+    {
+      "key": "shell.zsh_indicator",
+      "type": "text",
+      "acts": "Text or glyph: zsh_indicator. Default: 'zsh'",
+      "source": "schema"
+    },
+    {
+      "key": "shlvl.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: '[$symbol$shlvl]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "shlvl.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold yellow'",
+      "source": "schema"
+    },
+    {
+      "key": "shlvl.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '↕️  '",
+      "source": "schema"
+    },
+    {
+      "key": "singularity.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: '[$symbol\\\\[$env\\\\]]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "singularity.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'blue bold dimmed'",
+      "source": "schema"
+    },
+    {
+      "key": "singularity.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: ''",
+      "source": "schema"
+    },
+    {
+      "key": "solidity.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version)]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "solidity.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold blue'",
+      "source": "schema"
+    },
+    {
+      "key": "solidity.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: 'S '",
+      "source": "schema"
+    },
+    {
+      "key": "spack.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol$environment]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "spack.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'blue bold'",
+      "source": "schema"
+    },
+    {
+      "key": "spack.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🅢 '",
+      "source": "schema"
+    },
+    {
+      "key": "status.failure_style",
+      "type": "style",
+      "acts": "Style: failure_style. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "status.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: '[$symbol$status]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "status.not_executable_symbol",
+      "type": "text",
+      "acts": "Text or glyph: not_executable_symbol. Default: '🚫'",
+      "source": "schema"
+    },
+    {
+      "key": "status.not_found_symbol",
+      "type": "text",
+      "acts": "Text or glyph: not_found_symbol. Default: '🔍'",
+      "source": "schema"
+    },
+    {
+      "key": "status.pipestatus_format",
+      "type": "format",
+      "acts": "Text or glyph: pipestatus_format. Default: '\\\\[$pipestatus\\\\] => [$symbol$common_meaning$signal_name$maybe_int]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "status.pipestatus_segment_format",
+      "type": "format",
+      "acts": "Text or glyph: pipestatus_segment_format. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "status.sigint_symbol",
+      "type": "text",
+      "acts": "Text or glyph: sigint_symbol. Default: '🧱'",
+      "source": "schema"
+    },
+    {
+      "key": "status.signal_symbol",
+      "type": "text",
+      "acts": "Text or glyph: signal_symbol. Default: '⚡'",
+      "source": "schema"
+    },
+    {
+      "key": "status.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold red'",
+      "source": "schema"
+    },
+    {
+      "key": "status.success_style",
+      "type": "style",
+      "acts": "Style: success_style. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "status.success_symbol",
+      "type": "text",
+      "acts": "Text or glyph: success_symbol. Default: ''",
+      "source": "schema"
+    },
+    {
+      "key": "status.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '❌'",
+      "source": "schema"
+    },
+    {
+      "key": "sudo.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: '[as $symbol]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "sudo.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold blue'",
+      "source": "schema"
+    },
+    {
+      "key": "sudo.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🧙 '",
+      "source": "schema"
+    },
+    {
+      "key": "swift.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "swift.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold 202'",
+      "source": "schema"
+    },
+    {
+      "key": "swift.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '🐦 '",
+      "source": "schema"
+    },
+    {
+      "key": "terraform.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol$workspace]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "terraform.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold 105'",
+      "source": "schema"
+    },
+    {
+      "key": "terraform.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '💠 '",
+      "source": "schema"
+    },
+    {
+      "key": "time.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'at [$time]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "time.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold yellow'",
+      "source": "schema"
+    },
+    {
+      "key": "typst.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "typst.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold #0093A7'",
+      "source": "schema"
+    },
+    {
+      "key": "typst.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: 't '",
+      "source": "schema"
+    },
+    {
+      "key": "username.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: '[$user]($style) in '",
+      "source": "schema"
+    },
+    {
+      "key": "vagrant.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "vagrant.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'cyan bold'",
+      "source": "schema"
+    },
+    {
+      "key": "vagrant.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '⍱ '",
+      "source": "schema"
+    },
+    {
+      "key": "vcsh.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'vcsh [$symbol$repo]($style) '",
+      "source": "schema"
+    },
+    {
+      "key": "vcsh.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold yellow'",
+      "source": "schema"
+    },
+    {
+      "key": "vcsh.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: ''",
+      "source": "schema"
+    },
+    {
+      "key": "vlang.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "vlang.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'blue bold'",
+      "source": "schema"
+    },
+    {
+      "key": "vlang.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: 'V '",
+      "source": "schema"
+    },
+    {
+      "key": "xmake.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "xmake.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold green'",
+      "source": "schema"
+    },
+    {
+      "key": "xmake.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '△ '",
+      "source": "schema"
+    },
+    {
+      "key": "zig.format",
+      "type": "format",
+      "acts": "What the module writes, with the style of each part. Default: 'via [$symbol($version )]($style)'",
+      "source": "schema"
+    },
+    {
+      "key": "zig.style",
+      "type": "style",
+      "acts": "Style of the module: color and weight. Default: 'bold yellow'",
+      "source": "schema"
+    },
+    {
+      "key": "zig.symbol",
+      "type": "text",
+      "acts": "Text before the value. Default: '↯ '",
+      "source": "schema"
+    },
+    {
+      "key": "username.style_user",
+      "type": "style",
+      "acts": "Style: style_user. Default: 'yellow bold'",
+      "source": "schema"
+    },
+    {
+      "key": "username.style_root",
+      "type": "style",
+      "acts": "Style: style_root. Default: 'red bold'",
+      "source": "schema"
+    },
+    {
+      "key": "git_state.rebase",
+      "type": "text",
+      "acts": "Text or glyph: rebase. Default: 'REBASING'",
+      "source": "schema"
+    },
+    {
+      "key": "git_state.merge",
+      "type": "text",
+      "acts": "Text or glyph: merge. Default: 'MERGING'",
+      "source": "schema"
+    },
+    {
+      "key": "git_state.revert",
+      "type": "text",
+      "acts": "Text or glyph: revert. Default: 'REVERTING'",
+      "source": "schema"
+    },
+    {
+      "key": "git_state.cherry_pick",
+      "type": "text",
+      "acts": "Text or glyph: cherry_pick. Default: 'CHERRY-PICKING'",
+      "source": "schema"
+    },
+    {
+      "key": "git_state.bisect",
+      "type": "text",
+      "acts": "Text or glyph: bisect. Default: 'BISECTING'",
+      "source": "schema"
+    },
+    {
+      "key": "git_state.am",
+      "type": "text",
+      "acts": "Text or glyph: am. Default: 'AM'",
+      "source": "schema"
+    },
+    {
+      "key": "git_state.am_or_rebase",
+      "type": "text",
+      "acts": "Text or glyph: am_or_rebase. Default: 'AM/REBASE'",
+      "source": "schema"
+    },
+    {
+      "key": "hg_state.merge",
+      "type": "text",
+      "acts": "Text or glyph: merge. Default: 'MERGING'",
+      "source": "schema"
+    },
+    {
+      "key": "hg_state.rebase",
+      "type": "text",
+      "acts": "Text or glyph: rebase. Default: 'REBASING'",
+      "source": "schema"
+    },
+    {
+      "key": "hg_state.update",
+      "type": "text",
+      "acts": "Text or glyph: update. Default: 'UPDATING'",
+      "source": "schema"
+    },
+    {
+      "key": "hg_state.bisect",
+      "type": "text",
+      "acts": "Text or glyph: bisect. Default: 'BISECTING'",
+      "source": "schema"
+    },
+    {
+      "key": "hg_state.shelve",
+      "type": "text",
+      "acts": "Text or glyph: shelve. Default: 'SHELVING'",
+      "source": "schema"
+    },
+    {
+      "key": "hg_state.graft",
+      "type": "text",
+      "acts": "Text or glyph: graft. Default: 'GRAFTING'",
+      "source": "schema"
+    },
+    {
+      "key": "hg_state.transplant",
+      "type": "text",
+      "acts": "Text or glyph: transplant. Default: 'TRANSPLANTING'",
+      "source": "schema"
+    },
+    {
+      "key": "hg_state.histedit",
+      "type": "text",
+      "acts": "Text or glyph: histedit. Default: 'HISTEDITING'",
+      "source": "schema"
+    },
+    {
+      "key": "git_status.conflicted",
+      "type": "text",
+      "acts": "Text or glyph: conflicted. Default: '='",
+      "source": "schema"
+    },
+    {
+      "key": "git_status.deleted",
+      "type": "text",
+      "acts": "Text or glyph: deleted. Default: '✘'",
+      "source": "schema"
+    },
+    {
+      "key": "git_status.untracked",
+      "type": "text",
+      "acts": "Text or glyph: untracked. Default: '?'",
+      "source": "schema"
+    },
+    {
+      "key": "git_status.modified",
+      "type": "text",
+      "acts": "Text or glyph: modified. Default: '!'",
+      "source": "schema"
+    },
+    {
+      "key": "git_status.typechanged",
+      "type": "text",
+      "acts": "Text or glyph: typechanged. Default: ''",
+      "source": "schema"
+    },
+    {
+      "key": "git_status.renamed",
+      "type": "text",
+      "acts": "Text or glyph: renamed. Default: '»'",
+      "source": "schema"
+    },
+    {
+      "key": "git_status.staged",
+      "type": "text",
+      "acts": "Text or glyph: staged. Default: '+'",
+      "source": "schema"
+    },
+    {
+      "key": "git_status.ahead",
+      "type": "text",
+      "acts": "Text or glyph: ahead. Default: '⇡'",
+      "source": "schema"
+    },
+    {
+      "key": "git_status.behind",
+      "type": "text",
+      "acts": "Text or glyph: behind. Default: '⇣'",
+      "source": "schema"
+    },
+    {
+      "key": "git_status.diverged",
+      "type": "text",
+      "acts": "Text or glyph: diverged. Default: '⇕'",
+      "source": "schema"
+    },
+    {
+      "key": "jj_status.conflicted",
+      "type": "text",
+      "acts": "Text or glyph: conflicted. Default: '!'",
+      "source": "schema"
+    },
+    {
+      "key": "jj_status.deleted",
+      "type": "text",
+      "acts": "Text or glyph: deleted. Default: '✘'",
+      "source": "schema"
+    },
+    {
+      "key": "jj_status.added",
+      "type": "text",
+      "acts": "Text or glyph: added. Default: '+'",
+      "source": "schema"
+    },
+    {
+      "key": "jj_status.copied",
+      "type": "text",
+      "acts": "Text or glyph: copied. Default: '='",
+      "source": "schema"
+    },
+    {
+      "key": "jj_status.modified",
+      "type": "text",
+      "acts": "Text or glyph: modified. Default: '~'",
+      "source": "schema"
+    },
+    {
+      "key": "jj_status.renamed",
+      "type": "text",
+      "acts": "Text or glyph: renamed. Default: '»'",
+      "source": "schema"
+    },
+    {
+      "key": "jj_status.description_empty",
+      "type": "text",
+      "acts": "Text or glyph: description_empty. Default: '◌'",
+      "source": "schema"
+    },
+    {
+      "key": "jj_status.immutable",
+      "type": "text",
+      "acts": "Text or glyph: immutable. Default: '◆'",
+      "source": "schema"
+    },
+    {
+      "key": "battery.display[0].style",
+      "type": "style",
+      "acts": "Style: display[0].style. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "claude_context.display[0].style",
+      "type": "style",
+      "acts": "Style: display[0].style. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "claude_context.display[1].style",
+      "type": "style",
+      "acts": "Style: display[1].style. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "claude_context.display[2].style",
+      "type": "style",
+      "acts": "Style: display[2].style. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "claude_context.display[3].style",
+      "type": "style",
+      "acts": "Style: display[3].style. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "claude_cost.display[0].style",
+      "type": "style",
+      "acts": "Style: display[0].style. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "claude_cost.display[1].style",
+      "type": "style",
+      "acts": "Style: display[1].style. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "claude_cost.display[2].style",
+      "type": "style",
+      "acts": "Style: display[2].style. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "git_status.stashed",
+      "type": "text",
+      "acts": "Text or glyph: stashed. Default: '\\\\$'",
+      "source": "schema"
+    },
+    {
+      "key": "git_status.up_to_date",
+      "type": "text",
+      "acts": "Text or glyph: up_to_date. Default: ''",
+      "source": "schema"
+    },
+    {
+      "key": "git_status.worktree_added",
+      "type": "text",
+      "acts": "Text or glyph: worktree_added. Default: ''",
+      "source": "schema"
+    },
+    {
+      "key": "git_status.worktree_deleted",
+      "type": "text",
+      "acts": "Text or glyph: worktree_deleted. Default: ''",
+      "source": "schema"
+    },
+    {
+      "key": "git_status.worktree_modified",
+      "type": "text",
+      "acts": "Text or glyph: worktree_modified. Default: ''",
+      "source": "schema"
+    },
+    {
+      "key": "git_status.worktree_typechanged",
+      "type": "text",
+      "acts": "Text or glyph: worktree_typechanged. Default: ''",
+      "source": "schema"
+    },
+    {
+      "key": "git_status.index_added",
+      "type": "text",
+      "acts": "Text or glyph: index_added. Default: ''",
+      "source": "schema"
+    },
+    {
+      "key": "git_status.index_deleted",
+      "type": "text",
+      "acts": "Text or glyph: index_deleted. Default: ''",
+      "source": "schema"
+    },
+    {
+      "key": "git_status.index_modified",
+      "type": "text",
+      "acts": "Text or glyph: index_modified. Default: ''",
+      "source": "schema"
+    },
+    {
+      "key": "git_status.index_typechanged",
+      "type": "text",
+      "acts": "Text or glyph: index_typechanged. Default: ''",
+      "source": "schema"
+    },
+    {
+      "key": "jj_status.description_present",
+      "type": "text",
+      "acts": "Text or glyph: description_present. Default: ''",
+      "source": "schema"
+    },
+    {
+      "key": "jj_status.hidden",
+      "type": "text",
+      "acts": "Text or glyph: hidden. Default: ''",
+      "source": "schema"
+    },
+    {
+      "key": "battery.display[0].charging_symbol",
+      "type": "text",
+      "acts": "Text or glyph: display[0].charging_symbol. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "battery.display[0].discharging_symbol",
+      "type": "text",
+      "acts": "Text or glyph: display[0].discharging_symbol. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "kubernetes.contexts[].style",
+      "type": "style",
+      "acts": "Style: contexts[].style. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "kubernetes.contexts[].symbol",
+      "type": "text",
+      "acts": "Text or glyph: contexts[].symbol. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "custom.<name>.style",
+      "type": "style",
+      "acts": "Style: <name>.style. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "custom.<name>.symbol",
+      "type": "text",
+      "acts": "Text or glyph: <name>.symbol. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "custom.<name>.format",
+      "type": "format",
+      "acts": "Text or glyph: <name>.format. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "env_var.<name>.style",
+      "type": "style",
+      "acts": "Style: <name>.style. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "env_var.<name>.symbol",
+      "type": "text",
+      "acts": "Text or glyph: <name>.symbol. Unset by default",
+      "source": "schema"
+    },
+    {
+      "key": "env_var.<name>.format",
+      "type": "format",
+      "acts": "Text or glyph: <name>.format. Unset by default",
+      "source": "schema"
+    }
+  ]
+}

@@ -1,0 +1,2833 @@
+{
+  "entries": [
+    {
+      "keys": [
+        "continuation_prompt"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "[∙](bright-black) ",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "aws.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "(  [$symbol](bright-black)[$profile( $duration)]($style))",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "aws.style",
+        "azure.style",
+        "buf.style",
+        "bun.style",
+        "c.style",
+        "claude_model.style",
+        "cmake.style",
+        "cobol.style",
+        "conda.style",
+        "container.style",
+        "cpp.style",
+        "crystal.style",
+        "daml.style",
+        "dart.style",
+        "deno.style",
+        "direnv.style",
+        "docker_context.style",
+        "dotnet.style",
+        "elixir.style",
+        "elm.style",
+        "erlang.style",
+        "fennel.style",
+        "fill.style",
+        "fortran.style",
+        "fossil_branch.style",
+        "gcloud.style",
+        "git_branch.style",
+        "git_commit.style",
+        "git_status.style",
+        "gleam.style",
+        "golang.style",
+        "gradle.style",
+        "guix_shell.style",
+        "haskell.style",
+        "haxe.style",
+        "helm.style",
+        "hg_branch.style",
+        "hostname.style",
+        "java.style",
+        "jj_bookmark.style",
+        "jj_status.style",
+        "jobs.style",
+        "julia.style",
+        "kotlin.style",
+        "kubernetes.style",
+        "localip.style",
+        "lua.style",
+        "maven.style",
+        "meson.style",
+        "mise.style",
+        "mojo.style",
+        "nats.style",
+        "netns.style",
+        "nim.style",
+        "nix_shell.style",
+        "nodejs.style",
+        "ocaml.style",
+        "odin.style",
+        "opa.style",
+        "openstack.style",
+        "os.style",
+        "package.style",
+        "perl.style",
+        "php.style",
+        "pijul_channel.style",
+        "pixi.style",
+        "pulumi.style",
+        "purescript.style",
+        "python.style",
+        "quarto.style",
+        "raku.style",
+        "red.style",
+        "rlang.style",
+        "ruby.style",
+        "rust.style",
+        "scala.style",
+        "scaleway.style",
+        "shell.style",
+        "shlvl.style",
+        "singularity.style",
+        "solidity.style",
+        "spack.style",
+        "sudo.style",
+        "swift.style",
+        "terraform.style",
+        "typst.style",
+        "vagrant.style",
+        "vcsh.style",
+        "vlang.style",
+        "xmake.style",
+        "zig.style"
+      ],
+      "status": "assigned",
+      "function": "content.text",
+      "role": "text",
+      "value": "body",
+      "format": "none",
+      "on": [
+        "canvas"
+      ],
+      "level": "body",
+      "rule": "color.md#121-regions-by-function",
+      "reason": "Color is for states. A label or a name takes a neutral (color.md rule 9)."
+    },
+    {
+      "keys": [
+        "azure.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "  [$symbol](bright-black)[$subscription]($style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "battery.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "  [$symbol](bright-black)[$percentage]($style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "buf.format",
+        "bun.format",
+        "cmake.format",
+        "cobol.format",
+        "crystal.format",
+        "daml.format",
+        "dart.format",
+        "deno.format",
+        "elixir.format",
+        "elm.format",
+        "erlang.format",
+        "fennel.format",
+        "gleam.format",
+        "golang.format",
+        "gradle.format",
+        "haskell.format",
+        "haxe.format",
+        "helm.format",
+        "java.format",
+        "julia.format",
+        "kotlin.format",
+        "lua.format",
+        "maven.format",
+        "mojo.format",
+        "nim.format",
+        "nodejs.format",
+        "odin.format",
+        "opa.format",
+        "package.format",
+        "perl.format",
+        "php.format",
+        "purescript.format",
+        "quarto.format",
+        "red.format",
+        "rlang.format",
+        "ruby.format",
+        "rust.format",
+        "scala.format",
+        "solidity.format",
+        "swift.format",
+        "typst.format",
+        "vagrant.format",
+        "vlang.format",
+        "xmake.format",
+        "zig.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "  [$symbol](bright-black)[$version]($style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "c.format",
+        "cpp.format",
+        "fortran.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "  [$symbol](bright-black)[$version(-$name)]($style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "character.error_symbol"
+      ],
+      "status": "assigned",
+      "function": "state.error",
+      "role": "state",
+      "value": "coral",
+      "format": "[×](bold red)",
+      "on": [
+        "canvas"
+      ],
+      "level": "marker",
+      "rule": "color.md#8-semantic-states",
+      "reason": "The shape changes with the color (color.md rule 6)."
+    },
+    {
+      "keys": [
+        "character.success_symbol"
+      ],
+      "status": "assigned",
+      "function": "content.heading",
+      "role": "text",
+      "value": "ink",
+      "format": "[›](bold)",
+      "on": [
+        "canvas"
+      ],
+      "level": "ink",
+      "rule": "color.md#125-limited-targets",
+      "reason": "Success is the usual case and has no color."
+    },
+    {
+      "keys": [
+        "character.vimcmd_replace_one_symbol"
+      ],
+      "status": "assigned",
+      "function": "content.heading",
+      "role": "text",
+      "value": "ink",
+      "format": "[r](bold)",
+      "on": [
+        "canvas"
+      ],
+      "level": "ink",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "character.vimcmd_replace_symbol"
+      ],
+      "status": "assigned",
+      "function": "content.heading",
+      "role": "text",
+      "value": "ink",
+      "format": "[R](bold)",
+      "on": [
+        "canvas"
+      ],
+      "level": "ink",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "character.vimcmd_symbol"
+      ],
+      "status": "assigned",
+      "function": "content.heading",
+      "role": "text",
+      "value": "ink",
+      "format": "[‹](bold)",
+      "on": [
+        "canvas"
+      ],
+      "level": "ink",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "character.vimcmd_visual_symbol"
+      ],
+      "status": "assigned",
+      "function": "content.heading",
+      "role": "text",
+      "value": "ink",
+      "format": "[V](bold)",
+      "on": [
+        "canvas"
+      ],
+      "level": "ink",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "claude_context.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "  [$symbol](bright-black)[$gauge $percentage]($style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "claude_cost.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "  [$symbol](bright-black)[\\$$cost]($style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "claude_model.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "[$symbol](bright-black)[$model]($style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "cmd_duration.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "  [ ](bright-black)[$duration]($style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "cmd_duration.style",
+        "directory.read_only_style",
+        "jj_change.suffix_style",
+        "time.style"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "bright-black",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "conda.format",
+        "spack.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "  [$symbol](bright-black)[$environment]($style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "container.format",
+        "netns.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "[$symbol](bright-black)[$name]($style)  ",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "directory.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "[ ](bright-black)[$path]($style)[$read_only]($read_only_style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "directory.style"
+      ],
+      "status": "assigned",
+      "function": "content.heading",
+      "role": "text",
+      "value": "ink",
+      "format": "bold",
+      "on": [
+        "canvas"
+      ],
+      "level": "ink",
+      "rule": "color.md#125-limited-targets",
+      "reason": "Where the prompt is: the title of each block."
+    },
+    {
+      "keys": [
+        "direnv.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "  [$symbol](bright-black)[$loaded/$allowed]($style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "docker_context.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "  [$symbol](bright-black)[$context]($style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "dotnet.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "  [$symbol](bright-black)[$version( $tfm)]($style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "fossil_branch.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "  [$symbol](bright-black)[$branch]($style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "fossil_metrics.added_style",
+        "git_metrics.added_style",
+        "jj_metrics.added_style"
+      ],
+      "status": "assigned",
+      "function": "vcs.added",
+      "role": "state",
+      "value": "grove",
+      "format": "green",
+      "on": [
+        "canvas"
+      ],
+      "level": "marker",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "fossil_metrics.deleted_style",
+        "git_metrics.deleted_style",
+        "jj_metrics.deleted_style"
+      ],
+      "status": "assigned",
+      "function": "vcs.removed",
+      "role": "state",
+      "value": "coral",
+      "format": "red",
+      "on": [
+        "canvas"
+      ],
+      "level": "marker",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "gcloud.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "  [$symbol](bright-black)[$account(@$domain)( \\($region\\))]($style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "git_branch.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "  [$symbol](bright-black)[$branch(:$remote_branch)]($style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "git_metrics.format",
+        "jj_metrics.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "( [+$added]($added_style))( [-$deleted]($deleted_style))",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "git_state.style"
+      ],
+      "status": "assigned",
+      "function": "state.warning",
+      "role": "state",
+      "value": "gold",
+      "format": "yellow",
+      "on": [
+        "canvas"
+      ],
+      "level": "marker",
+      "rule": "color.md#8-semantic-states",
+      "reason": "A repository in the middle of an operation needs an action before it is as usual."
+    },
+    {
+      "keys": [
+        "git_status.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "( [$ahead_behind]($style))( $conflicted$deleted$untracked$modified$typechanged$renamed$staged)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "golang.not_capable_style",
+        "nodejs.not_capable_style"
+      ],
+      "status": "assigned",
+      "function": "state.error",
+      "role": "state",
+      "value": "coral",
+      "format": "red underline",
+      "on": [
+        "canvas"
+      ],
+      "level": "marker",
+      "rule": "color.md#8-semantic-states",
+      "reason": "The version does not meet what the project asks for. The underline says it without color."
+    },
+    {
+      "keys": [
+        "hg_branch.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "  [$symbol](bright-black)[$branch(:$topic)]($style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "hg_state.style",
+        "battery.display[0].style",
+        "claude_context.display[3].style",
+        "claude_cost.display[2].style"
+      ],
+      "status": "assigned",
+      "function": "state.warning",
+      "role": "state",
+      "value": "gold",
+      "format": "yellow",
+      "on": [
+        "canvas"
+      ],
+      "level": "marker",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "hostname.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "[$ssh_symbol](bright-black)[$hostname]($style)  ",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "jj_bookmark.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "  [$symbol](bright-black)[$bookmark(@$remote)$diverged( \\(+$overflow_count others\\))]($style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "jj_change.change_offset_style",
+        "username.style_user",
+        "claude_context.display[0].style",
+        "claude_context.display[1].style",
+        "claude_context.display[2].style",
+        "claude_cost.display[0].style",
+        "claude_cost.display[1].style"
+      ],
+      "status": "assigned",
+      "function": "content.text",
+      "role": "text",
+      "value": "body",
+      "format": "none",
+      "on": [
+        "canvas"
+      ],
+      "level": "body",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "jj_change.prefix_style"
+      ],
+      "status": "assigned",
+      "function": "content.heading",
+      "role": "text",
+      "value": "ink",
+      "format": "bold",
+      "on": [
+        "canvas"
+      ],
+      "level": "ink",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The part to type."
+    },
+    {
+      "keys": [
+        "jj_status.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "$conflicted$description$immutable( $deleted$added$copied$modified$renamed)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "jobs.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "  [$symbol](bright-black)[$number]($style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "kubernetes.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "  [$symbol](bright-black)[$context( \\($namespace\\))]($style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "localip.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "[ip ](bright-black)[$localipv4]($style)  ",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "memory_usage.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "  [$symbol](bright-black)[$ram( | $swap)]($style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "memory_usage.style"
+      ],
+      "status": "assigned",
+      "function": "state.warning",
+      "role": "state",
+      "value": "gold",
+      "format": "yellow",
+      "on": [
+        "canvas"
+      ],
+      "level": "marker",
+      "rule": "color.md#8-semantic-states",
+      "reason": "Shown only past its threshold."
+    },
+    {
+      "keys": [
+        "meson.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "  [$symbol](bright-black)[$project]($style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "mise.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "  [$symbol](bright-black)[$health]($style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "nats.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "  [$symbol](bright-black)[$name]($style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "nix_shell.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "  [$symbol](bright-black)[$state( \\($name\\))]($style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "ocaml.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "  [$symbol](bright-black)[$version( \\($switch_indicator$switch_name\\))]($style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "openstack.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "  [$symbol](bright-black)[$cloud( \\($project\\))]($style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "pijul_channel.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "  [$symbol](bright-black)[$channel]($style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "pixi.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "(  [󰏖 ](bright-black)[$environment]($style))",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "pulumi.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "  [$symbol](bright-black)[($username@)$stack]($style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "python.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "(  [ ](bright-black)[$virtualenv]($style))",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "raku.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "  [$symbol](bright-black)[$version(-$vm_version)]($style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "scaleway.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "  [$symbol](bright-black)[$profile( \\($zone\\))]($style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "shlvl.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "[$symbol](bright-black)[$shlvl]($style)  ",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "singularity.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "[$symbol](bright-black)[$env]($style)  ",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "status.style"
+      ],
+      "status": "assigned",
+      "function": "state.error",
+      "role": "state",
+      "value": "coral",
+      "format": "red",
+      "on": [
+        "canvas"
+      ],
+      "level": "marker",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "terraform.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "  [$symbol](bright-black)[$workspace]($style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "username.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "[ ](bright-black)[$user]($style)  ",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "vcsh.format"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": "  [$symbol](bright-black)[$repo]($style)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "The icon or word is metadata, Faint, and the value takes `style`."
+    },
+    {
+      "keys": [
+        "username.style_root"
+      ],
+      "status": "assigned",
+      "function": "content.text",
+      "role": "text",
+      "value": "body",
+      "format": "none",
+      "on": [
+        "canvas"
+      ],
+      "level": "body",
+      "rule": "color.md#121-regions-by-function",
+      "limit": "A root session has no color: the rules have no role for it. The name `root` tells it."
+    },
+    {
+      "keys": [
+        "git_status.conflicted"
+      ],
+      "status": "assigned",
+      "function": "vcs.conflict",
+      "role": "state",
+      "value": "orchid",
+      "format": " [$count conflicted](purple)",
+      "on": [
+        "canvas"
+      ],
+      "level": "marker",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "git_status.deleted",
+        "jj_status.deleted"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": " [](bright-black)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "Changes are the usual state of a repository at work, so the mark is Faint and has no count. The lines after it keep the color."
+    },
+    {
+      "keys": [
+        "git_status.untracked",
+        "jj_status.added",
+        "jj_status.copied"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": " [](bright-black)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "Changes are the usual state of a repository at work, so the mark is Faint and has no count. The lines after it keep the color."
+    },
+    {
+      "keys": [
+        "git_status.modified",
+        "git_status.typechanged",
+        "jj_status.modified"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": " [](bright-black)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "Changes are the usual state of a repository at work, so the mark is Faint and has no count. The lines after it keep the color."
+    },
+    {
+      "keys": [
+        "git_status.renamed",
+        "jj_status.renamed"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": " [](bright-black)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "Changes are the usual state of a repository at work, so the mark is Faint and has no count. The lines after it keep the color."
+    },
+    {
+      "keys": [
+        "git_status.staged"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": " [](bright-black)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "Changes are the usual state of a repository at work, so the mark is Faint and has no count. The lines after it keep the color."
+    },
+    {
+      "keys": [
+        "jj_status.conflicted"
+      ],
+      "status": "assigned",
+      "function": "vcs.conflict",
+      "role": "state",
+      "value": "orchid",
+      "format": " [conflict](purple)",
+      "on": [
+        "canvas"
+      ],
+      "level": "marker",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "jj_status.description_empty"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": " [no description](bright-black)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "jj_status.immutable"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": " [immutable](bright-black)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "aws.expiration_symbol"
+      ],
+      "status": "assigned",
+      "function": "content.text",
+      "role": "setting",
+      "literal": "expired",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "aws.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": "󰸏 ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "azure.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "battery.charging_symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": "charging ",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "battery.discharging_symbol",
+        "battery.empty_symbol",
+        "battery.full_symbol",
+        "battery.paused_symbol",
+        "battery.unknown_symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": "battery ",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "buf.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "bun.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "c.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "claude_context.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": "context ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "claude_cost.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": "cost ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "claude_model.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": "model ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "cmake.symbol",
+        "xmake.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "cobol.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "conda.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "container.symbol",
+        "singularity.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "cpp.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "crystal.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "daml.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": "daml ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "dart.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "deno.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "directory.read_only"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " read-only",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "direnv.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "docker_context.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "dotnet.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "elixir.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "elm.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "erlang.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "fennel.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "fill.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "fortran.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "fossil_branch.symbol",
+        "git_branch.symbol",
+        "hg_branch.symbol",
+        "jj_bookmark.symbol",
+        "pijul_channel.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "fossil_metrics.format"
+      ],
+      "status": "assigned",
+      "function": "content.text",
+      "role": "setting",
+      "literal": "(  [+$added]($added_style))( [-$deleted]($deleted_style))",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "gcloud.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": "󱇶 ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "git_commit.format"
+      ],
+      "status": "assigned",
+      "function": "content.text",
+      "role": "setting",
+      "literal": " [$hash$tag]($style)",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "git_state.format"
+      ],
+      "status": "assigned",
+      "function": "content.text",
+      "role": "setting",
+      "literal": "  [$state( $progress_current/$progress_total)]($style)",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "gleam.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "golang.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "gradle.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "guix_shell.format",
+        "sudo.format"
+      ],
+      "status": "assigned",
+      "function": "content.text",
+      "role": "setting",
+      "literal": "  [$symbol]($style)",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "guix_shell.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": "",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "haskell.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "haxe.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "helm.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "hg_state.format"
+      ],
+      "status": "assigned",
+      "function": "content.text",
+      "role": "setting",
+      "literal": "  [$state]($style)",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "hostname.ssh_symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "java.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "jj_change.format"
+      ],
+      "status": "assigned",
+      "function": "content.text",
+      "role": "setting",
+      "literal": "  $change",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "jobs.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": "jobs ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "julia.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "kotlin.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "kubernetes.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": "󱃾 ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "lua.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "maven.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "memory_usage.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": "󰍛 ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "meson.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": "󰔷 ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "mise.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": "mise ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "mojo.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": "󰈸 ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "nats.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "netns.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": "󰛳 ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "nim.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "nix_shell.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "nodejs.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "ocaml.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "odin.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": "󰟢 ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "opa.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "openstack.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "os.format"
+      ],
+      "status": "assigned",
+      "function": "content.text",
+      "role": "setting",
+      "literal": "  [$name]($style)",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "package.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": "󰏗 ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "perl.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "php.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "pulumi.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "purescript.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "quarto.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": "quarto ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "raku.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": "󱖊 ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "red.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": "󱍼 ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "rlang.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": "󰟔 ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "ruby.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "rust.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": "󱘗 ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "scala.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "scaleway.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "shell.format"
+      ],
+      "status": "assigned",
+      "function": "content.text",
+      "role": "setting",
+      "literal": "  [$indicator]($style)",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "shlvl.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": "󰹍 ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "solidity.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "spack.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "status.format"
+      ],
+      "status": "assigned",
+      "function": "content.text",
+      "role": "setting",
+      "literal": "  [$symbol$status]($style)",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "status.not_executable_symbol"
+      ],
+      "status": "assigned",
+      "function": "state.error",
+      "role": "setting",
+      "literal": "not executable ",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "status.not_found_symbol"
+      ],
+      "status": "assigned",
+      "function": "state.error",
+      "role": "setting",
+      "literal": "not found ",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "status.sigint_symbol"
+      ],
+      "status": "assigned",
+      "function": "state.error",
+      "role": "setting",
+      "literal": "interrupted ",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "status.signal_symbol"
+      ],
+      "status": "assigned",
+      "function": "state.error",
+      "role": "setting",
+      "literal": "signal ",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "status.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": "exit ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "sudo.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": "",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "swift.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "terraform.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "time.format"
+      ],
+      "status": "assigned",
+      "function": "content.text",
+      "role": "setting",
+      "literal": "  [$time]($style)",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "typst.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "vagrant.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "vcsh.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": "vcsh ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "vlang.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "zig.symbol"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "setting",
+      "literal": " ",
+      "rule": "color.md#11-rules",
+      "reason": "A glyph in the color of the text, or a word where there is none. The default is often an emoji, which brings colors of its own."
+    },
+    {
+      "keys": [
+        "git_state.rebase",
+        "hg_state.rebase"
+      ],
+      "status": "assigned",
+      "function": "state.warning",
+      "role": "setting",
+      "literal": "rebasing",
+      "rule": "typography.md#16-how-not-to-apply"
+    },
+    {
+      "keys": [
+        "git_state.merge",
+        "hg_state.merge"
+      ],
+      "status": "assigned",
+      "function": "state.warning",
+      "role": "setting",
+      "literal": "merging",
+      "rule": "typography.md#16-how-not-to-apply"
+    },
+    {
+      "keys": [
+        "git_state.revert"
+      ],
+      "status": "assigned",
+      "function": "state.warning",
+      "role": "setting",
+      "literal": "reverting",
+      "rule": "typography.md#16-how-not-to-apply"
+    },
+    {
+      "keys": [
+        "git_state.cherry_pick"
+      ],
+      "status": "assigned",
+      "function": "state.warning",
+      "role": "setting",
+      "literal": "cherry-picking",
+      "rule": "typography.md#16-how-not-to-apply"
+    },
+    {
+      "keys": [
+        "git_state.bisect",
+        "hg_state.bisect"
+      ],
+      "status": "assigned",
+      "function": "state.warning",
+      "role": "setting",
+      "literal": "bisecting",
+      "rule": "typography.md#16-how-not-to-apply"
+    },
+    {
+      "keys": [
+        "git_state.am"
+      ],
+      "status": "assigned",
+      "function": "state.warning",
+      "role": "setting",
+      "literal": "applying mail",
+      "rule": "typography.md#16-how-not-to-apply"
+    },
+    {
+      "keys": [
+        "git_state.am_or_rebase"
+      ],
+      "status": "assigned",
+      "function": "state.warning",
+      "role": "setting",
+      "literal": "applying mail or rebasing",
+      "rule": "typography.md#16-how-not-to-apply"
+    },
+    {
+      "keys": [
+        "hg_state.update"
+      ],
+      "status": "assigned",
+      "function": "state.warning",
+      "role": "setting",
+      "literal": "updating",
+      "rule": "typography.md#16-how-not-to-apply"
+    },
+    {
+      "keys": [
+        "hg_state.shelve"
+      ],
+      "status": "assigned",
+      "function": "state.warning",
+      "role": "setting",
+      "literal": "shelving",
+      "rule": "typography.md#16-how-not-to-apply"
+    },
+    {
+      "keys": [
+        "hg_state.graft"
+      ],
+      "status": "assigned",
+      "function": "state.warning",
+      "role": "setting",
+      "literal": "grafting",
+      "rule": "typography.md#16-how-not-to-apply"
+    },
+    {
+      "keys": [
+        "hg_state.transplant"
+      ],
+      "status": "assigned",
+      "function": "state.warning",
+      "role": "setting",
+      "literal": "transplanting",
+      "rule": "typography.md#16-how-not-to-apply"
+    },
+    {
+      "keys": [
+        "hg_state.histedit"
+      ],
+      "status": "assigned",
+      "function": "state.warning",
+      "role": "setting",
+      "literal": "editing history",
+      "rule": "typography.md#16-how-not-to-apply"
+    },
+    {
+      "keys": [
+        "git_status.ahead"
+      ],
+      "status": "assigned",
+      "function": "content.text",
+      "role": "setting",
+      "literal": "↑$count",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "git_status.behind"
+      ],
+      "status": "assigned",
+      "function": "content.text",
+      "role": "setting",
+      "literal": "↓$count",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "git_status.diverged"
+      ],
+      "status": "assigned",
+      "function": "content.text",
+      "role": "setting",
+      "literal": "↑$ahead_count ↓$behind_count",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "palette",
+        "palettes"
+      ],
+      "status": "omitted",
+      "reason": "The sixteen names of the terminal are used as they are, so no palette is defined."
+    },
+    {
+      "keys": [
+        "character.format"
+      ],
+      "status": "omitted",
+      "reason": "The default already has no color or filler of its own."
+    },
+    {
+      "keys": [
+        "claude_context.gauge_empty_symbol",
+        "claude_context.gauge_full_symbol",
+        "claude_context.gauge_partial_symbol"
+      ],
+      "status": "omitted",
+      "reason": "Characters of the terminal's own block set, in the color of the module."
+    },
+    {
+      "keys": [
+        "directory.before_repo_root_style",
+        "directory.repo_root_style"
+      ],
+      "status": "omitted",
+      "reason": "Unset by default: it then takes `directory.style`."
+    },
+    {
+      "keys": [
+        "directory.repo_root_format"
+      ],
+      "status": "omitted",
+      "reason": "Used only when a repository root style is set."
+    },
+    {
+      "keys": [
+        "directory.truncation_symbol",
+        "fossil_branch.truncation_symbol",
+        "git_branch.truncation_symbol",
+        "hg_branch.truncation_symbol",
+        "jj_bookmark.truncation_symbol",
+        "meson.truncation_symbol",
+        "pijul_channel.truncation_symbol"
+      ],
+      "status": "omitted",
+      "reason": "The default has no color and is in every font, or is empty."
+    },
+    {
+      "keys": [
+        "direnv.allowed_msg",
+        "direnv.denied_msg",
+        "direnv.loaded_msg",
+        "direnv.not_allowed_msg",
+        "direnv.unloaded_msg",
+        "nix_shell.impure_msg",
+        "nix_shell.pure_msg",
+        "nix_shell.unknown_msg"
+      ],
+      "status": "omitted",
+      "reason": "A word with no color; it takes the style of the module."
+    },
+    {
+      "keys": [
+        "git_commit.tag_symbol"
+      ],
+      "status": "omitted",
+      "reason": "A tag is off by default."
+    },
+    {
+      "keys": [
+        "jj_bookmark.diverged_symbol"
+      ],
+      "status": "omitted",
+      "reason": "Plain characters with no color."
+    },
+    {
+      "keys": [
+        "mise.healthy_symbol",
+        "mise.unhealthy_symbol"
+      ],
+      "status": "omitted",
+      "reason": "Words with no color; they take `mise.style`."
+    },
+    {
+      "keys": [
+        "ocaml.global_switch_indicator",
+        "ocaml.local_switch_indicator"
+      ],
+      "status": "omitted",
+      "reason": "A plain character with no color."
+    },
+    {
+      "keys": [
+        "os.symbols.AIX",
+        "os.symbols.Alpaquita",
+        "os.symbols.AlmaLinux",
+        "os.symbols.Alpine",
+        "os.symbols.ALTLinux",
+        "os.symbols.Amazon",
+        "os.symbols.Android",
+        "os.symbols.AOSC",
+        "os.symbols.Arch",
+        "os.symbols.Artix",
+        "os.symbols.Bazzite",
+        "os.symbols.Bluefin",
+        "os.symbols.CachyOS",
+        "os.symbols.CentOS",
+        "os.symbols.Debian",
+        "os.symbols.Elementary",
+        "os.symbols.DragonFly",
+        "os.symbols.Emscripten",
+        "os.symbols.EndeavourOS",
+        "os.symbols.Fedora",
+        "os.symbols.FreeBSD",
+        "os.symbols.Garuda",
+        "os.symbols.Gentoo",
+        "os.symbols.HardenedBSD",
+        "os.symbols.Hurd",
+        "os.symbols.Illumos",
+        "os.symbols.Ios",
+        "os.symbols.InstantOS",
+        "os.symbols.Kali",
+        "os.symbols.KDENeon",
+        "os.symbols.Linux",
+        "os.symbols.Mabox",
+        "os.symbols.Macos",
+        "os.symbols.Manjaro",
+        "os.symbols.Mariner",
+        "os.symbols.MidnightBSD",
+        "os.symbols.Mint",
+        "os.symbols.NetBSD",
+        "os.symbols.NixOS",
+        "os.symbols.Nobara",
+        "os.symbols.OpenBSD",
+        "os.symbols.OpenCloudOS",
+        "os.symbols.openEuler",
+        "os.symbols.openSUSE",
+        "os.symbols.OracleLinux",
+        "os.symbols.PikaOS",
+        "os.symbols.Pop",
+        "os.symbols.Raspbian",
+        "os.symbols.Redhat",
+        "os.symbols.RedHatEnterprise",
+        "os.symbols.RockyLinux",
+        "os.symbols.Redox",
+        "os.symbols.Solus",
+        "os.symbols.SUSE",
+        "os.symbols.Ubuntu",
+        "os.symbols.Ultramarine",
+        "os.symbols.Unknown",
+        "os.symbols.Uos",
+        "os.symbols.Void",
+        "os.symbols.Windows",
+        "os.symbols.Zorin"
+      ],
+      "status": "omitted",
+      "reason": "Emojis. `os.format` writes `$name` instead, so they are not drawn."
+    },
+    {
+      "keys": [
+        "pixi.symbol",
+        "python.symbol"
+      ],
+      "status": "omitted",
+      "reason": "Not drawn: `format` writes the label only when there is an environment to name."
+    },
+    {
+      "keys": [
+        "shell.bash_indicator",
+        "shell.cmd_indicator",
+        "shell.elvish_indicator",
+        "shell.fish_indicator",
+        "shell.ion_indicator",
+        "shell.nu_indicator",
+        "shell.powershell_indicator",
+        "shell.pwsh_indicator",
+        "shell.tcsh_indicator",
+        "shell.unknown_indicator",
+        "shell.xonsh_indicator",
+        "shell.zsh_indicator"
+      ],
+      "status": "omitted",
+      "reason": "A short name with no color; it takes `shell.style`."
+    },
+    {
+      "keys": [
+        "status.failure_style",
+        "status.success_style"
+      ],
+      "status": "omitted",
+      "reason": "Unset by default: it then takes `status.style`."
+    },
+    {
+      "keys": [
+        "status.pipestatus_format",
+        "status.pipestatus_segment_format"
+      ],
+      "status": "omitted",
+      "reason": "Only drawn with `pipestatus`, off by default. Its only color is `status.style`."
+    },
+    {
+      "keys": [
+        "status.success_symbol",
+        "git_status.up_to_date",
+        "jj_status.description_present",
+        "jj_status.hidden"
+      ],
+      "status": "omitted",
+      "reason": "Empty by default, and there is nothing to say."
+    },
+    {
+      "keys": [
+        "git_status.stashed"
+      ],
+      "status": "omitted",
+      "reason": "A stash is not a change in the working tree. `format` leaves it out."
+    },
+    {
+      "keys": [
+        "git_status.worktree_added",
+        "git_status.worktree_deleted",
+        "git_status.worktree_modified",
+        "git_status.worktree_typechanged",
+        "git_status.index_added",
+        "git_status.index_deleted",
+        "git_status.index_modified",
+        "git_status.index_typechanged"
+      ],
+      "status": "omitted",
+      "reason": "Empty by default. They split the counts that modified, deleted and staged already give."
+    },
+    {
+      "keys": [
+        "battery.display[0].charging_symbol",
+        "battery.display[0].discharging_symbol"
+      ],
+      "status": "omitted",
+      "reason": "Unset by default: it then takes the symbols of the module."
+    },
+    {
+      "keys": [
+        "kubernetes.contexts[].style",
+        "kubernetes.contexts[].symbol"
+      ],
+      "status": "omitted",
+      "reason": "For contexts that the user names. Without them, the module takes its own style."
+    },
+    {
+      "keys": [
+        "custom.<name>.style",
+        "custom.<name>.symbol",
+        "custom.<name>.format",
+        "env_var.<name>.style",
+        "env_var.<name>.symbol",
+        "env_var.<name>.format"
+      ],
+      "status": "omitted",
+      "reason": "The name of the table is the user's. The README gives the style to add, since the defaults have bold green or a dimmed black."
+    }
+  ]
+}
