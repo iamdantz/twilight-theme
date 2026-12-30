@@ -1,6 +1,6 @@
 # Twilight Theme for Alacritty
 
-Colors, opacity, bell and cursor for Alacritty, in Dusk and Dawn.
+Colors, opacity, margin, bell and cursor for Alacritty, in Dusk and Dawn.
 
 ## Install
 
@@ -19,7 +19,7 @@ For Dawn, copy `alacritty-colors-dawn.toml`. In `~/.config/alacritty/alacritty.t
 import = ["~/.config/alacritty/themes/twilight-colors.toml", "~/.config/alacritty/themes/twilight-style.toml"]
 ```
 
-What `alacritty.toml` sets itself wins over an import: remove its `[colors]`, and any `[window] opacity` or `[cursor]` that repeats the style file. If another program writes your Alacritty colors, turn that off and remove its import.
+What `alacritty.toml` sets itself wins over an import: remove its `[colors]`, and any `[window] opacity` or `padding`, or `[cursor]` that repeats the style file. If another program writes your Alacritty colors, turn that off and remove its import.
 
 To remove it, delete the import and both files. Alacritty does not follow the dark or light mode of the desktop: to change flavor, copy the other file.
 
@@ -27,12 +27,13 @@ The port sets no font. The recommended one is Twilight Crystal Mono at 14 px, 10
 
 ## Coverage
 
-73 keys: 54 assigned, 19 omitted with a reason, none unresolved. The full table is in [MAP.md](MAP.md).
+74 keys: 56 assigned, 18 omitted with a reason, none unresolved. The full table is in [MAP.md](MAP.md).
 
-The keys are those of the 0.17.0 documentation. They were tried in Alacritty 0.16.1, the version at hand: the 16 colors, bold, dim and the cursor in Dusk, and the background and cursor in Dawn. Search, hints and the vi mode were not opened.
+The keys are those of the 0.17.0 documentation. They were tried in Alacritty 0.16.1, the version at hand: the 16 colors, bold, dim and the cursor in Dusk, and the background and cursor in Dawn. The margin was tried in Alacritty 0.17.0, in Dusk. Search, hints and the vi mode were not opened.
 
 ## Limits
 
+- **The margin of 3 px is measured for a window corner of 8 px.** The system sets the corner, and a larger one may need more: set `window.padding`.
 - **The current search match has no Gold outline:** a cell has no border.
 - **Bold text in a color takes its bright variant:** one switch does both.
 - **A title bar drawn by the window** has the toolkit's colors; only dark or light can be chosen.
@@ -42,9 +43,9 @@ The keys are those of the 0.17.0 documentation. They were tried in Alacritty 0.1
 
 | | Version |
 | --- | --- |
-| This port | 1.0.0 |
+| This port | 1.1.0 |
 | Alacritty | 0.17.0 |
-| Twilight Theme | 1.31.1 |
+| Twilight Theme | 1.34.1 |
 
 ## Sources
 

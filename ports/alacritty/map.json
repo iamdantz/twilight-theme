@@ -497,11 +497,22 @@
     {
       "keys": [
         "window.decorations",
-        "window.padding",
         "window.dynamic_padding"
       ],
       "status": "omitted",
       "reason": "Layout, which the rules leave to the user"
+    },
+    {
+      "keys": [
+        "window.padding.x",
+        "window.padding.y"
+      ],
+      "status": "assigned",
+      "function": "floating.inset",
+      "role": "setting",
+      "literal": 3,
+      "reason": "A free window floats, and cells keep 2.3 px or more from its round corners. Alacritty takes whole pixels, and its default is 0.",
+      "rule": "shape.md#3-inside-a-floating-layer"
     },
     {
       "keys": [
