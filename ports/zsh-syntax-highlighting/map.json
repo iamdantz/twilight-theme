@@ -1,0 +1,338 @@
+{
+  "entries": [
+    {
+      "keys": [
+        "reserved-word",
+        "precommand"
+      ],
+      "status": "assigned",
+      "function": "code.keyword",
+      "role": "code",
+      "value": "orchid",
+      "format": "fg=5",
+      "on": [
+        "canvas"
+      ],
+      "level": "code",
+      "rule": "color.md#7-syntax-roles"
+    },
+    {
+      "keys": [
+        "command",
+        "builtin",
+        "function",
+        "alias",
+        "suffix-alias",
+        "global-alias",
+        "hashed-command",
+        "arg0"
+      ],
+      "status": "assigned",
+      "function": "code.function",
+      "role": "code",
+      "value": "sky",
+      "format": "fg=4",
+      "on": [
+        "canvas"
+      ],
+      "level": "code",
+      "rule": "color.md#7-syntax-roles"
+    },
+    {
+      "keys": [
+        "single-quoted-argument",
+        "single-quoted-argument-unclosed",
+        "double-quoted-argument",
+        "double-quoted-argument-unclosed",
+        "dollar-quoted-argument",
+        "dollar-quoted-argument-unclosed"
+      ],
+      "status": "assigned",
+      "function": "code.string",
+      "role": "code",
+      "value": "grove",
+      "format": "fg=2",
+      "on": [
+        "canvas"
+      ],
+      "level": "code",
+      "rule": "color.md#7-syntax-roles",
+      "reason": "A string is unclosed while it is typed, so it is not drawn as an error."
+    },
+    {
+      "keys": [
+        "dollar-double-quoted-argument"
+      ],
+      "status": "assigned",
+      "function": "code.string",
+      "role": "code",
+      "value": "grove",
+      "format": "fg=2",
+      "on": [
+        "canvas"
+      ],
+      "level": "code",
+      "rule": "color.md#7-syntax-roles",
+      "reason": "A variable takes Body, but zsh ignores fg=default over another color: seen in zsh 5.9.3. White reads in Dusk only.",
+      "limit": "Inside double quotes, a parameter keeps the color of the string. So does the plain text of a command substitution."
+    },
+    {
+      "keys": [
+        "rc-quote",
+        "back-double-quoted-argument",
+        "back-dollar-quoted-argument",
+        "command-substitution-delimiter",
+        "process-substitution-delimiter",
+        "back-quoted-argument-delimiter",
+        "globbing",
+        "history-expansion"
+      ],
+      "status": "assigned",
+      "function": "code.escape",
+      "role": "code",
+      "value": "orchid",
+      "format": "fg=5",
+      "on": [
+        "canvas"
+      ],
+      "level": "code",
+      "rule": "color.md#7-syntax-roles",
+      "reason": "Escapes and interpolation delimiters. Glob operators take the row of regular expression quantifiers."
+    },
+    {
+      "keys": [
+        "numeric-fd"
+      ],
+      "status": "assigned",
+      "function": "code.constant",
+      "role": "code",
+      "value": "gold",
+      "format": "fg=3",
+      "on": [
+        "canvas"
+      ],
+      "level": "code",
+      "rule": "color.md#7-syntax-roles"
+    },
+    {
+      "keys": [
+        "comment"
+      ],
+      "status": "assigned",
+      "function": "code.comment",
+      "role": "code",
+      "value": "faint",
+      "format": "fg=8",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#7-syntax-roles",
+      "limit": "Comments are not italic: zsh has no italic style."
+    },
+    {
+      "keys": [
+        "unknown-token"
+      ],
+      "status": "assigned",
+      "function": "code.invalid",
+      "role": "code",
+      "value": "coral",
+      "format": "fg=1,underline",
+      "on": [
+        "canvas"
+      ],
+      "level": "code",
+      "rule": "color.md#7-syntax-roles"
+    },
+    {
+      "keys": [
+        "bracket-error"
+      ],
+      "status": "assigned",
+      "function": "bracket.unmatched",
+      "role": "code",
+      "value": "coral",
+      "format": "fg=1,underline",
+      "on": [
+        "canvas"
+      ],
+      "level": "code",
+      "rule": "color.md#line-structure"
+    },
+    {
+      "keys": [
+        "assign",
+        "named-fd",
+        "arithmetic-expansion",
+        "default",
+        "command-substitution",
+        "process-substitution",
+        "back-quoted-argument"
+      ],
+      "status": "assigned",
+      "function": "code.variable",
+      "role": "code",
+      "value": "body",
+      "format": "fg=default",
+      "on": [
+        "canvas"
+      ],
+      "level": "body",
+      "rule": "color.md#7-syntax-roles"
+    },
+    {
+      "keys": [
+        "single-hyphen-option",
+        "double-hyphen-option"
+      ],
+      "status": "assigned",
+      "function": "code.parameter",
+      "role": "code",
+      "value": "body",
+      "format": "fg=default",
+      "on": [
+        "canvas"
+      ],
+      "level": "body",
+      "rule": "color.md#125-limited-targets",
+      "limit": "Options have no color: Ember, the color of parameters, is not one of the sixteen."
+    },
+    {
+      "keys": [
+        "commandseparator",
+        "redirection"
+      ],
+      "status": "assigned",
+      "function": "code.punctuation",
+      "role": "code",
+      "value": "body",
+      "format": "fg=default",
+      "on": [
+        "canvas"
+      ],
+      "level": "body",
+      "rule": "color.md#125-limited-targets",
+      "reason": "Sixteen colors have no Subtle that reads in both flavors: white is a surface in Dawn. A missing level takes the next stronger one (color.md §12.5).",
+      "limit": "Separators and redirections take the default text and not Subtle."
+    },
+    {
+      "keys": [
+        "path",
+        "autodirectory"
+      ],
+      "status": "assigned",
+      "function": "code.variable",
+      "role": "code",
+      "value": "body",
+      "format": "fg=default,underline",
+      "on": [
+        "canvas"
+      ],
+      "level": "body",
+      "rule": "color.md#7-syntax-roles",
+      "reason": "The underline says that the file exists."
+    },
+    {
+      "keys": [
+        "bracket-level-1",
+        "bracket-level-4"
+      ],
+      "status": "assigned",
+      "function": "bracket.1",
+      "role": "code",
+      "value": "gold",
+      "format": "fg=3",
+      "on": [
+        "canvas"
+      ],
+      "level": "code",
+      "rule": "color.md#line-structure"
+    },
+    {
+      "keys": [
+        "bracket-level-2",
+        "bracket-level-5"
+      ],
+      "status": "assigned",
+      "function": "bracket.2",
+      "role": "code",
+      "value": "orchid",
+      "format": "fg=5",
+      "on": [
+        "canvas"
+      ],
+      "level": "code",
+      "rule": "color.md#line-structure"
+    },
+    {
+      "keys": [
+        "bracket-level-3"
+      ],
+      "status": "assigned",
+      "function": "bracket.3",
+      "role": "code",
+      "value": "sea-salt",
+      "format": "fg=6",
+      "on": [
+        "canvas"
+      ],
+      "level": "code",
+      "rule": "color.md#line-structure"
+    },
+    {
+      "keys": [
+        "cursor-matchingbracket"
+      ],
+      "status": "assigned",
+      "function": "bracket.match.background",
+      "role": "setting",
+      "literal": "standout",
+      "rule": "color.md#125-limited-targets",
+      "limit": "The matching bracket is in reverse video: the sixteen colors have no word highlight and a cell has no outline."
+    },
+    {
+      "keys": [
+        "cursor"
+      ],
+      "status": "omitted",
+      "reason": "The terminal draws the cursor. This highlighter is off by default and would draw a second one."
+    },
+    {
+      "keys": [
+        "line"
+      ],
+      "status": "omitted",
+      "reason": "The current line is never filled (color.md rule 11). Empty by default."
+    },
+    {
+      "keys": [
+        "root"
+      ],
+      "status": "omitted",
+      "reason": "The rules have no role for a line typed as root. The highlighter is off by default."
+    },
+    {
+      "keys": [
+        "path_pathseparator",
+        "path_prefix",
+        "path_prefix_pathseparator",
+        "command-substitution-unquoted",
+        "command-substitution-quoted",
+        "command-substitution-delimiter-unquoted",
+        "command-substitution-delimiter-quoted",
+        "back-quoted-argument-unclosed"
+      ],
+      "status": "omitted",
+      "reason": "Repeats the key it falls back to when unset, as its inventory entry says."
+    },
+    {
+      "keys": [
+        "ZSH_HIGHLIGHT_PATTERNS",
+        "ZSH_HIGHLIGHT_REGEXP"
+      ],
+      "status": "omitted",
+      "reason": "They hold what the user writes, with no key of their own to theme."
+    }
+  ]
+}

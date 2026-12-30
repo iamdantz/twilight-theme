@@ -8,6 +8,7 @@ Themes for applications, built from the [design system](../docs/design-system/RE
 | GTK | adw-gtk3 6.5, libadwaita 1.8 | Dusk, Dawn | [gtk](gtk/README.md) |
 | niri | 26.04 | Dusk, Dawn | [niri](niri/README.md) |
 | Noctalia | 5.8.0 | Dusk, Dawn | [noctalia](noctalia/README.md) |
+| zsh-syntax-highlighting | 0.8.0 | Dusk, Dawn | [zsh-syntax-highlighting](zsh-syntax-highlighting/README.md) |
 
 Every port is a folder with the same files:
 

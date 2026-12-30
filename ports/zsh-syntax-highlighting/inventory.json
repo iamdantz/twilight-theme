@@ -1,0 +1,430 @@
+{
+  "target-version": "0.8.0",
+  "keys": [
+    {
+      "key": "default",
+      "path": "ZSH_HIGHLIGHT_STYLES[default]",
+      "type": "style",
+      "acts": "Everything no other style covers",
+      "source": "main"
+    },
+    {
+      "key": "unknown-token",
+      "path": "ZSH_HIGHLIGHT_STYLES[unknown-token]",
+      "type": "style",
+      "acts": "Unknown commands and syntax errors",
+      "source": "main"
+    },
+    {
+      "key": "reserved-word",
+      "path": "ZSH_HIGHLIGHT_STYLES[reserved-word]",
+      "type": "style",
+      "acts": "Reserved words: if, for",
+      "source": "main"
+    },
+    {
+      "key": "alias",
+      "path": "ZSH_HIGHLIGHT_STYLES[alias]",
+      "type": "style",
+      "acts": "Aliases",
+      "source": "main"
+    },
+    {
+      "key": "suffix-alias",
+      "path": "ZSH_HIGHLIGHT_STYLES[suffix-alias]",
+      "type": "style",
+      "acts": "Suffix aliases",
+      "source": "main"
+    },
+    {
+      "key": "global-alias",
+      "path": "ZSH_HIGHLIGHT_STYLES[global-alias]",
+      "type": "style",
+      "acts": "Global aliases",
+      "source": "main"
+    },
+    {
+      "key": "builtin",
+      "path": "ZSH_HIGHLIGHT_STYLES[builtin]",
+      "type": "style",
+      "acts": "Builtin commands",
+      "source": "main"
+    },
+    {
+      "key": "function",
+      "path": "ZSH_HIGHLIGHT_STYLES[function]",
+      "type": "style",
+      "acts": "Function names",
+      "source": "main"
+    },
+    {
+      "key": "command",
+      "path": "ZSH_HIGHLIGHT_STYLES[command]",
+      "type": "style",
+      "acts": "Command names",
+      "source": "main"
+    },
+    {
+      "key": "precommand",
+      "path": "ZSH_HIGHLIGHT_STYLES[precommand]",
+      "type": "style",
+      "acts": "Precommand modifiers: noglob, builtin, sudo",
+      "source": "main"
+    },
+    {
+      "key": "commandseparator",
+      "path": "ZSH_HIGHLIGHT_STYLES[commandseparator]",
+      "type": "style",
+      "acts": "Command separators: ; and &&",
+      "source": "main"
+    },
+    {
+      "key": "hashed-command",
+      "path": "ZSH_HIGHLIGHT_STYLES[hashed-command]",
+      "type": "style",
+      "acts": "Hashed commands",
+      "source": "main"
+    },
+    {
+      "key": "autodirectory",
+      "path": "ZSH_HIGHLIGHT_STYLES[autodirectory]",
+      "type": "style",
+      "acts": "A directory in command position, with AUTO_CD",
+      "source": "main"
+    },
+    {
+      "key": "path",
+      "path": "ZSH_HIGHLIGHT_STYLES[path]",
+      "type": "style",
+      "acts": "Existing file names",
+      "source": "main"
+    },
+    {
+      "key": "path_pathseparator",
+      "path": "ZSH_HIGHLIGHT_STYLES[path_pathseparator]",
+      "type": "style",
+      "acts": "The / of an existing file name; takes path when unset",
+      "source": "main"
+    },
+    {
+      "key": "path_prefix",
+      "path": "ZSH_HIGHLIGHT_STYLES[path_prefix]",
+      "type": "style",
+      "acts": "Prefixes of existing file names; takes path when unset",
+      "source": "main"
+    },
+    {
+      "key": "path_prefix_pathseparator",
+      "path": "ZSH_HIGHLIGHT_STYLES[path_prefix_pathseparator]",
+      "type": "style",
+      "acts": "The / of a prefix; takes path_prefix when unset",
+      "source": "main"
+    },
+    {
+      "key": "globbing",
+      "path": "ZSH_HIGHLIGHT_STYLES[globbing]",
+      "type": "style",
+      "acts": "Glob operators: *, ?, [a-z]",
+      "source": "main"
+    },
+    {
+      "key": "history-expansion",
+      "path": "ZSH_HIGHLIGHT_STYLES[history-expansion]",
+      "type": "style",
+      "acts": "History expansions: !foo",
+      "source": "main"
+    },
+    {
+      "key": "command-substitution",
+      "path": "ZSH_HIGHLIGHT_STYLES[command-substitution]",
+      "type": "style",
+      "acts": "The inside of $( )",
+      "source": "main"
+    },
+    {
+      "key": "command-substitution-unquoted",
+      "path": "ZSH_HIGHLIGHT_STYLES[command-substitution-unquoted]",
+      "type": "style",
+      "acts": "The inside of an unquoted $( ); takes command-substitution when unset",
+      "source": "main"
+    },
+    {
+      "key": "command-substitution-quoted",
+      "path": "ZSH_HIGHLIGHT_STYLES[command-substitution-quoted]",
+      "type": "style",
+      "acts": "The inside of a quoted $( ); takes command-substitution when unset",
+      "source": "main"
+    },
+    {
+      "key": "command-substitution-delimiter",
+      "path": "ZSH_HIGHLIGHT_STYLES[command-substitution-delimiter]",
+      "type": "style",
+      "acts": "$( and )",
+      "source": "main"
+    },
+    {
+      "key": "command-substitution-delimiter-unquoted",
+      "path": "ZSH_HIGHLIGHT_STYLES[command-substitution-delimiter-unquoted]",
+      "type": "style",
+      "acts": "Unquoted $( and ); takes command-substitution-delimiter when unset",
+      "source": "main"
+    },
+    {
+      "key": "command-substitution-delimiter-quoted",
+      "path": "ZSH_HIGHLIGHT_STYLES[command-substitution-delimiter-quoted]",
+      "type": "style",
+      "acts": "Quoted $( and ); takes command-substitution-delimiter when unset",
+      "source": "main"
+    },
+    {
+      "key": "process-substitution",
+      "path": "ZSH_HIGHLIGHT_STYLES[process-substitution]",
+      "type": "style",
+      "acts": "The inside of <( )",
+      "source": "main"
+    },
+    {
+      "key": "process-substitution-delimiter",
+      "path": "ZSH_HIGHLIGHT_STYLES[process-substitution-delimiter]",
+      "type": "style",
+      "acts": "<( and )",
+      "source": "main"
+    },
+    {
+      "key": "arithmetic-expansion",
+      "path": "ZSH_HIGHLIGHT_STYLES[arithmetic-expansion]",
+      "type": "style",
+      "acts": "$(( )), whole",
+      "source": "main"
+    },
+    {
+      "key": "single-hyphen-option",
+      "path": "ZSH_HIGHLIGHT_STYLES[single-hyphen-option]",
+      "type": "style",
+      "acts": "Options: -o",
+      "source": "main"
+    },
+    {
+      "key": "double-hyphen-option",
+      "path": "ZSH_HIGHLIGHT_STYLES[double-hyphen-option]",
+      "type": "style",
+      "acts": "Options: --option",
+      "source": "main"
+    },
+    {
+      "key": "back-quoted-argument",
+      "path": "ZSH_HIGHLIGHT_STYLES[back-quoted-argument]",
+      "type": "style",
+      "acts": "The inside of backticks",
+      "source": "main"
+    },
+    {
+      "key": "back-quoted-argument-unclosed",
+      "path": "ZSH_HIGHLIGHT_STYLES[back-quoted-argument-unclosed]",
+      "type": "style",
+      "acts": "The inside of unclosed backticks; takes back-quoted-argument when unset",
+      "source": "main"
+    },
+    {
+      "key": "back-quoted-argument-delimiter",
+      "path": "ZSH_HIGHLIGHT_STYLES[back-quoted-argument-delimiter]",
+      "type": "style",
+      "acts": "Backticks",
+      "source": "main"
+    },
+    {
+      "key": "single-quoted-argument",
+      "path": "ZSH_HIGHLIGHT_STYLES[single-quoted-argument]",
+      "type": "style",
+      "acts": "'foo'",
+      "source": "main"
+    },
+    {
+      "key": "single-quoted-argument-unclosed",
+      "path": "ZSH_HIGHLIGHT_STYLES[single-quoted-argument-unclosed]",
+      "type": "style",
+      "acts": "An unclosed 'foo, as while typing it",
+      "source": "main"
+    },
+    {
+      "key": "double-quoted-argument",
+      "path": "ZSH_HIGHLIGHT_STYLES[double-quoted-argument]",
+      "type": "style",
+      "acts": "\"foo\"",
+      "source": "main"
+    },
+    {
+      "key": "double-quoted-argument-unclosed",
+      "path": "ZSH_HIGHLIGHT_STYLES[double-quoted-argument-unclosed]",
+      "type": "style",
+      "acts": "An unclosed \"foo, as while typing it",
+      "source": "main"
+    },
+    {
+      "key": "dollar-quoted-argument",
+      "path": "ZSH_HIGHLIGHT_STYLES[dollar-quoted-argument]",
+      "type": "style",
+      "acts": "$'foo'",
+      "source": "main"
+    },
+    {
+      "key": "dollar-quoted-argument-unclosed",
+      "path": "ZSH_HIGHLIGHT_STYLES[dollar-quoted-argument-unclosed]",
+      "type": "style",
+      "acts": "An unclosed $'foo, as while typing it",
+      "source": "main"
+    },
+    {
+      "key": "rc-quote",
+      "path": "ZSH_HIGHLIGHT_STYLES[rc-quote]",
+      "type": "style",
+      "acts": "Two single quotes inside single quotes, with RC_QUOTES",
+      "source": "main"
+    },
+    {
+      "key": "dollar-double-quoted-argument",
+      "path": "ZSH_HIGHLIGHT_STYLES[dollar-double-quoted-argument]",
+      "type": "style",
+      "acts": "Parameter expansion inside double quotes",
+      "source": "main"
+    },
+    {
+      "key": "back-double-quoted-argument",
+      "path": "ZSH_HIGHLIGHT_STYLES[back-double-quoted-argument]",
+      "type": "style",
+      "acts": "Backslash escapes inside double quotes",
+      "source": "main"
+    },
+    {
+      "key": "back-dollar-quoted-argument",
+      "path": "ZSH_HIGHLIGHT_STYLES[back-dollar-quoted-argument]",
+      "type": "style",
+      "acts": "Backslash escapes inside $''",
+      "source": "main"
+    },
+    {
+      "key": "assign",
+      "path": "ZSH_HIGHLIGHT_STYLES[assign]",
+      "type": "style",
+      "acts": "Parameter assignments",
+      "source": "main"
+    },
+    {
+      "key": "redirection",
+      "path": "ZSH_HIGHLIGHT_STYLES[redirection]",
+      "type": "style",
+      "acts": "Redirection operators",
+      "source": "main"
+    },
+    {
+      "key": "comment",
+      "path": "ZSH_HIGHLIGHT_STYLES[comment]",
+      "type": "style",
+      "acts": "Comments, with INTERACTIVE_COMMENTS, and elided parameters",
+      "source": "main"
+    },
+    {
+      "key": "named-fd",
+      "path": "ZSH_HIGHLIGHT_STYLES[named-fd]",
+      "type": "style",
+      "acts": "The fd of {fd}>&2",
+      "source": "main"
+    },
+    {
+      "key": "numeric-fd",
+      "path": "ZSH_HIGHLIGHT_STYLES[numeric-fd]",
+      "type": "style",
+      "acts": "The 2 of 2>&1",
+      "source": "main"
+    },
+    {
+      "key": "arg0",
+      "path": "ZSH_HIGHLIGHT_STYLES[arg0]",
+      "type": "style",
+      "acts": "Any other command word",
+      "source": "main"
+    },
+    {
+      "key": "bracket-error",
+      "path": "ZSH_HIGHLIGHT_STYLES[bracket-error]",
+      "type": "style",
+      "acts": "Unmatched brackets",
+      "source": "brackets"
+    },
+    {
+      "key": "cursor-matchingbracket",
+      "path": "ZSH_HIGHLIGHT_STYLES[cursor-matchingbracket]",
+      "type": "style",
+      "acts": "The bracket that matches the one under the cursor",
+      "source": "brackets"
+    },
+    {
+      "key": "cursor",
+      "path": "ZSH_HIGHLIGHT_STYLES[cursor]",
+      "type": "style",
+      "acts": "The cursor, with the cursor highlighter",
+      "source": "code"
+    },
+    {
+      "key": "line",
+      "path": "ZSH_HIGHLIGHT_STYLES[line]",
+      "type": "style",
+      "acts": "The whole line, with the line highlighter",
+      "source": "code"
+    },
+    {
+      "key": "root",
+      "path": "ZSH_HIGHLIGHT_STYLES[root]",
+      "type": "style",
+      "acts": "The whole line when the user is root, with the root highlighter",
+      "source": "code"
+    },
+    {
+      "key": "bracket-level-1",
+      "path": "ZSH_HIGHLIGHT_STYLES[bracket-level-1]",
+      "type": "style",
+      "acts": "Brackets at nesting level 1",
+      "source": "brackets"
+    },
+    {
+      "key": "bracket-level-2",
+      "path": "ZSH_HIGHLIGHT_STYLES[bracket-level-2]",
+      "type": "style",
+      "acts": "Brackets at nesting level 2",
+      "source": "brackets"
+    },
+    {
+      "key": "bracket-level-3",
+      "path": "ZSH_HIGHLIGHT_STYLES[bracket-level-3]",
+      "type": "style",
+      "acts": "Brackets at nesting level 3",
+      "source": "brackets"
+    },
+    {
+      "key": "bracket-level-4",
+      "path": "ZSH_HIGHLIGHT_STYLES[bracket-level-4]",
+      "type": "style",
+      "acts": "Brackets at nesting level 4",
+      "source": "brackets"
+    },
+    {
+      "key": "bracket-level-5",
+      "path": "ZSH_HIGHLIGHT_STYLES[bracket-level-5]",
+      "type": "style",
+      "acts": "Brackets at nesting level 5",
+      "source": "brackets"
+    },
+    {
+      "key": "ZSH_HIGHLIGHT_PATTERNS",
+      "type": "style",
+      "acts": "The user's own patterns, each with its style",
+      "source": "code"
+    },
+    {
+      "key": "ZSH_HIGHLIGHT_REGEXP",
+      "type": "style",
+      "acts": "The user's own regular expressions, each with its style",
+      "source": "code"
+    }
+  ]
+}
