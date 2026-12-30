@@ -64,3 +64,8 @@
 @define-color text_view_bg {{text_view_bg}};
 @define-color panel_bg_color {{panel_bg_color}};
 @define-color panel_fg_color {{panel_fg_color}};
+
+/* A menu bar takes the color of a title bar. Chromium browsers read it for the tab strip when the window has the system title bar. */
+menubar, menubar:backdrop {
+    background-color: @headerbar_bg_color;
+}

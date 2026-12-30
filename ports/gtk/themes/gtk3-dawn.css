@@ -1,4 +1,4 @@
-/* Twilight Dawn for GTK 3 1.1.0: colors. Generated from Twilight Theme 1.34.0; do not edit. */
+/* Twilight Dawn for GTK 3 1.2.0: colors. Generated from Twilight Theme 1.34.0; do not edit. */
 
 @define-color accent_bg_color #994900;
 @define-color accent_fg_color #eeeeef;
@@ -64,3 +64,8 @@
 @define-color text_view_bg #eeeeef;
 @define-color panel_bg_color #dcdee0;
 @define-color panel_fg_color #344552;
+
+/* A menu bar takes the color of a title bar. Chromium browsers read it for the tab strip when the window has the system title bar. */
+menubar, menubar:backdrop {
+    background-color: @headerbar_bg_color;
+}

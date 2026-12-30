@@ -24,9 +24,15 @@ gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3-dark
 @import url("twilight.css");
 ```
 
-**3. Open the applications again.** GTK reads its colors when it starts.
+**3. Set the desktop's accent color.** Chromium browsers such as Brave, with the GTK theme chosen in their settings, draw their focus ring from it. It is blue by default.
 
-**To remove it,** delete that line and both `twilight.css`, and choose another theme.
+```
+gsettings set org.gnome.desktop.interface accent-color orange
+```
+
+**4. Open the applications again.** GTK reads its colors when it starts.
+
+**To remove it,** delete that line and both `twilight.css`, and choose another theme. The accent color goes back with `gsettings reset org.gnome.desktop.interface accent-color`.
 
 ### Optional: change with Noctalia's mode
 
@@ -42,9 +48,9 @@ Take `gtk3` and `gtk4` out of `[theme.templates] builtin_ids` in Noctalia's conf
 
 ## Coverage
 
-98 keys: 80 assigned, 18 omitted with a reason, none unresolved. The full table is in [MAP.md](MAP.md). It themes colors only: the port adds no rules of its own to the widgets.
+98 keys: 80 assigned, 18 omitted with a reason, none unresolved. The full table is in [MAP.md](MAP.md). It themes colors only. Its two rules for widgets, the outline of a card in GTK 4 and the background of a menu bar in GTK 3, use those same colors.
 
-Tried in Dusk with the libadwaita 1.9.0 demo and the GTK 3 widget factory with adw-gtk3 6.5, and in Dawn with the libadwaita demo. Accent area was not measured.
+Tried in Dusk with the libadwaita 1.9.0 demo and the GTK 3 widget factory with adw-gtk3 6.5, and in Dawn with the libadwaita demo. The tab strip was tried in both flavors with Brave Origin 1.101.68. Accent area was not measured.
 
 ## Limits
 
@@ -55,13 +61,14 @@ Tried in Dusk with the libadwaita 1.9.0 demo and the GTK 3 widget factory with a
 - **Secondary text looks like the rest:** GTK has no color for it, and fading it would lower its contrast.
 - **A card inside a dialog is Canvas** and not Raised: there is one card color.
 - **The line under the header bar** is a mix of Ink and Shell, not Edge.
+- **Chromium browsers** make their own shades from the desktop's accent color, so the focus ring is a darker orange and their settings pages have a brown background. The tab strip and the toolbar do take the port's colors.
 - **Applications with their own stylesheet** may ignore some colors.
 
 ## Versions
 
 | | Version |
 | --- | --- |
-| This port | 1.1.0 |
+| This port | 1.2.0 |
 | GTK themes | adw-gtk3 6.5, libadwaita 1.8 |
 | Twilight Theme | 1.34.0 |
 
