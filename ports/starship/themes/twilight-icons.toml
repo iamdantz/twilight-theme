@@ -95,15 +95,15 @@ am = 'applying mail'
 am_or_rebase = 'applying mail or rebasing'
 
 [git_status]
-format = '( [$ahead_behind]($style))(  [](bright-black)$conflicted$deleted$untracked$modified$typechanged$renamed$staged)'
+format = '( [$ahead_behind]($style))( $conflicted$deleted$untracked$modified$typechanged$renamed$staged)'
 style = 'none'
 conflicted = ' [$count conflicted](purple)'
-modified = ' [$count modified](yellow)'
-typechanged = ' [$count type changed](yellow)'
-deleted = ' [$count deleted](red)'
-renamed = ' [$count renamed](cyan)'
-untracked = ' [$count new](green)'
-staged = ' $count staged'
+deleted = ' [](bright-black)'
+untracked = ' [](bright-black)'
+modified = ' [](bright-black)'
+typechanged = ' [](bright-black)'
+renamed = ' [](bright-black)'
+staged = ' [](bright-black)'
 ahead = '↑$count'
 behind = '↓$count'
 diverged = '↑$ahead_count ↓$behind_count'
@@ -112,7 +112,7 @@ diverged = '↑$ahead_count ↓$behind_count'
 disabled = false
 added_style = 'green'
 deleted_style = 'red'
-format = '( [•](bright-black)( [+$added]($added_style))( [-$deleted]($deleted_style)))'
+format = '( [+$added]($added_style))( [-$deleted]($deleted_style))'
 
 [jj_bookmark]
 format = '  [$symbol](bright-black)[$bookmark(@$remote)$diverged( \(+$overflow_count others\))]($style)'
@@ -126,21 +126,21 @@ prefix_style = 'bold'
 suffix_style = 'bright-black'
 
 [jj_status]
-format = '$conflicted$description$immutable(  [](bright-black)$deleted$added$copied$modified$renamed)'
+format = '$conflicted$description$immutable( $deleted$added$copied$modified$renamed)'
 style = 'none'
 conflicted = ' [conflict](purple)'
-added = ' [$count new](green)'
-copied = ' [$count copied](green)'
-deleted = ' [$count deleted](red)'
-modified = ' [$count modified](yellow)'
-renamed = ' [$count renamed](cyan)'
+deleted = ' [](bright-black)'
+added = ' [](bright-black)'
+copied = ' [](bright-black)'
+modified = ' [](bright-black)'
+renamed = ' [](bright-black)'
 description_empty = ' [no description](bright-black)'
 immutable = ' [immutable](bright-black)'
 
 [jj_metrics]
 added_style = 'green'
 deleted_style = 'red'
-format = '( [•](bright-black)( [+$added]($added_style))( [-$deleted]($deleted_style)))'
+format = '( [+$added]($added_style))( [-$deleted]($deleted_style))'
 
 [hg_branch]
 disabled = true
@@ -202,7 +202,7 @@ symbol = 'jobs '
 
 [aws]
 expiration_symbol = 'expired'
-format = '  [$symbol](bright-black)[$profile( \($region\))( $duration)]($style)'
+format = '(  [$symbol](bright-black)[$profile( $duration)]($style))'
 style = 'none'
 symbol = '󰸏 '
 

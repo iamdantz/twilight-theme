@@ -10,6 +10,7 @@ size or a contrast minimum: tokens come from the four value files, minimums and 
 """
 import argparse
 import difflib
+import html
 import json
 import re
 import sys
@@ -614,7 +615,9 @@ def map_document(port):
         x = ", ".join(f"{f}: {y}" for f, y in x.items()) if isinstance(x, dict) else json.dumps(x) if not isinstance(x, str) else x
         extra = [f"opacity {e['opacity']}"] if "opacity" in e else []
         extra += [f"+ {e['plus']}"] if e.get("plus") else []
-        return f"`{x}`" + (f" ({', '.join(extra)})" if extra else "")
+        # A value such as `[$x]($style)` reads as a link to a checker that does not skip code, so its brackets are entities.
+        shown = f"<code>{html.escape(x).replace('](', ']&#40;')}</code>" if "](" in x else f"`{x}`"
+        return shown + (f" ({', '.join(extra)})" if extra else "")
     def rule(e):
         file, _, anchor = e["rule"].partition("#")
         up = "../" * len(port.dir.resolve().relative_to(ROOT).parts) if port.dir.resolve().is_relative_to(ROOT) else ""

@@ -3,7 +3,7 @@
 A two-line prompt for any shell that Starship supports, for Dusk and Dawn. The styles name the sixteen colors of the terminal and no hex value, so one file serves both flavors and follows the terminal's theme.
 
 ```
-~/projects/shop  git main  1 new 1 modified • +25 -16  1m34s  aws prod (eu-west-1)
+~/projects/shop  git main  modified +25 -16  1m34s  aws prod
 ›
 ```
 
@@ -13,14 +13,25 @@ The first line is the context and the second one is for the command:
 | --- | --- |
 | Full path, with `~` for the home folder | Always |
 | Branch, commits to push `↑` and to pull `↓` | In a repository |
-| Files by state, then lines added and removed | With uncommitted changes |
+| Marks for the changed files, then lines added and removed | With uncommitted changes |
 | Duration | After a command of two seconds or more |
-| AWS profile and region | With an AWS profile that has credentials |
+| AWS profile | With an AWS profile that has credentials |
 | Active environment: Python, Conda, Nix and similar | While it is active |
 | User and host | Over SSH. The user also shows as root |
 | Container | Inside one |
 
-The file states go from what most needs a look to what least does: conflicted, deleted, new, modified, renamed and staged. So when a tool or an agent wrote the changes, the first word says whether there is something to decide, and the lines say how much there is to review.
+Uncommitted changes are the usual state of a repository at work, so they stay quiet: one Faint mark for each state that is present, with no count. The lines keep their color.
+
+| State | `twilight-icons.toml` | `twilight-words.toml` |
+| --- | --- | --- |
+| Deleted | A square with a minus | `deleted` |
+| New | A square with a plus | `new` |
+| Modified, or its type changed | A square with a dot | `modified`, `type changed` |
+| Renamed | A square with an arrow | `renamed` |
+| Staged | The commit mark, a circle on a line | `staged` |
+| In conflict | `1 conflicted`, in color | The same |
+
+A conflict stops the work until someone solves it, so it is the only state with a count, a word and a color.
 
 `›` becomes `×` after a command that fails, so the error does not depend on color.
 
@@ -83,7 +94,7 @@ For a `[custom.name]` module, use the same `style` and a `format` that starts wi
 
 Starship has 111 modules, and all of them are in the inventory: 496 keys, 364 assigned, 132 omitted with a reason and none unresolved. The full table is in [MAP.md](MAP.md). It covers styles, formats, symbols and state texts. What a module detects, its time limits and its version format keep Starship's defaults.
 
-Icons and labels are Faint, values take the default text and the path is bold. Color is only for states: modified, deleted, new, renamed, in conflict, an operation in progress, an error.
+Icons and labels are Faint, values take the default text and the path is bold. Color is only for lines added and removed, a conflict, an operation in progress and an error, and for a few warnings in modules that are off.
 
 Tried with Starship 1.28.1 on Linux, with both files and no warning from Starship:
 
@@ -95,7 +106,7 @@ The colors were seen by drawing Starship's output with the palettes of Dusk and 
 
 ## Limits
 
-- **No total of changed files.** Starship counts them by state, so a file that is staged and then modified counts in both.
+- **No total of changed files.** Starship counts them only by state. For a count, write `$count` in the texts of `[git_status]`.
 - **The lines of new files do not count** until they are staged.
 - **A root session has no color:** the rules have no role for it. The name `root` shows it.
 - **Secondary text takes the default text** and not Subtle, since white is a surface in Dawn.

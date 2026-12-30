@@ -23,7 +23,7 @@
       "function": "content.metadata",
       "role": "text",
       "value": "faint",
-      "format": "  [$symbol](bright-black)[$profile( \\($region\\))( $duration)]($style)",
+      "format": "(  [$symbol](bright-black)[$profile( $duration)]($style))",
       "on": [
         "canvas"
       ],
@@ -626,7 +626,7 @@
       "function": "content.metadata",
       "role": "text",
       "value": "faint",
-      "format": "( [•](bright-black)( [+$added]($added_style))( [-$deleted]($deleted_style)))",
+      "format": "( [+$added]($added_style))( [-$deleted]($deleted_style))",
       "on": [
         "canvas"
       ],
@@ -658,7 +658,7 @@
       "function": "content.metadata",
       "role": "text",
       "value": "faint",
-      "format": "( [$ahead_behind]($style))(  [](bright-black)$conflicted$deleted$untracked$modified$typechanged$renamed$staged)",
+      "format": "( [$ahead_behind]($style))( $conflicted$deleted$untracked$modified$typechanged$renamed$staged)",
       "on": [
         "canvas"
       ],
@@ -794,7 +794,7 @@
       "function": "content.metadata",
       "role": "text",
       "value": "faint",
-      "format": "$conflicted$description$immutable(  [](bright-black)$deleted$added$copied$modified$renamed)",
+      "format": "$conflicted$description$immutable( $deleted$added$copied$modified$renamed)",
       "on": [
         "canvas"
       ],
@@ -1202,50 +1202,56 @@
     },
     {
       "keys": [
-        "git_status.modified",
-        "jj_status.modified"
-      ],
-      "status": "assigned",
-      "function": "vcs.modified",
-      "role": "state",
-      "value": "gold",
-      "format": " [$count modified](yellow)",
-      "on": [
-        "canvas"
-      ],
-      "level": "marker",
-      "rule": "color.md#8-semantic-states"
-    },
-    {
-      "keys": [
-        "git_status.typechanged"
-      ],
-      "status": "assigned",
-      "function": "vcs.modified",
-      "role": "state",
-      "value": "gold",
-      "format": " [$count type changed](yellow)",
-      "on": [
-        "canvas"
-      ],
-      "level": "marker",
-      "rule": "color.md#8-semantic-states"
-    },
-    {
-      "keys": [
         "git_status.deleted",
         "jj_status.deleted"
       ],
       "status": "assigned",
-      "function": "vcs.removed",
-      "role": "state",
-      "value": "coral",
-      "format": " [$count deleted](red)",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": " [](bright-black)",
       "on": [
         "canvas"
       ],
-      "level": "marker",
-      "rule": "color.md#8-semantic-states"
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "Changes are the usual state of a repository at work, so the mark is Faint and has no count. The lines after it keep the color."
+    },
+    {
+      "keys": [
+        "git_status.untracked",
+        "jj_status.added",
+        "jj_status.copied"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": " [](bright-black)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "Changes are the usual state of a repository at work, so the mark is Faint and has no count. The lines after it keep the color."
+    },
+    {
+      "keys": [
+        "git_status.modified",
+        "git_status.typechanged",
+        "jj_status.modified"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": " [](bright-black)",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "Changes are the usual state of a repository at work, so the mark is Faint and has no count. The lines after it keep the color."
     },
     {
       "keys": [
@@ -1253,31 +1259,32 @@
         "jj_status.renamed"
       ],
       "status": "assigned",
-      "function": "vcs.renamed",
-      "role": "state",
-      "value": "sea-salt",
-      "format": " [$count renamed](cyan)",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": " [](bright-black)",
       "on": [
         "canvas"
       ],
-      "level": "marker",
-      "rule": "color.md#8-semantic-states"
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "Changes are the usual state of a repository at work, so the mark is Faint and has no count. The lines after it keep the color."
     },
     {
       "keys": [
-        "git_status.untracked",
-        "jj_status.added"
+        "git_status.staged"
       ],
       "status": "assigned",
-      "function": "vcs.added",
-      "role": "state",
-      "value": "grove",
-      "format": " [$count new](green)",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "faint",
+      "format": " [](bright-black)",
       "on": [
         "canvas"
       ],
-      "level": "marker",
-      "rule": "color.md#8-semantic-states"
+      "level": "faint",
+      "rule": "color.md#125-limited-targets",
+      "reason": "Changes are the usual state of a repository at work, so the mark is Faint and has no count. The lines after it keep the color."
     },
     {
       "keys": [
@@ -1288,21 +1295,6 @@
       "role": "state",
       "value": "orchid",
       "format": " [conflict](purple)",
-      "on": [
-        "canvas"
-      ],
-      "level": "marker",
-      "rule": "color.md#8-semantic-states"
-    },
-    {
-      "keys": [
-        "jj_status.copied"
-      ],
-      "status": "assigned",
-      "function": "vcs.added",
-      "role": "state",
-      "value": "grove",
-      "format": " [$count copied](green)",
       "on": [
         "canvas"
       ],
@@ -2542,17 +2534,6 @@
       "role": "setting",
       "literal": "editing history",
       "rule": "typography.md#16-how-not-to-apply"
-    },
-    {
-      "keys": [
-        "git_status.staged"
-      ],
-      "status": "assigned",
-      "function": "content.text",
-      "role": "setting",
-      "literal": " $count staged",
-      "rule": "color.md#8-semantic-states",
-      "reason": "Staged is not one of the states, so it is neutral."
     },
     {
       "keys": [

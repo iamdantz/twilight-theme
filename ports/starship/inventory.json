@@ -2696,6 +2696,18 @@
       "source": "schema"
     },
     {
+      "key": "git_status.deleted",
+      "type": "text",
+      "acts": "Text or glyph: deleted. Default: '✘'",
+      "source": "schema"
+    },
+    {
+      "key": "git_status.untracked",
+      "type": "text",
+      "acts": "Text or glyph: untracked. Default: '?'",
+      "source": "schema"
+    },
+    {
       "key": "git_status.modified",
       "type": "text",
       "acts": "Text or glyph: modified. Default: '!'",
@@ -2708,21 +2720,9 @@
       "source": "schema"
     },
     {
-      "key": "git_status.deleted",
-      "type": "text",
-      "acts": "Text or glyph: deleted. Default: '✘'",
-      "source": "schema"
-    },
-    {
       "key": "git_status.renamed",
       "type": "text",
       "acts": "Text or glyph: renamed. Default: '»'",
-      "source": "schema"
-    },
-    {
-      "key": "git_status.untracked",
-      "type": "text",
-      "acts": "Text or glyph: untracked. Default: '?'",
       "source": "schema"
     },
     {
@@ -2756,6 +2756,12 @@
       "source": "schema"
     },
     {
+      "key": "jj_status.deleted",
+      "type": "text",
+      "acts": "Text or glyph: deleted. Default: '✘'",
+      "source": "schema"
+    },
+    {
       "key": "jj_status.added",
       "type": "text",
       "acts": "Text or glyph: added. Default: '+'",
@@ -2765,12 +2771,6 @@
       "key": "jj_status.copied",
       "type": "text",
       "acts": "Text or glyph: copied. Default: '='",
-      "source": "schema"
-    },
-    {
-      "key": "jj_status.deleted",
-      "type": "text",
-      "acts": "Text or glyph: deleted. Default: '✘'",
       "source": "schema"
     },
     {

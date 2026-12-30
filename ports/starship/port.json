@@ -357,8 +357,17 @@
         "cmd_duration.format": "A word where the other file has an icon; the styles are the same",
         "python.format": "A word where the other file has an icon; the styles are the same",
         "pixi.format": "A word where the other file has an icon; the styles are the same",
-        "git_status.format": "A word where the other file has an icon; the styles are the same",
-        "jj_status.format": "A word where the other file has an icon; the styles are the same"
+        "git_status.deleted": "A word where the other file has an icon; the styles are the same",
+        "git_status.untracked": "A word where the other file has an icon; the styles are the same",
+        "git_status.modified": "A word where the other file has an icon; the styles are the same",
+        "git_status.typechanged": "A word where the other file has an icon; the styles are the same",
+        "git_status.renamed": "A word where the other file has an icon; the styles are the same",
+        "git_status.staged": "A word where the other file has an icon; the styles are the same",
+        "jj_status.deleted": "A word where the other file has an icon; the styles are the same",
+        "jj_status.added": "A word where the other file has an icon; the styles are the same",
+        "jj_status.copied": "A word where the other file has an icon; the styles are the same",
+        "jj_status.modified": "A word where the other file has an icon; the styles are the same",
+        "jj_status.renamed": "A word where the other file has an icon; the styles are the same"
       }
     }
   ]
