@@ -1,0 +1,715 @@
+# Twilight for Starship 1.0.0. Generated from Twilight Theme 1.34.1; do not edit.
+# This file has words where the other has icons, and works in any font.
+# Colors are names of the terminal's sixteen, so one file serves Dusk and Dawn.
+# A module with `disabled = true` is ready to use: change it to `false`.
+
+"$schema" = 'https://starship.rs/config-schema.json'
+add_newline = true
+format = """\
+$username$hostname$localip$shlvl$container$singularity$netns\
+$directory\
+$vcsh$vcs\
+$cmd_duration$status$jobs\
+$aws$gcloud$azure$openstack$scaleway$kubernetes$nats$docker_context$terraform$pulumi\
+$python$conda$pixi$spack$meson$nix_shell$guix_shell$direnv$mise\
+$package$buf$bun$c$cmake$cobol$cpp$crystal$daml$dart$deno$dotnet$elixir$elm$erlang$fennel$fortran\
+$gleam$golang$gradle$haskell$haxe$helm$java$julia$kotlin$lua$maven$mojo$nim$nodejs$ocaml$odin$opa\
+$perl$php$purescript$quarto$raku$red$rlang$ruby$rust$scala$solidity$swift$typst$vagrant$vlang$xmake\
+$zig\
+$env_var$custom\
+$memory_usage$battery$sudo$shell$os$time\
+$line_break$character"""
+continuation_prompt = '[∙](bright-black) '
+
+[username]
+format = '[$user]($style)  '
+style_user = 'none'
+style_root = 'none'
+
+[hostname]
+format = '[$ssh_symbol](bright-black)[$hostname]($style)  '
+ssh_symbol = 'ssh '
+style = 'none'
+
+[localip]
+disabled = true
+format = '[ip ](bright-black)[$localipv4]($style)  '
+style = 'none'
+
+[shlvl]
+disabled = true
+format = '[$symbol](bright-black)[$shlvl]($style)  '
+style = 'none'
+symbol = 'shlvl '
+
+[container]
+format = '[$symbol](bright-black)[$name]($style)  '
+style = 'none'
+symbol = 'container '
+
+[singularity]
+format = '[$symbol](bright-black)[$env]($style)  '
+style = 'none'
+symbol = 'singularity '
+
+[netns]
+format = '[$symbol](bright-black)[$name]($style)  '
+style = 'none'
+symbol = 'netns '
+
+[directory]
+truncation_length = 0
+truncate_to_repo = false
+format = '[$path]($style)[$read_only]($read_only_style)'
+read_only = ' read-only'
+read_only_style = 'bright-black'
+style = 'bold'
+
+[vcsh]
+format = '  [$symbol](bright-black)[$repo]($style)'
+style = 'none'
+symbol = 'vcsh '
+
+[vcs]
+git_modules = '$git_branch$git_commit$git_state$git_status$git_metrics'
+jj_modules = '$jj_bookmark$jj_change$jj_status$jj_metrics'
+
+[git_branch]
+format = '  [$symbol](bright-black)[$branch(:$remote_branch)]($style)'
+style = 'none'
+symbol = 'git '
+
+[git_commit]
+format = ' [$hash$tag]($style)'
+style = 'none'
+
+[git_state]
+format = '  [$state( $progress_current/$progress_total)]($style)'
+style = 'yellow'
+rebase = 'rebasing'
+merge = 'merging'
+revert = 'reverting'
+cherry_pick = 'cherry-picking'
+bisect = 'bisecting'
+am = 'applying mail'
+am_or_rebase = 'applying mail or rebasing'
+
+[git_status]
+format = '( [$ahead_behind]($style))( $conflicted$modified$typechanged$deleted$renamed$staged$untracked)'
+style = 'none'
+conflicted = ' [$count conflicted](purple)'
+modified = ' [$count modified](yellow)'
+typechanged = ' [$count type changed](yellow)'
+deleted = ' [$count deleted](red)'
+renamed = ' [$count renamed](cyan)'
+untracked = ' [$count new](green)'
+staged = ' $count staged'
+ahead = '↑$count'
+behind = '↓$count'
+diverged = '↑$ahead_count ↓$behind_count'
+
+[git_metrics]
+disabled = false
+added_style = 'green'
+deleted_style = 'red'
+format = '( [•](bright-black)( [+$added]($added_style))( [-$deleted]($deleted_style)))'
+
+[jj_bookmark]
+format = '  [$symbol](bright-black)[$bookmark(@$remote)$diverged( \(+$overflow_count others\))]($style)'
+style = 'none'
+symbol = 'jj '
+
+[jj_change]
+change_offset_style = 'none'
+format = '  $change'
+prefix_style = 'bold'
+suffix_style = 'bright-black'
+
+[jj_status]
+format = '$conflicted$description$immutable( $added$copied$deleted$modified$renamed)'
+style = 'none'
+conflicted = ' [conflict](purple)'
+added = ' [$count new](green)'
+copied = ' [$count copied](green)'
+deleted = ' [$count deleted](red)'
+modified = ' [$count modified](yellow)'
+renamed = ' [$count renamed](cyan)'
+description_empty = ' [no description](bright-black)'
+immutable = ' [immutable](bright-black)'
+
+[jj_metrics]
+added_style = 'green'
+deleted_style = 'red'
+format = '( [•](bright-black)( [+$added]($added_style))( [-$deleted]($deleted_style)))'
+
+[hg_branch]
+disabled = true
+format = '  [$symbol](bright-black)[$branch(:$topic)]($style)'
+style = 'none'
+symbol = 'hg '
+
+[hg_state]
+disabled = true
+format = '  [$state]($style)'
+style = 'yellow'
+merge = 'merging'
+rebase = 'rebasing'
+update = 'updating'
+bisect = 'bisecting'
+shelve = 'shelving'
+graft = 'grafting'
+transplant = 'transplanting'
+histedit = 'editing history'
+
+[fossil_branch]
+disabled = true
+format = '  [$symbol](bright-black)[$branch]($style)'
+style = 'none'
+symbol = 'fossil '
+
+[fossil_metrics]
+disabled = true
+added_style = 'green'
+deleted_style = 'red'
+format = '(  [+$added]($added_style))( [-$deleted]($deleted_style))'
+
+[pijul_channel]
+disabled = true
+format = '  [$symbol](bright-black)[$channel]($style)'
+style = 'none'
+symbol = 'pijul '
+
+[cmd_duration]
+format = '  [$duration]($style)'
+style = 'bright-black'
+
+[status]
+disabled = true
+format = '  [$symbol$status]($style)'
+not_executable_symbol = 'not executable '
+not_found_symbol = 'not found '
+sigint_symbol = 'interrupted '
+signal_symbol = 'signal '
+style = 'red'
+symbol = 'exit '
+
+[jobs]
+disabled = true
+number_threshold = 1
+format = '  [$symbol](bright-black)[$number]($style)'
+style = 'none'
+symbol = 'jobs '
+
+[aws]
+expiration_symbol = 'expired'
+format = '  [$symbol](bright-black)[$profile( \($region\))( $duration)]($style)'
+style = 'none'
+symbol = 'aws '
+
+[gcloud]
+disabled = true
+format = '  [$symbol](bright-black)[$account(@$domain)( \($region\))]($style)'
+style = 'none'
+symbol = 'gcloud '
+
+[azure]
+disabled = true
+format = '  [$symbol](bright-black)[$subscription]($style)'
+style = 'none'
+symbol = 'azure '
+
+[openstack]
+disabled = true
+format = '  [$symbol](bright-black)[$cloud( \($project\))]($style)'
+style = 'none'
+symbol = 'openstack '
+
+[scaleway]
+disabled = true
+format = '  [$symbol](bright-black)[$profile( \($zone\))]($style)'
+style = 'none'
+symbol = 'scaleway '
+
+[kubernetes]
+disabled = true
+format = '  [$symbol](bright-black)[$context( \($namespace\))]($style)'
+style = 'none'
+symbol = 'k8s '
+
+[nats]
+disabled = true
+format = '  [$symbol](bright-black)[$name]($style)'
+style = 'none'
+symbol = 'nats '
+
+[docker_context]
+disabled = true
+format = '  [$symbol](bright-black)[$context]($style)'
+style = 'none'
+symbol = 'docker '
+
+[terraform]
+disabled = true
+format = '  [$symbol](bright-black)[$workspace]($style)'
+style = 'none'
+symbol = 'terraform '
+
+[pulumi]
+disabled = true
+format = '  [$symbol](bright-black)[($username@)$stack]($style)'
+style = 'none'
+symbol = 'pulumi '
+
+[python]
+format = '(  [python ](bright-black)[$virtualenv]($style))'
+style = 'none'
+
+[conda]
+format = '  [$symbol](bright-black)[$environment]($style)'
+style = 'none'
+symbol = 'conda '
+
+[pixi]
+format = '(  [pixi ](bright-black)[$environment]($style))'
+style = 'none'
+
+[spack]
+format = '  [$symbol](bright-black)[$environment]($style)'
+style = 'none'
+symbol = 'spack '
+
+[meson]
+format = '  [$symbol](bright-black)[$project]($style)'
+style = 'none'
+symbol = 'meson '
+
+[nix_shell]
+format = '  [$symbol](bright-black)[$state( \($name\))]($style)'
+style = 'none'
+symbol = 'nix '
+
+[guix_shell]
+format = '  [$symbol]($style)'
+style = 'none'
+symbol = 'guix'
+
+[direnv]
+disabled = true
+format = '  [$symbol](bright-black)[$loaded/$allowed]($style)'
+style = 'none'
+symbol = 'direnv '
+
+[mise]
+disabled = true
+format = '  [$symbol](bright-black)[$health]($style)'
+style = 'none'
+symbol = 'mise '
+
+[package]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'package '
+
+[buf]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'buf '
+
+[bun]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'bun '
+
+[c]
+disabled = true
+format = '  [$symbol](bright-black)[$version(-$name)]($style)'
+style = 'none'
+symbol = 'c '
+
+[cmake]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'cmake '
+
+[cobol]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'cobol '
+
+[cpp]
+disabled = true
+format = '  [$symbol](bright-black)[$version(-$name)]($style)'
+style = 'none'
+symbol = 'c++ '
+
+[crystal]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'crystal '
+
+[daml]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'daml '
+
+[dart]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'dart '
+
+[deno]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'deno '
+
+[dotnet]
+disabled = true
+format = '  [$symbol](bright-black)[$version( $tfm)]($style)'
+style = 'none'
+symbol = '.net '
+
+[elixir]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'elixir '
+
+[elm]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'elm '
+
+[erlang]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'erlang '
+
+[fennel]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'fennel '
+
+[fortran]
+disabled = true
+format = '  [$symbol](bright-black)[$version(-$name)]($style)'
+style = 'none'
+symbol = 'fortran '
+
+[gleam]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'gleam '
+
+[golang]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+not_capable_style = 'red underline'
+style = 'none'
+symbol = 'go '
+
+[gradle]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'gradle '
+
+[haskell]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'haskell '
+
+[haxe]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'haxe '
+
+[helm]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'helm '
+
+[java]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'java '
+
+[julia]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'julia '
+
+[kotlin]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'kotlin '
+
+[lua]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'lua '
+
+[maven]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'maven '
+
+[mojo]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'mojo '
+
+[nim]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'nim '
+
+[nodejs]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+not_capable_style = 'red underline'
+style = 'none'
+symbol = 'node '
+
+[ocaml]
+disabled = true
+format = '  [$symbol](bright-black)[$version( \($switch_indicator$switch_name\))]($style)'
+style = 'none'
+symbol = 'ocaml '
+
+[odin]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'odin '
+
+[opa]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'opa '
+
+[perl]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'perl '
+
+[php]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'php '
+
+[purescript]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'purescript '
+
+[quarto]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'quarto '
+
+[raku]
+disabled = true
+format = '  [$symbol](bright-black)[$version(-$vm_version)]($style)'
+style = 'none'
+symbol = 'raku '
+
+[red]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'red '
+
+[rlang]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'r '
+
+[ruby]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'ruby '
+
+[rust]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'rust '
+
+[scala]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'scala '
+
+[solidity]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'solidity '
+
+[swift]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'swift '
+
+[typst]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'typst '
+
+[vagrant]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'vagrant '
+
+[vlang]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'v '
+
+[xmake]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'xmake '
+
+[zig]
+disabled = true
+format = '  [$symbol](bright-black)[$version]($style)'
+style = 'none'
+symbol = 'zig '
+
+[memory_usage]
+disabled = true
+format = '  [$symbol](bright-black)[$ram( | $swap)]($style)'
+style = 'yellow'
+symbol = 'memory '
+
+[battery]
+disabled = true
+charging_symbol = 'charging '
+discharging_symbol = 'battery '
+empty_symbol = 'battery '
+format = '  [$symbol](bright-black)[$percentage]($style)'
+full_symbol = 'battery '
+paused_symbol = 'battery '
+unknown_symbol = 'battery '
+
+[[battery.display]]
+threshold = 10
+style = 'yellow'
+
+[sudo]
+disabled = true
+format = '  [$symbol]($style)'
+style = 'none'
+symbol = 'sudo'
+
+[shell]
+disabled = true
+format = '  [$indicator]($style)'
+style = 'none'
+
+[os]
+disabled = true
+format = '  [$name]($style)'
+style = 'none'
+
+[time]
+disabled = true
+format = '  [$time]($style)'
+style = 'bright-black'
+
+[character]
+error_symbol = '[×](bold red)'
+success_symbol = '[›](bold)'
+vimcmd_replace_one_symbol = '[r](bold)'
+vimcmd_replace_symbol = '[R](bold)'
+vimcmd_symbol = '[‹](bold)'
+vimcmd_visual_symbol = '[V](bold)'
+
+[fill]
+style = 'none'
+symbol = ' '
+
+[claude_model]
+format = '[$symbol](bright-black)[$model]($style)'
+style = 'none'
+symbol = 'model '
+
+[claude_context]
+format = '  [$symbol](bright-black)[$gauge $percentage]($style)'
+symbol = 'context '
+
+[[claude_context.display]]
+threshold = 0.0
+hidden = true
+style = 'none'
+
+[[claude_context.display]]
+threshold = 30.0
+hidden = false
+style = 'none'
+
+[[claude_context.display]]
+threshold = 60.0
+hidden = false
+style = 'none'
+
+[[claude_context.display]]
+threshold = 80.0
+hidden = false
+style = 'yellow'
+
+[claude_cost]
+format = '  [$symbol](bright-black)[\$$cost]($style)'
+symbol = 'cost '
+
+[[claude_cost.display]]
+threshold = 0.0
+hidden = true
+style = 'none'
+
+[[claude_cost.display]]
+threshold = 1.0
+hidden = false
+style = 'none'
+
+[[claude_cost.display]]
+threshold = 5.0
+hidden = false
+style = 'yellow'
