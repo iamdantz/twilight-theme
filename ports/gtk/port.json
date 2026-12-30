@@ -1,7 +1,7 @@
 {
   "target": "gtk",
   "name": "GTK",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "target-version": "adw-gtk3 6.5, libadwaita 1.8",
   "twilight": "1.34.0",
   "flavors": [
@@ -47,7 +47,11 @@
       "format": "lines",
       "comment": "/*",
       "separator": ":\\s+| (?=#|rgba\\(|@)",
-      "fixed": {}
+      "fixed": {
+        "menubar, menubar:backdrop {": "adw-gtk3 leaves the menu bar with the window color",
+        "background-color": "adw-gtk3 leaves the menu bar with the window color",
+        "}": "End of a rule"
+      }
     },
     {
       "template": "template/gtk4.css",
