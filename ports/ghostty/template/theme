@@ -1,0 +1,64 @@
+# {{@name}} for Ghostty {{@version}}. Generated from Twilight Theme {{@twilight}}; do not edit.
+# What your own configuration sets wins over this file.
+
+# Terminal colors
+background = {{background}}
+foreground = {{foreground}}
+bold-color = {{bold-color}}
+palette = {{palette.0}}
+palette = {{palette.1}}
+palette = {{palette.2}}
+palette = {{palette.3}}
+palette = {{palette.4}}
+palette = {{palette.5}}
+palette = {{palette.6}}
+palette = {{palette.7}}
+palette = {{palette.8}}
+palette = {{palette.9}}
+palette = {{palette.10}}
+palette = {{palette.11}}
+palette = {{palette.12}}
+palette = {{palette.13}}
+palette = {{palette.14}}
+palette = {{palette.15}}
+palette-generate = {{palette-generate}}
+minimum-contrast = {{minimum-contrast}}
+faint-opacity = {{faint-opacity}}
+window-colorspace = {{window-colorspace}}
+
+# Selection and search
+selection-background = {{selection-background}}
+selection-foreground = {{selection-foreground}}
+search-background = {{search-background}}
+search-foreground = {{search-foreground}}
+search-selected-background = {{search-selected-background}}
+search-selected-foreground = {{search-selected-foreground}}
+
+# Cursor
+cursor-color = {{cursor-color}}
+cursor-text = {{cursor-text}}
+cursor-opacity = {{cursor-opacity}}
+cursor-style-blink = {{cursor-style-blink}}
+
+# Transparency
+background-opacity = {{background-opacity}}
+background-opacity-cells = {{background-opacity-cells}}
+background-blur = {{background-blur}}
+background-image-opacity = {{background-image-opacity}}
+
+# Window, tabs and splits
+split-divider-color = {{split-divider-color}}
+unfocused-split-opacity = {{unfocused-split-opacity}}
+window-padding-color = {{window-padding-color}}
+window-padding-x = {{window-padding-x}}
+window-padding-y = {{window-padding-y}}
+window-theme = {{window-theme}}
+window-titlebar-background = {{window-titlebar-background}}
+window-titlebar-foreground = {{window-titlebar-foreground}}
+gtk-toolbar-style = {{gtk-toolbar-style}}
+gtk-custom-css = {{gtk-custom-css}}
+macos-titlebar-style = {{macos-titlebar-style}}
+
+# Bell and movement
+bell-features = {{bell-features}}
+quick-terminal-animation-duration = {{quick-terminal-animation-duration}}

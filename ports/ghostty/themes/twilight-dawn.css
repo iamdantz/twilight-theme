@@ -1,0 +1,313 @@
+/* Twilight Dawn for Ghostty 1.0.0: GTK interface, Linux only. Generated from Twilight Theme 1.34.1; do not edit. */
+
+:root {
+  --window-bg-color: #eeeeef;
+  --window-fg-color: #1d262e;
+  --view-bg-color: #eeeeef;
+  --view-fg-color: #1d262e;
+  --headerbar-bg-color: #dcdee0;
+  --headerbar-backdrop-color: #dcdee0;
+  --headerbar-fg-color: #11171b;
+  --headerbar-shade-color: #b8c1c6;
+  --overview-bg-color: #dcdee0;
+  --overview-fg-color: #344552;
+  --thumbnail-bg-color: #eeeeef;
+  --thumbnail-fg-color: #1d262e;
+  --popover-bg-color: #d6dadc;
+  --popover-fg-color: #1d262e;
+  --popover-shade-color: #b8c1c6;
+  --dialog-bg-color: #d6dadc;
+  --dialog-fg-color: #1d262e;
+  --accent-color: #994900;
+  --accent-bg-color: #ff7d00;
+  --accent-fg-color: #11171b;
+  --success-color: #366b37;
+  --success-bg-color: #39713a;
+  --success-fg-color: #eeeeef;
+  --warning-color: #735d13;
+  --warning-bg-color: #766014;
+  --warning-fg-color: #eeeeef;
+  --error-color: #8d3826;
+  --error-bg-color: #8d3826;
+  --error-fg-color: #eeeeef;
+  --destructive-color: #8d3826;
+  --destructive-bg-color: #8d3826;
+  --destructive-fg-color: #eeeeef;
+  --dim-opacity: 1;
+  --window-radius: 8px;
+}
+
+/* A window without focus keeps its content; only its title goes to Faint. */
+headerbar:backdrop > windowhandle,
+tabbar .box:backdrop > scrolledwindow,
+tabbar .box:backdrop > .start-action,
+tabbar .box:backdrop > .end-action {
+  filter: none;
+}
+
+headerbar:backdrop windowtitle {
+  color: #4d6271;
+}
+
+/* One Edge line under each bar, and none between the active tab and its content. */
+toolbarview > .top-bar,
+toolbarview > .bottom-bar {
+  border: none;
+  box-shadow: none;
+}
+
+toolbarview > .top-bar .collapse-spacing,
+toolbarview > .bottom-bar .collapse-spacing {
+  padding: 0;
+}
+
+headerbar {
+  box-shadow: inset 0 -1px #b8c1c6;
+}
+
+/* Tabs: a square strip on Rail. The active tab is Canvas, with a line on its top edge. */
+tabbar .box,
+tabbar .box:backdrop {
+  background: #e5e6e7;
+  padding: 0;
+  box-shadow: inset 0 -1px #b8c1c6;
+}
+
+tabbar tabbox {
+  padding: 0;
+}
+
+tabbar tabbox > tabboxchild,
+tabbar tab {
+  border-radius: 0;
+}
+
+tabbar tab {
+  color: #4d6271;
+  min-height: 32px;
+}
+
+tabbar tab:hover {
+  background: #d6dadc;
+}
+
+tabbar tab:selected,
+tabbar tab:selected:hover,
+tabbar tab:selected:active {
+  background: #eeeeef;
+  color: #11171b;
+  box-shadow: inset 0 2px #c45e00;
+}
+
+/* The overview of tabs: square pages, and Sky on the one that asks for attention. */
+tabthumbnail,
+tabthumbnail .card,
+tabthumbnail .card picture,
+tabthumbnail button,
+tabthumbnail button.image-button > image {
+  border-radius: 0;
+}
+
+tabthumbnail .card picture {
+  outline: 1px solid #b8c1c6;
+  outline-offset: -1px;
+}
+
+tabthumbnail .needs-attention > widget {
+  background: #3f4880;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* What floats: Raised, an outline, round corners and one shadow. */
+popover > contents,
+floating-sheet > sheet,
+toast,
+.search-overlay,
+.key-state-overlay,
+label.resize-overlay,
+.surface .readonly_overlay {
+  background: #d6dadc;
+  color: #1d262e;
+  border-radius: 8px;
+  outline: none;
+  box-shadow: 0 0 0 1px #b8c1c6, 0 8px 24px rgba(29, 38, 46, 0.2);
+}
+
+floating-sheet > dimming {
+  background: rgba(29, 38, 46, 0.2);
+}
+
+/* A dialog is one surface, title included. */
+floating-sheet headerbar,
+floating-sheet headerbar:backdrop,
+floating-sheet windowhandle,
+floating-sheet windowhandle:backdrop,
+floating-sheet toolbarview,
+floating-sheet .body-scrolled-window,
+floating-sheet .response-area {
+  background: #d6dadc;
+  box-shadow: none;
+}
+
+/* The address of a link sits in a corner of the window: only its free corner is round. */
+label.url-overlay {
+  background: #d6dadc;
+  color: #1d262e;
+  outline: 1px solid #b8c1c6;
+}
+
+label.url-overlay.left {
+  border-radius: 0 8px 0 0;
+}
+
+label.url-overlay.right {
+  border-radius: 8px 0 0 0;
+}
+
+/* Controls are square. */
+button,
+splitbutton,
+entry,
+row,
+.keycap,
+windowcontrols > button > image {
+  border-radius: 0;
+}
+
+.search-overlay entry,
+.search-overlay button,
+entry.command-palette-search,
+floating-sheet entry,
+floating-sheet button.text-button {
+  background: #d6dadc;
+  color: #1d262e;
+  box-shadow: inset 0 0 0 1px #697e8c;
+}
+
+.search-overlay button:hover,
+.search-overlay button:active,
+floating-sheet button.text-button:hover,
+floating-sheet button.text-button:active {
+  background: #b8c1c6;
+}
+
+entry > text > placeholder {
+  color: #344552;
+  opacity: 1;
+}
+
+entry > text > selection {
+  background: #e8d6cb;
+  color: #1d262e;
+}
+
+button.suggested-action,
+floating-sheet button.text-button.suggested-action {
+  background: #ff7d00;
+  color: #11171b;
+  box-shadow: inset 0 0 0 1px #c45e00;
+}
+
+button.suggested-action:hover,
+button.suggested-action:active,
+floating-sheet button.text-button.suggested-action:hover,
+floating-sheet button.text-button.suggested-action:active {
+  background: #d26600;
+}
+
+entry:focus-within,
+button:focus-visible,
+tabboxchild:focus-within:focus-visible {
+  outline: 2px solid #c45e00;
+  outline-offset: -2px;
+}
+
+.dim-label,
+.dimmed {
+  color: #4d6271;
+  opacity: 1;
+}
+
+/* Command palette. */
+listview.command-palette-view {
+  background: #d6dadc;
+  color: #1d262e;
+}
+
+listview.command-palette-view > row {
+  border-color: #b8c1c6;
+}
+
+listview.command-palette-view > row:hover {
+  background: #f5e0d4;
+}
+
+listview.command-palette-view > row:selected {
+  background: #e8d6cb;
+}
+
+listview.command-palette-view .subtitle {
+  color: #4d6271;
+  opacity: 1;
+}
+
+listview.command-palette-view .keycap {
+  background: #d6dadc;
+  color: #1d262e;
+  box-shadow: 0 0 0 1px #b8c1c6;
+}
+
+/* The terminal. */
+scrollbar > range > trough > slider {
+  background-color: #b8c1c6;
+}
+
+scrollbar > range > trough > slider:hover,
+scrollbar > range > trough > slider:active {
+  background-color: #697e8c;
+}
+
+.surface progressbar > trough {
+  background: #b8c1c6;
+}
+
+.surface progressbar > trough > progress {
+  background: #c45e00;
+}
+
+.surface progressbar.error > trough > progress {
+  background: #8d3826;
+}
+
+.child-exited.normal revealer > widget {
+  background: #39713a;
+  color: #eeeeef;
+}
+
+.child-exited.abnormal revealer > widget {
+  background: #8d3826;
+  color: #eeeeef;
+}
+
+.surface .bell-overlay {
+  background: none;
+  border: 3px solid #3f4880;
+}
+
+/* Where a dragged split will land: one solid half. */
+.drop-overlay.drop-left {
+  background: linear-gradient(to left, transparent 50%, #e8d6cb 50%);
+}
+
+.drop-overlay.drop-right {
+  background: linear-gradient(to right, transparent 50%, #e8d6cb 50%);
+}
+
+.drop-overlay.drop-top {
+  background: linear-gradient(to top, transparent 50%, #e8d6cb 50%);
+}
+
+.drop-overlay.drop-bottom {
+  background: linear-gradient(to bottom, transparent 50%, #e8d6cb 50%);
+}

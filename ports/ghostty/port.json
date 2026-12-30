@@ -1,0 +1,63 @@
+{
+  "target": "ghostty",
+  "name": "Ghostty",
+  "version": "1.0.0",
+  "target-version": "1.4.0",
+  "twilight": "1.34.1",
+  "flavors": [
+    "dusk",
+    "dawn"
+  ],
+  "naming": "flavor",
+  "screen-limits": {
+    "motion.json": {
+      "duration: enter": "One key sets both directions, so it takes `state` (motion.md §8)",
+      "ease: enter": "Ghostty moves it with an ease-in curve, and no key changes it",
+      "ease: leave": "Ghostty moves it with an ease-in curve, and no key changes it",
+      "reduced: enter": "Ghostty has no key for reduced motion; quick-terminal-animation-duration = 0 stops it",
+      "reduced: leave": "Ghostty has no key for reduced motion; quick-terminal-animation-duration = 0 stops it"
+    }
+  },
+  "sources": [
+    {
+      "id": "code",
+      "kind": "code",
+      "ref": "https://github.com/ghostty-org/ghostty/blob/v1.4.0/src/config/Config.zig, the source of the option reference, with the code that draws each option",
+      "version": "v1.4.0",
+      "consulted": "2026-12-30"
+    },
+    {
+      "id": "css",
+      "kind": "code",
+      "ref": "https://github.com/ghostty-org/ghostty/tree/v1.4.0/src/apprt/gtk, style.css, class/application.zig and ui/, and the style sheet of libadwaita 1.10.0",
+      "version": "v1.4.0",
+      "consulted": "2026-12-30"
+    },
+    {
+      "id": "docs",
+      "kind": "docs",
+      "ref": "https://github.com/ghostty-org/website/blob/main/docs/features/theme.mdx, the page https://ghostty.org/docs/features/theme",
+      "version": "main on 2026-12-30",
+      "consulted": "2026-12-30"
+    },
+    {
+      "id": "test",
+      "kind": "test",
+      "ref": "ghostty +show-config --default --docs, ghostty +validate-config, and the application",
+      "version": "1.4.0",
+      "consulted": "2026-12-30"
+    }
+  ],
+  "outputs": [
+    {
+      "template": "template/theme",
+      "path": "themes/twilight-{flavor}",
+      "format": "lines"
+    },
+    {
+      "template": "template/style.css",
+      "path": "themes/twilight-{flavor}.css",
+      "format": "text"
+    }
+  ]
+}

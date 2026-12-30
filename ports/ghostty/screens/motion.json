@@ -1,0 +1,7 @@
+{
+  "name": "The quick terminal of macOS, the only movement the port sets",
+  "motions": [
+    {"id": "enter", "function": "move", "ms": 100, "ease": [0.42, 0, 1, 1], "changes": ["position"], "joined": true, "reduced": {"changes": ["position"]}},
+    {"id": "leave", "function": "leave", "ms": 100, "ease": [0.42, 0, 1, 1], "changes": ["position"], "joined": true, "reduced": {"changes": ["position"]}}
+  ]
+}

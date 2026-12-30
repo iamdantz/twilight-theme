@@ -1,0 +1,1089 @@
+{
+  "target-version": "1.4.0",
+  "keys": [
+    {
+      "key": "background",
+      "type": "color",
+      "acts": "Background of the window and of every cell without its own; on macOS also the transparent title bar",
+      "source": "code"
+    },
+    {
+      "key": "foreground",
+      "type": "color",
+      "acts": "Default text",
+      "source": "code"
+    },
+    {
+      "key": "bold-color",
+      "type": "color",
+      "acts": "Bold default text. Once set, bold text in colors 0 to 7 also takes its bright variant",
+      "source": "code"
+    },
+    {
+      "key": "palette.0",
+      "path": "palette[0]",
+      "type": "color",
+      "acts": "ANSI 0",
+      "source": "code"
+    },
+    {
+      "key": "palette.1",
+      "path": "palette[1]",
+      "type": "color",
+      "acts": "ANSI 1",
+      "source": "code"
+    },
+    {
+      "key": "palette.2",
+      "path": "palette[2]",
+      "type": "color",
+      "acts": "ANSI 2",
+      "source": "code"
+    },
+    {
+      "key": "palette.3",
+      "path": "palette[3]",
+      "type": "color",
+      "acts": "ANSI 3",
+      "source": "code"
+    },
+    {
+      "key": "palette.4",
+      "path": "palette[4]",
+      "type": "color",
+      "acts": "ANSI 4",
+      "source": "code"
+    },
+    {
+      "key": "palette.5",
+      "path": "palette[5]",
+      "type": "color",
+      "acts": "ANSI 5",
+      "source": "code"
+    },
+    {
+      "key": "palette.6",
+      "path": "palette[6]",
+      "type": "color",
+      "acts": "ANSI 6",
+      "source": "code"
+    },
+    {
+      "key": "palette.7",
+      "path": "palette[7]",
+      "type": "color",
+      "acts": "ANSI 7",
+      "source": "code"
+    },
+    {
+      "key": "palette.8",
+      "path": "palette[8]",
+      "type": "color",
+      "acts": "ANSI 8",
+      "source": "code"
+    },
+    {
+      "key": "palette.9",
+      "path": "palette[9]",
+      "type": "color",
+      "acts": "ANSI 9",
+      "source": "code"
+    },
+    {
+      "key": "palette.10",
+      "path": "palette[10]",
+      "type": "color",
+      "acts": "ANSI 10",
+      "source": "code"
+    },
+    {
+      "key": "palette.11",
+      "path": "palette[11]",
+      "type": "color",
+      "acts": "ANSI 11",
+      "source": "code"
+    },
+    {
+      "key": "palette.12",
+      "path": "palette[12]",
+      "type": "color",
+      "acts": "ANSI 12",
+      "source": "code"
+    },
+    {
+      "key": "palette.13",
+      "path": "palette[13]",
+      "type": "color",
+      "acts": "ANSI 13",
+      "source": "code"
+    },
+    {
+      "key": "palette.14",
+      "path": "palette[14]",
+      "type": "color",
+      "acts": "ANSI 14",
+      "source": "code"
+    },
+    {
+      "key": "palette.15",
+      "path": "palette[15]",
+      "type": "color",
+      "acts": "ANSI 15",
+      "source": "code"
+    },
+    {
+      "key": "palette.16-255",
+      "type": "color list",
+      "acts": "Colors 16 to 255; the standard ones when absent",
+      "source": "code"
+    },
+    {
+      "key": "palette-generate",
+      "type": "switch",
+      "acts": "Computes colors 16 to 255 by interpolating the first sixteen",
+      "source": "code"
+    },
+    {
+      "key": "palette-harmonious",
+      "type": "switch",
+      "acts": "Reverses the order of those computed colors",
+      "source": "code"
+    },
+    {
+      "key": "minimum-contrast",
+      "type": "number",
+      "acts": "Text below this contrast is replaced by pure white or pure black",
+      "source": "code"
+    },
+    {
+      "key": "faint-opacity",
+      "type": "number",
+      "acts": "Opacity of dimmed text (SGR 2), also in an ANSI color",
+      "source": "code"
+    },
+    {
+      "key": "window-colorspace",
+      "type": "enum",
+      "acts": "How the hex values are read; macOS only",
+      "source": "code"
+    },
+    {
+      "key": "selection-background",
+      "type": "color",
+      "acts": "Selected text; the foreground when absent",
+      "source": "code"
+    },
+    {
+      "key": "selection-foreground",
+      "type": "color",
+      "acts": "Selected text; the background when absent",
+      "source": "code"
+    },
+    {
+      "key": "search-background",
+      "type": "color",
+      "acts": "Every search match",
+      "source": "code"
+    },
+    {
+      "key": "search-foreground",
+      "type": "color",
+      "acts": "Every search match",
+      "source": "code"
+    },
+    {
+      "key": "search-selected-background",
+      "type": "color",
+      "acts": "The current search match",
+      "source": "code"
+    },
+    {
+      "key": "search-selected-foreground",
+      "type": "color",
+      "acts": "The current search match",
+      "source": "code"
+    },
+    {
+      "key": "theme",
+      "type": "setting",
+      "acts": "Which theme file is loaded, one or a dark and light pair",
+      "source": "code"
+    },
+    {
+      "key": "cursor-color",
+      "type": "color",
+      "acts": "The cursor; an outline in a surface without focus",
+      "source": "code"
+    },
+    {
+      "key": "cursor-text",
+      "type": "color",
+      "acts": "The letter under a block cursor",
+      "source": "code"
+    },
+    {
+      "key": "cursor-opacity",
+      "type": "number",
+      "acts": "Opacity of the cursor",
+      "source": "code"
+    },
+    {
+      "key": "cursor-style-blink",
+      "type": "switch",
+      "acts": "Whether the cursor blinks by default; shell integration follows it at the prompt",
+      "source": "code"
+    },
+    {
+      "key": "cursor-style",
+      "type": "enum",
+      "acts": "Shape of the cursor",
+      "source": "code"
+    },
+    {
+      "key": "adjust-cursor-thickness",
+      "type": "enum",
+      "acts": "Shape of the cursor",
+      "source": "code"
+    },
+    {
+      "key": "adjust-cursor-height",
+      "type": "enum",
+      "acts": "Shape of the cursor",
+      "source": "code"
+    },
+    {
+      "key": "background-opacity",
+      "type": "number",
+      "acts": "Opacity of the background",
+      "source": "code"
+    },
+    {
+      "key": "background-opacity-cells",
+      "type": "switch",
+      "acts": "Applies that opacity to cells with a background of their own",
+      "source": "code"
+    },
+    {
+      "key": "background-blur",
+      "type": "switch",
+      "acts": "Blurs what is behind the window, or uses glass on macOS 26",
+      "source": "code"
+    },
+    {
+      "key": "background-image",
+      "type": "path",
+      "acts": "An image under the text",
+      "source": "code"
+    },
+    {
+      "key": "background-image-position",
+      "type": "enum",
+      "acts": "How that image is placed",
+      "source": "code"
+    },
+    {
+      "key": "background-image-fit",
+      "type": "enum",
+      "acts": "How that image is placed",
+      "source": "code"
+    },
+    {
+      "key": "background-image-repeat",
+      "type": "enum",
+      "acts": "How that image is placed",
+      "source": "code"
+    },
+    {
+      "key": "background-image-opacity",
+      "type": "number",
+      "acts": "How much of the image shows over the background color; nothing without an image",
+      "source": "code"
+    },
+    {
+      "key": "split-divider-color",
+      "type": "color",
+      "acts": "The line between splits",
+      "source": "code"
+    },
+    {
+      "key": "unfocused-split-opacity",
+      "type": "number",
+      "acts": "A split without focus is covered with a color at the opposite opacity",
+      "source": "code"
+    },
+    {
+      "key": "unfocused-split-fill",
+      "type": "color",
+      "acts": "The color of that cover",
+      "source": "code"
+    },
+    {
+      "key": "window-padding-color",
+      "type": "enum",
+      "acts": "The space around the cells: the background, or the color of the nearest cell",
+      "source": "code"
+    },
+    {
+      "key": "window-padding-x",
+      "type": "number",
+      "acts": "Space between the cells and the edge, in points",
+      "source": "code"
+    },
+    {
+      "key": "window-padding-y",
+      "type": "number",
+      "acts": "Space between the cells and the edge, in points",
+      "source": "code"
+    },
+    {
+      "key": "window-padding-balance",
+      "type": "enum",
+      "acts": "Where the space that no row or column fills goes",
+      "source": "code"
+    },
+    {
+      "key": "window-theme",
+      "type": "enum",
+      "acts": "Light or dark interface; `ghostty` paints the GTK title bar, menus and tab overview with the two window-titlebar colors",
+      "source": "code"
+    },
+    {
+      "key": "window-titlebar-background",
+      "type": "color",
+      "acts": "With window-theme = ghostty, on GTK: title bar, tab strip, tab overview and menus",
+      "source": "code"
+    },
+    {
+      "key": "window-titlebar-foreground",
+      "type": "color",
+      "acts": "The text and icons of those regions",
+      "source": "code"
+    },
+    {
+      "key": "gtk-toolbar-style",
+      "type": "enum",
+      "acts": "Whether the top bars drop a shadow on the terminal, a line or nothing",
+      "source": "code"
+    },
+    {
+      "key": "macos-titlebar-style",
+      "type": "enum",
+      "acts": "macOS title bar: of the system, the color of the terminal, merged with the tabs or hidden",
+      "source": "code"
+    },
+    {
+      "key": "macos-window-shadow",
+      "type": "switch",
+      "acts": "The shadow of the window",
+      "source": "code"
+    },
+    {
+      "key": "window-decoration",
+      "type": "layout",
+      "acts": "Which bars, tabs and buttons a window has, and where",
+      "source": "code"
+    },
+    {
+      "key": "window-subtitle",
+      "type": "layout",
+      "acts": "Which bars, tabs and buttons a window has, and where",
+      "source": "code"
+    },
+    {
+      "key": "window-show-tab-bar",
+      "type": "layout",
+      "acts": "Which bars, tabs and buttons a window has, and where",
+      "source": "code"
+    },
+    {
+      "key": "gtk-titlebar",
+      "type": "layout",
+      "acts": "Which bars, tabs and buttons a window has, and where",
+      "source": "code"
+    },
+    {
+      "key": "gtk-titlebar-style",
+      "type": "layout",
+      "acts": "Which bars, tabs and buttons a window has, and where",
+      "source": "code"
+    },
+    {
+      "key": "gtk-titlebar-hide-when-maximized",
+      "type": "layout",
+      "acts": "Which bars, tabs and buttons a window has, and where",
+      "source": "code"
+    },
+    {
+      "key": "gtk-tabs-location",
+      "type": "layout",
+      "acts": "Which bars, tabs and buttons a window has, and where",
+      "source": "code"
+    },
+    {
+      "key": "gtk-tabs-inverted",
+      "type": "layout",
+      "acts": "Which bars, tabs and buttons a window has, and where",
+      "source": "code"
+    },
+    {
+      "key": "gtk-wide-tabs",
+      "type": "layout",
+      "acts": "Which bars, tabs and buttons a window has, and where",
+      "source": "code"
+    },
+    {
+      "key": "macos-window-buttons",
+      "type": "layout",
+      "acts": "Which bars, tabs and buttons a window has, and where",
+      "source": "code"
+    },
+    {
+      "key": "macos-titlebar-proxy-icon",
+      "type": "layout",
+      "acts": "Which bars, tabs and buttons a window has, and where",
+      "source": "code"
+    },
+    {
+      "key": "macos-non-native-fullscreen",
+      "type": "layout",
+      "acts": "Which bars, tabs and buttons a window has, and where",
+      "source": "code"
+    },
+    {
+      "key": "scrollbar",
+      "type": "behavior",
+      "acts": "Whether a scrollbar, handle, notice or preview appears, and where",
+      "source": "code"
+    },
+    {
+      "key": "drag-handle",
+      "type": "behavior",
+      "acts": "Whether a scrollbar, handle, notice or preview appears, and where",
+      "source": "code"
+    },
+    {
+      "key": "resize-overlay",
+      "type": "behavior",
+      "acts": "Whether a scrollbar, handle, notice or preview appears, and where",
+      "source": "code"
+    },
+    {
+      "key": "resize-overlay-position",
+      "type": "behavior",
+      "acts": "Whether a scrollbar, handle, notice or preview appears, and where",
+      "source": "code"
+    },
+    {
+      "key": "link-previews",
+      "type": "behavior",
+      "acts": "Whether a scrollbar, handle, notice or preview appears, and where",
+      "source": "code"
+    },
+    {
+      "key": "progress-style",
+      "type": "behavior",
+      "acts": "Whether a scrollbar, handle, notice or preview appears, and where",
+      "source": "code"
+    },
+    {
+      "key": "app-notifications",
+      "type": "behavior",
+      "acts": "Whether a scrollbar, handle, notice or preview appears, and where",
+      "source": "code"
+    },
+    {
+      "key": "macos-secure-input-indication",
+      "type": "behavior",
+      "acts": "Whether a scrollbar, handle, notice or preview appears, and where",
+      "source": "code"
+    },
+    {
+      "key": "macos-icon",
+      "type": "icon",
+      "acts": "The icon of the application in the Dock",
+      "source": "code"
+    },
+    {
+      "key": "macos-custom-icon",
+      "type": "icon",
+      "acts": "The icon of the application in the Dock",
+      "source": "code"
+    },
+    {
+      "key": "macos-icon-frame",
+      "type": "icon",
+      "acts": "The icon of the application in the Dock",
+      "source": "code"
+    },
+    {
+      "key": "macos-icon-ghost-color",
+      "type": "icon",
+      "acts": "The icon of the application in the Dock",
+      "source": "code"
+    },
+    {
+      "key": "macos-icon-screen-color",
+      "type": "icon",
+      "acts": "The icon of the application in the Dock",
+      "source": "code"
+    },
+    {
+      "key": "custom-shader",
+      "type": "path",
+      "acts": "A program that redraws the finished image",
+      "source": "code"
+    },
+    {
+      "key": "custom-shader-animation",
+      "type": "path",
+      "acts": "A program that redraws the finished image",
+      "source": "code"
+    },
+    {
+      "key": "quick-terminal-animation-duration",
+      "type": "number",
+      "acts": "Seconds the quick terminal takes to enter and to leave; macOS only",
+      "source": "code"
+    },
+    {
+      "key": "resize-overlay-duration",
+      "type": "number",
+      "acts": "How long the size stays on screen after a resize",
+      "source": "code"
+    },
+    {
+      "key": "bell-features",
+      "type": "list",
+      "acts": "What a bell does: sound, attention, a mark in the title, a border around the terminal",
+      "source": "code"
+    },
+    {
+      "key": "bell-audio-path",
+      "type": "sound",
+      "acts": "The sound of the bell",
+      "source": "code"
+    },
+    {
+      "key": "bell-audio-volume",
+      "type": "sound",
+      "acts": "The sound of the bell",
+      "source": "code"
+    },
+    {
+      "key": "font-family",
+      "type": "font",
+      "acts": "Family, style, size and axes of the text, and family of the window title",
+      "source": "code"
+    },
+    {
+      "key": "font-family-bold",
+      "type": "font",
+      "acts": "Family, style, size and axes of the text, and family of the window title",
+      "source": "code"
+    },
+    {
+      "key": "font-family-italic",
+      "type": "font",
+      "acts": "Family, style, size and axes of the text, and family of the window title",
+      "source": "code"
+    },
+    {
+      "key": "font-family-bold-italic",
+      "type": "font",
+      "acts": "Family, style, size and axes of the text, and family of the window title",
+      "source": "code"
+    },
+    {
+      "key": "font-style",
+      "type": "font",
+      "acts": "Family, style, size and axes of the text, and family of the window title",
+      "source": "code"
+    },
+    {
+      "key": "font-style-bold",
+      "type": "font",
+      "acts": "Family, style, size and axes of the text, and family of the window title",
+      "source": "code"
+    },
+    {
+      "key": "font-style-italic",
+      "type": "font",
+      "acts": "Family, style, size and axes of the text, and family of the window title",
+      "source": "code"
+    },
+    {
+      "key": "font-style-bold-italic",
+      "type": "font",
+      "acts": "Family, style, size and axes of the text, and family of the window title",
+      "source": "code"
+    },
+    {
+      "key": "font-size",
+      "type": "font",
+      "acts": "Family, style, size and axes of the text, and family of the window title",
+      "source": "code"
+    },
+    {
+      "key": "font-variation",
+      "type": "font",
+      "acts": "Family, style, size and axes of the text, and family of the window title",
+      "source": "code"
+    },
+    {
+      "key": "font-variation-bold",
+      "type": "font",
+      "acts": "Family, style, size and axes of the text, and family of the window title",
+      "source": "code"
+    },
+    {
+      "key": "font-variation-italic",
+      "type": "font",
+      "acts": "Family, style, size and axes of the text, and family of the window title",
+      "source": "code"
+    },
+    {
+      "key": "font-variation-bold-italic",
+      "type": "font",
+      "acts": "Family, style, size and axes of the text, and family of the window title",
+      "source": "code"
+    },
+    {
+      "key": "font-codepoint-map",
+      "type": "font",
+      "acts": "Family, style, size and axes of the text, and family of the window title",
+      "source": "code"
+    },
+    {
+      "key": "window-title-font-family",
+      "type": "font",
+      "acts": "Family, style, size and axes of the text, and family of the window title",
+      "source": "code"
+    },
+    {
+      "key": "font-feature",
+      "type": "font",
+      "acts": "OpenType features, such as ligatures, and where they break",
+      "source": "code"
+    },
+    {
+      "key": "font-shaping-break",
+      "type": "font",
+      "acts": "OpenType features, such as ligatures, and where they break",
+      "source": "code"
+    },
+    {
+      "key": "font-synthetic-style",
+      "type": "enum",
+      "acts": "How the letters are drawn on the screen",
+      "source": "code"
+    },
+    {
+      "key": "font-thicken",
+      "type": "enum",
+      "acts": "How the letters are drawn on the screen",
+      "source": "code"
+    },
+    {
+      "key": "font-thicken-strength",
+      "type": "enum",
+      "acts": "How the letters are drawn on the screen",
+      "source": "code"
+    },
+    {
+      "key": "alpha-blending",
+      "type": "enum",
+      "acts": "How the letters are drawn on the screen",
+      "source": "code"
+    },
+    {
+      "key": "freetype-load-flags",
+      "type": "enum",
+      "acts": "How the letters are drawn on the screen",
+      "source": "code"
+    },
+    {
+      "key": "grapheme-width-method",
+      "type": "enum",
+      "acts": "How the letters are drawn on the screen",
+      "source": "code"
+    },
+    {
+      "key": "adjust-cell-width",
+      "type": "number",
+      "acts": "Changes to the measures that the font brings",
+      "source": "code"
+    },
+    {
+      "key": "adjust-cell-height",
+      "type": "number",
+      "acts": "Changes to the measures that the font brings",
+      "source": "code"
+    },
+    {
+      "key": "adjust-font-baseline",
+      "type": "number",
+      "acts": "Changes to the measures that the font brings",
+      "source": "code"
+    },
+    {
+      "key": "adjust-underline-position",
+      "type": "number",
+      "acts": "Changes to the measures that the font brings",
+      "source": "code"
+    },
+    {
+      "key": "adjust-underline-thickness",
+      "type": "number",
+      "acts": "Changes to the measures that the font brings",
+      "source": "code"
+    },
+    {
+      "key": "adjust-strikethrough-position",
+      "type": "number",
+      "acts": "Changes to the measures that the font brings",
+      "source": "code"
+    },
+    {
+      "key": "adjust-strikethrough-thickness",
+      "type": "number",
+      "acts": "Changes to the measures that the font brings",
+      "source": "code"
+    },
+    {
+      "key": "adjust-overline-position",
+      "type": "number",
+      "acts": "Changes to the measures that the font brings",
+      "source": "code"
+    },
+    {
+      "key": "adjust-overline-thickness",
+      "type": "number",
+      "acts": "Changes to the measures that the font brings",
+      "source": "code"
+    },
+    {
+      "key": "adjust-box-thickness",
+      "type": "number",
+      "acts": "Changes to the measures that the font brings",
+      "source": "code"
+    },
+    {
+      "key": "adjust-icon-height",
+      "type": "number",
+      "acts": "Changes to the measures that the font brings",
+      "source": "code"
+    },
+    {
+      "key": "gtk-custom-css",
+      "type": "path",
+      "acts": "A style sheet for the GTK interface, after the one of Ghostty. A relative path starts at the folder of the user configuration",
+      "source": "code"
+    },
+    {
+      "key": "css.window.background",
+      "type": "color",
+      "acts": "Window, lists and thumbnails",
+      "source": "css"
+    },
+    {
+      "key": "css.window.text",
+      "type": "color",
+      "acts": "Text on them",
+      "source": "css"
+    },
+    {
+      "key": "css.headerbar.background",
+      "type": "color",
+      "acts": "Title bar and tab overview, with and without focus",
+      "source": "css"
+    },
+    {
+      "key": "css.headerbar.title",
+      "type": "color",
+      "acts": "Title and icons of the title bar",
+      "source": "css"
+    },
+    {
+      "key": "css.headerbar.title.inactive",
+      "type": "color",
+      "acts": "Title of a window without focus",
+      "source": "css"
+    },
+    {
+      "key": "css.headerbar.line",
+      "type": "color",
+      "acts": "Line under the title bar and the tab strip",
+      "source": "css"
+    },
+    {
+      "key": "css.overview.text",
+      "type": "color",
+      "acts": "Names in the tab overview",
+      "source": "css"
+    },
+    {
+      "key": "css.tabs.background",
+      "type": "color",
+      "acts": "Tab strip and its inactive tabs",
+      "source": "css"
+    },
+    {
+      "key": "css.tabs.text",
+      "type": "color",
+      "acts": "Names of the inactive tabs",
+      "source": "css"
+    },
+    {
+      "key": "css.tabs.hover",
+      "type": "color",
+      "acts": "Inactive tab under the pointer",
+      "source": "css"
+    },
+    {
+      "key": "css.tab.active.background",
+      "type": "color",
+      "acts": "Active tab",
+      "source": "css"
+    },
+    {
+      "key": "css.tab.active.text",
+      "type": "color",
+      "acts": "Name of the active tab",
+      "source": "css"
+    },
+    {
+      "key": "css.tab.active.line",
+      "type": "color",
+      "acts": "Line on the top edge of the active tab",
+      "source": "css"
+    },
+    {
+      "key": "css.tab.active.line.width",
+      "type": "number",
+      "acts": "Its thickness",
+      "source": "css"
+    },
+    {
+      "key": "css.floating.background",
+      "type": "color",
+      "acts": "Menus, dialogs, command palette, toasts, search, and the notices over the terminal",
+      "source": "css"
+    },
+    {
+      "key": "css.floating.text",
+      "type": "color",
+      "acts": "Text on them",
+      "source": "css"
+    },
+    {
+      "key": "css.floating.metadata",
+      "type": "color",
+      "acts": "Secondary text on them, such as the action of a command",
+      "source": "css"
+    },
+    {
+      "key": "css.floating.outline",
+      "type": "color",
+      "acts": "Their outline, and the lines inside",
+      "source": "css"
+    },
+    {
+      "key": "css.floating.radius",
+      "type": "number",
+      "acts": "Their corners, and those of a free window",
+      "source": "css"
+    },
+    {
+      "key": "css.shadow.color",
+      "type": "color",
+      "acts": "Their shadow, and the cover behind a dialog",
+      "source": "css"
+    },
+    {
+      "key": "css.shadow.offset",
+      "type": "number",
+      "acts": "Offset of that shadow",
+      "source": "css"
+    },
+    {
+      "key": "css.shadow.blur",
+      "type": "number",
+      "acts": "Blur of that shadow",
+      "source": "css"
+    },
+    {
+      "key": "css.line.width",
+      "type": "number",
+      "acts": "Outlines and dividers",
+      "source": "css"
+    },
+    {
+      "key": "css.control.radius",
+      "type": "number",
+      "acts": "Corners of buttons, fields, rows and tabs",
+      "source": "css"
+    },
+    {
+      "key": "css.control.boundary",
+      "type": "color",
+      "acts": "Outline of fields and buttons inside what floats",
+      "source": "css"
+    },
+    {
+      "key": "css.button.hover",
+      "type": "color",
+      "acts": "Button under the pointer",
+      "source": "css"
+    },
+    {
+      "key": "css.placeholder",
+      "type": "color",
+      "acts": "Text of an empty field",
+      "source": "css"
+    },
+    {
+      "key": "css.row.hover",
+      "type": "color",
+      "acts": "Command under the pointer",
+      "source": "css"
+    },
+    {
+      "key": "css.row.selected",
+      "type": "color",
+      "acts": "Current command; selected text in a field",
+      "source": "css"
+    },
+    {
+      "key": "css.accent.text",
+      "type": "color",
+      "acts": "Links, and marks that GTK draws in its accent color",
+      "source": "css"
+    },
+    {
+      "key": "css.main-action.background",
+      "type": "color",
+      "acts": "Main button of a dialog or of the tab overview",
+      "source": "css"
+    },
+    {
+      "key": "css.main-action.text",
+      "type": "color",
+      "acts": "Its label",
+      "source": "css"
+    },
+    {
+      "key": "css.main-action.boundary",
+      "type": "color",
+      "acts": "Its outline",
+      "source": "css"
+    },
+    {
+      "key": "css.main-action.pressed",
+      "type": "color",
+      "acts": "The same button under the pointer or pressed",
+      "source": "css"
+    },
+    {
+      "key": "css.ring",
+      "type": "color",
+      "acts": "Ring around the control with the focus",
+      "source": "css"
+    },
+    {
+      "key": "css.ring.width",
+      "type": "number",
+      "acts": "Its thickness; it is drawn inside the control",
+      "source": "css"
+    },
+    {
+      "key": "css.dim.opacity",
+      "type": "number",
+      "acts": "Opacity of secondary text",
+      "source": "css"
+    },
+    {
+      "key": "css.success.background",
+      "type": "color",
+      "acts": "A command that ended well",
+      "source": "css"
+    },
+    {
+      "key": "css.success.text",
+      "type": "color",
+      "acts": "A command that ended well, as text",
+      "source": "css"
+    },
+    {
+      "key": "css.warning.background",
+      "type": "color",
+      "acts": "Warnings",
+      "source": "css"
+    },
+    {
+      "key": "css.warning.text",
+      "type": "color",
+      "acts": "Warnings, as text",
+      "source": "css"
+    },
+    {
+      "key": "css.error.background",
+      "type": "color",
+      "acts": "A command that failed, a stopped progress bar, a button that destroys",
+      "source": "css"
+    },
+    {
+      "key": "css.error.text",
+      "type": "color",
+      "acts": "A command that failed, a stopped progress bar, a button that destroys, as text",
+      "source": "css"
+    },
+    {
+      "key": "css.state.label",
+      "type": "color",
+      "acts": "Text on those three fills",
+      "source": "css"
+    },
+    {
+      "key": "css.scrollbar",
+      "type": "color",
+      "acts": "Thumb of the scrollbar",
+      "source": "css"
+    },
+    {
+      "key": "css.scrollbar.hover",
+      "type": "color",
+      "acts": "The same under the pointer",
+      "source": "css"
+    },
+    {
+      "key": "css.progress",
+      "type": "color",
+      "acts": "Progress that a program reports",
+      "source": "css"
+    },
+    {
+      "key": "css.progress.track",
+      "type": "color",
+      "acts": "Its track",
+      "source": "css"
+    },
+    {
+      "key": "css.bell",
+      "type": "color",
+      "acts": "Border of the bell, for whoever turns it on",
+      "source": "css"
+    },
+    {
+      "key": "css.bell.width",
+      "type": "number",
+      "acts": "Its thickness",
+      "source": "css"
+    },
+    {
+      "key": "css.drop",
+      "type": "color",
+      "acts": "Where a dragged split will land",
+      "source": "css"
+    }
+  ]
+}
