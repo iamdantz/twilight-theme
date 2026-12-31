@@ -29,7 +29,7 @@
     {
       "family": "Twilight Crystal Mono",
       "file": "TwilightCrystalMono",
-      "version": "1.006",
+      "version": "1.007",
       "upstream": {
         "family": "Atkinson Hyperlegible Mono",
         "file": "AtkinsonHyperlegibleMono",
@@ -72,6 +72,25 @@
       "calt.fea": "the calt feature code of FiraCode.glyphs at the tag",
       "NotSpace.txt": "the NotSpace glyph class of FiraCode.glyphs at the tag, one name per line",
       "AUTHORS.txt": "AUTHORS at the tag"
+    }
+  },
+  "icons": {
+    "family": "Symbols Nerd Font Mono",
+    "repository": "https://github.com/ryanoasis/nerd-fonts",
+    "tag": "v3.5.1",
+    "commit": "b894ea7803af6aade63d60a4381e006098ec9c4d",
+    "license": "per set, in fonts/icons.json",
+    "directory": "fonts/upstream/nerd-fonts",
+    "source": {
+      "archive": "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/NerdFontsSymbolsOnly.zip",
+      "file": "SymbolsNerdFontMono-Regular.ttf",
+      "sha256": "fe471e538392f51910faab985fa8e192a39dd3426125edd15b71b3680df0e749"
+    },
+    "vendored": {
+      "icons.ttf": "c3107b01bd9a49d9f9a68e795f674a454c0154232934b524c1962ce74aa54357"
+    },
+    "notes": {
+      "icons.ttf": "the source font cut down to the icons of fonts/icons.json by fonts/scripts/icons.py extract, outlines untouched"
     }
   }
 }

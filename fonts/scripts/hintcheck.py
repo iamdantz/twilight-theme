@@ -6,7 +6,8 @@ check compares it, rendered by FreeType (TrueType bytecode, interpreter v40, gra
 the same weight of the upstream font hinted the same way (an instance of the upstream variable
 font through ttfautohint with the builder's defaults):
 
-1. Coverage. Every glyph with contours carries instructions.
+1. Coverage. Every glyph with contours carries instructions, except the icons
+   (fonts/scripts/icons.py): ttfautohint aligns flat edges, and some icons have none.
 2. Clipping. From 9 to 50 ppem, no character's ink (a quarter coverage or more) goes past the
    Windows clipping box (usWinAscent and usWinDescent, rounded to pixels) unless the same
    character, at the same size, does so in the upstream font.
@@ -44,6 +45,7 @@ from fontTools.varLib import instancer
 from ttfautohint import ttfautohint
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import icons  # noqa: E402
 import upstream  # noqa: E402
 
 ROOT = upstream.ROOT
@@ -136,10 +138,11 @@ def upstream_static(variable, wght, out):
 def coverage(path):
     font = TTFont(path)
     glyf = font["glyf"]
+    pictures = {icons.glyph_name(cp) for cp in icons.selection()}
     if "fpgm" not in font:
         return ["not hinted"]
     return [f"{name} has no instructions" for name in font.getGlyphOrder()
-            if not glyf[name].isComposite() and glyf[name].numberOfContours > 0
+            if name not in pictures and not glyf[name].isComposite() and glyf[name].numberOfContours > 0
             and not (hasattr(glyf[name], "program") and len(glyf[name].program.getBytecode()))]
 
 

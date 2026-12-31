@@ -1,0 +1,132 @@
+{
+  "sets": [
+    {
+      "name": "Seti UI and Nerd Fonts originals",
+      "repository": "https://github.com/jesseweed/seti-ui",
+      "license": "MIT",
+      "author": "Jesse Weed",
+      "icons": {
+        "E608": "seti-php",
+        "E613": "seti-folder",
+        "E61D": "custom-cpp",
+        "E61E": "custom-c",
+        "E620": "seti-lua",
+        "E624": "seti-julia",
+        "E627": "seti-go",
+        "E62C": "custom-elm",
+        "E62D": "custom-elixir",
+        "E62F": "custom-crystal",
+        "E630": "custom-purescript",
+        "E634": "custom-kotlin",
+        "E64C": "seti-dart",
+        "E660": "seti-gradle",
+        "E666": "seti-haxe",
+        "E674": "seti-maven",
+        "E677": "seti-nim",
+        "E67A": "seti-ocaml",
+        "E67E": "seti-perl",
+        "E69A": "seti-terraform",
+        "E6A9": "seti-zig",
+        "E6AC": "custom-v_lang",
+        "E6AF": "custom-fennel"
+      }
+    },
+    {
+      "name": "Devicons",
+      "repository": "https://github.com/devicons/devicon",
+      "license": "MIT",
+      "author": "konpa",
+      "icons": {
+        "E715": "dev-anaconda",
+        "E718": "dev-nodejs_small",
+        "E737": "dev-scala",
+        "E738": "dev-java",
+        "E73C": "dev-python",
+        "E754": "dev-azure",
+        "E755": "dev-swift",
+        "E76F": "dev-bun",
+        "E777": "dev-haskell",
+        "E77F": "dev-dotnet",
+        "E791": "dev-ruby_rough",
+        "E794": "dev-cmake",
+        "E7C0": "dev-denojs",
+        "E7DE": "dev-fortran",
+        "E7FB": "dev-helm",
+        "E856": "dev-openstack",
+        "E873": "dev-pulumi",
+        "E8A6": "dev-solidity",
+        "E8AA": "dev-spack",
+        "E8D0": "dev-vagrant"
+      }
+    },
+    {
+      "name": "Font Awesome",
+      "repository": "https://github.com/FortAwesome/Font-Awesome",
+      "license": "CC-BY-4.0",
+      "author": "Fonticons",
+      "icons": {
+        "EF01": "fa-hat_wizard",
+        "F005": "fa-star",
+        "F013": "fa-cog",
+        "F0C2": "fa-cloud",
+        "F0E0": "fa-envelope",
+        "F132": "fa-shield",
+        "F23F": "fa-erlang"
+      }
+    },
+    {
+      "name": "Font Logos",
+      "repository": "https://github.com/lukas-w/font-logos",
+      "license": "Unlicense",
+      "icons": {
+        "F308": "linux-docker",
+        "F313": "linux-nixos",
+        "F325": "linux-gnu_guix",
+        "F37F": "linux-typst"
+      }
+    },
+    {
+      "name": "Octicons",
+      "repository": "https://github.com/primer/octicons",
+      "license": "MIT",
+      "author": "GitHub",
+      "icons": {
+        "F413": "oct-file_directory",
+        "F415": "oct-person",
+        "F417": "oct-git_commit",
+        "F418": "oct-git_branch",
+        "F43A": "oct-clock",
+        "F457": "oct-diff_added",
+        "F458": "oct-diff_removed",
+        "F459": "oct-diff_modified",
+        "F45A": "oct-diff_renamed",
+        "F473": "oct-server",
+        "F49D": "oct-bold",
+        "F4B7": "oct-container"
+      }
+    },
+    {
+      "name": "Material Design Icons",
+      "repository": "https://github.com/Templarian/MaterialDesign-Font",
+      "license": "Apache-2.0",
+      "author": "Pictogrammers",
+      "icons": {
+        "F0238": "md-fire",
+        "F035B": "md-memory",
+        "F03D6": "md-package_variant",
+        "F03D7": "md-package_variant_closed",
+        "F0537": "md-triangle_outline",
+        "F06F3": "md-network",
+        "F07D4": "md-language_r",
+        "F07E2": "md-null",
+        "F0E0F": "md-aws",
+        "F0E4D": "md-layers_plus",
+        "F10FE": "md-kubernetes",
+        "F11F6": "md-google_cloud",
+        "F137C": "md-traffic_cone",
+        "F158A": "md-butterfly_outline",
+        "F1617": "md-language_rust"
+      }
+    }
+  ]
+}

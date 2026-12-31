@@ -1,5 +1,5 @@
 # {{@name}} for Starship {{@version}}. Generated from Twilight Theme {{@twilight}}; do not edit.
-# Its icons need a font that has them, such as Symbols Nerd Font.
+# Its icons need a font that has them, such as Twilight Crystal Mono.
 # Colors are names of the terminal's sixteen, so one file serves Dusk and Dawn.
 # A module with `disabled = true` is ready to use: change it to `false`.
 

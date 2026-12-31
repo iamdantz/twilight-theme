@@ -8,7 +8,9 @@ the same commit when a build is compared against them, and verified by SHA-256.
 The "ligatures" entry pins the Fira Code files Twilight Crystal Mono's optional ligatures come from
 (fonts/upstream/firacode/): the variable font of a release, its license, and the rules and glyph
 class written from that release's design source by tools/ligaturizer (ligaturize.py extract).
-verify checks them too; vendor leaves them alone.
+The "icons" entry pins the Nerd Fonts file its icons come from, and the copy of it cut down to
+those icons (fonts/upstream/nerd-fonts/), written by icons.py extract. verify checks the files of
+both entries too; vendor leaves them alone.
 
     python fonts/scripts/upstream.py vendor            copy the pinned files and record hashes
     python fonts/scripts/upstream.py verify            check the copied files against their hashes
@@ -75,7 +77,7 @@ def vendor():
 def verify():
     bad = []
     manifest = load()
-    for family in manifest["families"] + [manifest["ligatures"]]:
+    for family in manifest["families"] + [manifest["ligatures"], manifest["icons"]]:
         for rel, digest in family["vendored"].items():
             path = ROOT / family["directory"] / rel
             if not path.exists():

@@ -42,16 +42,19 @@ python fonts/scripts/upstream.py reference /tmp/reference
 .venv-build/bin/python fonts/scripts/boxcheck.py
 .venv-build/bin/python fonts/scripts/arrowcheck.py
 .venv-build/bin/python fonts/scripts/symbolcheck.py
+.venv-build/bin/python fonts/scripts/iconcheck.py
 .venv-build/bin/python fonts/scripts/ligacheck.py
 .venv-build/bin/python fonts/scripts/hintcheck.py /tmp/reference
 .venv-bakery/bin/python fonts/scripts/bakery.py /tmp/reference
 ```
 
-`check.py` fails on any difference from the upstream fonts that `fonts/changes.json` does not declare, `boxcheck.py` on a box drawing line that stops short of its cell edge or breaks between cells, `arrowcheck.py` on an arrow whose stroke, axis or spacing departs from the plus and equal signs, `symbolcheck.py` on a shape, derived sign or braille pattern that breaks its rule, `ligacheck.py` on an optional ligature that shapes unlike Fira Code, leaves the grid or departs from the hyphen's weight and axis, `hintcheck.py` on hinting worse than upstream's or box drawing that leaves its cell, and `bakery.py` on any Font Bakery failure the upstream fonts do not have. A step that adds characters declares their code points in `fonts/changes.json`, and one that adds an optional feature declares its tag there.
+`check.py` fails on any difference from the upstream fonts that `fonts/changes.json` does not declare, `boxcheck.py` on a box drawing line that stops short of its cell edge or breaks between cells, `arrowcheck.py` on an arrow whose stroke, axis or spacing departs from the plus and equal signs, `symbolcheck.py` on a shape, derived sign or braille pattern that breaks its rule, `iconcheck.py` on an icon that leaves its cell or departs from its source, `ligacheck.py` on an optional ligature that shapes unlike Fira Code, leaves the grid or departs from the hyphen's weight and axis, `hintcheck.py` on hinting worse than upstream's or box drawing that leaves its cell, and `bakery.py` on any Font Bakery failure the upstream fonts do not have. A step that adds characters declares their code points in `fonts/changes.json`, and one that adds an optional feature declares its tag there.
 
 Each family has its own version, in `fonts/upstream.json`. A change to the built fonts raises it and adds an entry to FONTLOG.txt; without a new version the change would never be released, so the Fonts workflow compares the build with the published archive (`published.py`) and fails if they differ. A new version of a build tool that changes the fonts counts as a change.
 
 Twilight Crystal Mono's ligatures are added by [tools/ligaturizer](tools/ligaturizer), under the GNU GPL 3, which the build runs as a separate program; `fonts/ligatures.json` chooses which of Fira Code's rules it takes. Code that changes the tool stays in its directory and under its license; Twilight Theme's own scripts must not import it.
+
+Its icons are the ones the ports use, listed in `fonts/icons.json` by source and license. A port that needs another one can ask for it in an issue: it is added only if its license is clear, with its notice in [ICONS.txt](fonts/ICONS.txt), and in a new version of the font. `iconcheck.py` names the icons that a port uses and the font lacks.
 
 ## Versions
 
