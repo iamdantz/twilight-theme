@@ -61,7 +61,7 @@
       "key": "permission",
       "path": "overrides.permission",
       "type": "color",
-      "acts": "Line and title of a permission prompt, and inline code in answers",
+      "acts": "Inline code in answers, code blocks without a language, and the line and title of a permission prompt",
       "source": "test"
     },
     {
@@ -502,7 +502,7 @@
       "key": "clawd_background",
       "path": "overrides.clawd_background",
       "type": "color",
-      "acts": "Background of the mascot on the welcome screen",
+      "acts": "Background of the mascot on the welcome screen: its eyes and the gaps around it",
       "source": "test"
     }
   ]

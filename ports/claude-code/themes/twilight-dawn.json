@@ -10,8 +10,8 @@
     "subtle": "#b8c1c6",
     "inverseText": "#eeeeef",
     "suggestion": "#11171b",
-    "permission": "#11171b",
-    "permissionShimmer": "#11171b",
+    "permission": "#39713a",
+    "permissionShimmer": "#39713a",
     "planMode": "#11171b",
     "autoAccept": "#11171b",
     "autoAcceptShimmer": "#11171b",
@@ -71,6 +71,8 @@
     "purple_FOR_SUBAGENTS_ONLY": "#813b67",
     "green_FOR_SUBAGENTS_ONLY": "#39713a",
     "red_FOR_SUBAGENTS_ONLY": "#4d6271",
-    "pink_FOR_SUBAGENTS_ONLY": "#4d6271"
+    "pink_FOR_SUBAGENTS_ONLY": "#4d6271",
+    "clawd_body": "#c45e00",
+    "clawd_background": "#eeeeef"
   }
 }

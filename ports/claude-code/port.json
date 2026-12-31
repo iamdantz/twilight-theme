@@ -1,7 +1,7 @@
 {
   "target": "claude-code",
   "name": "Claude Code",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "target-version": "2.1.358",
   "twilight": "1.38.0",
   "flavors": [
@@ -14,6 +14,11 @@
     "claudeShimmer"
   ],
   "color-format": "#{r}{g}{b}",
+  "screen-limits": {
+    "start.json": {
+      "small-mark: mascot": "Claude Code draws the mascot three lines tall, and no key changes its size"
+    }
+  },
   "sources": [
     {
       "id": "docs",

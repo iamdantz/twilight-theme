@@ -105,16 +105,16 @@
         "permissionShimmer"
       ],
       "status": "assigned",
-      "function": "content.heading",
-      "role": "text",
-      "value": "ink",
+      "function": "code.string",
+      "role": "code",
+      "value": "grove",
       "on": [
         "canvas"
       ],
-      "level": "ink",
-      "reason": "A request waits for an answer and is not a state. The token also colors text, so Edge and Control are not possible",
-      "limit": "Inline code in answers is Ink, like the titles",
-      "rule": "color.md#4-text-and-control-levels"
+      "level": "code",
+      "reason": "The token paints a border, a title and inline code. Edge and Control, for a border, are too weak for text. Between Ink, for the title, and Grove, for inline code (§7), inline code decides: nothing else sets it apart from the text, and the title is already bold and has its place",
+      "limit": "The line and the title of a permission prompt are Grove without meaning success",
+      "rule": "color.md#7-syntax-roles"
     },
     {
       "keys": [
@@ -456,11 +456,30 @@
     },
     {
       "keys": [
-        "clawd_body",
+        "clawd_body"
+      ],
+      "status": "assigned",
+      "function": "emblem",
+      "role": "emblem",
+      "value": "accent-focus",
+      "on": [
+        "canvas"
+      ],
+      "level": "focus",
+      "reason": "It is the emblem of the application, so it takes the accent, in the variant for what is read by its shape",
+      "limit": "It is three lines tall, over the 24 px of an emblem, and no key changes its size",
+      "rule": "color.md#where-the-accent-goes"
+    },
+    {
+      "keys": [
         "clawd_background"
       ],
-      "status": "omitted",
-      "reason": "The mascot is a mark of Claude, and a brand keeps its colors (§12.7). The factory value of the base stays"
+      "status": "assigned",
+      "function": "content.background",
+      "role": "surface",
+      "value": "canvas",
+      "reason": "The factory value is pure black, which principle 5 excludes. With Canvas the eyes are the background",
+      "rule": "color.md#121-regions-by-function"
     }
   ],
   "computed": [

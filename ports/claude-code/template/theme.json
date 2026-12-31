@@ -71,6 +71,8 @@
     "purple_FOR_SUBAGENTS_ONLY": "{{purple_FOR_SUBAGENTS_ONLY}}",
     "green_FOR_SUBAGENTS_ONLY": "{{green_FOR_SUBAGENTS_ONLY}}",
     "red_FOR_SUBAGENTS_ONLY": "{{red_FOR_SUBAGENTS_ONLY}}",
-    "pink_FOR_SUBAGENTS_ONLY": "{{pink_FOR_SUBAGENTS_ONLY}}"
+    "pink_FOR_SUBAGENTS_ONLY": "{{pink_FOR_SUBAGENTS_ONLY}}",
+    "clawd_body": "{{clawd_body}}",
+    "clawd_background": "{{clawd_background}}"
   }
 }
