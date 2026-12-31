@@ -79,6 +79,7 @@ def facts(P, M):
                 out[f"{f}.{w}_word"] = f"{M[f][1][f'{w} word from its line (JND)']:.1f}"
             out[f"{f}.code_added_word"] = f"{M[f][0]['code on added words']:.2f}"
             out[f"{f}.code_removed_word"] = f"{M[f][1]['code on removed words']:.2f}"
+        n, c = P[f]["neutrals"], P[f]["colors"]
         out[f"{f}.faint_series"] = f"{min(k.worst_de([c[x], n['faint']]) for x in k.SERIES):.3f}"
         out[f"{f}.chip_faint"] = f"{k.contrast(v.chip_label(n), n['faint']):.2f}"
         out[f"{f}.chip_control"] = f"{k.contrast(v.chip_label(n), n['control']):.2f}"
