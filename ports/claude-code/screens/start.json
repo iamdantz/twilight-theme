@@ -1,0 +1,113 @@
+{
+  "name": "The start, with a request in progress",
+  "accents": "all",
+  "geometry": "desktop",
+  "size": [
+    1280,
+    800
+  ],
+  "views": [
+    {
+      "id": "terminal",
+      "kind": "window",
+      "elements": [
+        {
+          "id": "window",
+          "role": "surface",
+          "color": "canvas",
+          "box": [
+            0,
+            0,
+            1280,
+            800
+          ]
+        },
+        {
+          "id": "mascot",
+          "role": "emblem",
+          "color": "accent-focus",
+          "box": [
+            0,
+            21,
+            76,
+            63
+          ]
+        },
+        {
+          "id": "title",
+          "role": "text",
+          "color": "ink",
+          "box": [
+            92,
+            21,
+            100,
+            21
+          ],
+          "text": "Claude Code",
+          "font": 14
+        },
+        {
+          "id": "notice",
+          "role": "link",
+          "color": "accent-text",
+          "box": [
+            0,
+            105,
+            9,
+            84
+          ],
+          "text": "▎",
+          "font": 14
+        },
+        {
+          "id": "path",
+          "role": "code",
+          "color": "grove",
+          "box": [
+            16,
+            231,
+            260,
+            21
+          ],
+          "text": "~/notes/file.md",
+          "font": 14
+        },
+        {
+          "id": "activity",
+          "role": "link",
+          "color": "accent-text",
+          "box": [
+            0,
+            630,
+            110,
+            21
+          ],
+          "text": "✻ Working…",
+          "font": 14
+        },
+        {
+          "id": "field",
+          "role": "control",
+          "color": "control",
+          "box": [
+            0,
+            672,
+            1280,
+            1
+          ]
+        },
+        {
+          "id": "field-end",
+          "role": "control",
+          "color": "control",
+          "box": [
+            0,
+            715,
+            1280,
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

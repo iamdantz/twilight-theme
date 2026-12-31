@@ -50,7 +50,7 @@ Claude Code uses 256 colors inside tmux, and the colors of the theme become appr
 
 ## Coverage
 
-72 tokens, all those in the editor of `/theme`: 70 assigned, 2 omitted with a reason, none unresolved. The full table is in [MAP.md](MAP.md). The port sets colors only: no shortcut, status line, hook or behavior.
+72 tokens, all those in the editor of `/theme`: all assigned, none omitted or unresolved. The full table is in [MAP.md](MAP.md). The port sets colors only: no shortcut, status line, hook or behavior.
 
 ### Seen on screen
 
@@ -58,8 +58,9 @@ Tried on Linux with Claude Code 2.1.358, in an empty configuration folder and wi
 
 Then both flavors were loaded and the colors that Claude Code sends to the terminal were compared with the map. All of them are colors of the theme, or one of those under [Limits](#limits) that no token changes. The screens:
 
-- the start, `/theme` with its sample diff, the theme editor and `/config`;
+- the start with its mascot, `/theme` with its sample diff, the theme editor and `/config`;
 - plan mode, auto mode, and the input box with `!`;
+- an answer with inline code and code blocks, and a permission prompt;
 - an edit with its diff and changed words, a failed command and a request in progress;
 - the word `ultrathink`, eight subagents, the diff panel and selected text.
 
@@ -86,7 +87,8 @@ macOS, Windows, and how each terminal draws the colors it receives.
 **What the terminal decides**
 
 - **Most text and the background are the terminal's:** the text of answers, what you type, titles, most menus and line numbers. Their contrast depends on its colors.
-- **Code blocks in answers** use the sixteen colors of the terminal.
+- **A code block with a language** uses the sixteen colors of the terminal. In a shell command, most words keep the default color, so the block can look like the text around it. A fenced block without a language is Grove, like inline code, and one made only with indentation is plain text.
+- **Paths that Claude writes without code marks** look like any other text.
 - **The border of the input box can fall below 3:1** on a dark background that is lighter than Dusk's: 2.74:1 on `#282c34`. On Twilight's own backgrounds it is 3.53:1 or more.
 
 **What Claude Code decides**
@@ -94,15 +96,16 @@ macOS, Windows, and how each terminal draws the colors it receives.
 - **Code in diffs and files has the colors of Claude Code,** Monokai Extended in Dusk and GitHub in Dawn. No token changes them. On the diff backgrounds of Twilight, code keeps at least 7.49:1 in Dusk and 4.72:1 in Dawn.
 - **On unchanged lines and new files, in Dusk,** keywords reach 5.41:1 and numbers 6.83:1, under the 7:1 of Twilight. In `/theme`, `Ctrl+T` turns these colors off.
 - **The name of Opus in `/model`** has a fixed color: 5.74:1 in Dusk and 2.72:1 in Dawn.
-- **The mascot keeps its colors.** It is a mark of Claude.
+- **No code block has a background or an outline.** Claude Code has no token for them.
+- **The mascot is three lines tall,** over the 24 px that Twilight sets for an emblem, and nothing changes its size.
 
 **What one token for several uses costs**
 
 - **Auto mode is Gold,** like a warning, because both share a token. Its name is always beside it.
-- **The activity indicator has the accent,** as Claude Code calls that token its accent. It takes about 0.2 % of a 1280 × 800 window.
+- **The activity indicator has the accent,** as Claude Code calls that token its accent. With the mascot in view, it takes about 0.5 % of a 1280 × 800 window, under the limit of 2 %.
 - **The indicator does not shimmer.** Its two colors are equal, and only the symbol moves. To stop it, set `prefersReducedMotion` to `true` in your settings.
 - **The other modes and `ultrathink` have no color of their own.** They are in Ink and differ by their name.
-- **Inline code in answers is Ink,** because it shares a token with the title of permission prompts.
+- **The line and the title of permission prompts are Grove,** because they share a token with inline code. It does not mean success there.
 - **Red and pink subagents look the same.** Twilight has six series colors and Claude Code has eight names. Both take Faint, and the name is written on it.
 - **In Dawn, the end of the usage meter is 2.32:1 from its track.** The palette sets it, and the view also writes the value.
 
@@ -110,7 +113,7 @@ macOS, Windows, and how each terminal draws the colors it receives.
 
 | | Version |
 | --- | --- |
-| This port | 1.0.0 |
+| This port | 1.1.0 |
 | Claude Code | 2.1.358 |
 | Twilight Theme | 1.38.0 |
 
