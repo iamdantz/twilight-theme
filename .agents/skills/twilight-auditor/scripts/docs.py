@@ -38,6 +38,7 @@ def measures(P):
 
 
 def facts(P, M):
+    import validate as v
     out = {}
     hexes = [h for F in P.values() for h in (*F["neutrals"].values(), *F["states"].values())]
     out["darkest"] = f"{min(k.oklch_of(h)[0] for h in hexes):.2f}"
@@ -73,9 +74,17 @@ def facts(P, M):
         out[f"{f}.code_hover"] = f"{M[f][0]['code on a hovered row']:.2f}"
         out[f"{f}.cursor_letter"] = f"{M[f][1]['letter under the cursor']:.2f}"
         out[f"{f}.code_transient"] = f"{M[f][1]['code on transient states']:.2f}"
+        if "code on removed words" in M[f][1]:            # snapshots before 1.38 have no word backgrounds
+            for w in ("added", "removed"):
+                out[f"{f}.{w}_word"] = f"{M[f][1][f'{w} word from its line (JND)']:.1f}"
+            out[f"{f}.code_added_word"] = f"{M[f][0]['code on added words']:.2f}"
+            out[f"{f}.code_removed_word"] = f"{M[f][1]['code on removed words']:.2f}"
+        n, c = P[f]["neutrals"], P[f]["colors"]
+        out[f"{f}.faint_series"] = f"{min(k.worst_de([c[x], n['faint']]) for x in k.SERIES):.3f}"
+        out[f"{f}.chip_faint"] = f"{k.contrast(v.chip_label(n), n['faint']):.2f}"
+        out[f"{f}.chip_control"] = f"{k.contrast(v.chip_label(n), n['control']):.2f}"
         out[f"{f}.faint_semantic"] = f"{M[f][0]['faint from semantic colors (JND)']:.2f}"
     out["min.accent_label"] = f"{min(M[f][0]['chip label on accent-text'] for f in P):.2f}"
-    import validate as v
     for g in ("desktop", "handheld"):
         share, w, h = v.CALM_LIMITS[f"accent area, {g}"]
         out[f"calm.{g}"] = f"{100 * share:g} % of the window, or of {w} × {h} px if the window is smaller"

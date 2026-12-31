@@ -35,11 +35,11 @@ README_SECTIONS = ("Install", "Coverage", "Limits", "Versions", "Sources")
 SURFACES, TEXT = ("shell", "rail", "canvas", "raised", "edge"), ("ink", "body", "subtle", "faint", "control")
 SEMANTIC_TEXT = tuple(f"{c}.accent-text" for c in v.SEMANTIC)
 COLOR_ROLES = {
-    "surface": SURFACES, "background-state": (*v.TRANSIENT, "diff-inserted", "diff-removed", "raised", "edge"),
+    "surface": SURFACES, "background-state": (*v.TRANSIENT, "diff-inserted", "diff-removed", *v.WORDS, "raised", "edge"),
     "structure": ("edge", "control"), "control": ("control", "edge", "coral"), "text": TEXT, "icon": TEXT,
     "code": (*v.CODE, "ink", "body", "subtle", "faint"), "state": (*v.SEMANTIC, "faint"),
     "state-text": (*SEMANTIC_TEXT, "faint"), "chip-label": ("shell", "canvas"), "on-accent": ("on-accent",),
-    "series": (*k.SERIES, k.SERIES_OTHER), "scale": (), "terminal": (), "shadow": ("shell", "body"), "image-layer": ("shell",),
+    "series": (*k.SERIES, k.SERIES_OTHER, "faint"), "scale": (), "terminal": (), "shadow": ("shell", "body"), "image-layer": ("shell",),
 }
 # calm.py measures a boundary as part of its element; in a map it is a key of its own.
 ACCENT_ROLES = {**calm.ACCENT_ROLES, "main-action-boundary": (calm.BOUNDARY,)}

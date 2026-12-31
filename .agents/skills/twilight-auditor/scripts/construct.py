@@ -340,6 +340,44 @@ def state(N, hue, jnd, P, built=()):
     return (most_sep or most)[0]
 
 
+def word_state(N, line, codes, P, built):
+    """§9.5: the background of a changed word, the search of §9.3 run from the line it sits on. The hue is the line's,
+    the chroma is the line's or more, and L moves from the line's lightness, held inside the bounds of §9.2. A candidate is WEAK_JND or more from both
+    the line and Canvas, at least 1 JND from every state in `built`, and keeps the code floor for `codes`; the lowest
+    cost wins. If none exists, the farthest from the line among those that keep every condition but the code floor
+    and the distance to the line."""
+    target = WEAK_JND * JND
+    Lmin, Lmax = state_bounds(N, P)
+    L0, C0, hue = oklch_of(line)
+    L0 = min(max(L0, Lmin), Lmax)
+    texts = text_bounds(N, P)
+    best, most = None, None
+    for ci in range(max(10, math.ceil(C0 * 1000)), 141):
+        C = ci / 1000
+        for sign in (1, -1):
+            for li in range(400):
+                L = L0 + sign * li / 1000
+                if not Lmin <= L <= Lmax:
+                    break
+                c = oklch(L, C, hue)
+                if not c.in_gamut("srgb"):
+                    break
+                hx = hexof(c)
+                if any(contrast(t, hx) < least for t, least in texts):
+                    break
+                if de_ok(hx, N["content"]) < target or any(de_ok(hx, b) < JND for b in built):
+                    continue
+                d = de_ok(hx, line)
+                if most is None or d > most[1]:
+                    most = (hx, d)
+                if d >= target and all(contrast(x, hx) >= P["floor"] for x in codes):
+                    cost = li + C * 100
+                    if best is None or cost < best[0]:
+                        best = (cost, hx)
+                    break
+    return (best[1] if best else most[0])
+
+
 # §5 Accent families ----------------------------------------------------------------
 def family(N, base, P):
     L, C, h = oklch_of(base)
@@ -447,6 +485,8 @@ def build_flavor(flavor):
                "word-highlight-write": hue(S["cyan"])}
     states = transient_states(N, P, sources, [d_ins, d_rem])
     states.update({"diff-inserted": d_ins, "diff-removed": d_rem})
+    for line in ("diff-inserted", "diff-removed"):           # §9.5: last, so no other value depends on them
+        states[f"{line}-word"] = word_state(N, states[line], [S[v] for v in COLOR_KEYS.values()], P, list(states.values()))
     colors = {"afterglow": AFTERGLOW, **{k: S[v] for k, v in COLOR_KEYS.items()}}
     order = ["red", "green", "yellow", "blue", "magenta", "cyan"]
     ansi = ([N["border"] if dark else N["body"]] + [S[k] for k in order] + [N["secondary"] if dark else N["border"]]

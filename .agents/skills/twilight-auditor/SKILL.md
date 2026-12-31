@@ -62,7 +62,7 @@ $V --ref <branch> --compare main     # proposal + regressions
 What it checks:
 
 - **Floors**: every row of the area C table, per flavor, against its category minimum and its flavor floor. WCAG thresholds (3.0, 4.5, 7.0) and the Body target (10.89) are compared strictly on unrounded values; other floors (e.g. 13.25, 0.061) are met at their stated precision.
-- **Rules**: no pure black or white; every state's chroma within what sRGB holds at Canvas's lightness (§9.2); the JSON `series` equals `construct.SERIES` and the §7.1 search on Dusk and Dawn still returns it; ANSI hue anchors ±24°; Ember 45–70°; Afterglow equals the sRGB cusp of the seed hue; every `accents.X.accent` equals `colors.X`; brights recomputed with the construction's own function.
+- **Rules**: no pure black or white; every state's chroma within what sRGB holds at the lightness of the surface under it, Canvas or, for a changed word, its line (§9.2, §9.5); the JSON `series` equals `construct.SERIES` and the §7.1 search on Dusk and Dawn still returns it; ANSI hue anchors ±24°; Ember 45–70°; Afterglow equals the sRGB cusp of the seed hue; every `accents.X.accent` equals `colors.X`; brights recomputed with the construction's own function.
 - **Calm**: every screen of `tests/calm`, in every flavor. `pass/` breaks nothing, `fail/` breaks exactly the rules it names, and every rule has a screen that breaks it.
 - **Interface and motion**: every file of `tests/interface` and `tests/motion`. `pass/` breaks nothing, `fail/` breaks exactly the rules it names, and every rule has a file that breaks it.
 - **Reproduction**: the transient states rebuilt in reverse order equal the published ones (§9.4); rebuilds both flavors from the decided parameters (§6.5 included, about 2 minutes) and compares every token exactly, the opacities of §10.3 included. Tolerance is zero: any difference is a hand edit or an undocumented method change. A flavor with no construction is an error.
@@ -135,6 +135,9 @@ Two levels of floor live in `validate.py`, and every change must meet both (cons
 | Ink over an image layer, on white and on black | ≥ 10.89 | ≥ 10.89 | ≥ 10.97 | ≥ 10.99 |
 | Every background state from Canvas | ≥ 2 JND | ≥ 2 JND | — | — |
 | Closest pair of background states | ≥ 1 JND | ≥ 1 JND | — | — |
+| Every text level, Control and accent variant on changed words, share of its minimum | ≥ 1 | ≥ 1 | — | — |
+| Changed words from their diff line | ≥ 1 JND | ≥ 1 JND | — | — |
+| Code colors on added words | ≥ 7.00 | ≥ 4.50 | ≥ 7.51 | ≥ 5.17 |
 | Subtle on an Edge fill | ≥ 4.50 | ≥ 4.50 | ≥ 5.26 | ≥ 5.42 |
 | Chip label on `accent-text`, every accent | ≥ 4.50 | ≥ 4.50 | ≥ 8.94 | ≥ 5.46 |
 | Other series (Control) from every series, every vision, ΔE | ≥ 0.040 | ≥ 0.040 | ≥ 0.158 | ≥ 0.078 |
@@ -150,7 +153,7 @@ Two levels of floor live in `validate.py`, and every change must meet both (cons
 
 Also: no `#000000` or `#ffffff`; everything inside sRGB, gamut-mapped by chroma reduction only; hues within ±24° of their ANSI anchors; Ember hue 45–70°. Contrast is WCAG 2.x on final 8-bit sRGB. Report contrast to two decimals and ΔE to three, each next to its floor.
 
-The known limits in construction/color.md §11 (JND of every background state, ANSI black/white contrast, background-state separation, code colors on transient states, the letter under the cursor) are the minimums in `LIMIT_FLOORS` of `validate.py`. A limit below its minimum, or lowered without a Lower entry, is BLOCKING. Closest CVD pairs are reported in §11 and are covered by the CVD floor.
+The known limits in construction/color.md §11 (JND of every background state, ANSI black/white contrast, background-state separation, code colors on transient states, changed words from their line, code colors on removed words, the letter under the cursor) are the minimums in `LIMIT_FLOORS` of `validate.py`. A limit below its minimum, or lowered without a Lower entry, is BLOCKING. Closest CVD pairs are reported in §11 and are covered by the CVD floor.
 
 ### D. New flavors
 
