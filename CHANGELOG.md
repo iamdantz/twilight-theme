@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.38.0
+
+Backgrounds for the changed words of a diff, for targets that can draw nothing else. No earlier color, guarantee or minimum changes.
+
+### Added
+- `diff-inserted-word` and `diff-removed-word`, in both flavors. They are solved from their diff line, 2 JND from it and with every code color at its floor. Dawn's removed word is the exception: 1.56 JND and 4.15:1, a known limit (`docs/construction/color.md` §9.5 and §11).
+- `docs/design-system/color.md` §9 and §12.5: a changed word takes an outline, then an underline, then one of these backgrounds. If a color that the target draws on it falls below its floor, it takes the background of its line.
+- `docs/design-system/color.md` §12.4: where a label sits inside the fill, the series named Other takes Faint. On Control the label stays under 4.5:1.
+- The validator measures the words against their line, the text levels and the code colors.
+- Remix: `--twl-color-diff-inserted-word` and `--twl-color-diff-removed-word`.
+
+### Changed
+- The rule that gave changed words no background of their own. It held for the strongest backgrounds, not for one at the visibility minimum.
+
 ## 1.37.0
 
 Rules and fixes found by using the font, the terminal and the prompt together. No color, guarantee or minimum changes.

@@ -308,6 +308,7 @@ Visibility is measured in JND, just-noticeable differences, where 1 JND is ΔE 0
 
 - **Transient** states (selection, search matches, word highlights) may change lightness, but every text level, Control, `accent-text` and `accent-focus` keep their minimum on them. Code colors do not: over a selection or a search match they reach at least <!-- fact:dusk.code_transient -->6.00<!-- /fact -->:1 in Dusk and <!-- fact:dawn.code_transient -->4.15<!-- /fact -->:1 in Dawn while the state lasts ([construction/color.md §11](../construction/color.md#11-known-limits)). A target that can set the color of selected text may use Body.
 - **Persistent** states (diff lines) are treated as code surfaces. Code colors are validated on them and keep their full minimum.
+- **Changed words** (`diff-inserted-word`, `diff-removed-word`) are drawn only on their own line, and only where a target has no outline or underline for them ([Changes and conflicts](#changes-and-conflicts)).
 - **Apart from each other.** Every state is at least 1 JND from every other state, so a read and a write highlight, or the current and other search matches, never look the same.
 
 ### Dusk
@@ -322,6 +323,8 @@ Visibility is measured in JND, just-noticeable differences, where 1 JND is ΔE 0
 | <img src="https://placehold.co/16x16/0e2928/0e2928" width="16" height="16" alt="#0e2928"> | `word-highlight-write` | `#0e2928` | Sea Salt | 3.2 JND | transient |
 | <img src="https://placehold.co/16x16/0e1a09/0e1a09" width="16" height="16" alt="#0e1a09"> | `diff-inserted` | `#0e1a09` | Grove | 2.0 JND | persistent |
 | <img src="https://placehold.co/16x16/22110e/22110e" width="16" height="16" alt="#22110e"> | `diff-removed` | `#22110e` | Coral | 2.0 JND | persistent |
+| <img src="https://placehold.co/16x16/041200/041200" width="16" height="16" alt="#041200"> | `diff-inserted-word` | `#041200` | Grove | 3.2 JND | on an added line |
+| <img src="https://placehold.co/16x16/2f0502/2f0502" width="16" height="16" alt="#2f0502"> | `diff-removed-word` | `#2f0502` | Coral | 4.0 JND | on a removed line |
 
 ### Dawn
 
@@ -335,17 +338,21 @@ Visibility is measured in JND, just-noticeable differences, where 1 JND is ΔE 0
 | <img src="https://placehold.co/16x16/bfdfe8/bfdfe8" width="16" height="16" alt="#bfdfe8"> | `word-highlight-write` | `#bfdfe8` | Sea Salt | 3.8 JND | transient |
 | <img src="https://placehold.co/16x16/e0f6dd/e0f6dd" width="16" height="16" alt="#e0f6dd"> | `diff-inserted` | `#e0f6dd` | Grove | 2.1 JND | persistent |
 | <img src="https://placehold.co/16x16/f4dde0/f4dde0" width="16" height="16" alt="#f4dde0"> | `diff-removed` | `#f4dde0` | Coral | 2.1 JND | persistent |
+| <img src="https://placehold.co/16x16/d0fdca/d0fdca" width="16" height="16" alt="#d0fdca"> | `diff-inserted-word` | `#d0fdca` | Grove | 4.2 JND | on an added line |
+| <img src="https://placehold.co/16x16/f6d0d6/f6d0d6" width="16" height="16" alt="#f6d0d6"> | `diff-removed-word` | `#f6d0d6` | Coral | 3.6 JND | on a removed line |
 
 ### Changes and conflicts
 
 | Element | How it is drawn |
 |---|---|
 | Added or removed line | `diff-inserted` or `diff-removed`, with the full code colors |
-| Changed words inside such a line | A 1 px outline: Grove in an added line, Coral in a removed one. If the target has no outlines, an underline in the same color. No second background |
+| Changed words inside such a line | A 1 px outline: Grove in an added line, Coral in a removed one. If the target has no outlines, an underline in the same color. If it can only set a background, `diff-inserted-word` or `diff-removed-word` |
 | Merge conflict | A 3 px Orchid bar along the whole conflict. The lines that open, divide and close it are in Orchid's `accent-text`, and each side is named in words, such as *current* and *incoming* |
 | The two sides of a conflict | Canvas, like any code. Neither is an addition or a removal until it is chosen |
 
-A background for changed words would have to be stronger than its line, and the code colors are solved at their floor on the line itself, so any stronger background leaves them below it.
+The outline comes first because it changes nothing under the code. The two word backgrounds have the hue of their line and at least its chroma. They sit <!-- fact:dusk.added_word -->2.0<!-- /fact --> and <!-- fact:dusk.removed_word -->2.0<!-- /fact --> JND from it in Dusk, and <!-- fact:dawn.added_word -->2.1<!-- /fact --> and <!-- fact:dawn.removed_word -->1.6<!-- /fact --> in Dawn, for an added and a removed word. Every text level keeps its minimum on them.
+
+Code colors keep their floor on all of them except Dawn's `diff-removed-word`, where they reach <!-- fact:dawn.code_removed_word -->4.15<!-- /fact -->:1 ([construction/color.md §11](../construction/color.md#11-known-limits)). Before using a word background, measure every color the target draws on it, its own code colors included. If one falls below its floor (7:1 dark, 4.5:1 light), the word takes the background of its line.
 
 ### Line structure
 
@@ -527,7 +534,7 @@ Data series take the code colors in a fixed order, the same in every flavor, so 
 | 6 | Grove | <img src="https://placehold.co/16x16/99d086/99d086" width="16" height="16" alt="#99d086"> `#99d086` | <img src="https://placehold.co/16x16/39713a/39713a" width="16" height="16" alt="#39713a"> `#39713a` | 0.061 | 0.040 |
 | Other | Control | <img src="https://placehold.co/16x16/5a717f/5a717f" width="16" height="16" alt="#5a717f"> `#5a717f` | <img src="https://placehold.co/16x16/697e8c/697e8c" width="16" height="16" alt="#697e8c"> `#697e8c` | 0.158 | 0.078 |
 
-- Up to six series take colors in this order. From the seventh on, series are grouped as Other in Control; colors are never repeated or invented.
+- Up to six series take colors in this order. From the seventh on, series are grouped as Other in Control; colors are never repeated or invented. Where a label sits inside the fill, Other takes Faint: the chip label reaches <!-- fact:dusk.chip_faint -->5.49<!-- /fact -->:1 on it in Dusk and <!-- fact:dawn.chip_faint -->5.49<!-- /fact -->:1 in Dawn, and on Control only <!-- fact:dusk.chip_control -->3.65<!-- /fact -->:1 and <!-- fact:dawn.chip_control -->3.65<!-- /fact -->:1. Faint is closer to the series than Control, ΔE <!-- fact:dusk.faint_series -->0.021<!-- /fact --> and <!-- fact:dawn.faint_series -->0.021<!-- /fact --> at worst, so this holds only while the label names the series.
 - Coral and the accent never color a series. Coral means danger, and the accent marks interaction.
 - When the data encodes a state (pass or fail, added or removed), the semantic colors of [§8](#8-semantic-states) replace the series order, with labels.
 - Every series is also identified by a label, a legend entry next to it, or a marker shape ([rule 6](#11-rules)).
@@ -564,6 +571,7 @@ A target that cannot express the whole system uses a subset of it. It never borr
 | One accent color for text and fills | `accent-text` for every mark and fill, with the chip label of §8 on it. Every accent keeps <!-- fact:min.accent_label -->5.46<!-- /fact -->:1 or more, and `accent-text` already meets the code floor of its category on every surface. |
 | The accent color also fills what is on, chosen or current | The accent stays. Each extra fill is a declared limit. Turn off the settings that add accent without a function, and keep the area of [§5](#how-much-accent-a-view-carries). |
 | One semantic color for text and fills | Its `accent-text`, with the chip label of §8 on it. |
+| Changed words that can only take a background | `diff-inserted-word` and `diff-removed-word`, under the condition of [§9](#changes-and-conflicts). |
 | One background for hovered rows and hovered buttons | Edge, with Ink text. |
 | One color for dividers, outlines and the edges of controls | Control, the only one that reaches 3:1. |
 | Text that the target always fades below its minimum | Leave that text out if a setting allows it. If not, it is a declared limit. |
@@ -641,7 +649,7 @@ Each misuse below breaks a role or a guarantee. Ports are checked against this t
 | Tokens from two flavors, or two accent families, in one theme | Contrast and separation are solved within one flavor | One flavor and one accent family per theme |
 | Code on Raised, also in a hovered row | Code colors are solved on code surfaces only | Canvas with an Edge outline ([rule 1](#11-rules)); `selection-inactive` for the hovered row (§12.3) |
 | A faded main button when it is disabled | The accent marks something that cannot be done, and its label has no solved contrast | The disabled state of §12.3 |
-| A stronger background for the changed words of a diff | Code falls below its floor | An outline (§9) |
+| A background for the changed words of a diff where an outline or an underline is possible, or one of any other color | Code loses contrast it keeps on the line | An outline, then an underline, then the two word backgrounds (§9) |
 | A card or group filled with Raised | It reads as hovered | Its parent surface with an Edge outline (§12.2) |
 | Faint or Control text on Edge, or text on any fill not listed in §12.3 | The level falls below its minimum | Body, Ink, or Subtle for icons |
 | Faint for placeholders | A placeholder on Raised must stay readable | Subtle ([§4](#4-text-and-control-levels)) |

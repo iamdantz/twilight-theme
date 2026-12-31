@@ -100,7 +100,7 @@ Every value is on `:root`, for your own styles. The names follow [the typography
 | `--twl-color-shell`, `-rail`, `-canvas`, `-raised`, `-edge`, `-control`, `-faint`, `-subtle`, `-body`, `-ink` | The neutrals |
 | `--twl-color-accent`, `-accent-text`, `-accent-pressed`, `-accent-focus`, `-on-accent` | The accent |
 | `--twl-color-coral`, `-gold`, `-grove`, `-sea-salt`, `-sky`, `-orchid`, `-ember` | The colors. The first six also have a variant for text, such as `--twl-color-coral-text` |
-| `--twl-color-selection`, `-selection-inactive`, `-find-match`, `-find-match-other`, `-word-highlight`, `-word-highlight-write`, `-diff-inserted`, `-diff-removed` | The background states |
+| `--twl-color-selection`, `-selection-inactive`, `-find-match`, `-find-match-other`, `-word-highlight`, `-word-highlight-write`, `-diff-inserted`, `-diff-removed`, `-diff-inserted-word`, `-diff-removed-word` | The background states |
 | `--twl-color-shadow`, `--twl-shadow-offset`, `--twl-shadow-blur` | The shadow of what floats: `box-shadow: 0 var(--twl-shadow-offset) var(--twl-shadow-blur) var(--twl-color-shadow)` |
 | `--twl-radius-floating`, `--twl-line-structure`, `--twl-line-active`, `--twl-line-state`, `--twl-ring-gap` | Corners, lines and the gap of the focus ring |
 | `--twl-duration-state`, `--twl-duration-view`, `--twl-duration-screen`, `--twl-ease` | Durations and the curve |

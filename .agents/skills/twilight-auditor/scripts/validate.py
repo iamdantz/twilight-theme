@@ -34,6 +34,7 @@ CODE = ("orchid", "sky", "sea-salt", "grove", "gold", "ember", "coral")
 CVD_SET = ("orchid", "sky", "sea-salt", "grove", "gold", "ember")          # + cursor (default accent-focus)
 SEMANTIC = ("coral", "gold", "grove", "sea-salt", "sky", "orchid")                       # design-system.md §8
 TRANSIENT = ("selection", "selection-inactive", "find-match", "find-match-other", "word-highlight", "word-highlight-write")
+WORDS = ("diff-inserted-word", "diff-removed-word")                                        # construction/color.md §9.5
 ANCHORS = {name: k.oklch_of(k.CORNERS[slot])[2] for name, slot in k.COLOR_KEYS.items() if slot in k.CORNERS}
 WCAG_THRESHOLDS = (3.0, 4.5, 7.0)   # compared strictly: a measured 4.496 does not meet 4.5
 # Quality floors (construction.md §10.1). Two levels:
@@ -54,7 +55,8 @@ MINIMUMS = {
              "chip label on accent-text": 4.50, "ΔE other series, every vision": 0.040, "neutral states, closest pair (JND)": 1.0, "semantic on surfaces and edge": 3.00,
              "faint from semantic colors (JND)": 1.0, "ΔE ANSI colors, every vision": 0.010, "ΔE Ember from Afterglow": 0.080,
              "ΔE scale steps, normal": 0.080, "ΔE scale steps, worst CVD": 0.040, "scale cell labels": 4.50,
-             "ink over an image layer": BODY_TARGET},
+             "ink over an image layer": BODY_TARGET, "text on changed words, share of its minimum": 1.0,
+             "changed word from its line (JND)": 1.0, "code on added words": 7.00},
     "light": {"ink on surfaces": BODY_TARGET, "body on surfaces": BODY_TARGET, "subtle on surfaces": 7.00,
               "faint on surfaces": 4.50, "control on surfaces": 3.00, "code on code surfaces": 4.50, "code on a hovered row": 4.50,
               "on-accent on accent/pressed": 4.50, "accent-text on raised": 4.50, "accent-focus on surfaces": 3.00,
@@ -65,7 +67,8 @@ MINIMUMS = {
               "chip label on accent-text": 4.50, "ΔE other series, every vision": 0.040, "neutral states, closest pair (JND)": 1.0, "semantic on surfaces and edge": 3.00,
               "faint from semantic colors (JND)": 1.0, "ΔE ANSI colors, every vision": 0.010, "ΔE Ember from Afterglow": 0.080,
               "ΔE scale steps, normal": 0.080, "ΔE scale steps, worst CVD": 0.040, "scale cell labels": 4.50,
-              "ink over an image layer": BODY_TARGET},
+              "ink over an image layer": BODY_TARGET, "text on changed words, share of its minimum": 1.0,
+              "changed word from its line (JND)": 1.0, "code on added words": 4.50},
 }
 FLOORS = {
     "dusk": {"ink on surfaces": 13.25, "body on surfaces": 10.90, "subtle on surfaces": 7.00, "faint on surfaces": 4.50,
@@ -77,7 +80,7 @@ FLOORS = {
              "chip label on accent-text": 8.94, "ΔE other series, every vision": 0.158,
              "semantic on surfaces and edge": 4.50, "ΔE ANSI colors, every vision": 0.020,
              "ΔE Ember from Afterglow": 0.216, "ΔE scale steps, normal": 0.114, "ΔE scale steps, worst CVD": 0.078,
-             "scale cell labels": 5.22, "ink over an image layer": 10.97},
+             "scale cell labels": 5.22, "ink over an image layer": 10.97, "code on added words": 7.51},
     "dawn": {"ink on surfaces": 12.84, "body on surfaces": 10.89, "subtle on surfaces": 7.00, "faint on surfaces": 4.50,
              "control on surfaces": 3.00, "code on code surfaces": 4.50, "code on a hovered row": 4.50, "on-accent on accent/pressed": 4.50,
              "accent-text on raised": 4.50, "accent-focus on surfaces": 3.00, "ΔE code+cursor, normal": 0.088,
@@ -87,23 +90,27 @@ FLOORS = {
              "chip label on accent-text": 5.46, "ΔE other series, every vision": 0.078,
              "semantic on surfaces and edge": 3.19, "ΔE ANSI colors, every vision": 0.019,
              "ΔE Ember from Afterglow": 0.360, "ΔE scale steps, normal": 0.095, "ΔE scale steps, worst CVD": 0.052,
-             "scale cell labels": 4.71, "ink over an image layer": 10.99},
+             "scale cell labels": 4.71, "ink over an image layer": 10.99, "code on added words": 5.17},
 }
 CHECKS = list(MINIMUMS["dark"])
 # Known limits (construction.md §11) are measured minimums too.
-LIMITS = ("JND " + s for s in (*TRANSIENT, "diff-inserted", "diff-removed"))
+LIMITS = ("JND " + s for s in (*TRANSIENT, "diff-inserted", "diff-removed", *WORDS))
 LIMITS = (*LIMITS, "ANSI black/white on canvas", "min ΔE between background states", "code on transient states",
-          "letter under the cursor")
+          "added word from its line (JND)", "removed word from its line (JND)", "code on removed words", "letter under the cursor")
 LIMIT_FLOORS = {  # the measured minimum of each limit per flavor (truncated to 4 decimals), current as of 1.11.0
     "dusk": {"JND selection": 4.61, "JND selection-inactive": 2.9143, "JND find-match": 4.0626,
              "JND find-match-other": 2.0054, "JND word-highlight": 2.0129, "JND word-highlight-write": 3.2391,
              "JND diff-inserted": 2.021, "JND diff-removed": 2.0341, "ANSI black/white on canvas": 1.5669,
              "min ΔE between background states": 0.0215, "code on transient states": 5.9993,
+             "JND diff-inserted-word": 3.2378, "JND diff-removed-word": 4.0428,
+             "added word from its line (JND)": 2.0366, "removed word from its line (JND)": 2.0164, "code on removed words": 7.1694,
              "letter under the cursor": 7.6426},
     "dawn": {"JND selection": 3.3432, "JND selection-inactive": 2.0513, "JND find-match": 4.6504,
              "JND find-match-other": 2.04, "JND word-highlight": 2.0486, "JND word-highlight-write": 3.7557,
              "JND diff-inserted": 2.0762, "JND diff-removed": 2.0586, "ANSI black/white on canvas": 1.5774,
              "min ΔE between background states": 0.0202, "code on transient states": 4.1456,
+             "JND diff-inserted-word": 4.152, "JND diff-removed-word": 3.6118,
+             "added word from its line (JND)": 2.0767, "removed word from its line (JND)": 1.5568, "code on removed words": 4.1456,
              "letter under the cursor": 4.2578},
 }
 # Calm limits (design-system/color.md §5, How much accent a view carries), measured on the screens of tests/calm.
@@ -233,11 +240,24 @@ def measure(F):
         **scale_measures(F),
         **image_layer(n, F),
     }
+    words = {w: s[w] for w in WORDS if w in s}            # snapshots before 1.38 have none
+    apart = {w: k.de_ok(x, s[w.removesuffix("-word")]) / k.JND for w, x in words.items()}
+    code_on = {w: min(cr(c[x], y) for x in CODE) for w, y in words.items()}
+    if words:
+        least = {n["control"]: 3.0, n["faint"]: 4.5, n["subtle"]: 7.0, n["body"]: BODY_TARGET,
+                 A["afterglow"]["accent-text"]: MINIMUMS["dark" if k.lum(n["ink"]) > k.lum(n["canvas"]) else "light"]["accent-text on transient states"],
+                 A["afterglow"]["accent-focus"]: 3.0}
+        m["text on changed words, share of its minimum"] = min(cr(t, y) / x for t, x in least.items() for y in words.values())
+        m["changed word from its line (JND)"] = min(apart.values())
+        m["code on added words"] = code_on["diff-inserted-word"]
     limits = {f"JND {x}": k.de_ok(v, n["canvas"]) / 0.02 for x, v in s.items()}
     limits["ANSI black/white on canvas"] = min(cr(F["ansi"][0], n["canvas"]), cr(F["ansi"][7], n["canvas"]))
     sv = list(s.values())
     limits["min ΔE between background states"] = min(k.de_ok(a, b) for i, a in enumerate(sv) for b in sv[i + 1:])
     limits["code on transient states"] = min(cr(c[x], s[y]) for x in CODE for y in TRANSIENT)
+    if words:
+        limits["added word from its line (JND)"], limits["removed word from its line (JND)"] = (apart[w] for w in WORDS)
+        limits["code on removed words"] = code_on["diff-removed-word"]
     limits["letter under the cursor"] = cr(A["afterglow"]["on-accent"], A["afterglow"]["accent-focus"])
     per_accent = {name: dict(label=cr(a["on-accent"], a["accent"]), pressed=cr(a["on-accent"], a["accent-pressed"]),
                              text=cr(a["accent-text"], n["raised"]), focus=on_surf(a["accent-focus"]))
@@ -297,11 +317,12 @@ def rules(F, flavor):
         if want != got.lower():
             errs.append(f"{flavor}: ansi[{i}] is {got}, the bright rule (§6.7, step {k.BRIGHT_STEP}) gives {want}")
     n = F["neutrals"]
-    Lc = k.oklch_of(n["canvas"])[0]
-    for name, hx in F["states"].items():          # construction.md §9.2: chroma bounded by Canvas's lightness
+    for name, hx in F["states"].items():          # construction.md §9.2: chroma bounded by the lightness of the surface
+        under = F["states"][name.removesuffix("-word")] if name in WORDS else n["canvas"]    # under it, the line in §9.5
+        Lc = k.oklch_of(under)[0]
         _, C, h = k.oklch_of(hx)
         if C > k.cmax(round(Lc, 3), round(h, 1)) + 0.002:
-            errs.append(f"{flavor}: state {name} chroma {C:.4f} exceeds what sRGB holds at Canvas's lightness")
+            errs.append(f"{flavor}: state {name} chroma {C:.4f} exceeds what sRGB holds at the lightness of {'its line' if name in WORDS else 'Canvas'}")
     ink, body = (min(k.contrast(n[x], n[y]) for y in SURF) for x in ("ink", "body"))
     if ink <= body:
         errs.append(f"{flavor}: Ink ({ink:.2f}:1) must contrast more than Body ({body:.2f}:1) on every surface")
@@ -739,7 +760,7 @@ def report(r):
         print(f"{c:34} {cells}")
     print("\nKnown limits (§11, must not get worse):")
     for key in LIMITS:
-        print(f"  {key:34} " + "   ".join(f"{f} {fmt(r['limits'][f][key])}" for f in r["palette"]))
+        print(f"  {key:34} " + "   ".join(f"{f} {fmt(r['limits'][f][key])}" for f in r["palette"] if key in r["limits"][f]))
     print("\nCalm screens (tests/calm):")
     for line in r["calm_screens"]:
         print(f"  {line}")
@@ -812,6 +833,8 @@ def minimum_changes(base, prop, lines):
         return out + ["LIMIT_FLOORS removed from validate.py"]
     for f in sorted(set(base["palette"]) & set(prop["palette"])):
         for key in LIMITS:
+            if key not in base["limits"][f] or key not in prop["limits"][f]:       # new in this change, or reported by compare()
+                continue
             old = bL[f][key] if bL and key in bL[f] else math.floor(base["limits"][f][key] * 1e4) / 1e4   # LIMIT_FLOORS precision
             new = pL[f][key] if pL else prop["limits"][f][key]
             if new < old - 1e-9:
@@ -836,6 +859,9 @@ def compare(base, prop):
             regressions.append(f"below {' and '.join(p['fails'])}: {p['flavor']} {p['check']} {p['value']:.5f}")
     for f in sorted(set(base["palette"]) & set(prop["palette"])):
         for key in LIMITS:
+            if key not in prop["limits"][f]:              # a snapshot that predates the limit; losing one is a regression
+                regressions += [f"known limit removed: {f} {key}"] if key in base["limits"][f] else []
+                continue
             if f in LIMIT_FLOORS and (p := prop["limits"][f][key]) < LIMIT_FLOORS[f][key]:
                 regressions.append(f"known limit below minimum: {f} {key} {fmt(p)} < {LIMIT_FLOORS[f][key]}")
     regressions += minimum_changes(base, prop, lines)
