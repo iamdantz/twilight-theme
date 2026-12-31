@@ -1,0 +1,144 @@
+{
+  "name": "A request in progress, after an edit",
+  "accents": "one",
+  "geometry": "desktop",
+  "size": [
+    1280,
+    800
+  ],
+  "views": [
+    {
+      "id": "terminal",
+      "kind": "window",
+      "elements": [
+        {
+          "id": "window",
+          "role": "surface",
+          "color": "canvas",
+          "box": [
+            0,
+            0,
+            1280,
+            800
+          ]
+        },
+        {
+          "id": "notice",
+          "role": "progress",
+          "color": "accent-text",
+          "box": [
+            0,
+            21,
+            2,
+            84
+          ]
+        },
+        {
+          "id": "message",
+          "role": "text",
+          "color": "body",
+          "box": [
+            16,
+            147,
+            260,
+            21
+          ],
+          "text": "> Change the greeting",
+          "font": 14
+        },
+        {
+          "id": "removed",
+          "role": "surface",
+          "color": "diff-removed",
+          "box": [
+            32,
+            210,
+            1000,
+            21
+          ]
+        },
+        {
+          "id": "removed-word",
+          "role": "surface",
+          "color": "diff-removed-word",
+          "box": [
+            150,
+            210,
+            60,
+            21
+          ]
+        },
+        {
+          "id": "added",
+          "role": "surface",
+          "color": "diff-inserted",
+          "box": [
+            32,
+            231,
+            1000,
+            21
+          ]
+        },
+        {
+          "id": "added-word",
+          "role": "surface",
+          "color": "diff-inserted-word",
+          "box": [
+            150,
+            231,
+            60,
+            21
+          ]
+        },
+        {
+          "id": "activity",
+          "role": "link",
+          "color": "accent-text",
+          "box": [
+            0,
+            630,
+            110,
+            21
+          ],
+          "text": "✻ Working…",
+          "font": 14
+        },
+        {
+          "id": "field",
+          "role": "control",
+          "color": "control",
+          "box": [
+            0,
+            672,
+            1280,
+            1
+          ]
+        },
+        {
+          "id": "field-end",
+          "role": "control",
+          "color": "control",
+          "box": [
+            0,
+            715,
+            1280,
+            1
+          ]
+        },
+        {
+          "id": "mode",
+          "role": "text",
+          "color": "ink",
+          "box": [
+            16,
+            731,
+            110,
+            21
+          ],
+          "text": "plan mode on",
+          "font": 14
+        }
+      ]
+    }
+  ]
+}

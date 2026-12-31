@@ -1,0 +1,509 @@
+{
+  "target-version": "2.1.358",
+  "keys": [
+    {
+      "key": "claude",
+      "path": "overrides.claude",
+      "type": "color",
+      "acts": "Activity indicator and its words, the bar beside notices, the welcome screen and one category of /context",
+      "source": "test"
+    },
+    {
+      "key": "claudeShimmer",
+      "path": "overrides.claudeShimmer",
+      "type": "color",
+      "acts": "The color that alternates with claude in the activity indicator",
+      "source": "test"
+    },
+    {
+      "key": "text",
+      "path": "overrides.text",
+      "type": "color",
+      "acts": "The dot of an answer and the text of your messages. The text of answers takes the default color of the terminal",
+      "source": "test"
+    },
+    {
+      "key": "inactive",
+      "path": "overrides.inactive",
+      "type": "color",
+      "acts": "Hints, times, descriptions, disabled items and the example text of fields",
+      "source": "test"
+    },
+    {
+      "key": "inactiveShimmer",
+      "path": "overrides.inactiveShimmer",
+      "type": "color",
+      "acts": "Documented as the lighter pair of inactive in an animation. Not seen on screen",
+      "source": "docs"
+    },
+    {
+      "key": "subtle",
+      "path": "overrides.subtle",
+      "type": "color",
+      "acts": "Dashed dividers around a diff and symbols",
+      "source": "test"
+    },
+    {
+      "key": "inverseText",
+      "path": "overrides.inverseText",
+      "type": "color",
+      "acts": "Text on the active tab of a menu and on the name label of a subagent",
+      "source": "test"
+    },
+    {
+      "key": "suggestion",
+      "path": "overrides.suggestion",
+      "type": "color",
+      "acts": "Current option of a list, the background of the active tab in a menu, completions and the search icon",
+      "source": "test"
+    },
+    {
+      "key": "permission",
+      "path": "overrides.permission",
+      "type": "color",
+      "acts": "Line and title of a permission prompt, and inline code in answers",
+      "source": "test"
+    },
+    {
+      "key": "permissionShimmer",
+      "path": "overrides.permissionShimmer",
+      "type": "color",
+      "acts": "Documented as the lighter pair of permission. Not seen on screen",
+      "source": "docs"
+    },
+    {
+      "key": "planMode",
+      "path": "overrides.planMode",
+      "type": "color",
+      "acts": "Name of plan mode under the input box, and plan messages",
+      "source": "test"
+    },
+    {
+      "key": "autoAccept",
+      "path": "overrides.autoAccept",
+      "type": "color",
+      "acts": "Name of the mode that accepts edits",
+      "source": "test"
+    },
+    {
+      "key": "autoAcceptShimmer",
+      "path": "overrides.autoAcceptShimmer",
+      "type": "color",
+      "acts": "The lighter pair of autoAccept",
+      "source": "test"
+    },
+    {
+      "key": "bashBorder",
+      "path": "overrides.bashBorder",
+      "type": "color",
+      "acts": "Border of the input box and its mark after typing !",
+      "source": "test"
+    },
+    {
+      "key": "fastMode",
+      "path": "overrides.fastMode",
+      "type": "color",
+      "acts": "Indicator of fast mode",
+      "source": "test"
+    },
+    {
+      "key": "fastModeShimmer",
+      "path": "overrides.fastModeShimmer",
+      "type": "color",
+      "acts": "Documented as the lighter pair of fastMode. Not seen on screen",
+      "source": "docs"
+    },
+    {
+      "key": "effortUltra",
+      "path": "overrides.effortUltra",
+      "type": "color",
+      "acts": "Tag of ultracode on the border of the input box",
+      "source": "test"
+    },
+    {
+      "key": "rainbow_red",
+      "path": "overrides.rainbow_red",
+      "type": "color",
+      "acts": "Letters of the word ultrathink in the input box",
+      "source": "test"
+    },
+    {
+      "key": "rainbow_red_shimmer",
+      "path": "overrides.rainbow_red_shimmer",
+      "type": "color",
+      "acts": "Documented as the lighter pair of rainbow_red. Not seen on screen",
+      "source": "docs"
+    },
+    {
+      "key": "rainbow_orange",
+      "path": "overrides.rainbow_orange",
+      "type": "color",
+      "acts": "Letters of the word ultrathink in the input box",
+      "source": "test"
+    },
+    {
+      "key": "rainbow_orange_shimmer",
+      "path": "overrides.rainbow_orange_shimmer",
+      "type": "color",
+      "acts": "Documented as the lighter pair of rainbow_orange. Not seen on screen",
+      "source": "docs"
+    },
+    {
+      "key": "rainbow_yellow",
+      "path": "overrides.rainbow_yellow",
+      "type": "color",
+      "acts": "Letters of the word ultrathink in the input box",
+      "source": "test"
+    },
+    {
+      "key": "rainbow_yellow_shimmer",
+      "path": "overrides.rainbow_yellow_shimmer",
+      "type": "color",
+      "acts": "Documented as the lighter pair of rainbow_yellow. Not seen on screen",
+      "source": "docs"
+    },
+    {
+      "key": "rainbow_green",
+      "path": "overrides.rainbow_green",
+      "type": "color",
+      "acts": "Letters of the word ultrathink in the input box",
+      "source": "test"
+    },
+    {
+      "key": "rainbow_green_shimmer",
+      "path": "overrides.rainbow_green_shimmer",
+      "type": "color",
+      "acts": "Documented as the lighter pair of rainbow_green. Not seen on screen",
+      "source": "docs"
+    },
+    {
+      "key": "rainbow_blue",
+      "path": "overrides.rainbow_blue",
+      "type": "color",
+      "acts": "Letters of the word ultrathink in the input box",
+      "source": "test"
+    },
+    {
+      "key": "rainbow_blue_shimmer",
+      "path": "overrides.rainbow_blue_shimmer",
+      "type": "color",
+      "acts": "Documented as the lighter pair of rainbow_blue. Not seen on screen",
+      "source": "docs"
+    },
+    {
+      "key": "rainbow_indigo",
+      "path": "overrides.rainbow_indigo",
+      "type": "color",
+      "acts": "Letters of the word ultrathink in the input box",
+      "source": "test"
+    },
+    {
+      "key": "rainbow_indigo_shimmer",
+      "path": "overrides.rainbow_indigo_shimmer",
+      "type": "color",
+      "acts": "Documented as the lighter pair of rainbow_indigo. Not seen on screen",
+      "source": "docs"
+    },
+    {
+      "key": "rainbow_violet",
+      "path": "overrides.rainbow_violet",
+      "type": "color",
+      "acts": "Letters of the word ultrathink in the input box",
+      "source": "test"
+    },
+    {
+      "key": "rainbow_violet_shimmer",
+      "path": "overrides.rainbow_violet_shimmer",
+      "type": "color",
+      "acts": "Documented as the lighter pair of rainbow_violet. Not seen on screen",
+      "source": "docs"
+    },
+    {
+      "key": "promptBorder",
+      "path": "overrides.promptBorder",
+      "type": "color",
+      "acts": "Border of the input box",
+      "source": "test"
+    },
+    {
+      "key": "promptBorderShimmer",
+      "path": "overrides.promptBorderShimmer",
+      "type": "color",
+      "acts": "Documented as the lighter pair of promptBorder. Not seen on screen",
+      "source": "docs"
+    },
+    {
+      "key": "success",
+      "path": "overrides.success",
+      "type": "color",
+      "acts": "Success messages, passed checks",
+      "source": "test"
+    },
+    {
+      "key": "error",
+      "path": "overrides.error",
+      "type": "color",
+      "acts": "Errors, failures and rejected actions",
+      "source": "test"
+    },
+    {
+      "key": "warning",
+      "path": "overrides.warning",
+      "type": "color",
+      "acts": "Warnings, and the name of auto mode",
+      "source": "test"
+    },
+    {
+      "key": "warningShimmer",
+      "path": "overrides.warningShimmer",
+      "type": "color",
+      "acts": "Documented as the lighter pair of warning. Not seen on screen",
+      "source": "docs"
+    },
+    {
+      "key": "merged",
+      "path": "overrides.merged",
+      "type": "color",
+      "acts": "Documented as the state of a merged pull request. Not seen on screen",
+      "source": "docs"
+    },
+    {
+      "key": "ide",
+      "path": "overrides.ide",
+      "type": "color",
+      "acts": "Documented as the indicator of a connected editor. Not seen on screen",
+      "source": "docs"
+    },
+    {
+      "key": "remember",
+      "path": "overrides.remember",
+      "type": "color",
+      "acts": "Documented as the indicators of memory and CLAUDE.md. Not seen on screen",
+      "source": "docs"
+    },
+    {
+      "key": "briefLabelYou",
+      "path": "overrides.briefLabelYou",
+      "type": "color",
+      "acts": "Documented as the label You on your messages. Not seen on screen",
+      "source": "docs"
+    },
+    {
+      "key": "briefLabelClaude",
+      "path": "overrides.briefLabelClaude",
+      "type": "color",
+      "acts": "Documented as the label Claude on answers. Not seen on screen",
+      "source": "docs"
+    },
+    {
+      "key": "claudeBlue_FOR_SYSTEM_SPINNER",
+      "path": "overrides.claudeBlue_FOR_SYSTEM_SPINNER",
+      "type": "color",
+      "acts": "In the editor of /theme and not in the documentation. Not seen on screen",
+      "source": "test"
+    },
+    {
+      "key": "claudeBlueShimmer_FOR_SYSTEM_SPINNER",
+      "path": "overrides.claudeBlueShimmer_FOR_SYSTEM_SPINNER",
+      "type": "color",
+      "acts": "In the editor of /theme and not in the documentation. Not seen on screen",
+      "source": "test"
+    },
+    {
+      "key": "background",
+      "path": "overrides.background",
+      "type": "color",
+      "acts": "In the editor of /theme and not in the documentation. Not seen on screen",
+      "source": "test"
+    },
+    {
+      "key": "chromeYellow",
+      "path": "overrides.chromeYellow",
+      "type": "color",
+      "acts": "In the editor of /theme and not in the documentation. Not seen on screen",
+      "source": "test"
+    },
+    {
+      "key": "professionalBlue",
+      "path": "overrides.professionalBlue",
+      "type": "color",
+      "acts": "In the editor of /theme and not in the documentation. Not seen on screen",
+      "source": "test"
+    },
+    {
+      "key": "skill",
+      "path": "overrides.skill",
+      "type": "color",
+      "acts": "In the editor of /theme and not in the documentation. Not seen on screen",
+      "source": "test"
+    },
+    {
+      "key": "diffAdded",
+      "path": "overrides.diffAdded",
+      "type": "color",
+      "acts": "Background of an added line",
+      "source": "test"
+    },
+    {
+      "key": "diffAddedDimmed",
+      "path": "overrides.diffAddedDimmed",
+      "type": "color",
+      "acts": "Documented as an added line in the diff of a rejected edit. In 2.1.358 that diff used diffAdded",
+      "source": "docs"
+    },
+    {
+      "key": "diffAddedWord",
+      "path": "overrides.diffAddedWord",
+      "type": "color",
+      "acts": "Background of the changed words of an added line",
+      "source": "test"
+    },
+    {
+      "key": "diffRemoved",
+      "path": "overrides.diffRemoved",
+      "type": "color",
+      "acts": "Background of a removed line",
+      "source": "test"
+    },
+    {
+      "key": "diffRemovedDimmed",
+      "path": "overrides.diffRemovedDimmed",
+      "type": "color",
+      "acts": "Documented as a removed line in the diff of a rejected edit. In 2.1.358 that diff used diffRemoved",
+      "source": "docs"
+    },
+    {
+      "key": "diffRemovedWord",
+      "path": "overrides.diffRemovedWord",
+      "type": "color",
+      "acts": "Background of the changed words of a removed line",
+      "source": "test"
+    },
+    {
+      "key": "userMessageBackground",
+      "path": "overrides.userMessageBackground",
+      "type": "color",
+      "acts": "Background of your messages",
+      "source": "test"
+    },
+    {
+      "key": "bashMessageBackgroundColor",
+      "path": "overrides.bashMessageBackgroundColor",
+      "type": "color",
+      "acts": "Background of a command run with !",
+      "source": "test"
+    },
+    {
+      "key": "memoryBackgroundColor",
+      "path": "overrides.memoryBackgroundColor",
+      "type": "color",
+      "acts": "Documented as the background of a memory entry. Not seen on screen",
+      "source": "docs"
+    },
+    {
+      "key": "userMessageBackgroundHover",
+      "path": "overrides.userMessageBackgroundHover",
+      "type": "color",
+      "acts": "Documented as a message under the pointer or expanded, in fullscreen. Not seen on screen",
+      "source": "docs"
+    },
+    {
+      "key": "composerSidebarBackground",
+      "path": "overrides.composerSidebarBackground",
+      "type": "color",
+      "acts": "Background of the panel beside the conversation, in fullscreen",
+      "source": "test"
+    },
+    {
+      "key": "selectionBg",
+      "path": "overrides.selectionBg",
+      "type": "color",
+      "acts": "Text selected with the mouse, in fullscreen",
+      "source": "test"
+    },
+    {
+      "key": "rate_limit_fill",
+      "path": "overrides.rate_limit_fill",
+      "type": "color",
+      "acts": "Documented as the filled part of the usage meter. It needs an account. Not seen on screen",
+      "source": "docs"
+    },
+    {
+      "key": "rate_limit_empty",
+      "path": "overrides.rate_limit_empty",
+      "type": "color",
+      "acts": "Documented as the empty part of the usage meter. It needs an account. Not seen on screen",
+      "source": "docs"
+    },
+    {
+      "key": "blue_FOR_SUBAGENTS_ONLY",
+      "path": "overrides.blue_FOR_SUBAGENTS_ONLY",
+      "type": "color",
+      "acts": "Background of the name label of a subagent with color blue",
+      "source": "test"
+    },
+    {
+      "key": "orange_FOR_SUBAGENTS_ONLY",
+      "path": "overrides.orange_FOR_SUBAGENTS_ONLY",
+      "type": "color",
+      "acts": "Background of the name label of a subagent with color orange",
+      "source": "test"
+    },
+    {
+      "key": "yellow_FOR_SUBAGENTS_ONLY",
+      "path": "overrides.yellow_FOR_SUBAGENTS_ONLY",
+      "type": "color",
+      "acts": "Background of the name label of a subagent with color yellow",
+      "source": "test"
+    },
+    {
+      "key": "cyan_FOR_SUBAGENTS_ONLY",
+      "path": "overrides.cyan_FOR_SUBAGENTS_ONLY",
+      "type": "color",
+      "acts": "Background of the name label of a subagent with color cyan",
+      "source": "test"
+    },
+    {
+      "key": "purple_FOR_SUBAGENTS_ONLY",
+      "path": "overrides.purple_FOR_SUBAGENTS_ONLY",
+      "type": "color",
+      "acts": "Background of the name label of a subagent with color purple",
+      "source": "test"
+    },
+    {
+      "key": "green_FOR_SUBAGENTS_ONLY",
+      "path": "overrides.green_FOR_SUBAGENTS_ONLY",
+      "type": "color",
+      "acts": "Background of the name label of a subagent with color green",
+      "source": "test"
+    },
+    {
+      "key": "red_FOR_SUBAGENTS_ONLY",
+      "path": "overrides.red_FOR_SUBAGENTS_ONLY",
+      "type": "color",
+      "acts": "Background of the name label of a subagent with color red",
+      "source": "test"
+    },
+    {
+      "key": "pink_FOR_SUBAGENTS_ONLY",
+      "path": "overrides.pink_FOR_SUBAGENTS_ONLY",
+      "type": "color",
+      "acts": "Background of the name label of a subagent with color pink",
+      "source": "test"
+    },
+    {
+      "key": "clawd_body",
+      "path": "overrides.clawd_body",
+      "type": "color",
+      "acts": "Body of the mascot on the welcome screen",
+      "source": "test"
+    },
+    {
+      "key": "clawd_background",
+      "path": "overrides.clawd_background",
+      "type": "color",
+      "acts": "Background of the mascot on the welcome screen",
+      "source": "test"
+    }
+  ]
+}
