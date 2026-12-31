@@ -174,6 +174,17 @@ def facts(T):
     out["t.editors.size-lg"] = f"{E['lg']} px"
     out["t.editors.size-pt"] = f"{num(E['default'] / PX_PER_PT, 1)} pt"
     out["t.editors.size-lg-pt"] = f"{num(E['lg'] / PX_PER_PT)} pt"
+    line = {k: v * T["leading"][T["editors"]["leading"]] for k, v in E.items()}               # px
+    margin = {k: v * T["editors"]["margin"] for k, v in line.items()}                         # px
+    for k, name in (("default", ""), ("lg", "-lg")):
+        out[f"t.editors.line{name}"] = f"{num(line[k])} px"
+        out[f"t.editors.margin{name}"] = f"{math.ceil(margin[k] - 1e-9)} px"
+    out["t.editors.margin-exact"] = f"{num(margin['default'], 1)} px"
+    out["t.editors.margin-pt"] = f"{math.ceil(max(margin.values()) / PX_PER_PT - 1e-9)} pt"
+    out["t.editors.margin-em"] = f"{T['editors']['margin'] * T['leading'][T['editors']['leading']]:.2f} em"
+    out["t.editors.gap"] = f"{max(T['editors']['word-gap'].values()):.3f} em"
+    out["t.editors.percent"] = f"{math.ceil(T['leading'][T['editors']['leading']] / T['fonts']['mono']['natural-line'] * 100 - 1e-9)} %"
+    out["t.editors.radius"] = f"{math.floor(margin['default'] / (1 - 2 ** -0.5))} px"
     out["t.touching"] = f"{T['fonts']['sans']['touching-line']:.3f}"
     return out
 
@@ -236,8 +247,19 @@ def token_errors(T, changelog):
         errs.append(f"{TOKENS}: editor font sizes must lie between the Mono floor and desktop base")
     if any(S["lg"] * mono["x-height"] < d["x-height"] - 0.01 for d in E["defaults"].values()):
         errs.append(f"{TOKENS}: the larger editor font size is below the x-height of an editor default")
-    if abs(T["leading"][E["leading"]] - mono["natural-line"]) > 1e-9:
-        errs.append(f"{TOKENS}: editor leading is not the Mono natural line")
+    if abs(T["leading"][E["leading-font-drawn"]] - mono["natural-line"]) > 1e-9:
+        errs.append(f"{TOKENS}: the editor leading for box drawing taken from the font is not the Mono natural line")
+    leading = T["leading"][E["leading"]]
+    if leading < 1.5:
+        errs.append(f"{TOKENS}: editor leading is below 1.5 (WCAG 1.4.8)")
+    if any(abs(s * leading - round(s * leading)) > 1e-9 for s in S.values()):
+        errs.append(f"{TOKENS}: an editor line does not land on whole pixels")
+    if E["margin"] not in T["spacing"].values():
+        errs.append(f"{TOKENS}: the editor margin is not a space of the rules")
+    if E["margin"] * leading < max(E["word-gap"].values()):
+        errs.append(f"{TOKENS}: the editor margin is narrower than the space between two words")
+    if 2 * E["margin"] != T["spacing"]["block"]:
+        errs.append(f"{TOKENS}: two editor margins side by side are not the space between two blocks")
     P = T["container"]["prose"]
     if P["em"] > P["characters"] * min(P["mean-character"].values()) + 0.05:
         errs.append(f"{TOKENS}: the prose container holds more than {P['characters']} characters")

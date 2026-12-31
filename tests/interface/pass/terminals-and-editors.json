@@ -1,0 +1,24 @@
+{
+  "name": "Terminals and editors: tiled, split, free, with a gutter, and one that takes its boxes from the font",
+  "size": [1280, 800],
+  "elements": [
+    {"id": "tiled", "role": "tiled-window", "color": "canvas", "box": [8, 8, 628, 384]},
+    {"id": "tiled-tabs", "role": "frame", "color": "rail", "box": [8, 8, 628, 32], "in": "tiled"},
+    {"id": "tiled-body", "role": "content", "color": "canvas", "box": [8, 40, 628, 352], "in": "tiled"},
+    {"id": "tiled-text", "role": "grid", "color": "body", "box": [19, 51, 606, 329], "in": "tiled-body", "font-size": 14, "line": 21},
+    {"id": "split", "role": "tiled-window", "color": "canvas", "box": [8, 408, 628, 384]},
+    {"id": "pane-1", "role": "content", "color": "canvas", "box": [8, 408, 314, 384], "in": "split"},
+    {"id": "pane-1-text", "role": "grid", "color": "body", "box": [20, 420, 290, 360], "in": "pane-1", "font-size": 16, "line": 24},
+    {"id": "divider", "role": "line", "color": "edge", "box": [322, 408, 1, 384], "in": "split"},
+    {"id": "pane-2", "role": "content", "color": "canvas", "box": [323, 408, 313, 384], "in": "split"},
+    {"id": "pane-2-text", "role": "grid", "color": "body", "box": [335, 420, 289, 360], "in": "pane-2", "font-size": 16, "line": 24},
+    {"id": "editor", "role": "tiled-window", "color": "canvas", "box": [644, 8, 628, 384]},
+    {"id": "editor-gutter", "role": "panel", "color": "canvas", "box": [644, 8, 56, 384], "in": "editor"},
+    {"id": "editor-text", "role": "grid", "color": "body", "box": [700, 19, 558, 362], "in": "editor", "joined": ["left"], "font-size": 14, "line": 21},
+    {"id": "font-boxes", "role": "tiled-window", "color": "canvas", "box": [644, 408, 628, 384]},
+    {"id": "font-boxes-text", "role": "grid", "color": "body", "box": [655, 419, 606, 360], "in": "font-boxes", "font-size": 14, "line": 18, "boxes": "font"},
+    {"id": "free-shadow", "role": "shadow", "box": [440, 248, 400, 300], "alpha": "shadow", "blur": 24, "radius": 8, "around": "free"},
+    {"id": "free", "role": "window", "color": "canvas", "box": [440, 240, 400, 300], "radius": 8},
+    {"id": "free-text", "role": "grid", "color": "body", "box": [451, 251, 378, 278], "in": "free", "font-size": 14, "line": 21}
+  ]
+}

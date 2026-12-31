@@ -1,0 +1,9 @@
+{
+  "name": "A terminal that draws its own boxes, with lines at the font's own height",
+  "size": [1280, 800],
+  "breaks": ["leading"],
+  "elements": [
+    {"id": "terminal", "role": "tiled-window", "color": "canvas", "box": [8, 8, 632, 784]},
+    {"id": "text", "role": "grid", "color": "body", "in": "terminal", "box": [19, 19, 610, 762], "font-size": 14, "line": 18}
+  ]
+}

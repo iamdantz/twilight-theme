@@ -36,7 +36,7 @@ A floating layer is outlined with Edge, which has no 3:1 minimum. Its curve affe
 - **Nested radius**: max(0, outer radius − distance). Two arcs are parallel when they share their center. CSS uses the same relation between the outer and the inner edge of a border.
 - **Ring radius**: element radius + gap + thickness, the same relation outward. A square corner stays square, as in CSS.
 - **Distance of a control**: the radius. At that distance the nested radius is 0, so a square control is correct.
-- **Distance of text**: (1 − 1/√2) × radius = <!-- fact:s.share -->0.293<!-- /fact --> × <!-- fact:s.radius -->8 px<!-- /fact --> = <!-- fact:s.inset -->2.3 px<!-- /fact -->. It is how far the arc enters a square corner, measured on each side.
+- **Distance of text**: (1 − 1/√2) × radius = <!-- fact:s.share -->0.293<!-- /fact --> × <!-- fact:s.radius -->8 px<!-- /fact --> = <!-- fact:s.inset -->2.3 px<!-- /fact -->. It is how far the arc enters a square corner, measured on each side. The margin of editors and terminals comes from their text and is larger ([typography.md §10.2](typography.md#102-margin)).
 - **The larger of two distances**: a corner whose distance to one side is at least the radius is outside the arc, whatever its distance to the other side.
 
 - **Line widths**: <!-- fact:s.line.structure -->1 px<!-- /fact -->, <!-- fact:s.line.active -->2 px<!-- /fact --> and <!-- fact:s.line.state -->3 px<!-- /fact -->, consecutive whole pixels from the thinnest line a 1x screen draws. They were already the widths of the color rules; here they become tokens.

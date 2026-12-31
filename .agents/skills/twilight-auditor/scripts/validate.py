@@ -682,10 +682,10 @@ def run(snap, json_path="palette/twilight.json", do_rebuild=True):
 
 
 def interface_tokens(read, P):
-    """What interface.py checks a file with: the shape and motion tokens, and the names a screen may use as a color."""
+    """What interface.py checks a file with: the shape and motion tokens, the names a screen may use as a color, and the typography tokens."""
     F = next(iter(P.values()))
     own = {"accent", "accent-text", "accent-pressed", "accent-focus", "on-accent"}
-    return *interface.load(read), {*F["neutrals"], *F["states"], *F["colors"], *own}
+    return *interface.load(read), {*F["neutrals"], *F["states"], *F["colors"], *own}, json.loads(read(interface.TYPE))
 
 
 def generated_checks(snap, P):

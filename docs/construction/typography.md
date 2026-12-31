@@ -11,9 +11,9 @@ The companion document, [design-system/typography.md](../design-system/typograph
 1. **Sizes are set by visual angle, not by habit.** Reading speed is at its maximum only when the x-height subtends at least the critical print size, 0.2°. On screens and slides, `base` is the smallest size that reaches it, and on screens never smaller than the reader's default size. Pages take the size style guides set for them, 12 pt, which reaches it on paper.
 2. **Floors are set by the pixel.** Each weight has a smallest size, the first whole pixel size at which both its stems and its narrowest counters are at least one pixel wide. Below it, strokes blur into partial pixels, so the text shows a lower contrast than its color guarantees, or counters fill in. Where there are no pixels, on slides, the floor is the angle the Regular floor subtends on a desktop screen.
 3. **The scale is the strongest one the floors allow.** `base` is body text and `xs` sits on the floor, two steps below; the ratio follows from those two sizes. Every step is then checked against the top of the fluent range and against the narrowest screen.
-4. **Leading is taken from the font and from WCAG.** `tight` is the font's own line, so box drawing joins across lines; `default` is WCAG's 1.5; no leading is allowed at which two lines can touch.
+4. **Leading is taken from the font and from WCAG.** `tight` is the font's own line, so box drawing taken from the font joins across lines; `default` is WCAG's 1.5; no leading is allowed at which two lines can touch.
 5. **The prose container is counted in characters of real text**, then converted to em, because Twilight Crystal's zero is wider than its average character.
-6. **Code editors and terminals** get two font sizes for their settings: the smallest at which the Mono grid lands on whole pixels, and one at least as large as each system's default editor shows code, on the cleanest grid.
+6. **Code editors and terminals** get two font sizes for their settings: the smallest at which the Mono grid lands on whole pixels, and one at least as large as each system's default editor shows code, on the cleanest grid. Their leading is `default`, and their margin the smallest space of the rules that is wider than the gap between two words.
 
 Designer decisions and their sources are listed in §11; everything else is measured.
 
@@ -141,8 +141,8 @@ Adjacent steps differ in x-height by at least 1.54 device pixels on a desktop sc
 
 | Leading | Value | Basis |
 |---|---|---|
-| `default`, body text | at least 1.5 | WCAG 1.4.8 |
-| `tight`, code and terminals | 1.3 | The font's natural line: box drawing, block elements and Powerline separators fill the line, so they join with the next line without a gap only at this height |
+| `default`, body text, editors and terminals | at least 1.5 | WCAG 1.4.8; for editors and terminals, §10.1 |
+| `tight`, headings, one-line UI text and code blocks | 1.3 | The font's natural line: its box drawing, block elements and Powerline separators fill the line, so they join with the next line without a gap only at this height |
 | Lower bound for any text | above 1.153 (Twilight Crystal), 1.129 (Mono) | Below these, an accented letter of one line can touch a descender of the line above |
 
 ---
@@ -164,7 +164,7 @@ The narrower language sets the limit: **<!-- fact:t.prose.em -->34.6 em<!-- /fac
 
 ## 10. Code in editors and terminals
 
-Code is set by the reader in an editor or a terminal, for hours at a time, and needs many columns, so it does not take `base` on `desktop` (19 px). Terminals round the cell to whole pixels, and editors at 1x draw on them, so a size whose x-height (0.496 em), cell (0.632 em) and line (1.3 em) fall between pixels renders uneven columns or blurred letters. The largest of the three roundings, from the Mono floor to `base` on `desktop`:
+Code is set by the reader in an editor or a terminal, for hours at a time, and needs many columns, so it does not take `base` on `desktop` (19 px). Terminals round the cell to whole pixels, and editors at 1x draw on them, so a size whose x-height (0.496 em), cell (0.632 em) and line (1.5 em, or 1.3 em where the boxes come from the font) fall between pixels renders uneven columns or blurred letters. The largest of these roundings, from the Mono floor to `base` on `desktop`:
 
 <!-- generated:code-grid -->
 | Size (px) | 12 | 13 | **14** | 15 | **16** | 17 | 18 | 19 |
@@ -172,7 +172,7 @@ Code is set by the reader in an editor or a terminal, for hours at a time, and n
 | Largest rounding | 5.5 % | 7.0 % | **1.7 %** | 5.9 % | **1.1 %** | 5.1 % | 3.3 % | 4.5 % |
 <!-- /generated -->
 
-- **The usual size, <!-- fact:t.editors.size -->14 px<!-- /fact -->.** The smallest size at which all three land within 2 % of whole pixels: an x-height of 6.94 px, a cell of 8.85 px and a line of 18.2 px, next to 7, 9 and 18. Its x-height is at least that of code in the default editor on Windows and macOS.
+- **The usual size, <!-- fact:t.editors.size -->14 px<!-- /fact -->.** The smallest size at which all land within 2 % of whole pixels: an x-height of 6.94 px and a cell of 8.85 px, next to 7 and 9; a line of 18.2 px at 1.3, next to 18, and of exactly 21 px at 1.5. Its x-height is at least that of code in the default editor on Windows and macOS.
 - **The larger size, <!-- fact:t.editors.size-lg -->16 px<!-- /fact -->.** The size, from the x-height of the default editor on every system up to `base` on `desktop`, whose grid lands closest to whole pixels. The defaults it is measured against:
 
 <!-- generated:editor-defaults -->
@@ -183,9 +183,67 @@ Code is set by the reader in an editor or a terminal, for hours at a time, and n
 | Linux | Droid Sans Mono, 14 px | 0.536 em | 7.51 px |
 <!-- /generated -->
 
-  Twilight Crystal Mono reaches the largest of these x-heights, 7.51 px, at 15.13 px. At 16 px its x-height, cell and line are 7.94, 10.11 and 20.8 px, all within 1.1 % of 8, 10 and 21: the cleanest grid of any size from the floor to `base`. It is also the browser default and `base` on `page`.
+  Twilight Crystal Mono reaches the largest of these x-heights, 7.51 px, at 15.13 px. At 16 px its x-height, cell and line at 1.3 are 7.94, 10.11 and 20.8 px, all within 1.1 % of 8, 10 and 21, and its line at 1.5 is exactly 24 px: the cleanest grid of any size from the floor to `base`. It is also the browser default and `base` on `page`.
 
 Both meet the rules, and the user chooses in the application's settings. 14 px is the usual size; 16 px reduces fatigue over long sessions and suits anyone who prefers larger text.
+
+### 10.1 Leading
+
+Until 1.35 editors and terminals took the font's own line, 1.3, because box drawing joins only there. That is true only when the characters come from the font.
+
+**Who draws them.** Each terminal showed six rows of vertical lines, full and half blocks and Powerline separators in Twilight Crystal Mono at 14 px, with its own line (18 to 19 px) and with 2 or 3 px more. A line joins when its longest unbroken run covers the six rows.
+
+| Terminal | Who draws the boxes by default | With a taller cell |
+|---|---|---|
+| Ghostty 1.4.0, kitty 0.32.2, Alacritty 0.13.2, foot 1.16.2, Konsole 23.08.5, VTE 0.76.0 | The terminal | Join |
+| xterm.js 6.0.0, the terminal of VS Code, drawn by the GPU | The terminal | Join |
+| xterm.js 6.0.0, drawn without the GPU | The font | Gaps |
+| Alacritty 0.13.2 with `builtin_box_drawing` off | The font | Gaps |
+| xterm 390 | Only some lines; the blocks come from the font | Gaps between blocks |
+| A web page, Chromium | The font | Gaps |
+
+Not tried, from their own documents or source: Windows Terminal, WezTerm and iTerm2 draw them; the terminal of Zed draws the blocks, takes the lines from the font and recommends 1.3 for programs that use them.
+
+**What the evidence says about lines.**
+
+- WCAG 1.4.8 (AAA) asks that blocks of text, more than one sentence, can have at least 1.5 between lines. Its technique C21 gives 1.5 to 2. The answer of a tool in a terminal is a block of text.
+- In central vision, reading speed grows with the vertical distance between words up to 1.2 to 1.5 times the standard one, and then stays (Chung, 2004). Single spacing is below that point.
+- Wider spacing gave more accurate and faster searches on web pages, with 65 people (Ling and van Schaik, 2007).
+- Too much also harms: with 104 people, the extremes 0.8 and 1.8 tended to read worse (Rello and others, 2016). A study of margins and leading found no effect of leading on performance, only on preference (Chaparro and others, 2004).
+
+These studies were read in their abstracts or in summaries of them, not in full. None used a terminal or code, and no study was found that varies the leading of code and measures the result.
+
+**The value.** 1.5 is the leading the system already has for text that wraps, and it meets WCAG. It also puts the line on a whole pixel at both sizes, <!-- fact:t.editors.line -->21 px<!-- /fact --> and <!-- fact:t.editors.line-lg -->24 px<!-- /fact -->, which 1.3 does not (18.2 and 20.8 px) and 1.4 does not (19.6 and 22.4 px). For the terminal, the evidence is about sentences. For code it is a decision: the same text would otherwise change its rhythm between the editor and the terminal beside it.
+
+**What it costs.** One line in seven: a text area 1080 px high holds 51 lines of 14 px text instead of 60.
+
+**Boxes in an editor.** Editors take them from the font, so a drawing in a comment shows gaps between its vertical lines. In the 34 packages of the syntax study ([color.md §8](color.md#8-syntax-roles)), none of the 452,924 lines in 3,378 JavaScript, TypeScript and Python files has a vertical line, a corner or a block. The rule accepts the gap in the editor. In a terminal, whole programs are made of these characters, so a terminal that takes them from the font keeps 1.3.
+
+**A taller box in the font** was rejected. It would join at 1.5 and overlap at 1.3, and half and quarter blocks would no longer be a half and a quarter of the cell.
+
+**In other units.** The font's own line is 18 or 19 px at 14 px, and 21 or 22 px at 16 px: some programs round the whole line and others its two parts, above and below the baseline. The extra is therefore 2 or 3 px at both sizes. As a share of the font's own line it is 1.5 ÷ 1.3 = 1.154, <!-- fact:t.editors.percent -->116 %<!-- /fact --> rounded up. Programs also round the result in different ways: xterm.js cuts the decimals, so over 18 px 1.16 gives 20 px and only 1.17 reaches 21. The cell decides, not the setting.
+
+### 10.2 Margin
+
+The corner of a floating layer needs 2.3 px ([shape.md §3](shape.md#3-derived-values)). That keeps a letter from being cut. It says nothing about reading, and in a tiled window there is no corner.
+
+**What it is for.** Things that are close together are read as one group. If the edge is nearer to a letter than the next word, the frame, the focus outline or the text of the window beside it joins the line.
+
+**The bound.** The white between two words is the space, plus what the last letter leaves on its right and the first on its left. The first letter of a line brings its own left side with it, so the margin has to cover the other two. Measured over the corpus of §9 in Twilight Crystal Mono Regular, that is 0.730 em in English and 0.736 em in Spanish.
+
+**The value.** The smallest space of the rules that covers it, and a margin made of a space that already exists adds no new measure:
+
+| Space | In em | At 14 px | Covers <!-- fact:t.editors.gap -->0.736 em<!-- /fact --> |
+|---|---|---|---|
+| The corner's distance | 0.167 | 2.3 px | No |
+| **Half a line** | **0.75** | **10.5 px** | **Yes** |
+| One line | 1.5 | 21 px | Yes, at twice the cost |
+
+Two results follow. Two panes side by side leave one line between their texts, the space the rules put between any two blocks. And 10.5 px clears a round corner of up to 10.5 ÷ 0.293 = <!-- fact:t.editors.radius -->35 px<!-- /fact -->, so the margin holds when the platform sets a radius other than 8 px.
+
+**What it costs.** At 14 px, 22 px of width and of height per pane: about two and a half columns and one line.
+
+**What is evidence and what is not.** One study compared pages with and without margins: the margins changed both speed and comprehension, and people were more satisfied with them (Chaparro and others, 2004, read in its abstract). No study was found on the distance between text and the edge of a window. The width of the gap between words is measured. That the edge must be at least that far is a decision, by proximity.
 
 ---
 
@@ -206,6 +264,9 @@ Both meet the rules, and the user chooses in the application's settings. 14 px i
 | Default size | 16 px | The default font size of browsers; `base` on screens is never smaller |
 | Floor criterion | stems and counters at least 1 px, at 1x; on slides, the angle of the Regular floor on a desktop screen | Text keeps the contrast its color guarantees |
 | Editor grid tolerance | 2 % | The usual editor size: x-height, cell and line within 2 % of whole pixels |
+| Leading of editors and terminals | `default` | The evidence of §10.1 for sentences; for code, one rhythm in the editor and the terminal |
+| Boxes taken from the font | `tight` in a terminal, `default` in an editor | A terminal program is made of them; in source code they do not appear (§10.1) |
+| What the margin must cover | the gap between two words | The edge is never nearer than the next word (§10.2) |
 | Editor defaults | §10 | The default font and size of the most used code editor on each system; x-heights measured on the fonts as each system installs them |
 | `default` leading | 1.5 | [WCAG 1.4.8](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation) |
 | `prose` container | 80 characters | WCAG 1.4.8 |
@@ -215,7 +276,16 @@ Both meet the rules, and the user chooses in the application's settings. 14 px i
 
 ### Derived (everything else)
 
-`base` on screens and slides (§4), floors and lowest steps (§5), scale ratios and steps (§6), `fit` (§7), the touching line heights and `tight` (§8), the `prose` container (§9), and the two editor sizes (§10).
+`base` on screens and slides (§4), floors and lowest steps (§5), scale ratios and steps (§6), `fit` (§7), the touching line heights and `tight` (§8), the `prose` container (§9), the two editor sizes (§10), the extra pixels and the percentage of their leading (§10.1), the gap between two words, and the margin, resolved over the spaces of the rules (§10.2).
+
+### Sources of §10.1 and §10.2
+
+- WCAG 2.2, [1.4.8 Visual presentation](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation) and [technique C21](https://www.w3.org/WAI/WCAG22/Techniques/css/C21).
+- Chung, [Reading speed benefits from increased vertical word spacing in normal peripheral vision](https://pmc.ncbi.nlm.nih.gov/articles/PMC2734885/), Optometry and Vision Science, 2004 (abstract).
+- Ling and van Schaik, [The influence of line spacing and text alignment on visual search of web pages](https://research.tees.ac.uk/en/publications/the-influence-of-line-spacing-and-text-alignment-on-visual-search/), Displays, 2007 (abstract).
+- Rello, Pielot and Marcos, [Make it big! The effect of font size and line spacing on online readability](https://researchr.org/publication/RelloPM16), CHI 2016 (abstract).
+- Chaparro and others, [Reading online text: a comparison of four white space layouts](https://portfolio.erau.edu/en/publications/reading-online-text-a-comparison-of-four-white-space-layouts/), Usability News, 2004 (abstract).
+- Who draws the boxes in terminals that were not tried: the settings of [Windows Terminal](https://github.com/microsoft/terminal/blob/main/doc/cascadia/profiles.schema.json) (`builtinGlyphs`), [WezTerm](https://github.com/wezterm/wezterm/blob/main/docs/config/lua/config/custom_block_glyphs.md) (`custom_block_glyphs`) and [Zed](https://github.com/zed-industries/zed/blob/main/assets/settings/default.json) (`terminal.line_height`), and the source of [Zed](https://github.com/zed-industries/zed/blob/main/crates/terminal_view/src/terminal_element.rs) (`BlockElementLayoutRect`) and [iTerm2](https://github.com/gnachman/iTerm2) (`iTermBoxDrawingBezierCurveFactory`).
 
 ---
 
