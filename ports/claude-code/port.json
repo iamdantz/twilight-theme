@@ -1,0 +1,44 @@
+{
+  "target": "claude-code",
+  "name": "Claude Code",
+  "version": "1.0.0",
+  "target-version": "2.1.358",
+  "twilight": "1.38.0",
+  "flavors": [
+    "dusk",
+    "dawn"
+  ],
+  "naming": "flavor",
+  "one-accent": [
+    "claude",
+    "claudeShimmer"
+  ],
+  "color-format": "#{r}{g}{b}",
+  "sources": [
+    {
+      "id": "docs",
+      "kind": "docs",
+      "ref": "https://code.claude.com/docs/en/terminal-config#create-a-custom-theme, with https://code.claude.com/docs/en/settings-reference and https://code.claude.com/docs/en/fullscreen",
+      "version": "read on 2026-12-31",
+      "consulted": "2026-12-31"
+    },
+    {
+      "id": "test",
+      "kind": "test",
+      "ref": "The editor of /theme, and the application with one unique color per token",
+      "version": "2.1.358",
+      "consulted": "2026-12-31"
+    }
+  ],
+  "outputs": [
+    {
+      "template": "template/theme.json",
+      "path": "themes/twilight-{flavor}.json",
+      "format": "json",
+      "fixed": {
+        "name": "The label in the list of /theme",
+        "base": "The preset of Claude Code under the theme: dark or light"
+      }
+    }
+  ]
+}

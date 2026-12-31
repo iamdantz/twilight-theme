@@ -1,0 +1,548 @@
+{
+  "entries": [
+    {
+      "keys": [
+        "claude",
+        "claudeShimmer"
+      ],
+      "status": "assigned",
+      "function": "progress",
+      "role": "progress",
+      "value": "accent-text",
+      "on": [
+        "canvas"
+      ],
+      "level": "focus",
+      "reason": "Claude Code documents claude as its primary accent, and it colors text and marks, so it takes the variant for both. motion.md §6 would give a waiting mark Subtle; the documented accent goes first. The shimmer takes the same value: a second color would be a gradient",
+      "limit": "The mark of a wait has the accent. With the shimmer equal to its base the color stops changing and only the symbol moves; `prefersReducedMotion` stops it",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "text"
+      ],
+      "status": "assigned",
+      "function": "content.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "canvas",
+        "raised"
+      ],
+      "level": "body",
+      "rule": "color.md#4-text-and-control-levels"
+    },
+    {
+      "keys": [
+        "inactive",
+        "inactiveShimmer"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "subtle",
+      "on": [
+        "canvas",
+        "rail",
+        "raised"
+      ],
+      "level": "subtle",
+      "reason": "It also colors the example text of fields, which must stay readable, so Faint is not possible (§13)",
+      "rule": "color.md#4-text-and-control-levels"
+    },
+    {
+      "keys": [
+        "subtle"
+      ],
+      "status": "assigned",
+      "function": "content.divider",
+      "role": "structure",
+      "value": "edge",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "inverseText"
+      ],
+      "status": "assigned",
+      "function": "state.label",
+      "role": "chip-label",
+      "value": {
+        "dusk": "shell",
+        "dawn": "canvas"
+      },
+      "on": [
+        "ink",
+        "sky",
+        "ember",
+        "gold",
+        "sea-salt",
+        "orchid",
+        "grove",
+        "faint"
+      ],
+      "level": "chip-label",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "suggestion"
+      ],
+      "status": "assigned",
+      "function": "floating.current",
+      "role": "text",
+      "value": "ink",
+      "on": [
+        "canvas"
+      ],
+      "level": "ink",
+      "reason": "A selected item is Ink. The active tab becomes reverse video, as §12.5 asks in a terminal",
+      "rule": "color.md#4-text-and-control-levels"
+    },
+    {
+      "keys": [
+        "permission",
+        "permissionShimmer"
+      ],
+      "status": "assigned",
+      "function": "content.heading",
+      "role": "text",
+      "value": "ink",
+      "on": [
+        "canvas"
+      ],
+      "level": "ink",
+      "reason": "A request waits for an answer and is not a state. The token also colors text, so Edge and Control are not possible",
+      "limit": "Inline code in answers is Ink, like the titles",
+      "rule": "color.md#4-text-and-control-levels"
+    },
+    {
+      "keys": [
+        "planMode",
+        "autoAccept",
+        "autoAcceptShimmer",
+        "bashBorder",
+        "fastMode",
+        "fastModeShimmer",
+        "effortUltra"
+      ],
+      "status": "assigned",
+      "function": "frame.current",
+      "role": "text",
+      "value": "ink",
+      "on": [
+        "canvas"
+      ],
+      "level": "ink",
+      "reason": "A mode is a choice, not a state, so it takes no semantic color. The current item of a bar is Ink",
+      "limit": "The modes differ by their name and not by a color",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "rainbow_red",
+        "rainbow_red_shimmer",
+        "rainbow_orange",
+        "rainbow_orange_shimmer",
+        "rainbow_yellow",
+        "rainbow_yellow_shimmer",
+        "rainbow_green",
+        "rainbow_green_shimmer",
+        "rainbow_blue",
+        "rainbow_blue_shimmer",
+        "rainbow_indigo",
+        "rainbow_indigo_shimmer",
+        "rainbow_violet",
+        "rainbow_violet_shimmer"
+      ],
+      "status": "assigned",
+      "function": "frame.current",
+      "role": "text",
+      "value": "ink",
+      "on": [
+        "canvas"
+      ],
+      "level": "ink",
+      "reason": "A gradient that cannot be removed takes one token at both ends",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "promptBorder",
+        "promptBorderShimmer"
+      ],
+      "status": "assigned",
+      "function": "field.boundary",
+      "role": "control",
+      "value": "control",
+      "on": [
+        "canvas"
+      ],
+      "level": "control",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "success"
+      ],
+      "status": "assigned",
+      "function": "state.success.text",
+      "role": "state-text",
+      "value": "grove.accent-text",
+      "on": [
+        "canvas",
+        "rail"
+      ],
+      "level": "accent-text",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "error"
+      ],
+      "status": "assigned",
+      "function": "state.error.text",
+      "role": "state-text",
+      "value": "coral.accent-text",
+      "on": [
+        "canvas",
+        "rail"
+      ],
+      "level": "accent-text",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "warning",
+        "warningShimmer"
+      ],
+      "status": "assigned",
+      "function": "state.warning.text",
+      "role": "state-text",
+      "value": "gold.accent-text",
+      "on": [
+        "canvas",
+        "rail"
+      ],
+      "level": "accent-text",
+      "reason": "Its meaning is warning, which decides over the second use",
+      "limit": "Auto mode is Gold without being a warning. It always has its name beside it",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "merged",
+        "ide",
+        "remember",
+        "briefLabelYou",
+        "briefLabelClaude"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "subtle",
+      "on": [
+        "canvas"
+      ],
+      "level": "subtle",
+      "reason": "No color without a role (rule 9): each one has its word beside it",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "claudeBlue_FOR_SYSTEM_SPINNER",
+        "claudeBlueShimmer_FOR_SYSTEM_SPINNER",
+        "background",
+        "chromeYellow",
+        "professionalBlue",
+        "skill"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "subtle",
+      "on": [
+        "canvas"
+      ],
+      "level": "subtle",
+      "reason": "Their use is not documented and was not seen. Subtle has no meaning of its own, can be read as text, and holds a chip label if one of them is a fill",
+      "limit": "What they paint is unknown, so Subtle may not be the token of their function",
+      "rule": "color.md#4-text-and-control-levels"
+    },
+    {
+      "keys": [
+        "diffAdded",
+        "diffAddedDimmed"
+      ],
+      "status": "assigned",
+      "function": "diff.inserted",
+      "role": "background-state",
+      "value": "diff-inserted",
+      "rule": "color.md#9-background-states"
+    },
+    {
+      "keys": [
+        "diffAddedWord"
+      ],
+      "status": "assigned",
+      "function": "diff.word.inserted",
+      "role": "background-state",
+      "value": "diff-inserted-word",
+      "reason": "Claude Code draws no outline or underline here, and every code color it uses keeps its floor on this background",
+      "rule": "color.md#changes-and-conflicts"
+    },
+    {
+      "keys": [
+        "diffRemoved",
+        "diffRemovedDimmed"
+      ],
+      "status": "assigned",
+      "function": "diff.removed",
+      "role": "background-state",
+      "value": "diff-removed",
+      "rule": "color.md#9-background-states"
+    },
+    {
+      "keys": [
+        "diffRemovedWord"
+      ],
+      "status": "assigned",
+      "function": "diff.word.removed",
+      "role": "background-state",
+      "value": "diff-removed-word",
+      "reason": "Claude Code draws no outline or underline here. It writes removed lines in one color, which keeps its floor on this background",
+      "rule": "color.md#changes-and-conflicts"
+    },
+    {
+      "keys": [
+        "userMessageBackground",
+        "bashMessageBackgroundColor",
+        "memoryBackgroundColor"
+      ],
+      "status": "assigned",
+      "function": "content.background",
+      "role": "surface",
+      "value": "canvas",
+      "reason": "A message filled with Raised would look like one under the pointer (§13)",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "userMessageBackgroundHover"
+      ],
+      "status": "assigned",
+      "function": "row.hover",
+      "role": "background-state",
+      "value": "raised",
+      "rule": "color.md#123-neutral-controls-and-rows"
+    },
+    {
+      "keys": [
+        "composerSidebarBackground"
+      ],
+      "status": "assigned",
+      "function": "panel.background",
+      "role": "surface",
+      "value": "rail",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "selectionBg"
+      ],
+      "status": "assigned",
+      "function": "selection",
+      "role": "background-state",
+      "value": "selection",
+      "rule": "color.md#9-background-states"
+    },
+    {
+      "keys": [
+        "rate_limit_fill"
+      ],
+      "status": "assigned",
+      "function": "progress",
+      "role": "progress",
+      "value": "accent-focus",
+      "on": [
+        "canvas"
+      ],
+      "level": "focus",
+      "limit": "In Dawn the end of the fill is 2.32:1 from its Edge track (color.md §5). The view also writes the value",
+      "rule": "color.md#where-the-accent-goes"
+    },
+    {
+      "keys": [
+        "rate_limit_empty"
+      ],
+      "status": "assigned",
+      "function": "progress.track",
+      "role": "structure",
+      "value": "edge",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "blue_FOR_SUBAGENTS_ONLY"
+      ],
+      "status": "assigned",
+      "function": "series.1",
+      "role": "series",
+      "value": "sky",
+      "rule": "color.md#124-data-visualization"
+    },
+    {
+      "keys": [
+        "orange_FOR_SUBAGENTS_ONLY"
+      ],
+      "status": "assigned",
+      "function": "series.2",
+      "role": "series",
+      "value": "ember",
+      "rule": "color.md#124-data-visualization"
+    },
+    {
+      "keys": [
+        "yellow_FOR_SUBAGENTS_ONLY"
+      ],
+      "status": "assigned",
+      "function": "series.3",
+      "role": "series",
+      "value": "gold",
+      "rule": "color.md#124-data-visualization"
+    },
+    {
+      "keys": [
+        "cyan_FOR_SUBAGENTS_ONLY"
+      ],
+      "status": "assigned",
+      "function": "series.4",
+      "role": "series",
+      "value": "sea-salt",
+      "rule": "color.md#124-data-visualization"
+    },
+    {
+      "keys": [
+        "purple_FOR_SUBAGENTS_ONLY"
+      ],
+      "status": "assigned",
+      "function": "series.5",
+      "role": "series",
+      "value": "orchid",
+      "rule": "color.md#124-data-visualization"
+    },
+    {
+      "keys": [
+        "green_FOR_SUBAGENTS_ONLY"
+      ],
+      "status": "assigned",
+      "function": "series.6",
+      "role": "series",
+      "value": "grove",
+      "rule": "color.md#124-data-visualization"
+    },
+    {
+      "keys": [
+        "red_FOR_SUBAGENTS_ONLY",
+        "pink_FOR_SUBAGENTS_ONLY"
+      ],
+      "status": "assigned",
+      "function": "series.other",
+      "role": "series",
+      "value": "faint",
+      "reason": "Twilight has six series colors and never repeats or invents one. Coral means danger. The name is written inside the fill, so Other takes Faint",
+      "limit": "Red and pink look the same; the name tells them apart",
+      "rule": "color.md#124-data-visualization"
+    },
+    {
+      "keys": [
+        "clawd_body",
+        "clawd_background"
+      ],
+      "status": "omitted",
+      "reason": "The mascot is a mark of Claude, and a brand keeps its colors (§12.7). The factory value of the base stays"
+    }
+  ],
+  "computed": [
+    {
+      "name": "code on an added line, lowest contrast",
+      "renders": {
+        "dusk": "#ff7daa",
+        "dawn": "#00729e"
+      },
+      "evidence": "Read from the output of 2.1.358 with Python, TypeScript, HTML, shell, JSON and Markdown",
+      "on": [
+        "diff-inserted",
+        "diff-inserted-word"
+      ],
+      "level": "code",
+      "limit": "Code in diffs has the colors of Claude Code, not of Twilight. Claude Code picks it with `base` and no token changes it"
+    },
+    {
+      "name": "code on a removed line",
+      "renders": {
+        "dusk": "#f8f8f2",
+        "dawn": "#333333"
+      },
+      "evidence": "The same capture",
+      "on": [
+        "diff-removed",
+        "diff-removed-word"
+      ],
+      "level": "code",
+      "limit": "Removed lines are written in one color. Claude Code picks it with `base` and no token changes it"
+    },
+    {
+      "name": "sign of an added line",
+      "renders": {
+        "dusk": "#78e178",
+        "dawn": "#146e2d"
+      },
+      "evidence": "The same capture",
+      "on": [
+        "diff-inserted"
+      ],
+      "level": "marker",
+      "limit": "Claude Code picks it with `base` and no token changes it"
+    },
+    {
+      "name": "sign of a removed line",
+      "renders": {
+        "dusk": "#e17373",
+        "dawn": "#b91423"
+      },
+      "evidence": "The same capture",
+      "on": [
+        "diff-removed"
+      ],
+      "level": "marker",
+      "limit": "Claude Code picks it with `base` and no token changes it"
+    },
+    {
+      "name": "code on an unchanged line, lowest contrast",
+      "renders": {
+        "dusk": "#fa4687",
+        "dawn": "#00729e"
+      },
+      "evidence": "The same capture",
+      "on": [
+        "canvas"
+      ],
+      "level": "code",
+      "limit": "In Dusk, keywords reach 5.41:1 and numbers (`#be84ff`) 6.83:1 on unchanged lines and new files, under 7:1. Claude Code picks it with `base` and no token changes it"
+    },
+    {
+      "name": "name of Opus in /model",
+      "renders": {
+        "dusk": "#d77757",
+        "dawn": "#d77757"
+      },
+      "evidence": "Read from the output of 2.1.358 in both flavors",
+      "on": [
+        "canvas"
+      ],
+      "level": "accent-text",
+      "limit": "A fixed color of Claude Code: 5.74:1 in Dusk and 2.72:1 in Dawn"
+    }
+  ]
+}

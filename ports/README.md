@@ -5,6 +5,7 @@ Themes for applications, built from the [design system](../docs/design-system/RE
 | Application | Version | Flavors | Port |
 | --- | --- | --- | --- |
 | Alacritty | 0.17.0 | Dusk, Dawn | [alacritty](alacritty/README.md) |
+| Claude Code | 2.1.358 | Dusk, Dawn | [claude-code](claude-code/README.md) |
 | Ghostty | 1.4.0 | Dusk, Dawn | [ghostty](ghostty/README.md) |
 | GTK | adw-gtk3 6.5, libadwaita 1.8 | Dusk, Dawn | [gtk](gtk/README.md) |
 | niri | 26.04 | Dusk, Dawn | [niri](niri/README.md) |

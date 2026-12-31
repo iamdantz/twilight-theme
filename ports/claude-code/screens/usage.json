@@ -1,0 +1,76 @@
+{
+  "name": "The usage meter",
+  "accents": "all",
+  "geometry": "desktop",
+  "size": [
+    1280,
+    800
+  ],
+  "views": [
+    {
+      "id": "terminal",
+      "kind": "window",
+      "elements": [
+        {
+          "id": "window",
+          "role": "surface",
+          "color": "canvas",
+          "box": [
+            0,
+            0,
+            1280,
+            800
+          ]
+        },
+        {
+          "id": "tab",
+          "role": "text",
+          "color": "ink",
+          "box": [
+            16,
+            105,
+            60,
+            21
+          ],
+          "text": "Usage",
+          "font": 14
+        },
+        {
+          "id": "track",
+          "role": "structure",
+          "color": "edge",
+          "box": [
+            16,
+            168,
+            420,
+            4
+          ]
+        },
+        {
+          "id": "meter",
+          "role": "progress",
+          "color": "accent-focus",
+          "box": [
+            16,
+            168,
+            150,
+            4
+          ]
+        },
+        {
+          "id": "label",
+          "role": "text",
+          "color": "subtle",
+          "box": [
+            450,
+            168,
+            90,
+            21
+          ],
+          "text": "36% used",
+          "font": 14
+        }
+      ]
+    }
+  ]
+}
