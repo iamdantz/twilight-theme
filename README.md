@@ -155,7 +155,7 @@ The full derivation, with every formula and parameter, is in [construction/color
 
 Twilight Theme is defined independently of any application. To build a theme for a tool, map its regions to the surface roles and follow [Applying the system](docs/design-system/color.md#12-applying-the-system), which also lists what a port must not do. The [`twilight-port` skill](.agents/skills/twilight-port/SKILL.md) covers that work step by step, and [CONTRIBUTING.md](CONTRIBUTING.md#building-a-theme-for-a-tool) says how a port is accepted.
 
-Twilight Theme recommends its typefaces, [Twilight Crystal and Twilight Crystal Mono](fonts/README.md), attached to every release. Atkinson Hyperlegible Next and Mono, on Google Fonts, are the alternative they derive from; the system's own fonts come last, and the user's taste always has the last word. The [typography rules](docs/design-system/typography.md) cover which font to use, the closest system fonts, and how text is set in any format: sizes, weights, line heights, spacing and line length; the [font page](fonts/README.md) covers what Twilight Crystal adds and the optional ligatures.
+Twilight Theme recommends its typefaces, [Twilight Crystal and Twilight Crystal Mono](fonts/README.md), attached to every release. Atkinson Hyperlegible Next and Mono, on Google Fonts, are the alternative they derive from; the system's own fonts come last, and the user's taste always has the last word. The [typography rules](docs/design-system/typography.md) cover which font to use, the closest system fonts, and how text is set in any format: sizes, weights, line heights, spacing and line length; the [font page](fonts/README.md) covers what Twilight Crystal adds, the icons and the optional ligatures.
 
 Where a tool also lets the theme choose corners and movement, the [shape rules](docs/design-system/shape.md) and the [motion rules](docs/design-system/motion.md) say what is round, by how much, what moves and for how long.
 
@@ -184,9 +184,11 @@ The [wallpapers](wallpapers/README.md) are sorted by flavor, with their sizes.
 │   ├── upstream/            pinned upstream sources and licenses, unmodified
 │   ├── scripts/             build, additions, hinting, checks, Font Bakery, packaging
 │   ├── ligatures.json       which Fira Code ligatures Twilight Crystal Mono takes
+│   ├── icons.json           which icons Twilight Crystal Mono has, by source and license
 │   ├── upstream.json        upstream repositories, commits and SHA-256
 │   ├── changes.json         characters added to the upstream fonts
 │   ├── OFL.txt              license of Twilight Crystal and Twilight Crystal Mono
+│   ├── ICONS.txt            sources and licenses of the icons
 │   └── FONTLOG.txt          changes from upstream and credits
 ├── motion/
 │   └── twilight.json        motion tokens: durations and curve
@@ -216,10 +218,10 @@ Each part of the repository has its own license:
 | Part | License | Holder |
 | --- | --- | --- |
 | Palette, typography, shape and motion tokens, Remix, documents, images, wallpapers, workflows, build scripts, skills, tests, ports (`palette/`, `typography/`, `shape/`, `motion/`, `remix/`, `docs/`, `assets/`, `fonts/scripts/`, the JSON files in `fonts/`, `.agents/`, `tests/`, `ports/`, `wallpapers/`) | [MIT](LICENSE) | José D. Gutiérrez |
-| Twilight Crystal and Twilight Crystal Mono: the fonts in every release, [fonts/OFL.txt](fonts/OFL.txt), [fonts/FONTLOG.txt](fonts/FONTLOG.txt) | [SIL Open Font License 1.1](fonts/OFL.txt) | The Atkinson Hyperlegible Next and Mono Project Authors, the Fira Code Project Authors (Twilight Crystal Mono) and José D. Gutiérrez |
+| Twilight Crystal and Twilight Crystal Mono: the fonts in every release, [fonts/OFL.txt](fonts/OFL.txt), [fonts/FONTLOG.txt](fonts/FONTLOG.txt) | [SIL Open Font License 1.1](fonts/OFL.txt) | The Atkinson Hyperlegible Next and Mono Project Authors, the Fira Code Project Authors (Twilight Crystal Mono) and José D. Gutiérrez; the icons of Twilight Crystal Mono keep the notices of [fonts/ICONS.txt](fonts/ICONS.txt) |
 | Upstream fonts kept unmodified in `fonts/upstream/` | Each one's own `OFL.txt` | Their authors |
 | [tools/ligaturizer](tools/ligaturizer), a fork of [Ligaturizer](https://github.com/ToxicFrog/Ligaturizer) | [GNU General Public License 3](tools/ligaturizer/LICENSE) | The Ligaturizer contributors and José D. Gutiérrez |
 
-Twilight Crystal and Twilight Crystal Mono derive from Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono, by Applied Design Works and Letters from Sweden for the Braille Institute; the optional ligatures of Twilight Crystal Mono come from [Fira Code](https://github.com/tonsky/FiraCode), by Nikita Prokopov. They are independent derivatives, neither sponsored nor endorsed by any of these authors or organizations. Atkinson Hyperlegible is a trademark of the Braille Institute of America, and Fira Mono of The Mozilla Corporation. [FONTLOG.txt](fonts/FONTLOG.txt) records every change and credit. The build runs the Ligaturizer fork as a separate program; its license does not extend to the fonts it helps build.
+Twilight Crystal and Twilight Crystal Mono derive from Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono, by Applied Design Works and Letters from Sweden for the Braille Institute; the optional ligatures of Twilight Crystal Mono come from [Fira Code](https://github.com/tonsky/FiraCode), by Nikita Prokopov, and its icons from the projects in [ICONS.txt](fonts/ICONS.txt), gathered by [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts). They are independent derivatives, neither sponsored nor endorsed by any of these authors or organizations. Atkinson Hyperlegible is a trademark of the Braille Institute of America, and Fira Mono of The Mozilla Corporation. [FONTLOG.txt](fonts/FONTLOG.txt) records every change and credit. The build runs the Ligaturizer fork as a separate program; its license does not extend to the fonts it helps build.
 
 Each license disclaims all warranty: Twilight Theme, its fonts and its tools are provided as is.

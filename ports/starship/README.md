@@ -43,10 +43,10 @@ The terminal needs a Twilight Theme palette, from its own port: without it, the 
 
 | File | Labels | Font |
 | --- | --- | --- |
-| `twilight-icons.toml` | Icons | One with the icons of Nerd Fonts 3, or Symbols Nerd Font as a second font of the terminal |
+| `twilight-icons.toml` | Icons | Twilight Crystal Mono 1.007 or later, one with the icons of Nerd Fonts 3, or Symbols Nerd Font as a second font of the terminal |
 | `twilight-words.toml` | Words: `git`, `aws` | Any |
 
-Twilight Crystal Mono does not have the icons. If you see empty boxes, use the file with words.
+[Twilight Crystal Mono](../../fonts/README.md#icons) has every icon of this file. If you see empty boxes, the font of the terminal lacks them: change it, or use the file with words.
 
 **2. Keep your configuration.** Starship reads one file, `~/.config/starship.toml`, and the next step replaces it. If you have one, copy it first:
 
@@ -119,9 +119,9 @@ The colors were seen by drawing Starship's output with the palettes of Dusk and 
 
 | | Version |
 | --- | --- |
-| This port | 1.0.0 |
+| This port | 1.0.1 |
 | Starship | 1.28.1 |
-| Twilight Theme | 1.34.1 |
+| Twilight Theme | 1.35.0 |
 
 ## Sources
 

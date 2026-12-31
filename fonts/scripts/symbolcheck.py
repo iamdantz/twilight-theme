@@ -49,6 +49,8 @@ UNITS = 2.5  # rounding of points to whole units, in the masters and in the delt
 class Flatten(BasePen):
     """Contours as polylines, curves sampled."""
 
+    samples = 16
+
     def __init__(self, glyphset):
         super().__init__(glyphset)
         self.contours, self.current = [], []
@@ -61,15 +63,15 @@ class Flatten(BasePen):
 
     def _curveToOne(self, p1, p2, p3):
         p0 = self.current[-1]
-        for i in range(1, 17):
-            t = i / 16
+        for i in range(1, self.samples + 1):
+            t = i / self.samples
             self.current.append(tuple((1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t ** 2 * c + t ** 3 * d
                                       for a, b, c, d in zip(p0, p1, p2, p3)))
 
     def _qCurveToOne(self, p1, p2):
         p0 = self.current[-1]
-        for i in range(1, 17):
-            t = i / 16
+        for i in range(1, self.samples + 1):
+            t = i / self.samples
             self.current.append(tuple((1 - t) ** 2 * a + 2 * (1 - t) * t * b + t ** 2 * c for a, b, c in zip(p0, p1, p2)))
 
     def _closePath(self):

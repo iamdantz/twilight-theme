@@ -67,6 +67,7 @@ jobs:
           .venv-build/bin/python "$SCRIPTS/boxcheck.py"
           .venv-build/bin/python "$SCRIPTS/arrowcheck.py"
           .venv-build/bin/python "$SCRIPTS/symbolcheck.py"
+          .venv-build/bin/python "$SCRIPTS/iconcheck.py"
           .venv-build/bin/python "$SCRIPTS/ligacheck.py"
           .venv-build/bin/python "$SCRIPTS/hintcheck.py" "$RUNNER_TEMP/reference"
           .venv-bakery/bin/python "$SCRIPTS/bakery.py" "$RUNNER_TEMP/reference"

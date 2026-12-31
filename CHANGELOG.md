@@ -12,10 +12,18 @@ Editors and terminals get a margin and more space between lines. No color, guara
 
 ### Changed
 - `docs/design-system/typography.md` §9: the leading of editors and terminals goes from 1.3 to 1.5. The old reason, that box drawing joins only at the font's own line, does not hold in terminals that draw it themselves, and most do. A terminal that takes it from the font keeps 1.3. Code blocks do not change.
-- The validator keeps the check of the font's own line for box drawing taken from the font, and adds four: a leading of 1.5 or more, whole pixels at both sizes, a margin wider than the gap between two words, and two margins that add up to one line.
+- The validator keeps the check of the font's own line for box drawing taken from the font, and adds five: a leading of 1.5 or more, whole pixels at both sizes, a margin taken from the spaces of the rules, a margin wider than the gap between two words, and two margins that add up to one line.
 - `docs/construction/typography.md` §10.1 and §10.2: the trials, the evidence and the derivation.
 
 The ports do not change here. Those of Ghostty and Alacritty still set 3 px and the font's own line.
+
+## 1.35.0
+
+Twilight Crystal Mono 1.007 has the icons that the ports use. No color, token, rule, guarantee or minimum changes, and no letter does.
+
+### Added
+- 81 icons in Twilight Crystal Mono, at the code points of Nerd Fonts 3: one cell wide, the same in every weight. `fonts/icons.json` lists them by source and license, and `fonts/ICONS.txt`, included in the font's archive, has the notices.
+- `fonts/scripts/icons.py`, which places them, and `iconcheck.py`, which compares every font with their source.
 
 ## 1.34.1
 
