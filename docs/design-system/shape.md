@@ -57,7 +57,7 @@ A line has one of three widths, by what it says:
 | Width | Token | Use |
 |---|---|---|
 | <!-- fact:s.line.structure -->1 px<!-- /fact --> | `structure` | Dividers, outlines, the boundary of a control, the current line, indent guides |
-| <!-- fact:s.line.active -->2 px<!-- /fact --> | `active` | The line of the active item, the focus ring |
+| <!-- fact:s.line.active -->2 px<!-- /fact --> | `active` | The line of the active item, the focus ring, a cursor drawn as a line |
 | <!-- fact:s.line.state -->3 px<!-- /fact --> | `state` | A bar in a semantic color, such as a changed line |
 
 A progress track may be up to 4 px thick, the limit of a mark ([color.md §5](color.md#how-much-accent-a-view-carries)). In CSS the names are `--twl-line-structure`, `--twl-line-active` and `--twl-line-state`.
@@ -78,6 +78,7 @@ A floating layer has one shadow, in the color of [color.md rule 13](color.md#11-
 |---|---|
 | One radius for the whole interface | 0, or the smallest the platform accepts |
 | One radius for windows, tiled or free | 0 |
+| The cursor is a line one pixel thick | The setting that makes it 2 px, if there is one. Its shape is the user's choice; its thickness is not |
 | One outline width for active and inactive windows | 2 px, the width of the active one. The color still tells them apart. |
 | No round corners | Square. The Edge outline and the shadow still mark what floats |
 | The outline is drawn outside the element | The element keeps its radius; the outline follows §5 |

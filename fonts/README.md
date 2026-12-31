@@ -42,7 +42,7 @@ Many terminals draw some of these characters themselves and ignore the font's. B
 
 Twilight Crystal Mono has the 81 icons that Twilight Theme's [ports](../ports/README.md) use, for files, git states, languages, tools and services, so a prompt such as [Starship's](../ports/starship/README.md) needs no second font. They sit at the code points of [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) 3, where any program that expects its icons finds them.
 
-- **One cell wide**, and about as tall as a capital, so an icon never covers the next column.
+- **12 px at 14 px of text**, 0.857 em, so the outlines of files and git states keep strokes of a pixel. An icon advances one cell and is wider than it: **leave a space after it**. Without one, some terminals shrink the icon and others draw it over the next character.
 - **The same in every weight**, and upright in the italic: an icon is a picture, not a letter.
 - **Only these 81**, listed in [icons.json](icons.json). Nerd Fonts has thousands more. If a program shows an empty box, add Symbols Nerd Font as a second font of the terminal: it fills in what this one lacks.
 

@@ -64,6 +64,7 @@ from fontTools.ttLib import TTFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hintcheck  # noqa: E402
+import icons  # noqa: E402
 import upstream  # noqa: E402
 
 ROOT = upstream.ROOT
@@ -248,6 +249,7 @@ def tokens(out):
                        **({"weights": "any at or above its lowest step"} if k in DISPLAY_LEVELS else {})}
                    for k, (use, s, w, lh, fam) in LEVELS.items()},
         "editors": {"font-size": {"default": c["minimum (px)"], "lg": c["optimal (px)"]}, **EDITOR_LEADING, "font": "mono",
+                    "icon": icons.SQUARE / 1000,
                     "margin": out["margin"]["lines"], "word-gap": {k: q(v) for k, v in out["margin"]["word gap (em)"].items()},
                     "grid-rounding": {str(k): q(v) for k, v in c["worst rounding to whole pixels"].items()},
                     "defaults": {k: {"font": v["font"], "size": v["size (px)"], "x-height": q(v["x-height (px)"], 2)}

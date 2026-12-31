@@ -1,11 +1,11 @@
-"""Icons in Twilight Crystal Mono: the ones listed, as their source draws them, inside the cell.
+"""Icons in Twilight Crystal Mono: the ones listed, as their source draws them, at the size of the rules.
 
 At every named instance of both variable fonts, and in every static font:
 
 1. Every icon of fonts/icons.json is in the font, and no other character of the private use
    areas is, apart from the Powerline separators.
-2. Each fills one cell: 632 units of advance, and no ink outside it (a unit of rounding aside)
-   or past the clipping box.
+2. Each advances one cell, 632 units, and has no ink outside the square of icons.py (a unit of
+   rounding aside) or past the clipping box.
 3. Each draws the outline of the source, placed by icons.py: no point of it is more than 2.5
    units from the source's outline, no point of the source's, overlaps merged, is more than
    that from it, and both paint the same area within 1 %. The same outline at every instance
@@ -85,7 +85,7 @@ def key(contours):
 def check(font):
     problems, worst = [], 0
     wanted, cmap, glyphs, os2 = icons.selection(), font.getBestCmap(), font.getGlyphSet(), font["OS/2"]
-    drawn = icons.Icons(CELL, os2.sCapHeight)
+    drawn = icons.Icons(os2.sCapHeight)
     found = {cp for cp in cmap if private(cp)} - set(boxdraw.POWERLINE) - set(boxdraw.ROUNDED)
     for cp in sorted(found ^ set(wanted)):
         problems.append(f"U+{cp:04X}: " + ("not in icons.json" if cp in found else "missing"))
@@ -97,8 +97,8 @@ def check(font):
         pen = BoundsPen(glyphs)
         glyphs[name].draw(pen)
         x0, y0, x1, y1 = pen.bounds
-        if x0 < -1 or x1 > CELL + 1 or y0 < -os2.usWinDescent or y1 > os2.usWinAscent:
-            problems.append(f"{label}: ink {x0:.0f},{y0:.0f} to {x1:.0f},{y1:.0f}, outside the cell")
+        if x0 < -1 or x1 > icons.SQUARE + 1 or y0 < -os2.usWinDescent or y1 > os2.usWinAscent:
+            problems.append(f"{label}: ink {x0:.0f},{y0:.0f} to {x1:.0f},{y1:.0f}, outside its square")
         raw = functools.partial(icons.replay, drawn.source(cp))
         area = ink(glyphs[name].draw) / ink(raw)
         if abs(area - 1) > AREA:

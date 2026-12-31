@@ -207,6 +207,25 @@ class PortTest(unittest.TestCase):
         self.passes()
         self.assertIn('fade = "0 0 0.58 1"', (self.s.dir / "themes/twilight-dusk.toml").read_text())
 
+    def test_overrides(self):
+        first = self.s.meta["outputs"][0]
+        self.s.meta["outputs"].append({**copy.deepcopy(first), "path": "themes/twilight-color-{flavor}.toml", "overrides": "color"})
+        new = {**copy.deepcopy(self.s.entry("ui.syntax")), "value": "sky"}
+        self.s.map["overrides"] = {"color": [new]}
+        self.passes()
+        read = lambda name: (self.s.dir / f"themes/{name}-dusk.toml").read_text()  # noqa: E731
+        self.assertIn('syntax = "#99d086"', read("twilight"))
+        self.assertIn('syntax = "#78aee6"', read("twilight-color"))
+        self.assertIn("## Only in `themes/twilight-color-{flavor}.toml`", (self.s.dir / "MAP.md").read_text())
+        new.update(value="accent")                                      # measured by the same rules
+        self.fails("ui.syntax, dusk: the accent never goes on code")
+        new.update(value="sky", keys=["ui.sparkle"])                    # omitted in the map
+        self.fails("ui.sparkle is not assigned in the map")
+        self.s.meta["outputs"].pop()
+        self.s.write()
+        with self.assertRaisesRegex(p.PortError, "no output uses the overrides color"):
+            p.build(self.s.dir)
+
     def test_other_marks_for_holes(self):
         o = self.s.meta["outputs"][0]
         o["holes"] = ["<<", ">>"]

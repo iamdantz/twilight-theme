@@ -204,7 +204,7 @@ symbol = '{{jobs.symbol}}'
 expiration_symbol = '{{aws.expiration_symbol}}'
 format = '{{aws.format}}'
 style = '{{aws.style}}'
-symbol = 'aws '
+symbol = '{{aws.symbol}}'
 
 [gcloud]
 disabled = true
@@ -234,7 +234,7 @@ symbol = 'scaleway '
 disabled = true
 format = '{{kubernetes.format}}'
 style = '{{kubernetes.style}}'
-symbol = 'k8s '
+symbol = '{{kubernetes.symbol}}'
 
 [nats]
 disabled = true
@@ -442,13 +442,13 @@ symbol = 'haxe '
 disabled = true
 format = '{{helm.format}}'
 style = '{{helm.style}}'
-symbol = 'helm '
+symbol = '{{helm.symbol}}'
 
 [java]
 disabled = true
 format = '{{java.format}}'
 style = '{{java.style}}'
-symbol = 'java '
+symbol = '{{java.symbol}}'
 
 [julia]
 disabled = true
@@ -527,7 +527,7 @@ symbol = 'php '
 disabled = true
 format = '{{purescript.format}}'
 style = '{{purescript.style}}'
-symbol = 'purescript '
+symbol = '{{purescript.symbol}}'
 
 [quarto]
 disabled = true

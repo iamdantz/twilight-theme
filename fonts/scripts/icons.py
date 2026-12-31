@@ -6,10 +6,13 @@ also the record of what the font redistributes (fonts/ICONS.txt holds the notice
 
 The outlines are those of Symbols Nerd Font Mono, which already fits every icon in one square cell
 and keeps the relative sizes that each set gives its icons. All of them go through one
-transform and nothing is redrawn: the square is scaled to the width of the cell, 632 units, and
-centered on half the cap height. The cap height is 668, so an icon is about as tall as a
-capital and stands beside one on the baseline. Its ink stays inside its own cell, as every
-other glyph's does: a larger icon would run into the next column, where some terminals cut it.
+transform and nothing is redrawn: the square is scaled to SQUARE units, starts at the left edge
+of the cell and is centered on half the cap height. It is 12 px at 14 px and 13.7 px at 16 px, so
+outlines keep strokes of a pixel (docs/construction/typography.md §10.3).
+
+The advance is one cell, 632 units, as every other glyph's. The square is wider, so an icon needs a
+space after it and draws on the first third of that space. Without the space it would touch the next
+character, unless the terminal shrinks it.
 
 Icons are pictures and not letters. They are the same in every weight, and upright in the
 italic, so a mark does not change when the text beside it does.
@@ -33,6 +36,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import upstream  # noqa: E402
 from boxdraw import area, reverse  # noqa: E402
 
+SQUARE = 857   # 12 px, the smallest text, at the usual size of a terminal, 14 px
 SELECTION = upstream.ROOT / "fonts" / "icons.json"
 
 
@@ -108,15 +112,15 @@ def replay(commands, pen):
 
 
 class Icons:
-    """The icons of the source font, placed in a cell of this width under this cap height."""
+    """The icons of the source font, placed from the left edge of the cell under this cap height."""
 
-    def __init__(self, cell, cap):
+    def __init__(self, cap):
         self.font = TTFont(source_font())
         self.glyphs, self.cmap = self.font.getGlyphSet(), self.font.getBestCmap()
         hhea = self.font["hhea"]
         self.square = self.font["head"].unitsPerEm
         self.middle = (hhea.ascent + hhea.descent) / 2
-        self.scale, self.center = cell / self.square, cap / 2
+        self.scale, self.center = SQUARE / self.square, cap / 2
 
     def place(self, point):
         x, y = point

@@ -39,6 +39,7 @@ cursor-color = {{cursor-color}}
 cursor-text = {{cursor-text}}
 cursor-opacity = {{cursor-opacity}}
 cursor-style-blink = {{cursor-style-blink}}
+adjust-cursor-thickness = {{adjust-cursor-thickness}}
 
 # Transparency
 background-opacity = {{background-opacity}}
@@ -46,9 +47,10 @@ background-opacity-cells = {{background-opacity-cells}}
 background-blur = {{background-blur}}
 background-image-opacity = {{background-image-opacity}}
 
-# Window, tabs and splits
+# Line height, window, tabs and splits
 split-divider-color = {{split-divider-color}}
 unfocused-split-opacity = {{unfocused-split-opacity}}
+adjust-cell-height = {{adjust-cell-height}}
 window-padding-color = {{window-padding-color}}
 window-padding-x = {{window-padding-x}}
 window-padding-y = {{window-padding-y}}

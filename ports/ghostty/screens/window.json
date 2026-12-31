@@ -14,8 +14,8 @@
       {"id": "tab-2-line", "role": "active-indicator", "color": "accent-focus", "box": [552, 39, 538, 2], "in": "tabs"},
       {"id": "tab-2-title", "role": "text", "color": "ink", "box": [804, 52, 34, 16], "text": "/root", "font": 14},
       {"id": "split", "role": "structure", "color": "edge", "box": [550, 79, 1, 621]},
-      {"id": "prompt", "role": "text", "color": "body", "box": [555, 85, 130, 20], "text": "root@vm:/root#", "font": 16},
-      {"id": "cursor", "role": "cursor", "color": "accent-focus", "box": [704, 85, 10, 20]},
+      {"id": "prompt", "role": "text", "color": "body", "box": [563, 91, 130, 20], "text": "root@vm:/root#", "font": 16},
+      {"id": "cursor", "role": "cursor", "color": "accent-focus", "box": [712, 91, 10, 20]},
       {"id": "progress-track", "role": "structure", "color": "edge", "box": [551, 79, 549, 4]},
       {"id": "progress", "role": "progress", "color": "accent-focus", "box": [551, 79, 274, 4]}
     ]}

@@ -1,6 +1,6 @@
 # Twilight Theme for Ghostty
 
-Dusk and Dawn for Ghostty on Linux and macOS. Each flavor is one theme file with its colors, cursor, opacity, margin, title bar, bell and motion. On Linux, an optional style sheet per flavor gives the tabs, menus, search box and dialogs the same look.
+Dusk and Dawn for Ghostty on Linux and macOS. Each flavor is one theme file with its colors, cursor, opacity, margin, line height, title bar, bell and motion. On Linux, an optional style sheet per flavor gives the tabs, menus, search box and dialogs the same look.
 
 ## Install
 
@@ -49,14 +49,33 @@ font-size = 10.5
 
 On macOS, where a point is a pixel, use `font-size = 14`. [typography.md](../../docs/design-system/typography.md) names the alternatives.
 
+The line height is 1.5 times the text. The theme sets it as 16 % over the line of Twilight Crystal Mono, so another font may need another percentage: set `adjust-cell-height`.
+
+**Ligatures.** Twilight Crystal Mono has the programming ligatures of Fira Code, and they are off, because they hide characters: `!=` is drawn as one sign. To turn them on, add this line to your configuration:
+
+```
+font-feature = ss01
+```
+
+Ghostty applies it to every font it uses. The [font's guide](../../fonts/README.md#optional-ligatures) lists what they join.
+
+### Margin on macOS
+
+The theme sets a margin of 9 points, 12 px on Linux. On macOS a point is a pixel, so add this to your configuration:
+
+```
+window-padding-x = 12
+window-padding-y = 12
+```
+
 ## Coverage
 
-178 keys: 101 assigned, 77 omitted with a reason, none unresolved. Of these, 51 belong to the style sheets. The full table is in [MAP.md](MAP.md). The port sets appearance only: no command, shortcut or behavior.
+178 keys: 103 assigned, 75 omitted with a reason, none unresolved. Of these, 51 belong to the style sheets. The full table is in [MAP.md](MAP.md). The port sets appearance only: no command, shortcut or behavior.
 
 Tried on Linux with Ghostty 1.4.0 and libadwaita 1.10.0. `ghostty +validate-config` accepts a configuration with both flavors. Seen on screen:
 
-- **In both flavors:** the sixteen colors, bold and dimmed text, the cursor with and without focus, tabs, splits, the search box and its matches, the command palette, and the change of flavor while Ghostty runs.
-- **In Dusk only:** the overview of tabs, the progress bar and the notice of a failed command.
+- **In both flavors:** the margin, the line height, joined box drawing, the bar cursor and the icons of Twilight Crystal Mono, at 14 px; the sixteen colors, bold and dimmed text, the cursor with and without focus, tabs, splits, the search box and its matches, the command palette, and the change of flavor while Ghostty runs.
+- **In Dusk only:** all of the first group at a scale of 2, the overview of tabs, the progress bar and the notice of a failed command.
 - **In Dawn only:** a dialog.
 
 **Not tried:**
@@ -73,6 +92,7 @@ On both systems:
 - **The current search match has no Gold outline:** a cell has no border.
 - **Links have no color.** Ghostty underlines them under the pointer.
 - **A program can still make the cursor blink** with the sequence that sets its shape (DECSCUSR), but not with DEC mode 12.
+- **The bar cursor is 2 device pixels at any scale,** so it looks thinner on a HiDPI screen. Set `adjust-cursor-thickness` to add more.
 - **A background image** is covered by a layer of Canvas, not Shell, and the text keeps its colors, so contrast is not guaranteed.
 - **In Dawn, the letter under the block cursor has 4.26:1,** under 4.5:1. The palette sets it, not the port.
 
@@ -84,16 +104,16 @@ On Linux:
 On macOS:
 
 - **The title bar is Canvas** and not Shell. Its tabs, the menus, the search box and the command palette have the colors of the system.
-- **The window keeps the shadow and the corners of the system.** The 3-point margin is measured for a corner of 8 px, and a larger one may need more: set `window-padding-x` and `window-padding-y`.
+- **The window keeps the shadow and the corners of the system.**
 - **The quick terminal** moves with an ease-in curve, in 100 ms both ways, and Ghostty has no option for reduced motion. `quick-terminal-animation-duration = 0` stops it.
 
 ## Versions
 
 | | Version |
 | --- | --- |
-| This port | 1.0.0 |
+| This port | 1.1.0 |
 | Ghostty | 1.4.0 |
-| Twilight Theme | 1.34.1 |
+| Twilight Theme | 1.37.0 |
 
 ## Sources
 

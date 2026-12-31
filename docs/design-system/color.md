@@ -114,7 +114,7 @@ Each level is solved against Raised, the hardest surface for text in every flavo
 |---|---|---|
 | **Ink** | 12.84:1 | Titles, headings, focused and selected items |
 | **Body** | 10.90:1 | Default text; variables and properties in code |
-| **Subtle** | 7.01:1 | Secondary labels, icons, placeholders; punctuation and operators in code |
+| **Subtle** | 7.01:1 | Secondary labels, icons (in a terminal, [§12.5](#125-limited-targets)), placeholders; punctuation and operators in code |
 | **Faint** | 4.51:1 | Metadata, line numbers, inactive tabs, comments, hints, ignored items |
 | **Control** | 3.00:1 | Boundaries of text fields, checkboxes, selects and toggles; disabled glyphs; active indent guide; scrollbar thumb on hover |
 
@@ -579,7 +579,7 @@ A target that cannot express the whole system uses a subset of it. It never borr
 | Background, text | Default background (Canvas) and foreground (Body) | The same |
 | Titles, focus | Bold or bright white (Ink) | Bold |
 | Secondary text | White (Subtle) | Default foreground |
-| Metadata | Bright black (Faint) | Bright black (Faint) |
+| Metadata, and an icon that labels a value or marks a neutral state | Bright black (Faint) | Bright black (Faint) |
 | Highlighted row or panel | Black (Edge) as background, with the default foreground or bold | White (Edge) as background, with the default foreground or bold |
 | Colored text on a highlighted row or panel | The default foreground. A symbol, such as a check mark, keeps its color, which reaches 3:1 on Edge | The same |
 | States and markers | The ANSI slots of §6 | The same |
@@ -587,10 +587,12 @@ A target that cannot express the whole system uses a subset of it. It never borr
 
 In light flavors, bright white is Raised, a surface, so it never colors text.
 
+An icon in a terminal takes Faint because no slot is Subtle in both categories, and Body would give the label the weight of the value it names. Faint keeps 4.5:1 or more, above the 3:1 an icon needs. An icon that carries a meaning of [§6](#6-colors) may take that color, as in any marker.
+
 ### 12.6 Building a theme
 
 1. Classify every region of the target with §12.1 and assign its surface.
-2. Assign a text level to every foreground by function. Use Subtle for icons.
+2. Assign a text level to every foreground by function. Use Subtle for icons; in a terminal, Faint ([§12.5](#125-limited-targets)).
 3. Give rows and controls the states of §12.3, the boundary of [rule 5](#11-rules) and an `accent-focus` ring when focused.
 4. Place the accent only where [§5](#5-accents) allows.
 5. Map semantic states and version-control markers.

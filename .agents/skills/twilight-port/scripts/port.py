@@ -97,6 +97,18 @@ class Port:
         self.computed = {x.get("name"): x for x in self.map.get("computed", [])}
         need(None not in self.computed and len(self.computed) == len(self.map.get("computed", [])), "map.json: every color in `computed` needs a name of its own")
         self.by_key = {key: e for e in self.entries for key in e["keys"]}
+        # Entries that replace those of the map in the outputs that name their group.
+        self.overrides = self.map.get("overrides", {})
+        for o in self.meta["outputs"]:
+            need(o.get("overrides") is None or o["overrides"] in self.overrides, f"{o['template']}: map.json has no overrides called {o.get('overrides')}")
+        for group, entries in self.overrides.items():
+            need(all(isinstance(e.get("keys"), list) and e["keys"] for e in entries), f"map.json: an entry of overrides {group} has no keys")
+            need(any(o.get("overrides") == group for o in self.meta["outputs"]), f"map.json: no output uses the overrides {group}")
+        self.all_entries = [*self.entries, *(e for entries in self.overrides.values() for e in entries)]
+
+    def keys_of(self, o):
+        """key → entry, as one output writes it."""
+        return {**self.by_key, **{key: e for e in self.overrides.get(o.get("overrides"), []) for key in e["keys"]}}
 
     def category(self, f):
         return k.FLAVORS[f]["category"]
@@ -195,7 +207,7 @@ def holes(o):
     return re.compile(rf"{start}\s*(?:(\w+)\|)?(.+?)\s*{end}")
 
 
-def fill(port, template, flavor, pattern):
+def fill(port, template, flavor, pattern, by_key):
     """A template with every hole filled. `{{key}}` is the flavor of the file; `{{dusk|key}}` names one."""
     def hole(m):
         named, key = m.groups()
@@ -206,7 +218,7 @@ def fill(port, template, flavor, pattern):
             x = special(port, key, f)
             need(x is not None, f"unknown placeholder {key}")
             return x
-        e = port.by_key.get(key)
+        e = by_key.get(key)
         need(e and e.get("status") == "assigned", f"the template fills {key}, which the map does not assign")
         out = {rendered(port, e, x) for x in ([f] if f else port.flavors)}
         need(len(out) == 1, f"{{{{{key}}}}} differs between flavors; name one: {{{{{port.flavors[0]}|{key}}}}}")
@@ -221,7 +233,7 @@ def outputs(port):
         template = port.dir / o["template"]
         need(template.exists(), f"{o['template']} is missing")
         for f in port.flavors if "{flavor}" in o["path"] else [None]:
-            out[o["path"].replace("{flavor}", f or "")] = (fill(port, template.read_text(), f, holes(o)), o, f)
+            out[o["path"].replace("{flavor}", f or "")] = (fill(port, template.read_text(), f, holes(o), port.keys_of(o)), o, f)
     return out
 
 
@@ -239,7 +251,7 @@ def surface(port, name, f):
 def contrasts(port):
     """Every declared foreground on every surface it appears on: (key, flavor, surface, ratio, minimum, verdict)."""
     out = []
-    for e in port.entries:
+    for e in port.all_entries:
         if e.get("status") != "assigned" or not e.get("level") or not e.get("on"):
             continue
         for f in port.flavors:
@@ -332,6 +344,7 @@ def check_files(port, errs, notes):
             opaque.append(path)
             placed |= {m[1] for m in holes(o).findall((port.dir / o["template"]).read_text())}
             continue
+        by_key = port.keys_of(o)
         fixed, by_path = o.get("fixed", {}), {x.get("path", key): key for key, x in port.keys.items()}
         for leaf, value in got.items():
             f = flavor
@@ -342,7 +355,7 @@ def check_files(port, errs, notes):
             if leaf in fixed:
                 continue
             key = by_path.get(leaf)
-            e = port.by_key.get(key, {})
+            e = by_key.get(key, {})
             if key is None:
                 errs.append(f"{path}: {leaf} is not in the inventory, so the target may not know it")
             elif e.get("status") != "assigned":
@@ -465,10 +478,16 @@ def check_map(port, errs, notes):
     errs += [f"{key} is in the inventory but not in the map" for key in port.keys if key not in seen]
     errs += [f"{key} is in the map but not in the inventory" for key in dict.fromkeys(seen) if key not in port.keys]
     errs += [f"{key} is mapped {seen.count(key)} times" for key in dict.fromkeys(seen) if seen.count(key) > 1]
+    for group, entries in port.overrides.items():
+        again = [key for e in entries for key in e["keys"]]
+        errs += [f"overrides {group}: {key} is listed {again.count(key)} times" for key in dict.fromkeys(again) if again.count(key) > 1]
+        errs += [f"overrides {group}: {key} is not assigned in the map, so there is nothing to replace" for key in dict.fromkeys(again)
+                 if port.by_key.get(key, {}).get("status") != "assigned"]
+        errs += [f"overrides {group}: {e['keys'][0]}: an override is assigned" for e in entries if e.get("status") != "assigned"]
     single = port.meta.get("one-accent")
     errs += [f"port.json: one-accent names {key}, which the map does not assign" for key in (single if isinstance(single, list) else [])
              if port.by_key.get(key, {}).get("status") != "assigned"]
-    for e in port.entries:
+    for e in port.all_entries:
         what, status = e["keys"][0], e.get("status")
         if status not in STATUS:
             errs.append(f"{what}: status is one of {', '.join(STATUS)}")
@@ -627,7 +646,12 @@ def map_document(port):
     out = [f"# {port.meta['name']}: map", "", "Generated by `port.py build` from `map.json`. Do not edit by hand.", "",
            f"{len(port.keys)} keys: {count['assigned']} assigned, {count['omitted']} omitted, {count['unresolved']} unresolved.", "",
            "## Assigned", "", "| Key | Function | Role | Value | Rule |", "| --- | --- | --- | --- | --- |"]
-    out += [f"| {cell(', '.join(f'`{x}`' for x in e['keys']))} | {cell(e['function'])} | {e['role']} | {cell(show(e))} | {rule(e)} |" for e in by["assigned"]]
+    row = lambda e: f"| {cell(', '.join(f'`{x}`' for x in e['keys']))} | {cell(e['function'])} | {e['role']} | {cell(show(e))} | {rule(e)} |"  # noqa: E731
+    out += [row(e) for e in by["assigned"]]
+    for group, entries in port.overrides.items():
+        files = ", ".join(f"`{o['path']}`" for o in port.meta["outputs"] if o.get("overrides") == group)
+        out += ["", f"## Only in {files}", "", "The rest is as above.", "", "| Key | Function | Role | Value | Rule |", "| --- | --- | --- | --- | --- |"]
+        out += [row(e) for e in entries]
     for s in ("omitted", "unresolved"):
         out += ["", f"## {s.capitalize()}", ""] + (["| Key | Reason |", "| --- | --- |"] if by[s] else ["None."])
         out += [f"| {cell(', '.join(f'`{x}`' for x in e['keys']))} | {cell(e['reason'])} |" for e in by[s]]
@@ -637,7 +661,7 @@ def map_document(port):
         for name, c in port.computed.items():
             ratios = [f"{s}: " + ", ".join(f"{k.contrast(c['renders'][f], surface(port, s, f)):.2f}" for f in port.flavors) for s in c.get("on", [])]
             out.append(f"| {cell(name)} | {cell(c['evidence'])} | " + " | ".join(f"`{c['renders'][f]}`" for f in port.flavors) + f" | {cell('; '.join(ratios) or '–')} |")
-    notes = [f"`{e['keys'][0]}`: {e['limit']}" for e in by["assigned"] if e.get("limit")]
+    notes = [f"`{e['keys'][0]}`: {e['limit']}" for e in port.all_entries if e.get("status") == "assigned" and e.get("limit")]
     said = {}
     for name, c in port.computed.items():
         if c.get("limit"):

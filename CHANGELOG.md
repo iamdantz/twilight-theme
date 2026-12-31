@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.37.0
+
+Rules and fixes found by using the font, the terminal and the prompt together. No color, guarantee or minimum changes.
+
+### Added
+- `docs/design-system/typography.md` §9: the size of an icon in a line of terminal text, a square of 0.857 em, 12 px at 14 px. A logo that cannot be recognized at that size is replaced by a word.
+- `typography/twilight.json`: `editors.icon`.
+- `docs/design-system/shape.md` §4: a cursor drawn as a line is 2 px thick, like any active line. `tests/interface` has a screen that breaks it.
+- `twilight-port`: `overrides`, for a second version of a theme that gives some keys another role, and the function `state.auxiliary`.
+
+### Changed
+- Twilight Crystal Mono 1.008: its icons go from the width of a cell to that square. They keep an advance of one cell and need a space after them. No letter changes.
+- `docs/design-system/color.md` §12.5: an icon that labels a value in a terminal takes Faint. The rule asked for Subtle, which is not among the sixteen colors of a light flavor.
+- `docs/design-system/typography.md` §9: the margin of 9 pt is 12 px only where a point is 4/3 px. Where a program counts a point as one pixel, the number is 12.
+
+The ports of Ghostty, Alacritty and Starship follow these rules and those of 1.36.0, each with its own version.
+
 ## 1.36.0
 
 Editors and terminals get a margin and more space between lines. No color, guarantee or minimum changes.

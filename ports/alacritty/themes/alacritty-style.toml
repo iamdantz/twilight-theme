@@ -1,16 +1,21 @@
-# Twilight Theme for Alacritty 1.1.0: transparency, margin, bell and cursor. The same for Dusk and Dawn.
-# Generated from Twilight Theme 1.34.1; do not edit.
+# Twilight Theme for Alacritty 1.2.0: transparency, margin, line height, bell and cursor. The same for Dusk and Dawn.
+# Generated from Twilight Theme 1.37.0; do not edit.
 
 [window]
 opacity = 1.0
 blur = false
-padding = { x = 3, y = 3 }
+padding = { x = 12, y = 12 }
+
+# For Twilight Crystal Mono. On a screen at 2x, write 5.
+[font]
+offset = { x = 0, y = 2 }
 
 [bell]
 duration = 0
 
 [cursor]
 unfocused_hollow = true
+thickness = 0.2
 
 [cursor.style]
 blinking = "Off"

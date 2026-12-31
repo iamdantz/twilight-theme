@@ -37,6 +37,7 @@ An output:
 | `variants` | In a file with both flavors: `{"dusk": "themes[0]", "dawn": "themes[1]"}`, where each one's keys start |
 | `fixed` | `{"path": "why"}`: what the format needs and is not a theme choice, such as a name or a schema URL |
 | `literals` | `{"text": "why"}`: text in the template that looks like a color and is not one. A key called `black` or `white` needs none |
+| `overrides` | The name of a group of `overrides` in the map: entries that replace the usual ones in this file. For a second version of the same theme |
 | `holes` | The marks of a hole, `["{{", "}}"]` by default. Name others, such as `["<<", ">>"]`, when the target uses those itself |
 
 **Several programs that are used together,** such as a desktop. A port is one application, so each program has its own, with its version, map, limits and a guide that installs it alone. What connects two of them, such as a file that lets one change the colors of the other, belongs to the port whose colors change, as an optional step. A guide may recommend another port, as optional, only if both were seen working apart and they are used together by nature, not by the user's choice of tools.
@@ -80,6 +81,8 @@ Look for six things while listing, in the code or by trying them:
 | `level` | The minimum it must reach there |
 | `reason` | The argument, when there was a choice |
 | `limit` | What the target prevents. It is copied to the port's limits |
+
+**Two versions of one theme.** `overrides`, next to `entries`, is `{"name": [entries]}`. An output that names the group takes those entries for their keys and the map's for the rest. They have the same fields, are always `assigned`, and are measured like any other. Use it when a key has another role in the second file, not to repeat a value.
 
 Tokens are named as in the palette: `canvas`, `coral`, `selection`, `accent-focus`, `on-accent`, `coral.accent-text`, `ansi.4`, `scale.sequential.0`.
 
