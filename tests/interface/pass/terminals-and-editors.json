@@ -6,6 +6,7 @@
     {"id": "tiled-tabs", "role": "frame", "color": "rail", "box": [8, 8, 628, 32], "in": "tiled"},
     {"id": "tiled-body", "role": "content", "color": "canvas", "box": [8, 40, 628, 352], "in": "tiled"},
     {"id": "tiled-text", "role": "grid", "color": "body", "box": [19, 51, 606, 329], "in": "tiled-body", "font-size": 14, "line": 21},
+    {"id": "cursor", "role": "line", "color": "accent-focus", "box": [37, 73, 2, 18], "in": "tiled-body"},
     {"id": "split", "role": "tiled-window", "color": "canvas", "box": [8, 408, 628, 384]},
     {"id": "pane-1", "role": "content", "color": "canvas", "box": [8, 408, 314, 384], "in": "split"},
     {"id": "pane-1-text", "role": "grid", "color": "body", "box": [20, 420, 290, 360], "in": "pane-1", "font-size": 16, "line": 24},

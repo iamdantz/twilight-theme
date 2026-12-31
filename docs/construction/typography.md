@@ -245,6 +245,40 @@ Two results follow. Two panes side by side leave one line between their texts, t
 
 **What is evidence and what is not.** One study compared pages with and without margins: the margins changed both speed and comprehension, and people were more satisfied with them (Chaparro and others, 2004, read in its abstract). No study was found on the distance between text and the edge of a window. The width of the gap between words is measured. That the edge must be at least that far is a decision, by proximity.
 
+**In points.** 9 pt are 12 px where a point is 4/3 px. Some programs count a point as one pixel on some systems, and there the number is 12.
+
+### 10.3 Icons
+
+An icon in a terminal is a character, and the simplest size for it is the cell: a square of 0.632 em, 8.85 px at 14 px. Twilight Crystal Mono 1.007 used it.
+
+**The bound.** §5 asks that strokes keep one pixel, so a mark shows the contrast its color guarantees. The same bound applies to icons. Each of the 81 icons of the font was drawn at 1000 px and the local thickness of its ink taken along its middle; the thin parts are the first quartile.
+
+| Square, at 14 px | Icons whose thin parts keep 1 px |
+|---|---|
+| 8.85 px, the cell | 34 of 81 |
+| 11 px | 55 |
+| **12 px** | **58** |
+| 13 px | 59 |
+| 14 px | 61 |
+| 18 px | 63 |
+
+The outlined icons of files and git states have strokes of 0.094 to 0.108 of the square and need 9.3 to 10.7 px. From 12 px on, a larger square gains almost nothing: what is still missing are logos with very fine detail.
+
+**The value.** <!-- fact:t.editors.icon -->12 px<!-- /fact --> at 14 px, <!-- fact:t.editors.icon-em -->0.857 em<!-- /fact -->. It is the size of the smallest text, `xs`, and leaves 5.7 px between the icon and the next word; 14 px would leave 3.7. An icon that labels a word has to stay apart from it and closer to it than to the word before.
+
+**The cell.** The advance is still one cell, so columns do not move. The square is 1.36 cells wide and starts at the left edge of its own, so it covers 3.1 px of the space that follows. In a terminal that cuts what leaves the cell, the icon loses its right side.
+
+**Tried** with the prompt of the Starship port, icons and all, at 14 px and with a space after each icon:
+
+| Terminal | The icon |
+|---|---|
+| Ghostty 1.4.0, kitty 0.32.2, Alacritty 0.17.0, foot 1.16.2, Konsole 23.08.5, VTE 0.76.0, xterm.js 6.0.0 with and without the GPU | Whole |
+| xterm 390 | Whole if the space has the color of the icon; if not, the space is painted over its right side |
+
+With no space after it, Ghostty and kitty shrink the icon to the cell, and the others draw it over the next character.
+
+**What does not fit.** Some logos cannot be recognized in this square: the thin parts of one with small letters would need 23 px. They are replaced by a word, which reads at any size.
+
 ---
 
 ## 11. Parameters: Decided vs derived
@@ -267,6 +301,7 @@ Two results follow. Two panes side by side leave one line between their texts, t
 | Leading of editors and terminals | `default` | The evidence of §10.1 for sentences; for code, one rhythm in the editor and the terminal |
 | Boxes taken from the font | `tight` in a terminal, `default` in an editor | A terminal program is made of them; in source code they do not appear (§10.1) |
 | What the margin must cover | the gap between two words | The edge is never nearer than the next word (§10.2) |
+| Square of an icon in a terminal | <!-- fact:t.editors.icon -->12 px<!-- /fact --> at 14 px | The size of `xs`, above the bound of its strokes; a larger one gains few icons and touches the next word (§10.3) |
 | Editor defaults | §10 | The default font and size of the most used code editor on each system; x-heights measured on the fonts as each system installs them |
 | `default` leading | 1.5 | [WCAG 1.4.8](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation) |
 | `prose` container | 80 characters | WCAG 1.4.8 |

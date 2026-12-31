@@ -508,11 +508,11 @@
         "window.padding.y"
       ],
       "status": "assigned",
-      "function": "floating.inset",
+      "function": "margin.editor",
       "role": "setting",
-      "literal": 3,
-      "reason": "A free window floats, and cells keep 2.3 px or more from its round corners. Alacritty takes whole pixels, and its default is 0.",
-      "rule": "shape.md#3-inside-a-floating-layer"
+      "literal": 12,
+      "reason": "Half a line. Alacritty takes whole pixels and one number for every font size, so it takes the one for 16 px.",
+      "rule": "typography.md#editors-and-terminals"
     },
     {
       "keys": [
@@ -535,9 +535,19 @@
     },
     {
       "keys": [
-        "cursor.style.shape",
-        "cursor.vi_mode_style",
         "cursor.thickness"
+      ],
+      "status": "assigned",
+      "function": "line.active",
+      "role": "setting",
+      "literal": 0.2,
+      "reason": "A bar cursor is a line of 2 px. Alacritty takes a share of the cell and rounds it: 0.2 of the 8 px cell of 14 px text, or of the 10 px one of 16 px text, is 2 px. Its default, 0.15, is 1 px at 14 px.",
+      "rule": "shape.md#4-lines"
+    },
+    {
+      "keys": [
+        "cursor.style.shape",
+        "cursor.vi_mode_style"
       ],
       "status": "omitted",
       "reason": "The rules accept any cursor shape; the choice is the user's"
@@ -555,12 +565,34 @@
     },
     {
       "keys": [
+        "font.offset.x"
+      ],
+      "status": "assigned",
+      "function": "font.tracking",
+      "role": "setting",
+      "literal": 0,
+      "reason": "Letter spacing is 0 everywhere. Alacritty takes both offsets in one table.",
+      "rule": "typography.md#9-leading-and-spacing"
+    },
+    {
+      "keys": [
+        "font.offset.y"
+      ],
+      "status": "assigned",
+      "function": "leading.editor",
+      "role": "leading",
+      "literal": 2,
+      "reason": "What takes the font's own line to 1.5. Alacritty rounds the parts above and below the baseline apart, so its own cell is 19 px at 14 px and 22 at 16 px, and 2 more give 21 and 24. It draws box drawing itself, so it joins.",
+      "limit": "These 2 px do not follow the scale of the screen: at 2x it takes 5. They are those of Twilight Crystal Mono, whose own line is 1.3",
+      "rule": "typography.md#editors-and-terminals"
+    },
+    {
+      "keys": [
         "font.normal",
         "font.bold",
         "font.italic",
         "font.bold_italic",
         "font.size",
-        "font.offset",
         "font.glyph_offset"
       ],
       "status": "omitted",

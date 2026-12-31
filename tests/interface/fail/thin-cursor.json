@@ -1,0 +1,10 @@
+{
+  "name": "A cursor drawn as a line of one pixel",
+  "size": [1280, 800],
+  "breaks": ["line"],
+  "elements": [
+    {"id": "terminal", "role": "tiled-window", "color": "canvas", "box": [8, 8, 628, 384]},
+    {"id": "text", "role": "grid", "color": "body", "box": [19, 19, 606, 362], "in": "terminal", "font-size": 14, "line": 21},
+    {"id": "cursor", "role": "line", "color": "accent-focus", "box": [37, 41, 1, 18], "in": "terminal"}
+  ]
+}

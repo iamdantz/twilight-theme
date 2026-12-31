@@ -227,9 +227,15 @@ Tools that take only some values:
 |---|---|---|
 | Whole pixels or points | The line rounded up. As extra space over the font's own line, 2 or 3 px at both sizes, by how the program rounds that line | Rounded up |
 | A percentage or a multiple of the font's own line | 1.5 ÷ the font's own line, <!-- fact:t.editors.percent -->116 %<!-- /fact --> with Twilight Crystal Mono. The right value is the smallest whose cell is at least 1.5 × the size | – |
-| One number that does not follow the font size | The one for <!-- fact:t.editors.size-lg -->16 px<!-- /fact --> | <!-- fact:t.editors.margin-lg -->12 px<!-- /fact --> or <!-- fact:t.editors.margin-pt -->9 pt<!-- /fact -->, which covers both sizes |
+| One number that does not follow the font size | The one for <!-- fact:t.editors.size-lg -->16 px<!-- /fact --> | <!-- fact:t.editors.margin-lg -->12 px<!-- /fact --> or <!-- fact:t.editors.margin-pt -->9 pt<!-- /fact -->, which covers both sizes. Where the program counts a point as one pixel, 12 |
 | Cells | – | Half a cell above and below. At the sides, the next value from <!-- fact:t.editors.margin-em -->0.75 em<!-- /fact --> |
 | Nothing | The font's own line | The one it has |
+
+**Icons** in a line of terminal text fit in a square of <!-- fact:t.editors.icon-em -->0.857 em<!-- /fact -->: <!-- fact:t.editors.icon -->12 px<!-- /fact --> at <!-- fact:t.editors.size -->14 px<!-- /fact --> and <!-- fact:t.editors.icon-lg -->13.7 px<!-- /fact --> at <!-- fact:t.editors.size-lg -->16 px<!-- /fact -->, centered on the capitals. Twilight Crystal Mono draws them at that size.
+
+- An icon advances one cell and is wider than it, so **a space follows it**. It covers about a third of that space.
+- An icon that cannot be recognized at that size is replaced by a word.
+- Its color is in [color.md §12.5](color.md#125-limited-targets).
 
 Layouts must not break when a reader raises line height to 1.5, paragraph spacing to 2 × the size, letter spacing to 0.12 × and word spacing to 0.16 × the size (WCAG 1.4.12): containers of text grow with it and do not clip it.
 
@@ -306,6 +312,8 @@ Each level of §7 becomes a named style in tools that have them (paragraph and c
 | A terminal at the font's own line when it draws its boxes itself | Sentences are read at less than 1.5 for a reason that no longer holds | `default` ([§9](#editors-and-terminals)) |
 | A terminal at `default` when it takes its boxes from the font | Tables, trees and bars break between lines | The setting that makes the terminal draw them, or `tight` |
 | The text of an editor or a terminal against its edge | The first letter is closer to the frame, the focus outline or the next window than to the next word | Half a line (§9) |
+| An icon shrunk to the width of a cell | Most outlines fall under a pixel and lose the contrast of their color | The square of §9, and a space after it |
+| A logo whose detail is lost at the size of an icon | It is a smudge that names nothing | A word (§9) |
 | Tracking, or capitals as a style | The fonts' spacing is lost; capitals read slower | Tracking 0; the case of the language |
 | Justified or hyphenated body text | Uneven word spaces; WCAG 1.4.8 | Text aligned to the start |
 | A line limit of 80ch | About 120 characters per line | The `prose` container, <!-- fact:t.prose.em -->34.6 em<!-- /fact --> |

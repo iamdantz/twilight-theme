@@ -4,7 +4,7 @@ Icons of Twilight Crystal Mono: sources and licenses
 Twilight Crystal Mono includes 81 icons from other projects, by way of Nerd Fonts 3.5.1
 (https://github.com/ryanoasis/nerd-fonts, Copyright (c) 2014 Ryan L McIntyre, MIT License).
 Nerd Fonts drew some of them, adapted others and gave each its code point. Twilight Theme scaled
-and moved them to fit the font's cell and changed nothing else. fonts/icons.json, in the
+and moved them to fit the font and changed nothing else. fonts/icons.json, in the
 repository, lists each one with its set.
 
 The font as a whole is under the SIL Open Font License 1.1 (OFL.txt). The icons keep the

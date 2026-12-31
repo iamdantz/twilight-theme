@@ -40,6 +40,7 @@ A floating layer is outlined with Edge, which has no 3:1 minimum. Its curve affe
 - **The larger of two distances**: a corner whose distance to one side is at least the radius is outside the arc, whatever its distance to the other side.
 
 - **Line widths**: <!-- fact:s.line.structure -->1 px<!-- /fact -->, <!-- fact:s.line.active -->2 px<!-- /fact --> and <!-- fact:s.line.state -->3 px<!-- /fact -->, consecutive whole pixels from the thinnest line a 1x screen draws. They were already the widths of the color rules; here they become tokens.
+- **Cursor drawn as a line**: that of an active line. It marks where the user is, in the same color as a focus ring. It is a decision: no study was found that compares cursors of one and two pixels in a terminal.
 - **Ring thickness**: that of an active line. WCAG 2.4.13 asks for an area at least as large as a perimeter 2 px thick.
 - **Ring gap**: <!-- fact:s.gap -->2 px<!-- /fact -->, the smallest whole number that always leaves one complete device pixel of surface between ring and element. A band of *w* device px contains a complete pixel at any position only if *w* ≥ 2. At a scale of 1.25 or 1.5, a gap of 1 px is 1.25 or 1.5 device px and can be drawn as two blended ones.
 - **Shadow offset**: the radius, <!-- fact:s.offset -->8 px<!-- /fact -->.
@@ -68,6 +69,7 @@ The 8 px are a decision. They match the container radius that one desktop platfo
 | Nested radius, ring radius, distances | §3 | Solved | Geometry |
 | Line widths | 1, 2 and 3 px | Decided | One width per meaning, the thinnest three that differ by a whole pixel |
 | Ring thickness | That of an active line | Decided | Both mark where the user is; it meets WCAG 2.4.13 |
+| Cursor drawn as a line | That of an active line | Decided | The same mark as a focus ring, on the text (§3) |
 | Ring gap | <!-- fact:s.gap -->2 px<!-- /fact --> | Solved | One complete device pixel at any scale from 1x (§3) |
 | Ring inside a row or a tab | No gap | Decided | There is no room outside; `accent-focus` keeps 3:1 on every fill of a row |
 | Shadow offset | The radius | Decided | One measure for what floats |

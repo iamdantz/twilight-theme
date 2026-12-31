@@ -1,4 +1,4 @@
-# Twilight for Starship 1.0.1. Generated from Twilight Theme 1.35.0; do not edit.
+# Twilight for Starship 1.1.0. Generated from Twilight Theme 1.37.0; do not edit.
 # Its icons need a font that has them, such as Twilight Crystal Mono.
 # Colors are names of the terminal's sixteen, so one file serves Dusk and Dawn.
 # A module with `disabled = true` is ready to use: change it to `false`.
@@ -204,7 +204,7 @@ symbol = 'jobs '
 expiration_symbol = 'expired'
 format = '(  [$symbol](bright-black)[$profile( $duration)]($style))'
 style = 'none'
-symbol = '󰸏 '
+symbol = 'aws '
 
 [gcloud]
 disabled = true
@@ -234,7 +234,7 @@ symbol = ' '
 disabled = true
 format = '  [$symbol](bright-black)[$context( \($namespace\))]($style)'
 style = 'none'
-symbol = '󱃾 '
+symbol = 'k8s '
 
 [nats]
 disabled = true
@@ -442,13 +442,13 @@ symbol = ' '
 disabled = true
 format = '  [$symbol](bright-black)[$version]($style)'
 style = 'none'
-symbol = ' '
+symbol = 'helm '
 
 [java]
 disabled = true
 format = '  [$symbol](bright-black)[$version]($style)'
 style = 'none'
-symbol = ' '
+symbol = 'java '
 
 [julia]
 disabled = true
@@ -527,7 +527,7 @@ symbol = ' '
 disabled = true
 format = '  [$symbol](bright-black)[$version]($style)'
 style = 'none'
-symbol = ' '
+symbol = 'purescript '
 
 [quarto]
 disabled = true

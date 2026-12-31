@@ -72,7 +72,8 @@
     {"key": "font.italic", "type": "font", "acts": "Family and style", "source": "man"},
     {"key": "font.bold_italic", "type": "font", "acts": "Family and style", "source": "man"},
     {"key": "font.size", "type": "number", "acts": "Size in points and extra space", "source": "man"},
-    {"key": "font.offset", "type": "number", "acts": "Size in points and extra space", "source": "man"},
+    {"key": "font.offset.x", "type": "number", "acts": "Extra space between columns, in pixels", "source": "man"},
+    {"key": "font.offset.y", "type": "number", "acts": "Extra space between lines, in pixels. It does not follow the scale of the screen", "source": "man"},
     {"key": "font.glyph_offset", "type": "number", "acts": "Size in points and extra space", "source": "man"},
     {"key": "font.builtin_box_drawing", "type": "switch", "acts": "Alacritty draws box drawing itself instead of the font", "source": "man"}
   ]

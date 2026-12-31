@@ -168,7 +168,7 @@ def add_icons(font):
     if len(sets) != 1:
         raise SystemExit(f"the masters differ in cell or cap height: {sorted(sets)}")
     (cell, cap), = sets
-    drawn = icons.Icons(cell, cap)
+    drawn = icons.Icons(cap)
     add_glyphs(font, wanted, icons.glyph_name, lambda master, cp: (cell, drawn.contours(cp)))
 
 

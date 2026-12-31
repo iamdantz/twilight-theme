@@ -1,4 +1,4 @@
-# Twilight Dusk for Ghostty 1.0.0. Generated from Twilight Theme 1.34.1; do not edit.
+# Twilight Dusk for Ghostty 1.1.0. Generated from Twilight Theme 1.37.0; do not edit.
 # What your own configuration sets wins over this file.
 
 # Terminal colors
@@ -39,6 +39,7 @@ cursor-color = #ff7d00
 cursor-text = #090c0f
 cursor-opacity = 1
 cursor-style-blink = false
+adjust-cursor-thickness = 1
 
 # Transparency
 background-opacity = 1
@@ -46,12 +47,13 @@ background-opacity-cells = false
 background-blur = false
 background-image-opacity = 0.16
 
-# Window, tabs and splits
+# Line height, window, tabs and splits
 split-divider-color = #2c3b46
 unfocused-split-opacity = 1
+adjust-cell-height = 16%
 window-padding-color = background
-window-padding-x = 3
-window-padding-y = 3
+window-padding-x = 9
+window-padding-y = 9
 window-theme = ghostty
 window-titlebar-background = #090c0f
 window-titlebar-foreground = #eeeeef

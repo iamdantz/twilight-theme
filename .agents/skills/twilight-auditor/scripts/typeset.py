@@ -182,6 +182,9 @@ def facts(T):
     out["t.editors.margin-exact"] = f"{num(margin['default'], 1)} px"
     out["t.editors.margin-pt"] = f"{math.ceil(max(margin.values()) / PX_PER_PT - 1e-9)} pt"
     out["t.editors.margin-em"] = f"{T['editors']['margin'] * T['leading'][T['editors']['leading']]:.2f} em"
+    out["t.editors.icon"] = f"{num(round(E['default'] * T['editors']['icon'], 1), 1)} px"
+    out["t.editors.icon-lg"] = f"{num(E['lg'] * T['editors']['icon'], 1)} px"
+    out["t.editors.icon-em"] = f"{T['editors']['icon']:.3f} em"
     out["t.editors.gap"] = f"{max(T['editors']['word-gap'].values()):.3f} em"
     out["t.editors.percent"] = f"{math.ceil(T['leading'][T['editors']['leading']] / T['fonts']['mono']['natural-line'] * 100 - 1e-9)} %"
     out["t.editors.radius"] = f"{math.floor(margin['default'] / (1 - 2 ** -0.5))} px"
@@ -254,6 +257,9 @@ def token_errors(T, changelog):
         errs.append(f"{TOKENS}: editor leading is below 1.5 (WCAG 1.4.8)")
     if any(abs(s * leading - round(s * leading)) > 1e-9 for s in S.values()):
         errs.append(f"{TOKENS}: an editor line does not land on whole pixels")
+    xs = T["geometries"]["desktop"]["scale"]["xs"]
+    if not xs - 0.05 <= S["default"] * E["icon"] < S["default"]:
+        errs.append(f"{TOKENS}: an icon in a terminal is not between the smallest text and the size of its text")
     if E["margin"] not in T["spacing"].values():
         errs.append(f"{TOKENS}: the editor margin is not a space of the rules")
     if E["margin"] * leading < max(E["word-gap"].values()):

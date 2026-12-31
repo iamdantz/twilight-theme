@@ -23,7 +23,7 @@ Reserved Font Name:
   Crystal has none.
   https://github.com/tonsky/FiraCode
 - Twilight Crystal Mono's icons come from several projects by way of Nerd Fonts 3.5.1, scaled to
-  fit (see 1.007 below). ICONS.txt lists the projects and their licenses. Twilight Crystal has
+  fit (see 1.007 and 1.008 below). ICONS.txt lists the projects and their licenses. Twilight Crystal has
   none.
   https://github.com/ryanoasis/nerd-fonts
 
@@ -46,6 +46,13 @@ or endorse them. Atkinson Hyperlegible is a trademark of the Braille Institute o
 
 ChangeLog
 ---------
+
+Twilight Crystal Mono 1.008 (Twilight Theme 1.37.0)
+- The icons are larger: their square goes from 632 to 857 units, 12 px at 14 px, so the outlined
+  ones keep strokes of a pixel. The advance is still one cell. The square starts at the left edge of
+  the cell and covers about a third of the space that follows, which an icon now needs.
+- They stay centered on half the cap height. No icon was added or removed, and no other character
+  changed.
 
 Twilight Crystal Mono 1.007 (Twilight Theme 1.35.0)
 - Added 81 icons at the code points of Nerd Fonts 3, the ones that Twilight Theme's ports use:
