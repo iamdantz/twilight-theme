@@ -1,0 +1,1005 @@
+{
+  "entries": [
+    {
+      "keys": [
+        "settings.foreground"
+      ],
+      "status": "assigned",
+      "function": "code.variable",
+      "role": "code",
+      "value": "body",
+      "on": [
+        "canvas",
+        "diff-inserted",
+        "diff-removed"
+      ],
+      "level": "body",
+      "rule": "color.md#7-syntax-roles"
+    },
+    {
+      "keys": [
+        "settings.background"
+      ],
+      "status": "assigned",
+      "function": "content.background",
+      "role": "surface",
+      "value": "canvas",
+      "rule": "color.md#121-regions-by-function"
+    },
+    {
+      "keys": [
+        "settings.lineHighlight"
+      ],
+      "status": "assigned",
+      "function": "content.background",
+      "role": "surface",
+      "value": "canvas",
+      "reason": "Here the key is not a current line but the fill under code, and code sits on Canvas",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "settings.accent"
+      ],
+      "status": "omitted",
+      "reason": "Codex reads codex.accent first, and with this key the accent would also name conversations"
+    },
+    {
+      "keys": [
+        "settings.caret",
+        "settings.selection",
+        "settings.selectionForeground",
+        "settings.selectionBorder",
+        "settings.inactiveSelection",
+        "settings.inactiveSelectionForeground",
+        "settings.gutter",
+        "settings.gutterForeground",
+        "settings.findHighlight",
+        "settings.findHighlightForeground",
+        "settings.guide",
+        "settings.activeGuide",
+        "settings.stackGuide",
+        "settings.bracketsForeground",
+        "settings.bracketsBackground",
+        "settings.bracketsOptions",
+        "settings.bracketContentsForeground",
+        "settings.bracketContentsOptions",
+        "settings.tagsForeground",
+        "settings.tagsOptions",
+        "settings.highlight",
+        "settings.shadow",
+        "settings.misspelling",
+        "settings.minimapBorder",
+        "settings.popupCss",
+        "settings.phantomCss"
+      ],
+      "status": "omitted",
+      "reason": "Codex does not read it, so it has no effect"
+    },
+    {
+      "keys": [
+        "codex.accent"
+      ],
+      "status": "assigned",
+      "function": "navigation.active.indicator",
+      "role": "active-indicator",
+      "value": "accent-text",
+      "on": [
+        "canvas"
+      ],
+      "level": "focus",
+      "reason": "It is the accent of Codex, and it colors text and marks, so it takes the variant for both",
+      "limit": "It also paints content: the figures of /usage and the text of a pending question, which passes 2 % of the window from about 110 characters",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "codex.secondary"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "text",
+      "value": "subtle",
+      "on": [
+        "canvas"
+      ],
+      "level": "subtle",
+      "reason": "A label without a state, so a neutral",
+      "rule": "color.md#4-text-and-control-levels"
+    },
+    {
+      "keys": [
+        "codex.info"
+      ],
+      "status": "assigned",
+      "function": "state.information.text",
+      "role": "state-text",
+      "value": "sky.accent-text",
+      "on": [
+        "canvas"
+      ],
+      "level": "accent-text",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "codex.success"
+      ],
+      "status": "assigned",
+      "function": "state.success.text",
+      "role": "state-text",
+      "value": "grove.accent-text",
+      "on": [
+        "canvas"
+      ],
+      "level": "accent-text",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "codex.warning"
+      ],
+      "status": "assigned",
+      "function": "state.warning.text",
+      "role": "state-text",
+      "value": "gold.accent-text",
+      "on": [
+        "canvas"
+      ],
+      "level": "accent-text",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "codex.danger"
+      ],
+      "status": "assigned",
+      "function": "state.error.text",
+      "role": "state-text",
+      "value": "coral.accent-text",
+      "on": [
+        "canvas"
+      ],
+      "level": "accent-text",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "keyword",
+        "storage",
+        "keyword.operator.word",
+        "keyword.operator.new",
+        "keyword.operator.expression",
+        "keyword.operator.logical.python",
+        "keyword.operator.logical.sql",
+        "keyword.operator.assignment.alias",
+        "entity.name.tag"
+      ],
+      "status": "assigned",
+      "function": "code.keyword",
+      "role": "code",
+      "value": "orchid",
+      "on": [
+        "canvas",
+        "diff-inserted",
+        "diff-removed"
+      ],
+      "level": "code",
+      "rule": "color.md#7-syntax-roles"
+    },
+    {
+      "keys": [
+        "entity.name.function",
+        "support.function",
+        "support.macro",
+        "variable.function",
+        "variable.annotation"
+      ],
+      "status": "assigned",
+      "function": "code.function",
+      "role": "code",
+      "value": "sky",
+      "on": [
+        "canvas",
+        "diff-inserted",
+        "diff-removed"
+      ],
+      "level": "code",
+      "rule": "color.md#7-syntax-roles"
+    },
+    {
+      "keys": [
+        "entity.name.type",
+        "entity.name.class",
+        "entity.name.struct",
+        "entity.name.enum",
+        "entity.name.union",
+        "entity.name.trait",
+        "entity.name.interface",
+        "entity.name.impl",
+        "entity.name.namespace",
+        "entity.name.module",
+        "entity.name.table",
+        "entity.other.inherited-class",
+        "support.type",
+        "support.class",
+        "storage.type.go",
+        "storage.type.sql",
+        "storage.type.primitive",
+        "storage.type.numeric"
+      ],
+      "status": "assigned",
+      "function": "code.type",
+      "role": "code",
+      "value": "sea-salt",
+      "limit": "Tables, Mermaid diagrams and the activity chart take the color of types",
+      "on": [
+        "canvas",
+        "diff-inserted",
+        "diff-removed"
+      ],
+      "level": "code",
+      "rule": "color.md#7-syntax-roles"
+    },
+    {
+      "keys": [
+        "string",
+        "punctuation.definition.string",
+        "markup.raw.inline",
+        "markup.inline.raw"
+      ],
+      "status": "assigned",
+      "function": "code.string",
+      "role": "code",
+      "value": "grove",
+      "on": [
+        "canvas",
+        "diff-inserted",
+        "diff-removed"
+      ],
+      "level": "code",
+      "rule": "color.md#7-syntax-roles"
+    },
+    {
+      "keys": [
+        "constant.character",
+        "constant.other.placeholder",
+        "constant.other.character-class",
+        "punctuation.section.interpolation",
+        "punctuation.definition.template-expression",
+        "keyword.operator.quantifier",
+        "keyword.operator.regexp.quantifier"
+      ],
+      "status": "assigned",
+      "function": "code.escape",
+      "role": "code",
+      "value": "orchid",
+      "on": [
+        "canvas",
+        "diff-inserted",
+        "diff-removed"
+      ],
+      "level": "code",
+      "rule": "color.md#7-syntax-roles"
+    },
+    {
+      "keys": [
+        "constant",
+        "punctuation.definition.constant",
+        "support.constant",
+        "entity.name.constant",
+        "variable.other.constant",
+        "variable.other.enummember",
+        "keyword.other.unit"
+      ],
+      "status": "assigned",
+      "function": "code.constant",
+      "role": "code",
+      "value": "gold",
+      "on": [
+        "canvas",
+        "diff-inserted",
+        "diff-removed"
+      ],
+      "level": "code",
+      "rule": "color.md#7-syntax-roles"
+    },
+    {
+      "keys": [
+        "variable.language"
+      ],
+      "status": "assigned",
+      "function": "code.self",
+      "role": "code",
+      "value": "gold",
+      "on": [
+        "canvas",
+        "diff-inserted",
+        "diff-removed"
+      ],
+      "level": "code",
+      "rule": "color.md#7-syntax-roles"
+    },
+    {
+      "keys": [
+        "variable.parameter",
+        "entity.other.attribute-name"
+      ],
+      "status": "assigned",
+      "function": "code.parameter",
+      "role": "code",
+      "value": "ember",
+      "on": [
+        "canvas",
+        "diff-inserted",
+        "diff-removed"
+      ],
+      "level": "code",
+      "rule": "color.md#7-syntax-roles"
+    },
+    {
+      "keys": [
+        "variable",
+        "support.variable",
+        "support.type.property-name",
+        "support.type.custom-property",
+        "entity.name.tag.yaml",
+        "entity.name.tag.toml",
+        "meta.mapping.key string",
+        "meta.mapping.key punctuation.definition.string",
+        "meta.interpolation"
+      ],
+      "status": "assigned",
+      "function": "code.variable",
+      "role": "code",
+      "value": "body",
+      "on": [
+        "canvas",
+        "diff-inserted",
+        "diff-removed"
+      ],
+      "level": "body",
+      "rule": "color.md#7-syntax-roles"
+    },
+    {
+      "keys": [
+        "punctuation",
+        "keyword.operator"
+      ],
+      "status": "assigned",
+      "function": "code.punctuation",
+      "role": "code",
+      "value": "subtle",
+      "on": [
+        "canvas",
+        "diff-inserted",
+        "diff-removed"
+      ],
+      "level": "subtle",
+      "rule": "color.md#7-syntax-roles"
+    },
+    {
+      "keys": [
+        "comment",
+        "punctuation.definition.comment"
+      ],
+      "status": "assigned",
+      "function": "code.comment",
+      "role": "code",
+      "value": "faint",
+      "on": [
+        "canvas",
+        "diff-inserted",
+        "diff-removed"
+      ],
+      "level": "faint",
+      "rule": "color.md#7-syntax-roles"
+    },
+    {
+      "keys": [
+        "invalid"
+      ],
+      "status": "assigned",
+      "function": "code.invalid",
+      "role": "code",
+      "value": "coral",
+      "limit": "Without its underline, which Codex ignores",
+      "on": [
+        "canvas",
+        "diff-inserted",
+        "diff-removed"
+      ],
+      "level": "code",
+      "rule": "color.md#7-syntax-roles"
+    },
+    {
+      "keys": [
+        "invalid.deprecated"
+      ],
+      "status": "assigned",
+      "function": "code.deprecated",
+      "role": "code",
+      "value": "faint",
+      "on": [
+        "canvas",
+        "diff-inserted",
+        "diff-removed"
+      ],
+      "level": "faint",
+      "limit": "Without its strikethrough, which the format does not have",
+      "rule": "color.md#7-syntax-roles"
+    },
+    {
+      "keys": [
+        "markup.heading"
+      ],
+      "status": "assigned",
+      "function": "prose.heading",
+      "role": "code",
+      "value": "sky",
+      "on": [
+        "canvas",
+        "diff-inserted",
+        "diff-removed"
+      ],
+      "level": "code",
+      "rule": "color.md#7-syntax-roles"
+    },
+    {
+      "keys": [
+        "markup.bold"
+      ],
+      "status": "assigned",
+      "function": "prose.strong",
+      "role": "text",
+      "value": "ink",
+      "on": [
+        "canvas",
+        "diff-inserted",
+        "diff-removed"
+      ],
+      "level": "ink",
+      "rule": "color.md#7-syntax-roles"
+    },
+    {
+      "keys": [
+        "markup.bold:fontStyle"
+      ],
+      "status": "assigned",
+      "function": "prose.strong",
+      "role": "setting",
+      "literal": "bold",
+      "rule": "color.md#7-syntax-roles"
+    },
+    {
+      "keys": [
+        "markup.underline.link"
+      ],
+      "status": "assigned",
+      "function": "link",
+      "role": "link",
+      "value": "accent-text",
+      "on": [
+        "canvas"
+      ],
+      "level": "accent-text",
+      "rule": "color.md#where-the-accent-goes"
+    },
+    {
+      "keys": [
+        "markup.quote"
+      ],
+      "status": "assigned",
+      "function": "prose.quote",
+      "role": "code",
+      "value": "faint",
+      "on": [
+        "canvas",
+        "diff-inserted",
+        "diff-removed"
+      ],
+      "level": "faint",
+      "rule": "color.md#7-syntax-roles"
+    },
+    {
+      "keys": [
+        "markup.list.numbered.markdown",
+        "markup.list.unnumbered.markdown"
+      ],
+      "status": "assigned",
+      "function": "code.punctuation",
+      "role": "code",
+      "value": "subtle",
+      "on": [
+        "canvas"
+      ],
+      "level": "subtle",
+      "rule": "color.md#7-syntax-roles"
+    },
+    {
+      "keys": [
+        "markup.list meta.paragraph",
+        "markup.list markup.raw"
+      ],
+      "status": "assigned",
+      "function": "code.variable",
+      "role": "code",
+      "value": "body",
+      "on": [
+        "canvas",
+        "diff-inserted",
+        "diff-removed"
+      ],
+      "level": "body",
+      "rule": "color.md#7-syntax-roles"
+    },
+    {
+      "keys": [
+        "markup.italic.markdown"
+      ],
+      "status": "omitted",
+      "reason": "Emphasis has the color of the text around it, and that is what Codex does without the key"
+    },
+    {
+      "keys": [
+        "markup.list.bullet.markdown"
+      ],
+      "status": "omitted",
+      "reason": "Codex reads markup.list.unnumbered.markdown first"
+    },
+    {
+      "keys": [
+        "markup.heading.markdown",
+        "markup.heading.1.markdown",
+        "markup.heading.2.markdown",
+        "markup.heading.3.markdown",
+        "markup.heading.4.markdown",
+        "markup.heading.5.markdown",
+        "markup.heading.6.markdown"
+      ],
+      "status": "omitted",
+      "reason": "They take the color of markup.heading, their parent"
+    },
+    {
+      "keys": [
+        "markup.inserted",
+        "punctuation.definition.inserted"
+      ],
+      "status": "assigned",
+      "function": "vcs.added",
+      "role": "code",
+      "value": "grove",
+      "on": [
+        "canvas",
+        "diff-inserted",
+        "diff-removed"
+      ],
+      "level": "code",
+      "rule": "color.md#7-syntax-roles"
+    },
+    {
+      "keys": [
+        "markup.inserted:background"
+      ],
+      "status": "assigned",
+      "function": "diff.inserted",
+      "role": "background-state",
+      "value": "diff-inserted",
+      "rule": "color.md#9-background-states"
+    },
+    {
+      "keys": [
+        "markup.deleted",
+        "punctuation.definition.deleted"
+      ],
+      "status": "assigned",
+      "function": "vcs.removed",
+      "role": "code",
+      "value": "coral",
+      "on": [
+        "canvas",
+        "diff-inserted",
+        "diff-removed"
+      ],
+      "level": "code",
+      "rule": "color.md#7-syntax-roles"
+    },
+    {
+      "keys": [
+        "markup.deleted:background"
+      ],
+      "status": "assigned",
+      "function": "diff.removed",
+      "role": "background-state",
+      "value": "diff-removed",
+      "rule": "color.md#9-background-states"
+    },
+    {
+      "keys": [
+        "markup.changed",
+        "punctuation.definition.changed"
+      ],
+      "status": "assigned",
+      "function": "vcs.modified",
+      "role": "code",
+      "value": "gold",
+      "on": [
+        "canvas",
+        "diff-inserted",
+        "diff-removed"
+      ],
+      "level": "code",
+      "rule": "color.md#7-syntax-roles"
+    },
+    {
+      "keys": [
+        "codex.accent:background",
+        "codex.secondary:background",
+        "codex.info:background",
+        "codex.success:background",
+        "codex.warning:background",
+        "codex.danger:background",
+        "invalid:background",
+        "markup.bold:background",
+        "markup.underline.link:background",
+        "punctuation.definition.inserted:background",
+        "punctuation.definition.deleted:background"
+      ],
+      "status": "assigned",
+      "function": "floating.background",
+      "role": "surface",
+      "value": "raised",
+      "reason": "Codex takes the colors of the names of conversations from every rule without a background of its own. With one, only the six series colors are left: neither the accent, Coral nor a text level names a conversation. Any surface other than Canvas serves, and none is painted",
+      "rule": "color.md#124-data-visualization"
+    },
+    {
+      "keys": [
+        "diff.inserted",
+        "diff.deleted",
+        "token.info-token",
+        "token.warn-token",
+        "token.error-token",
+        "markup.inserted.diff",
+        "markup.changed.diff",
+        "markup.deleted.diff"
+      ],
+      "status": "omitted",
+      "reason": "Codex reads another key of this theme first: the one its entry in the inventory names"
+    },
+    {
+      "keys": [
+        "keyword.control",
+        "storage.modifier",
+        "storage.type",
+        "constant.numeric",
+        "constant.language",
+        "constant.other",
+        "markup.inline.raw.string.markdown",
+        "markup.raw.inline.markdown",
+        "markup.underline.link.markdown",
+        "markup.bold.markdown",
+        "markup.quote.markdown",
+        "entity.name.section"
+      ],
+      "status": "omitted",
+      "reason": "They resolve to a key of this theme that is assigned: the one their entry in the inventory names"
+    },
+    {
+      "keys": [
+        "fontStyle: italic, underline"
+      ],
+      "status": "omitted",
+      "reason": "Codex discards both on purpose (`convert_style`)"
+    }
+  ],
+  "computed": [
+    {
+      "name": "blue of the interface",
+      "renders": {
+        "dusk": "#63a8f8",
+        "dawn": "#1c64c8"
+      },
+      "evidence": "src/style.rs, `accent_color`, and the capture",
+      "on": [
+        "canvas"
+      ],
+      "level": "accent-text",
+      "limit": "Codex keeps its blue for most of its marks: the sign at the start, selected signs, names of tools, notices, commands of a prompt. No key changes it"
+    },
+    {
+      "name": "selected row",
+      "renders": {
+        "dusk": "#63a8f8",
+        "dawn": "#a4cdfb"
+      },
+      "evidence": "src/style.rs, `selection_style`, and the capture",
+      "limit": "The selected row is filled with the blue of Codex. No key changes it"
+    },
+    {
+      "name": "text of the selected row",
+      "renders": {
+        "dusk": "#00002e",
+        "dawn": "#00002e"
+      },
+      "evidence": "src/style/contrast.rs, and the capture",
+      "on": [
+        "computed:selected row"
+      ],
+      "level": "body",
+      "limit": "Fixed in Codex"
+    },
+    {
+      "name": "input box",
+      "renders": {
+        "dusk": "#2d3236",
+        "dawn": "#e4e4e5"
+      },
+      "evidence": "src/style.rs, `user_message_bg`. With the background and the text of Twilight in the terminal. Seen in the capture",
+      "limit": "Codex mixes it from the background of the terminal: 12 % of white over a dark one, 4 % of black over a light one"
+    },
+    {
+      "name": "text in the input box",
+      "renders": {
+        "dusk": "#d6dadb",
+        "dawn": "#1d262e"
+      },
+      "evidence": "The text of the terminal",
+      "on": [
+        "computed:input box"
+      ],
+      "level": "body",
+      "limit": "It is the text of the terminal, over a fill that Codex computes"
+    },
+    {
+      "name": "sent message",
+      "renders": {
+        "dusk": "#373c3f",
+        "dawn": "#e9e9ea"
+      },
+      "evidence": "src/style.rs, `history_prompt_style`. With the background and the text of Twilight in the terminal. Seen in the capture",
+      "limit": "Mixed in the same way: 16 % and 2 %"
+    },
+    {
+      "name": "secondary text",
+      "renders": {
+        "dusk": "#878c8e",
+        "dawn": "#686d72"
+      },
+      "evidence": "src/style.rs, `secondary_text_style`. With the background and the text of Twilight in the terminal. Seen in the capture",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "limit": "Codex mixes it: 60 % of the text over the background, darkened to 4.5:1 in Dawn"
+    },
+    {
+      "name": "names of keys",
+      "renders": {
+        "dusk": "#d6dadb",
+        "dawn": "#3c434a"
+      },
+      "evidence": "src/key_hint.rs. With the background and the text of Twilight in the terminal. Seen in the capture",
+      "on": [
+        "canvas"
+      ],
+      "level": "subtle",
+      "limit": "Codex mixes it in Dawn: 85 % of the text over the background"
+    },
+    {
+      "name": "active tab of a menu",
+      "renders": {
+        "dusk": "#4c4c4c",
+        "dawn": "#dcdcdc"
+      },
+      "evidence": "src/bottom_pane/picker_style.rs, and the capture",
+      "limit": "Fixed in Codex"
+    },
+    {
+      "name": "text of the active tab",
+      "renders": {
+        "dusk": "#d6dadb",
+        "dawn": "#1d262e"
+      },
+      "evidence": "The text of the terminal",
+      "on": [
+        "computed:active tab of a menu"
+      ],
+      "level": "body",
+      "limit": "It is the text of the terminal, over a fill fixed in Codex"
+    },
+    {
+      "name": "arrows of a menu",
+      "renders": {
+        "dusk": "#63a8f8",
+        "dawn": "#1b63c7"
+      },
+      "evidence": "src/style.rs, `accent_color_on`, and the capture",
+      "on": [
+        "computed:input box"
+      ],
+      "level": "accent-text",
+      "limit": "The blue of Codex, darkened a little in Dawn to read on the menu"
+    },
+    {
+      "name": "line numbers of a diff in Dawn",
+      "renders": {
+        "dusk": "#d6dadb",
+        "dawn": "#1f2328"
+      },
+      "evidence": "src/diff_render.rs, and the capture",
+      "limit": "Codex fixes it in Dawn. In Dusk it is the text of the terminal, dimmed"
+    },
+    {
+      "name": "resting word of a request in progress",
+      "renders": {
+        "dusk": "#73787b",
+        "dawn": "#858a8e"
+      },
+      "evidence": "Seen in the capture. With the background and the text of Twilight in the terminal. ",
+      "limit": "A light moves over the word Working, between this gray and the text. No key of a theme changes it. `animations = false` in the settings stops it"
+    },
+    {
+      "name": "rule of a table",
+      "renders": {
+        "dusk": "#383e41",
+        "dawn": "#c4c6c8"
+      },
+      "evidence": "src/style.rs, `table_separator_style`. With the background and the text of Twilight in the terminal. ",
+      "limit": "Codex mixes it: 20 % of the text over the background"
+    },
+    {
+      "name": "warning count",
+      "renders": {
+        "dusk": "#c4a767",
+        "dawn": "#8b6214"
+      },
+      "evidence": "src/style.rs, `warning_notice_style`",
+      "on": [
+        "canvas"
+      ],
+      "level": "accent-text",
+      "limit": "Fixed in Codex"
+    },
+    {
+      "name": "status line: the model",
+      "renders": {
+        "dusk": "#71d0cd",
+        "dawn": "#206778"
+      },
+      "evidence": "src/bottom_pane/status_line_style.rs, `soften_status_line_color`: 85 % of the saturation",
+      "on": [
+        "canvas"
+      ],
+      "level": "accent-text",
+      "limit": "A color of code in a bar, which the rules keep neutral, and with less saturation than the token. `status_line_use_colors = false` turns it off"
+    },
+    {
+      "name": "status line: the path and the progress",
+      "renders": {
+        "dusk": "#9ecc8d",
+        "dawn": "#3e6d3f"
+      },
+      "evidence": "src/bottom_pane/status_line_style.rs, `soften_status_line_color`: 85 % of the saturation",
+      "on": [
+        "canvas"
+      ],
+      "level": "accent-text",
+      "limit": "A color of code in a bar, which the rules keep neutral, and with less saturation than the token. `status_line_use_colors = false` turns it off"
+    },
+    {
+      "name": "status line: the branch, and the headline of the workspace",
+      "renders": {
+        "dusk": "#7faddc",
+        "dawn": "#414878"
+      },
+      "evidence": "src/bottom_pane/status_line_style.rs, `soften_status_line_color`: 85 % of the saturation",
+      "on": [
+        "canvas"
+      ],
+      "level": "accent-text",
+      "limit": "A color of code in a bar, which the rules keep neutral, and with less saturation than the token. `status_line_use_colors = false` turns it off"
+    },
+    {
+      "name": "status line: the state and the mode",
+      "renders": {
+        "dusk": "#d492c3",
+        "dawn": "#7a3f64"
+      },
+      "evidence": "src/bottom_pane/status_line_style.rs, `soften_status_line_color`: 85 % of the saturation",
+      "on": [
+        "canvas"
+      ],
+      "level": "accent-text",
+      "limit": "A color of code in a bar, which the rules keep neutral, and with less saturation than the token. `status_line_use_colors = false` turns it off"
+    },
+    {
+      "name": "status line: usage and limits",
+      "renders": {
+        "dusk": "#d6ba5f",
+        "dawn": "#72601f"
+      },
+      "evidence": "src/bottom_pane/status_line_style.rs, `soften_status_line_color`: 85 % of the saturation",
+      "on": [
+        "canvas"
+      ],
+      "level": "accent-text",
+      "limit": "A color of code in a bar, which the rules keep neutral, and with less saturation than the token. `status_line_use_colors = false` turns it off"
+    },
+    {
+      "name": "status line: metadata",
+      "renders": {
+        "dusk": "#7c8d97",
+        "dawn": "#4f616e"
+      },
+      "evidence": "src/bottom_pane/status_line_style.rs, `soften_status_line_color`: 85 % of the saturation",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "limit": "A color of code in a bar, which the rules keep neutral, and with less saturation than the token. `status_line_use_colors = false` turns it off"
+    },
+    {
+      "name": "gutter of an added line",
+      "renders": {
+        "dusk": "#0e1a09",
+        "dawn": "#aceebb"
+      },
+      "evidence": "src/diff_render.rs, and the capture",
+      "limit": "In Dawn, Codex fixes the fill under the line numbers"
+    },
+    {
+      "name": "gutter of a removed line",
+      "renders": {
+        "dusk": "#22110e",
+        "dawn": "#ffcecb"
+      },
+      "evidence": "src/diff_render.rs, and the capture",
+      "limit": "In Dawn, Codex fixes the fill under the line numbers"
+    },
+    {
+      "name": "fill of a secondary badge",
+      "renders": {
+        "dusk": "#272e32",
+        "dawn": "#d2d4d7"
+      },
+      "evidence": "src/ui_tree/theme.rs, `resolve_badge_style`. With the background and the text of Twilight in the terminal. ",
+      "limit": "Only extensions draw badges. Codex mixes the fill: 15 % of the text over the background"
+    },
+    {
+      "name": "fill of a info badge",
+      "renders": {
+        "dusk": "#212e39",
+        "dawn": "#d3d5de"
+      },
+      "evidence": "src/ui_tree/theme.rs, `resolve_badge_style`. With the background and the text of Twilight in the terminal. ",
+      "limit": "Only extensions draw badges. Codex mixes the fill: 15 % of the text over the background"
+    },
+    {
+      "name": "fill of a success badge",
+      "renders": {
+        "dusk": "#25322b",
+        "dawn": "#d2dad3"
+      },
+      "evidence": "src/ui_tree/theme.rs, `resolve_badge_style`. With the background and the text of Twilight in the terminal. ",
+      "limit": "Only extensions draw badges. Codex mixes the fill: 15 % of the text over the background"
+    },
+    {
+      "name": "fill of a warning badge",
+      "renders": {
+        "dusk": "#2f2f22",
+        "dawn": "#dbd8ce"
+      },
+      "evidence": "src/ui_tree/theme.rs, `resolve_badge_style`. With the background and the text of Twilight in the terminal. ",
+      "limit": "Only extensions draw badges. Codex mixes the fill: 15 % of the text over the background"
+    },
+    {
+      "name": "fill of a danger badge",
+      "renders": {
+        "dusk": "#322a2b",
+        "dawn": "#dfd2d0"
+      },
+      "evidence": "src/ui_tree/theme.rs, `resolve_badge_style`. With the background and the text of Twilight in the terminal. ",
+      "limit": "Only extensions draw badges. Codex mixes the fill: 15 % of the text over the background"
+    }
+  ]
+}

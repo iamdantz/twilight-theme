@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- {{@name}} for Codex CLI. Twilight Theme {{@twilight}}, port {{@version}}. Generated: do not edit. -->
+<plist version="1.0">
+<dict>
+  <key>name</key><string>{{@name}}</string>
+  <key>settings</key>
+  <array>
+    <dict><key>settings</key><dict>
+      <key>foreground</key><string>{{settings.foreground}}</string>
+      <key>background</key><string>{{settings.background}}</string>
+      <key>lineHighlight</key><string>{{settings.lineHighlight}}</string>
+    </dict></dict>
+
+    <!-- Codex: accent and badges. The background is never painted: it keeps these colors out of the names of conversations -->
+    <dict><key>scope</key><string>codex.accent</string><key>settings</key><dict><key>foreground</key><string>{{codex.accent}}</string><key>background</key><string>{{codex.accent:background}}</string></dict></dict>
+    <dict><key>scope</key><string>codex.secondary</string><key>settings</key><dict><key>foreground</key><string>{{codex.secondary}}</string><key>background</key><string>{{codex.secondary:background}}</string></dict></dict>
+    <dict><key>scope</key><string>codex.info</string><key>settings</key><dict><key>foreground</key><string>{{codex.info}}</string><key>background</key><string>{{codex.info:background}}</string></dict></dict>
+    <dict><key>scope</key><string>codex.success</string><key>settings</key><dict><key>foreground</key><string>{{codex.success}}</string><key>background</key><string>{{codex.success:background}}</string></dict></dict>
+    <dict><key>scope</key><string>codex.warning</string><key>settings</key><dict><key>foreground</key><string>{{codex.warning}}</string><key>background</key><string>{{codex.warning:background}}</string></dict></dict>
+    <dict><key>scope</key><string>codex.danger</string><key>settings</key><dict><key>foreground</key><string>{{codex.danger}}</string><key>background</key><string>{{codex.danger:background}}</string></dict></dict>
+
+    <!-- Keyword -->
+    <dict><key>scope</key><string>keyword</string><key>settings</key><dict><key>foreground</key><string>{{keyword}}</string></dict></dict>
+    <dict><key>scope</key><string>storage</string><key>settings</key><dict><key>foreground</key><string>{{storage}}</string></dict></dict>
+    <dict><key>scope</key><string>keyword.operator.word</string><key>settings</key><dict><key>foreground</key><string>{{keyword.operator.word}}</string></dict></dict>
+    <dict><key>scope</key><string>keyword.operator.new</string><key>settings</key><dict><key>foreground</key><string>{{keyword.operator.new}}</string></dict></dict>
+    <dict><key>scope</key><string>keyword.operator.expression</string><key>settings</key><dict><key>foreground</key><string>{{keyword.operator.expression}}</string></dict></dict>
+    <dict><key>scope</key><string>keyword.operator.logical.python</string><key>settings</key><dict><key>foreground</key><string>{{keyword.operator.logical.python}}</string></dict></dict>
+    <dict><key>scope</key><string>keyword.operator.logical.sql</string><key>settings</key><dict><key>foreground</key><string>{{keyword.operator.logical.sql}}</string></dict></dict>
+    <dict><key>scope</key><string>keyword.operator.assignment.alias</string><key>settings</key><dict><key>foreground</key><string>{{keyword.operator.assignment.alias}}</string></dict></dict>
+    <dict><key>scope</key><string>entity.name.tag</string><key>settings</key><dict><key>foreground</key><string>{{entity.name.tag}}</string></dict></dict>
+
+    <!-- Function -->
+    <dict><key>scope</key><string>entity.name.function</string><key>settings</key><dict><key>foreground</key><string>{{entity.name.function}}</string></dict></dict>
+    <dict><key>scope</key><string>support.function</string><key>settings</key><dict><key>foreground</key><string>{{support.function}}</string></dict></dict>
+    <dict><key>scope</key><string>support.macro</string><key>settings</key><dict><key>foreground</key><string>{{support.macro}}</string></dict></dict>
+    <dict><key>scope</key><string>variable.function</string><key>settings</key><dict><key>foreground</key><string>{{variable.function}}</string></dict></dict>
+    <dict><key>scope</key><string>variable.annotation</string><key>settings</key><dict><key>foreground</key><string>{{variable.annotation}}</string></dict></dict>
+
+    <!-- Type -->
+    <dict><key>scope</key><string>entity.name.type</string><key>settings</key><dict><key>foreground</key><string>{{entity.name.type}}</string></dict></dict>
+    <dict><key>scope</key><string>entity.name.class</string><key>settings</key><dict><key>foreground</key><string>{{entity.name.class}}</string></dict></dict>
+    <dict><key>scope</key><string>entity.name.struct</string><key>settings</key><dict><key>foreground</key><string>{{entity.name.struct}}</string></dict></dict>
+    <dict><key>scope</key><string>entity.name.enum</string><key>settings</key><dict><key>foreground</key><string>{{entity.name.enum}}</string></dict></dict>
+    <dict><key>scope</key><string>entity.name.union</string><key>settings</key><dict><key>foreground</key><string>{{entity.name.union}}</string></dict></dict>
+    <dict><key>scope</key><string>entity.name.trait</string><key>settings</key><dict><key>foreground</key><string>{{entity.name.trait}}</string></dict></dict>
+    <dict><key>scope</key><string>entity.name.interface</string><key>settings</key><dict><key>foreground</key><string>{{entity.name.interface}}</string></dict></dict>
+    <dict><key>scope</key><string>entity.name.impl</string><key>settings</key><dict><key>foreground</key><string>{{entity.name.impl}}</string></dict></dict>
+    <dict><key>scope</key><string>entity.name.namespace</string><key>settings</key><dict><key>foreground</key><string>{{entity.name.namespace}}</string></dict></dict>
+    <dict><key>scope</key><string>entity.name.module</string><key>settings</key><dict><key>foreground</key><string>{{entity.name.module}}</string></dict></dict>
+    <dict><key>scope</key><string>entity.name.table</string><key>settings</key><dict><key>foreground</key><string>{{entity.name.table}}</string></dict></dict>
+    <dict><key>scope</key><string>entity.other.inherited-class</string><key>settings</key><dict><key>foreground</key><string>{{entity.other.inherited-class}}</string></dict></dict>
+    <dict><key>scope</key><string>support.type</string><key>settings</key><dict><key>foreground</key><string>{{support.type}}</string></dict></dict>
+    <dict><key>scope</key><string>support.class</string><key>settings</key><dict><key>foreground</key><string>{{support.class}}</string></dict></dict>
+    <dict><key>scope</key><string>storage.type.go</string><key>settings</key><dict><key>foreground</key><string>{{storage.type.go}}</string></dict></dict>
+    <dict><key>scope</key><string>storage.type.sql</string><key>settings</key><dict><key>foreground</key><string>{{storage.type.sql}}</string></dict></dict>
+    <dict><key>scope</key><string>storage.type.primitive</string><key>settings</key><dict><key>foreground</key><string>{{storage.type.primitive}}</string></dict></dict>
+    <dict><key>scope</key><string>storage.type.numeric</string><key>settings</key><dict><key>foreground</key><string>{{storage.type.numeric}}</string></dict></dict>
+
+    <!-- String -->
+    <dict><key>scope</key><string>string</string><key>settings</key><dict><key>foreground</key><string>{{string}}</string></dict></dict>
+    <dict><key>scope</key><string>punctuation.definition.string</string><key>settings</key><dict><key>foreground</key><string>{{punctuation.definition.string}}</string></dict></dict>
+    <dict><key>scope</key><string>markup.raw.inline</string><key>settings</key><dict><key>foreground</key><string>{{markup.raw.inline}}</string></dict></dict>
+    <dict><key>scope</key><string>markup.inline.raw</string><key>settings</key><dict><key>foreground</key><string>{{markup.inline.raw}}</string></dict></dict>
+
+    <!-- Escape -->
+    <dict><key>scope</key><string>constant.character</string><key>settings</key><dict><key>foreground</key><string>{{constant.character}}</string></dict></dict>
+    <dict><key>scope</key><string>constant.other.placeholder</string><key>settings</key><dict><key>foreground</key><string>{{constant.other.placeholder}}</string></dict></dict>
+    <dict><key>scope</key><string>constant.other.character-class</string><key>settings</key><dict><key>foreground</key><string>{{constant.other.character-class}}</string></dict></dict>
+    <dict><key>scope</key><string>punctuation.section.interpolation</string><key>settings</key><dict><key>foreground</key><string>{{punctuation.section.interpolation}}</string></dict></dict>
+    <dict><key>scope</key><string>punctuation.definition.template-expression</string><key>settings</key><dict><key>foreground</key><string>{{punctuation.definition.template-expression}}</string></dict></dict>
+    <dict><key>scope</key><string>keyword.operator.quantifier</string><key>settings</key><dict><key>foreground</key><string>{{keyword.operator.quantifier}}</string></dict></dict>
+    <dict><key>scope</key><string>keyword.operator.regexp.quantifier</string><key>settings</key><dict><key>foreground</key><string>{{keyword.operator.regexp.quantifier}}</string></dict></dict>
+
+    <!-- Constant -->
+    <dict><key>scope</key><string>constant</string><key>settings</key><dict><key>foreground</key><string>{{constant}}</string></dict></dict>
+    <dict><key>scope</key><string>punctuation.definition.constant</string><key>settings</key><dict><key>foreground</key><string>{{punctuation.definition.constant}}</string></dict></dict>
+    <dict><key>scope</key><string>support.constant</string><key>settings</key><dict><key>foreground</key><string>{{support.constant}}</string></dict></dict>
+    <dict><key>scope</key><string>entity.name.constant</string><key>settings</key><dict><key>foreground</key><string>{{entity.name.constant}}</string></dict></dict>
+    <dict><key>scope</key><string>variable.other.constant</string><key>settings</key><dict><key>foreground</key><string>{{variable.other.constant}}</string></dict></dict>
+    <dict><key>scope</key><string>variable.other.enummember</string><key>settings</key><dict><key>foreground</key><string>{{variable.other.enummember}}</string></dict></dict>
+    <dict><key>scope</key><string>keyword.other.unit</string><key>settings</key><dict><key>foreground</key><string>{{keyword.other.unit}}</string></dict></dict>
+
+    <!-- Language self -->
+    <dict><key>scope</key><string>variable.language</string><key>settings</key><dict><key>foreground</key><string>{{variable.language}}</string></dict></dict>
+
+    <!-- Parameter -->
+    <dict><key>scope</key><string>variable.parameter</string><key>settings</key><dict><key>foreground</key><string>{{variable.parameter}}</string></dict></dict>
+    <dict><key>scope</key><string>entity.other.attribute-name</string><key>settings</key><dict><key>foreground</key><string>{{entity.other.attribute-name}}</string></dict></dict>
+
+    <!-- Variable, property -->
+    <dict><key>scope</key><string>variable</string><key>settings</key><dict><key>foreground</key><string>{{variable}}</string></dict></dict>
+    <dict><key>scope</key><string>support.variable</string><key>settings</key><dict><key>foreground</key><string>{{support.variable}}</string></dict></dict>
+    <dict><key>scope</key><string>support.type.property-name</string><key>settings</key><dict><key>foreground</key><string>{{support.type.property-name}}</string></dict></dict>
+    <dict><key>scope</key><string>support.type.custom-property</string><key>settings</key><dict><key>foreground</key><string>{{support.type.custom-property}}</string></dict></dict>
+    <dict><key>scope</key><string>entity.name.tag.yaml</string><key>settings</key><dict><key>foreground</key><string>{{entity.name.tag.yaml}}</string></dict></dict>
+    <dict><key>scope</key><string>entity.name.tag.toml</string><key>settings</key><dict><key>foreground</key><string>{{entity.name.tag.toml}}</string></dict></dict>
+    <dict><key>scope</key><string>meta.mapping.key string</string><key>settings</key><dict><key>foreground</key><string>{{meta.mapping.key string}}</string></dict></dict>
+    <dict><key>scope</key><string>meta.mapping.key punctuation.definition.string</string><key>settings</key><dict><key>foreground</key><string>{{meta.mapping.key punctuation.definition.string}}</string></dict></dict>
+    <dict><key>scope</key><string>meta.interpolation</string><key>settings</key><dict><key>foreground</key><string>{{meta.interpolation}}</string></dict></dict>
+
+    <!-- Punctuation, operator -->
+    <dict><key>scope</key><string>punctuation</string><key>settings</key><dict><key>foreground</key><string>{{punctuation}}</string></dict></dict>
+    <dict><key>scope</key><string>keyword.operator</string><key>settings</key><dict><key>foreground</key><string>{{keyword.operator}}</string></dict></dict>
+
+    <!-- Comment -->
+    <dict><key>scope</key><string>comment</string><key>settings</key><dict><key>foreground</key><string>{{comment}}</string></dict></dict>
+    <dict><key>scope</key><string>punctuation.definition.comment</string><key>settings</key><dict><key>foreground</key><string>{{punctuation.definition.comment}}</string></dict></dict>
+
+    <!-- Invalid, deprecated -->
+    <dict><key>scope</key><string>invalid</string><key>settings</key><dict><key>foreground</key><string>{{invalid}}</string><key>background</key><string>{{invalid:background}}</string></dict></dict>
+    <dict><key>scope</key><string>invalid.deprecated</string><key>settings</key><dict><key>foreground</key><string>{{invalid.deprecated}}</string></dict></dict>
+
+    <!-- Prose: answers and Markdown files -->
+    <dict><key>scope</key><string>markup.heading</string><key>settings</key><dict><key>foreground</key><string>{{markup.heading}}</string></dict></dict>
+    <dict><key>scope</key><string>markup.bold</string><key>settings</key><dict><key>foreground</key><string>{{markup.bold}}</string><key>background</key><string>{{markup.bold:background}}</string><key>fontStyle</key><string>{{markup.bold:fontStyle}}</string></dict></dict>
+    <dict><key>scope</key><string>markup.underline.link</string><key>settings</key><dict><key>foreground</key><string>{{markup.underline.link}}</string><key>background</key><string>{{markup.underline.link:background}}</string></dict></dict>
+    <dict><key>scope</key><string>markup.quote</string><key>settings</key><dict><key>foreground</key><string>{{markup.quote}}</string></dict></dict>
+    <dict><key>scope</key><string>markup.list.numbered.markdown</string><key>settings</key><dict><key>foreground</key><string>{{markup.list.numbered.markdown}}</string></dict></dict>
+    <dict><key>scope</key><string>markup.list.unnumbered.markdown</string><key>settings</key><dict><key>foreground</key><string>{{markup.list.unnumbered.markdown}}</string></dict></dict>
+    <dict><key>scope</key><string>markup.list meta.paragraph</string><key>settings</key><dict><key>foreground</key><string>{{markup.list meta.paragraph}}</string></dict></dict>
+    <dict><key>scope</key><string>markup.list markup.raw</string><key>settings</key><dict><key>foreground</key><string>{{markup.list markup.raw}}</string></dict></dict>
+
+    <!-- Diffs -->
+    <dict><key>scope</key><string>markup.inserted</string><key>settings</key><dict><key>foreground</key><string>{{markup.inserted}}</string><key>background</key><string>{{markup.inserted:background}}</string></dict></dict>
+    <dict><key>scope</key><string>punctuation.definition.inserted</string><key>settings</key><dict><key>foreground</key><string>{{punctuation.definition.inserted}}</string><key>background</key><string>{{punctuation.definition.inserted:background}}</string></dict></dict>
+    <dict><key>scope</key><string>markup.deleted</string><key>settings</key><dict><key>foreground</key><string>{{markup.deleted}}</string><key>background</key><string>{{markup.deleted:background}}</string></dict></dict>
+    <dict><key>scope</key><string>punctuation.definition.deleted</string><key>settings</key><dict><key>foreground</key><string>{{punctuation.definition.deleted}}</string><key>background</key><string>{{punctuation.definition.deleted:background}}</string></dict></dict>
+    <dict><key>scope</key><string>markup.changed</string><key>settings</key><dict><key>foreground</key><string>{{markup.changed}}</string></dict></dict>
+    <dict><key>scope</key><string>punctuation.definition.changed</string><key>settings</key><dict><key>foreground</key><string>{{punctuation.definition.changed}}</string></dict></dict>
+  </array>
+</dict>
+</plist>

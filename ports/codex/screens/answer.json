@@ -1,0 +1,115 @@
+{
+  "name": "An answer with a link, a diff and the status line",
+  "accents": "one",
+  "geometry": "desktop",
+  "size": [
+    1280,
+    800
+  ],
+  "views": [
+    {
+      "id": "terminal",
+      "kind": "window",
+      "elements": [
+        {
+          "id": "window",
+          "role": "surface",
+          "color": "canvas",
+          "box": [
+            0,
+            0,
+            1280,
+            800
+          ]
+        },
+        {
+          "id": "heading",
+          "role": "code",
+          "color": "sky",
+          "box": [
+            18,
+            42,
+            108,
+            21
+          ],
+          "text": "# What changed",
+          "font": 14
+        },
+        {
+          "id": "text",
+          "role": "text",
+          "color": "body",
+          "box": [
+            18,
+            84,
+            300,
+            21
+          ],
+          "text": "The greeting is now in",
+          "font": 14
+        },
+        {
+          "id": "file",
+          "role": "code",
+          "color": "grove",
+          "box": [
+            330,
+            84,
+            54,
+            21
+          ],
+          "text": "app.py",
+          "font": 14
+        },
+        {
+          "id": "link",
+          "role": "link",
+          "color": "accent-text",
+          "box": [
+            18,
+            126,
+            243,
+            21
+          ],
+          "text": "https://example.com/issue/1",
+          "font": 14
+        },
+        {
+          "id": "removed",
+          "role": "surface",
+          "color": "diff-removed",
+          "box": [
+            18,
+            189,
+            1244,
+            21
+          ]
+        },
+        {
+          "id": "added",
+          "role": "surface",
+          "color": "diff-inserted",
+          "box": [
+            18,
+            210,
+            1244,
+            21
+          ]
+        },
+        {
+          "id": "loading",
+          "role": "link",
+          "color": "accent-text",
+          "box": [
+            18,
+            630,
+            18,
+            21
+          ],
+          "text": "••",
+          "font": 14
+        }
+      ]
+    }
+  ]
+}
