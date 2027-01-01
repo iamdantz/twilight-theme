@@ -1,0 +1,172 @@
+{
+  "name": "The settings page with a main button",
+  "accents": "one",
+  "geometry": "desktop",
+  "size": [
+    1280,
+    800
+  ],
+  "views": [
+    {
+      "id": "terminal",
+      "kind": "window",
+      "elements": [
+        {
+          "id": "window",
+          "role": "surface",
+          "color": "canvas",
+          "box": [
+            0,
+            0,
+            1280,
+            800
+          ]
+        },
+        {
+          "id": "sidebar",
+          "role": "surface",
+          "color": "rail",
+          "box": [
+            0,
+            37,
+            250,
+            763
+          ]
+        },
+        {
+          "id": "search",
+          "role": "text",
+          "color": "faint",
+          "box": [
+            454,
+            12,
+            183,
+            16
+          ],
+          "text": "Search sessions, agents, files...",
+          "font": 14
+        },
+        {
+          "id": "account",
+          "role": "emblem",
+          "color": "accent-text",
+          "box": [
+            1135,
+            10,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "tab",
+          "role": "surface",
+          "color": "edge",
+          "box": [
+            10,
+            138,
+            230,
+            44
+          ]
+        },
+        {
+          "id": "tab-title",
+          "role": "text",
+          "color": "ink",
+          "box": [
+            50,
+            145,
+            40,
+            14
+          ],
+          "text": "bash",
+          "font": 13
+        },
+        {
+          "id": "current-section",
+          "role": "main-action",
+          "color": "accent-text",
+          "box": [
+            262,
+            119,
+            222,
+            30
+          ]
+        },
+        {
+          "id": "section-label",
+          "role": "text",
+          "color": "on-accent",
+          "box": [
+            282,
+            126,
+            50,
+            16
+          ],
+          "text": "Account",
+          "font": 13
+        },
+        {
+          "id": "heading",
+          "role": "text",
+          "color": "ink",
+          "box": [
+            525,
+            100,
+            90,
+            20
+          ],
+          "text": "Account",
+          "font": 20
+        },
+        {
+          "id": "sign-up",
+          "role": "main-action",
+          "color": "accent-text",
+          "box": [
+            525,
+            143,
+            129,
+            42
+          ]
+        },
+        {
+          "id": "sign-up-label",
+          "role": "text",
+          "color": "on-accent",
+          "box": [
+            566,
+            155,
+            48,
+            16
+          ],
+          "text": "Sign up",
+          "font": 14
+        },
+        {
+          "id": "plans",
+          "role": "link",
+          "color": "accent-text",
+          "box": [
+            1155,
+            172,
+            82,
+            15
+          ],
+          "text": "Compare plans",
+          "font": 13
+        },
+        {
+          "id": "cursor",
+          "role": "cursor",
+          "color": "accent-focus",
+          "box": [
+            299,
+            92,
+            3,
+            17
+          ]
+        }
+      ]
+    }
+  ]
+}

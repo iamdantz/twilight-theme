@@ -1,0 +1,17 @@
+# Twilight Theme 1.38.0, port 1.0.0: settings of Warp for both flavors
+
+[appearance.text]
+line_height_ratio = 1.18
+enforce_minimum_contrast = "only_named_colors"
+
+[appearance.cursor]
+cursor_blink = "disabled"
+
+[appearance.window]
+override_opacity = 100
+
+[appearance.panes]
+should_dim_inactive_panes = false
+
+[appearance.full_screen_apps]
+alt_screen_padding = { custom = { uniform_padding = 12 } }

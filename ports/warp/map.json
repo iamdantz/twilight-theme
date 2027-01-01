@@ -1,0 +1,708 @@
+{
+  "entries": [
+    {
+      "keys": [
+        "name"
+      ],
+      "status": "omitted",
+      "reason": "The template writes the name of the flavor; it has no color"
+    },
+    {
+      "keys": [
+        "background"
+      ],
+      "status": "assigned",
+      "function": "terminal.background",
+      "role": "surface",
+      "value": "canvas",
+      "rule": "color.md#10-terminal-colors",
+      "limit": "Warp mixes its other surfaces from Canvas and Body, so none of them is Shell, Rail, Raised or Edge"
+    },
+    {
+      "keys": [
+        "foreground"
+      ],
+      "status": "assigned",
+      "function": "terminal.text",
+      "role": "text",
+      "value": "body",
+      "on": [
+        "canvas"
+      ],
+      "level": "body",
+      "rule": "color.md#10-terminal-colors",
+      "reason": "One key for the text of the terminal and the base of the interface. Ink would raise the secondary text of the interface, which Warp fades to 60 %, but would still leave it below 4.5:1 in Dawn on a raised surface, and all the output of the terminal would be written as a title.",
+      "limit": "Secondary text of the interface is Body at 60 % and disabled text at 40 %, and no key changes either"
+    },
+    {
+      "keys": [
+        "accent"
+      ],
+      "status": "assigned",
+      "function": "link",
+      "role": "link",
+      "value": "accent-text",
+      "on": [
+        "canvas"
+      ],
+      "level": "accent-text",
+      "rule": "color.md#125-limited-targets",
+      "reason": "One color for text and fills takes `accent-text` (§12.5). Warp writes on it with Canvas or Body, whichever contrasts more.",
+      "limit": "It also fills what is on, chosen or under the pointer, so a view can carry more than one accent fill"
+    },
+    {
+      "keys": [
+        "cursor"
+      ],
+      "status": "assigned",
+      "function": "terminal.cursor",
+      "role": "cursor",
+      "value": "accent-focus",
+      "on": [
+        "canvas"
+      ],
+      "level": "focus",
+      "rule": "color.md#10-terminal-colors",
+      "limit": "In the input, Warp moves it to 4.5:1 on Canvas, so in Dawn it is a darker orange than the token"
+    },
+    {
+      "keys": [
+        "background_image.path",
+        "background_image.opacity"
+      ],
+      "status": "omitted",
+      "reason": "An image is the user's content (§12.7), and there is none by default"
+    },
+    {
+      "keys": [
+        "details"
+      ],
+      "status": "omitted",
+      "reason": "The template writes `custom`, the only form that lets a theme set the opacities below"
+    },
+    {
+      "keys": [
+        "details.custom.main_text_opacity"
+      ],
+      "status": "assigned",
+      "function": "content.text",
+      "role": "opacity",
+      "literal": 100,
+      "reason": "Text that can only be dimmed by fading is not faded.",
+      "limit": "Warp asks for the key and does not read it, so main text stays at 90 %",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "details.custom.sub_text_opacity"
+      ],
+      "status": "assigned",
+      "function": "content.metadata",
+      "role": "opacity",
+      "literal": {
+        "dusk": 61,
+        "dawn": 71
+      },
+      "reason": "The opacity at which Body over Canvas has the contrast of Faint.",
+      "limit": "Warp asks for the key and does not read it, so secondary text stays at 60 %",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "details.custom.disabled_text_opacity"
+      ],
+      "status": "assigned",
+      "function": "opacity.disabled",
+      "role": "opacity",
+      "literal": {
+        "dusk": 40,
+        "dawn": 52
+      },
+      "reason": "The opacity of a control that can only be faded.",
+      "limit": "Warp asks for the key and does not read it, so in Dawn disabled text stays at 40 %",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "details.custom.hint_text_opacity"
+      ],
+      "status": "assigned",
+      "function": "state.hint",
+      "role": "opacity",
+      "literal": {
+        "dusk": 61,
+        "dawn": 71
+      },
+      "reason": "It serves a hint (Faint) and the placeholder of the input (Subtle). Subtle would leave a suggested command at 1.2:1 from what is typed, which Warp draws at 90 %, so nobody could tell what is already written. The reason against a Faint placeholder is a field on Raised, and this one is on Canvas. The number is the lowest at which Body over Canvas reaches the contrast of Faint.",
+      "limit": "The placeholder of the input is Faint and not Subtle. The blend is not the token itself: it is a gray with its contrast",
+      "rule": "color.md#8-semantic-states"
+    },
+    {
+      "keys": [
+        "details.custom.foreground_button_opacity"
+      ],
+      "status": "assigned",
+      "function": "button.hover",
+      "role": "opacity",
+      "literal": {
+        "dusk": 18,
+        "dawn": 23
+      },
+      "reason": "One fill for a button at rest and another under the pointer takes Edge (§12.5). The number gives the contrast of Edge on Canvas.",
+      "limit": "A plain button is filled at rest. The blend is a gray and not the token itself",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "details.custom.accent_button_opacity"
+      ],
+      "status": "assigned",
+      "function": "main-action.background",
+      "role": "setting",
+      "literal": 0,
+      "reason": "At 0 the fill is the token.",
+      "rule": "color.md#where-the-accent-goes"
+    },
+    {
+      "keys": [
+        "details.custom.button_hover_opacity"
+      ],
+      "status": "assigned",
+      "function": "main-action.hover",
+      "role": "opacity",
+      "literal": 10,
+      "reason": "The smallest round step that is more than 1 JND on a plain and on a main button.",
+      "limit": "The hover of a main button is a mix of accent and Body, not `accent-pressed`; in Dusk it is lighter",
+      "rule": "color.md#123-neutral-controls-and-rows"
+    },
+    {
+      "keys": [
+        "details.custom.button_click_opacity"
+      ],
+      "status": "assigned",
+      "function": "button.pressed",
+      "role": "opacity",
+      "literal": 20,
+      "reason": "Warp can only darken, and only with black. It is the number of its own themes; 0 would leave those menus without a row under the pointer.",
+      "limit": "The pressed state is darkened with black and not Edge",
+      "rule": "color.md#123-neutral-controls-and-rows"
+    },
+    {
+      "keys": [
+        "details.custom.keybinding_row_overlay_opacity"
+      ],
+      "status": "assigned",
+      "function": "content.text",
+      "role": "setting",
+      "literal": 0,
+      "reason": "Text is not dimmed by fading it (§12.5).",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "details.custom.welcome_tips_completion_overlay_opacity"
+      ],
+      "status": "assigned",
+      "function": "opacity.surface",
+      "role": "setting",
+      "literal": 100,
+      "reason": "Surfaces are solid.",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "terminal_colors.normal.black"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.0",
+      "role": "terminal",
+      "value": "ansi.0",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal_colors.normal.red"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.1",
+      "role": "terminal",
+      "value": "ansi.1",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal_colors.normal.green"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.2",
+      "role": "terminal",
+      "value": "ansi.2",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal_colors.normal.yellow"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.3",
+      "role": "terminal",
+      "value": "ansi.3",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal_colors.normal.blue"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.4",
+      "role": "terminal",
+      "value": "ansi.4",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal_colors.normal.magenta"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.5",
+      "role": "terminal",
+      "value": "ansi.5",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal_colors.normal.cyan"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.6",
+      "role": "terminal",
+      "value": "ansi.6",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal_colors.normal.white"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.7",
+      "role": "terminal",
+      "value": "ansi.7",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal_colors.bright.black"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.8",
+      "role": "terminal",
+      "value": "ansi.8",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal_colors.bright.red"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.9",
+      "role": "terminal",
+      "value": "ansi.9",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal_colors.bright.green"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.10",
+      "role": "terminal",
+      "value": "ansi.10",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal_colors.bright.yellow"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.11",
+      "role": "terminal",
+      "value": "ansi.11",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal_colors.bright.blue"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.12",
+      "role": "terminal",
+      "value": "ansi.12",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal_colors.bright.magenta"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.13",
+      "role": "terminal",
+      "value": "ansi.13",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal_colors.bright.cyan"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.14",
+      "role": "terminal",
+      "value": "ansi.14",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "terminal_colors.bright.white"
+      ],
+      "status": "assigned",
+      "function": "terminal.ansi.15",
+      "role": "terminal",
+      "value": "ansi.15",
+      "rule": "color.md#10-terminal-colors"
+    },
+    {
+      "keys": [
+        "appearance.text.line_height_ratio"
+      ],
+      "status": "assigned",
+      "function": "leading.editor",
+      "role": "leading",
+      "literal": 1.18,
+      "reason": "The stable version takes box drawing from the font, so the line is the font's own (`tight`), where the lines join. That is 1.2 here, but Warp rounds up and at 14 px leaves a gap of 1 px; 1.18 gives 18 px at 14 px and 21 at 16, and they join at both.",
+      "limit": "The input uses the same number as a multiple of the size, so a command of several lines is at 1.18 and not 1.3",
+      "rule": "typography.md#editors-and-terminals"
+    },
+    {
+      "keys": [
+        "appearance.text.enforce_minimum_contrast"
+      ],
+      "status": "assigned",
+      "function": "terminal.dim",
+      "role": "setting",
+      "literal": "only_named_colors",
+      "reason": "The palette already has more than 4.5:1 on Canvas, so its colors do not move. It corrects what Warp fades to 66 %, which is how it draws dimmed text, and colored text on a highlighted row. `always` would change the colors a program chooses by number.",
+      "limit": "Dimmed text is not Faint, and what is corrected is not a token",
+      "rule": "color.md#125-limited-targets"
+    },
+    {
+      "keys": [
+        "appearance.cursor.cursor_blink"
+      ],
+      "status": "assigned",
+      "function": "cursor.blink",
+      "role": "setting",
+      "literal": "disabled",
+      "rule": "motion.md#6-loops-and-the-accent"
+    },
+    {
+      "keys": [
+        "appearance.window.override_opacity"
+      ],
+      "status": "assigned",
+      "function": "opacity.surface",
+      "role": "setting",
+      "literal": 100,
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "appearance.panes.should_dim_inactive_panes"
+      ],
+      "status": "assigned",
+      "function": "opacity.inactive",
+      "role": "setting",
+      "literal": false,
+      "reason": "Rule 18, for a pane: its content does not change.",
+      "rule": "color.md#11-rules"
+    },
+    {
+      "keys": [
+        "appearance.full_screen_apps.alt_screen_padding"
+      ],
+      "status": "assigned",
+      "function": "margin.editor",
+      "role": "setting",
+      "literal": 12,
+      "reason": "Half a line. Warp takes one number for every size of text, so it takes the one for 16 px.",
+      "rule": "typography.md#editors-and-terminals"
+    },
+    {
+      "keys": [
+        "appearance.window.override_blur",
+        "appearance.window.backdrop",
+        "appearance.window.override_blur_texture"
+      ],
+      "status": "omitted",
+      "reason": "They show only through a translucent window, and this one is solid"
+    },
+    {
+      "keys": [
+        "appearance.themes.theme",
+        "appearance.themes.system_theme",
+        "appearance.themes.selected_system_themes"
+      ],
+      "status": "omitted",
+      "reason": "The user chooses the theme; the README says how"
+    },
+    {
+      "keys": [
+        "appearance.text.font_name",
+        "appearance.text.font_size",
+        "appearance.text.font_weight",
+        "appearance.text.ai_font_name",
+        "appearance.text.match_ai_font",
+        "appearance.text.notebook_font_size",
+        "appearance.text.match_notebook_to_monospace_font_size"
+      ],
+      "status": "omitted",
+      "reason": "The font and its size are the user's choice (typography.md §1, §7); the README gives the recommended ones"
+    },
+    {
+      "keys": [
+        "appearance.text.ligature_rendering_enabled"
+      ],
+      "status": "omitted",
+      "reason": "Ligatures are for the user to turn on (typography.md §4)"
+    },
+    {
+      "keys": [
+        "appearance.text.use_thin_strokes"
+      ],
+      "status": "omitted",
+      "reason": "The rules name faces and sizes, not how a screen draws them"
+    },
+    {
+      "keys": [
+        "appearance.cursor.cursor_display_type"
+      ],
+      "status": "omitted",
+      "reason": "The rules accept any cursor shape; the choice is the user's"
+    },
+    {
+      "keys": [
+        "appearance.spacing",
+        "appearance.blocks.show_block_dividers",
+        "appearance.window.zoom_level"
+      ],
+      "status": "omitted",
+      "reason": "Layout, which the rules leave to the user"
+    },
+    {
+      "keys": [
+        "appearance.tabs.directory_tab_colors",
+        "appearance.tabs.preserve_active_tab_color"
+      ],
+      "status": "omitted",
+      "reason": "A label of the user's, off by default. It takes the six ANSI colors of the theme"
+    }
+  ],
+  "computed": [
+    {
+      "name": "surface 1: panels and code",
+      "renders": {
+        "dusk": "#1a2024",
+        "dawn": "#e3e4e5"
+      },
+      "evidence": "crates/warp_core/src/ui/theme/color.rs, neutral_1: `foreground` at 5 % over `background`",
+      "limit": "Warp mixes its surfaces from Canvas and Body; this one would be Rail"
+    },
+    {
+      "name": "surface 2: menus, dialogs and the command palette",
+      "renders": {
+        "dusk": "#242a2e",
+        "dawn": "#d9dadb"
+      },
+      "evidence": "crates/warp_core/src/ui/theme/color.rs, neutral_2: 10 %",
+      "limit": "Warp mixes its surfaces from Canvas and Body; this one would be Raised"
+    },
+    {
+      "name": "surface 3: chosen rows and borders",
+      "renders": {
+        "dusk": "#2e3437",
+        "dawn": "#cecfd2"
+      },
+      "evidence": "crates/warp_core/src/ui/theme/color.rs, neutral_3: 15 %",
+      "limit": "Warp mixes its surfaces from Canvas and Body; this one would be Edge"
+    },
+    {
+      "name": "main text on Canvas",
+      "renders": {
+        "dusk": "#c2c6c7",
+        "dawn": "#313a41"
+      },
+      "evidence": "crates/warp_core/src/ui/theme/color.rs, text_main: `foreground` at 90 %",
+      "on": [
+        "canvas"
+      ],
+      "level": "body",
+      "limit": "Warp fades it and does not read the key that would stop it"
+    },
+    {
+      "name": "main text in menus and dialogs",
+      "renders": {
+        "dusk": "#c4c8c9",
+        "dawn": "#2f383f"
+      },
+      "evidence": "crates/warp_core/src/ui/theme/color.rs, text_main: `foreground` at 90 %",
+      "on": [
+        "computed:surface 2: menus, dialogs and the command palette"
+      ],
+      "level": "body",
+      "limit": "Warp fades it and does not read the key that would stop it"
+    },
+    {
+      "name": "secondary text on Canvas",
+      "renders": {
+        "dusk": "#878b8e",
+        "dawn": "#70767b"
+      },
+      "evidence": "crates/warp_core/src/ui/theme/color.rs, text_sub: `foreground` at 60 %",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "limit": "Warp fades it and does not read the key that would stop it"
+    },
+    {
+      "name": "secondary text in menus and dialogs",
+      "renders": {
+        "dusk": "#8e9395",
+        "dawn": "#686e73"
+      },
+      "evidence": "crates/warp_core/src/ui/theme/color.rs, text_sub: `foreground` at 60 %",
+      "on": [
+        "computed:surface 2: menus, dialogs and the command palette"
+      ],
+      "level": "faint",
+      "limit": "Warp fades it and does not read the key that would stop it"
+    },
+    {
+      "name": "suggestion, placeholder and shortcut",
+      "renders": {
+        "dusk": "#898d90",
+        "dawn": "#596065"
+      },
+      "evidence": "crates/warp_core/src/ui/theme/color.rs, hint_text_color: `hint_text_opacity`, here over Canvas",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "limit": "A gray with the contrast of Faint, not the token"
+    },
+    {
+      "name": "disabled text",
+      "renders": {
+        "dusk": "#5f6567",
+        "dawn": "#9a9da1"
+      },
+      "evidence": "crates/warp_core/src/ui/theme/color.rs, text_disabled: 40 %, here over Canvas",
+      "on": [
+        "canvas"
+      ],
+      "level": "control",
+      "limit": "Warp fades it and does not read the key that would change it"
+    },
+    {
+      "name": "fill of the selected block",
+      "renders": {
+        "dusk": "#4c3627",
+        "dawn": "#d8c4b3"
+      },
+      "evidence": "crates/warp_core/src/ui/theme/color.rs, block_selection_color: `accent` at 25 % over `background`",
+      "limit": "It is a tint of the accent and not `selection`, and no key changes it"
+    },
+    {
+      "name": "selected text",
+      "renders": {
+        "dusk": "#395074",
+        "dawn": "#bed1f3"
+      },
+      "evidence": "crates/warp_core/src/ui/theme/color.rs, text_selection_color: a blue at 40 %",
+      "limit": "The blue is fixed in Warp, not `selection`. Body keeps 5.79:1 on it in Dusk and 9.94:1 in Dawn"
+    },
+    {
+      "name": "cursor of the input",
+      "renders": {
+        "dusk": "#ff7d00",
+        "dawn": "#ac5200"
+      },
+      "evidence": "app/src/editor/view/mod.rs, default_cursor_colors: `cursor` moved to 4.5:1 on `background`",
+      "on": [
+        "canvas"
+      ],
+      "level": "focus",
+      "limit": "Warp darkens it in Dawn"
+    },
+    {
+      "name": "dimmed text",
+      "renders": {
+        "dusk": "#8d8f90",
+        "dawn": "#13191e"
+      },
+      "evidence": "app/src/terminal/color.rs, dim: `foreground` × 0.66",
+      "on": [
+        "canvas"
+      ],
+      "level": "faint",
+      "limit": "It is not Faint: in Dusk it is darker than the text, and in Dawn too, so there it stands out more"
+    },
+    {
+      "name": "search match",
+      "renders": {
+        "dusk": "#fffe3d",
+        "dawn": "#fffe3d"
+      },
+      "evidence": "app/src/terminal/grid_renderer.rs, MATCH_COLOR",
+      "limit": "Fixed in Warp, with black text on it: not `find-match-other`"
+    },
+    {
+      "name": "current search match",
+      "renders": {
+        "dusk": "#ee923b",
+        "dawn": "#ee923b"
+      },
+      "evidence": "app/src/terminal/grid_renderer.rs, FOCUSED_MATCH_COLOR",
+      "limit": "Fixed in Warp, with black text on it: not `find-match`"
+    },
+    {
+      "name": "link in the terminal, under the pointer",
+      "renders": {
+        "dusk": "#67abfa",
+        "dawn": "#67abfa"
+      },
+      "evidence": "app/src/terminal/grid_renderer.rs, URL_COLOR",
+      "on": [
+        "canvas"
+      ],
+      "level": "accent-text",
+      "limit": "Fixed in Warp, not `accent-text`. It is underlined"
+    },
+    {
+      "name": "warning of the interface",
+      "renders": {
+        "dusk": "#c28000",
+        "dawn": "#c28000"
+      },
+      "evidence": "crates/warp_core/src/ui/theme/color.rs, ui_warning_color",
+      "limit": "Fixed in Warp, not Gold"
+    },
+    {
+      "name": "error of the interface",
+      "renders": {
+        "dusk": "#bc362a",
+        "dawn": "#bc362a"
+      },
+      "evidence": "crates/warp_core/src/ui/theme/color.rs, ui_error_color",
+      "limit": "Fixed in Warp, not Coral"
+    }
+  ]
+}

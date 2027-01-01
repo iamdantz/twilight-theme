@@ -1,0 +1,37 @@
+# Twilight Theme {{@twilight}}, port {{@version}}
+name: {{@name}}
+background: '{{background}}'
+accent: '{{accent}}'
+foreground: '{{foreground}}'
+cursor: '{{cursor}}'
+details:
+  custom:
+    main_text_opacity: {{details.custom.main_text_opacity}}
+    sub_text_opacity: {{details.custom.sub_text_opacity}}
+    disabled_text_opacity: {{details.custom.disabled_text_opacity}}
+    hint_text_opacity: {{details.custom.hint_text_opacity}}
+    foreground_button_opacity: {{details.custom.foreground_button_opacity}}
+    accent_button_opacity: {{details.custom.accent_button_opacity}}
+    button_hover_opacity: {{details.custom.button_hover_opacity}}
+    button_click_opacity: {{details.custom.button_click_opacity}}
+    keybinding_row_overlay_opacity: {{details.custom.keybinding_row_overlay_opacity}}
+    welcome_tips_completion_overlay_opacity: {{details.custom.welcome_tips_completion_overlay_opacity}}
+terminal_colors:
+  normal:
+    black: '{{terminal_colors.normal.black}}'
+    red: '{{terminal_colors.normal.red}}'
+    green: '{{terminal_colors.normal.green}}'
+    yellow: '{{terminal_colors.normal.yellow}}'
+    blue: '{{terminal_colors.normal.blue}}'
+    magenta: '{{terminal_colors.normal.magenta}}'
+    cyan: '{{terminal_colors.normal.cyan}}'
+    white: '{{terminal_colors.normal.white}}'
+  bright:
+    black: '{{terminal_colors.bright.black}}'
+    red: '{{terminal_colors.bright.red}}'
+    green: '{{terminal_colors.bright.green}}'
+    yellow: '{{terminal_colors.bright.yellow}}'
+    blue: '{{terminal_colors.bright.blue}}'
+    magenta: '{{terminal_colors.bright.magenta}}'
+    cyan: '{{terminal_colors.bright.cyan}}'
+    white: '{{terminal_colors.bright.white}}'
