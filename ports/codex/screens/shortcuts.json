@@ -1,0 +1,67 @@
+{
+  "name": "/keymap with a changed shortcut",
+  "accents": "one",
+  "geometry": "desktop",
+  "size": [
+    1280,
+    800
+  ],
+  "views": [
+    {
+      "id": "terminal",
+      "kind": "window",
+      "elements": [
+        {
+          "id": "window",
+          "role": "surface",
+          "color": "canvas",
+          "box": [
+            0,
+            0,
+            1280,
+            800
+          ]
+        },
+        {
+          "id": "changed",
+          "role": "badge",
+          "color": "accent-text",
+          "box": [
+            90,
+            567,
+            9,
+            21
+          ],
+          "text": "*",
+          "font": 14
+        },
+        {
+          "id": "action",
+          "role": "text",
+          "color": "body",
+          "box": [
+            108,
+            567,
+            153,
+            21
+          ],
+          "text": "Open Transcript",
+          "font": 14
+        },
+        {
+          "id": "key",
+          "role": "text",
+          "color": "subtle",
+          "box": [
+            400,
+            567,
+            18,
+            21
+          ],
+          "text": "f3",
+          "font": 14
+        }
+      ]
+    }
+  ]
+}

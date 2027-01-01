@@ -1,0 +1,107 @@
+{
+  "target": "codex",
+  "name": "Codex CLI",
+  "version": "1.0.0",
+  "target-version": "0.180.0",
+  "twilight": "1.38.0",
+  "flavors": [
+    "dusk",
+    "dawn"
+  ],
+  "naming": "flavor",
+  "one-accent": [
+    "codex.accent"
+  ],
+  "color-format": "#{r}{g}{b}",
+  "screen-limits": {
+    "question.json": {
+      "placement: question": "Codex paints the whole text of a pending question with codex.accent, and no other key reaches it"
+    }
+  },
+  "sources": [
+    {
+      "id": "highlight",
+      "kind": "code",
+      "ref": "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/tui/src/render/highlight.rs",
+      "version": "rust-v0.180.0",
+      "consulted": "2026-12-31"
+    },
+    {
+      "id": "style",
+      "kind": "code",
+      "ref": "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/tui/src/style.rs, with src/style/contrast.rs, styles.md and every use of `accent_style` and `accent_color`",
+      "version": "rust-v0.180.0",
+      "consulted": "2026-12-31"
+    },
+    {
+      "id": "markdown",
+      "kind": "code",
+      "ref": "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/tui/src/markdown_render.rs, with src/markdown_render/mermaid.rs and src/analytics/activity_chart",
+      "version": "rust-v0.180.0",
+      "consulted": "2026-12-31"
+    },
+    {
+      "id": "diff",
+      "kind": "code",
+      "ref": "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/tui/src/diff_render.rs",
+      "version": "rust-v0.180.0",
+      "consulted": "2026-12-31"
+    },
+    {
+      "id": "status",
+      "kind": "code",
+      "ref": "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/tui/src/bottom_pane/status_line_style.rs",
+      "version": "rust-v0.180.0",
+      "consulted": "2026-12-31"
+    },
+    {
+      "id": "ui-tree",
+      "kind": "code",
+      "ref": "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/tui/src/ui_tree/theme.rs, the drawing of extensions",
+      "version": "rust-v0.180.0",
+      "consulted": "2026-12-31"
+    },
+    {
+      "id": "thread",
+      "kind": "code",
+      "ref": "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/tui/src/thread_color.rs",
+      "version": "rust-v0.180.0",
+      "consulted": "2026-12-31"
+    },
+    {
+      "id": "config",
+      "kind": "docs",
+      "ref": "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/config.schema.json, the schema of config.toml",
+      "version": "rust-v0.180.0",
+      "consulted": "2026-12-31"
+    },
+    {
+      "id": "syntect",
+      "kind": "code",
+      "ref": "https://github.com/trishume/syntect/blob/v5.3.0/src/highlighting/theme.rs, the parser of the format, at the version of Cargo.lock",
+      "version": "5.3.0",
+      "consulted": "2026-12-31"
+    },
+    {
+      "id": "grammar",
+      "kind": "test",
+      "ref": "The scopes that the grammars of two-face give to samples in 17 languages",
+      "version": "0.5.1",
+      "consulted": "2026-12-31"
+    },
+    {
+      "id": "test",
+      "kind": "test",
+      "ref": "The application with each flavor, in an empty CODEX_HOME",
+      "version": "0.180.0",
+      "consulted": "2026-12-31"
+    }
+  ],
+  "outputs": [
+    {
+      "template": "template/theme.tmTheme",
+      "path": "themes/twilight-{flavor}.tmTheme",
+      "format": "text"
+    }
+  ]
+}

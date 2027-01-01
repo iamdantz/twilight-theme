@@ -1,0 +1,977 @@
+{
+  "target-version": "0.180.0",
+  "keys": [
+    {
+      "key": "settings.foreground",
+      "type": "color",
+      "acts": "Code with no rule of its own, in every highlighted block and diff. Never painted on prose",
+      "source": "highlight"
+    },
+    {
+      "key": "settings.background",
+      "type": "color",
+      "acts": "Not painted under code. It is the surface of an extension, and stands in for the background of the terminal when the terminal does not report it",
+      "source": "ui-tree"
+    },
+    {
+      "key": "settings.lineHighlight",
+      "type": "color",
+      "acts": "Background of inline code drawn by an extension. Codex has no current line",
+      "source": "ui-tree"
+    },
+    {
+      "key": "settings.accent",
+      "type": "color",
+      "acts": "The accent of an extension, only if codex.accent is missing, and one more color for the names of conversations",
+      "source": "ui-tree"
+    },
+    {
+      "key": "settings.caret",
+      "type": "color",
+      "acts": "Accepted by the format. No code of the TUI reads it",
+      "source": "syntect"
+    },
+    {
+      "key": "settings.selection",
+      "type": "color",
+      "acts": "Accepted by the format. No code of the TUI reads it",
+      "source": "syntect"
+    },
+    {
+      "key": "settings.selectionForeground",
+      "type": "color",
+      "acts": "Accepted by the format. No code of the TUI reads it",
+      "source": "syntect"
+    },
+    {
+      "key": "settings.selectionBorder",
+      "type": "color",
+      "acts": "Accepted by the format. No code of the TUI reads it",
+      "source": "syntect"
+    },
+    {
+      "key": "settings.inactiveSelection",
+      "type": "color",
+      "acts": "Accepted by the format. No code of the TUI reads it",
+      "source": "syntect"
+    },
+    {
+      "key": "settings.inactiveSelectionForeground",
+      "type": "color",
+      "acts": "Accepted by the format. No code of the TUI reads it",
+      "source": "syntect"
+    },
+    {
+      "key": "settings.gutter",
+      "type": "color",
+      "acts": "Accepted by the format. No code of the TUI reads it",
+      "source": "syntect"
+    },
+    {
+      "key": "settings.gutterForeground",
+      "type": "color",
+      "acts": "Accepted by the format. No code of the TUI reads it",
+      "source": "syntect"
+    },
+    {
+      "key": "settings.findHighlight",
+      "type": "color",
+      "acts": "Accepted by the format. No code of the TUI reads it",
+      "source": "syntect"
+    },
+    {
+      "key": "settings.findHighlightForeground",
+      "type": "color",
+      "acts": "Accepted by the format. No code of the TUI reads it",
+      "source": "syntect"
+    },
+    {
+      "key": "settings.guide",
+      "type": "color",
+      "acts": "Accepted by the format. No code of the TUI reads it",
+      "source": "syntect"
+    },
+    {
+      "key": "settings.activeGuide",
+      "type": "color",
+      "acts": "Accepted by the format. No code of the TUI reads it",
+      "source": "syntect"
+    },
+    {
+      "key": "settings.stackGuide",
+      "type": "color",
+      "acts": "Accepted by the format. No code of the TUI reads it",
+      "source": "syntect"
+    },
+    {
+      "key": "settings.bracketsForeground",
+      "type": "color",
+      "acts": "Accepted by the format. No code of the TUI reads it",
+      "source": "syntect"
+    },
+    {
+      "key": "settings.bracketsBackground",
+      "type": "color",
+      "acts": "Accepted by the format. No code of the TUI reads it",
+      "source": "syntect"
+    },
+    {
+      "key": "settings.bracketsOptions",
+      "type": "color",
+      "acts": "Accepted by the format. No code of the TUI reads it",
+      "source": "syntect"
+    },
+    {
+      "key": "settings.bracketContentsForeground",
+      "type": "color",
+      "acts": "Accepted by the format. No code of the TUI reads it",
+      "source": "syntect"
+    },
+    {
+      "key": "settings.bracketContentsOptions",
+      "type": "color",
+      "acts": "Accepted by the format. No code of the TUI reads it",
+      "source": "syntect"
+    },
+    {
+      "key": "settings.tagsForeground",
+      "type": "color",
+      "acts": "Accepted by the format. No code of the TUI reads it",
+      "source": "syntect"
+    },
+    {
+      "key": "settings.tagsOptions",
+      "type": "color",
+      "acts": "Accepted by the format. No code of the TUI reads it",
+      "source": "syntect"
+    },
+    {
+      "key": "settings.highlight",
+      "type": "color",
+      "acts": "Accepted by the format. No code of the TUI reads it",
+      "source": "syntect"
+    },
+    {
+      "key": "settings.shadow",
+      "type": "color",
+      "acts": "Accepted by the format. No code of the TUI reads it",
+      "source": "syntect"
+    },
+    {
+      "key": "settings.misspelling",
+      "type": "color",
+      "acts": "Accepted by the format. No code of the TUI reads it",
+      "source": "syntect"
+    },
+    {
+      "key": "settings.minimapBorder",
+      "type": "color",
+      "acts": "Accepted by the format. No code of the TUI reads it",
+      "source": "syntect"
+    },
+    {
+      "key": "settings.popupCss",
+      "type": "color",
+      "acts": "Accepted by the format. No code of the TUI reads it",
+      "source": "syntect"
+    },
+    {
+      "key": "settings.phantomCss",
+      "type": "color",
+      "acts": "Accepted by the format. No code of the TUI reads it",
+      "source": "syntect"
+    },
+    {
+      "key": "codex.accent",
+      "type": "color",
+      "acts": "Always bold: the sign of a wait, the divider while it moves, the figures, the selected row and the focused panel of /usage, a server that starts, the count of pending questions. Not bold: the whole text of a pending question",
+      "source": "style"
+    },
+    {
+      "key": "codex.accent:background",
+      "type": "color",
+      "acts": "Never painted. A rule with a background other than settings.background gives no color to the names of conversations",
+      "source": "thread"
+    },
+    {
+      "key": "codex.secondary",
+      "type": "color",
+      "acts": "Badge of an extension: its text, and 15 % of it as its fill",
+      "source": "ui-tree"
+    },
+    {
+      "key": "codex.secondary:background",
+      "type": "color",
+      "acts": "Never painted. A rule with a background other than settings.background gives no color to the names of conversations",
+      "source": "thread"
+    },
+    {
+      "key": "codex.info",
+      "type": "color",
+      "acts": "Badge of an extension: its text, and 15 % of it as its fill",
+      "source": "ui-tree"
+    },
+    {
+      "key": "codex.info:background",
+      "type": "color",
+      "acts": "Never painted. A rule with a background other than settings.background gives no color to the names of conversations",
+      "source": "thread"
+    },
+    {
+      "key": "codex.success",
+      "type": "color",
+      "acts": "Badge of an extension: its text, and 15 % of it as its fill",
+      "source": "ui-tree"
+    },
+    {
+      "key": "codex.success:background",
+      "type": "color",
+      "acts": "Never painted. A rule with a background other than settings.background gives no color to the names of conversations",
+      "source": "thread"
+    },
+    {
+      "key": "codex.warning",
+      "type": "color",
+      "acts": "Badge of an extension: its text, and 15 % of it as its fill",
+      "source": "ui-tree"
+    },
+    {
+      "key": "codex.warning:background",
+      "type": "color",
+      "acts": "Never painted. A rule with a background other than settings.background gives no color to the names of conversations",
+      "source": "thread"
+    },
+    {
+      "key": "codex.danger",
+      "type": "color",
+      "acts": "Badge of an extension: its text, and 15 % of it as its fill",
+      "source": "ui-tree"
+    },
+    {
+      "key": "codex.danger:background",
+      "type": "color",
+      "acts": "Never painted. A rule with a background other than settings.background gives no color to the names of conversations",
+      "source": "thread"
+    },
+    {
+      "key": "keyword",
+      "type": "color",
+      "acts": "Keywords. Item of the status line: state",
+      "source": "grammar"
+    },
+    {
+      "key": "storage",
+      "type": "color",
+      "acts": "Declarations. Item of the status line: mode (storage.modifier)",
+      "source": "grammar"
+    },
+    {
+      "key": "keyword.operator.word",
+      "type": "color",
+      "acts": "Operators that are words, such as sizeof",
+      "source": "grammar"
+    },
+    {
+      "key": "keyword.operator.new",
+      "type": "color",
+      "acts": "new",
+      "source": "grammar"
+    },
+    {
+      "key": "keyword.operator.expression",
+      "type": "color",
+      "acts": "typeof, in, of",
+      "source": "grammar"
+    },
+    {
+      "key": "keyword.operator.logical.python",
+      "type": "color",
+      "acts": "and, or, not",
+      "source": "grammar"
+    },
+    {
+      "key": "keyword.operator.logical.sql",
+      "type": "color",
+      "acts": "AND, OR",
+      "source": "grammar"
+    },
+    {
+      "key": "keyword.operator.assignment.alias",
+      "type": "color",
+      "acts": "AS",
+      "source": "grammar"
+    },
+    {
+      "key": "entity.name.tag",
+      "type": "color",
+      "acts": "Markup tags",
+      "source": "grammar"
+    },
+    {
+      "key": "entity.name.function",
+      "type": "color",
+      "acts": "Names of functions. Item of the status line: branch",
+      "source": "grammar"
+    },
+    {
+      "key": "support.function",
+      "type": "color",
+      "acts": "Built-in functions",
+      "source": "grammar"
+    },
+    {
+      "key": "support.macro",
+      "type": "color",
+      "acts": "Macros",
+      "source": "grammar"
+    },
+    {
+      "key": "variable.function",
+      "type": "color",
+      "acts": "Calls",
+      "source": "grammar"
+    },
+    {
+      "key": "variable.annotation",
+      "type": "color",
+      "acts": "Decorators and annotations",
+      "source": "grammar"
+    },
+    {
+      "key": "entity.name.type",
+      "type": "color",
+      "acts": "Types. Also the header of tables, the nodes of Mermaid diagrams, the activity chart and the item of the status line for the model",
+      "source": "grammar"
+    },
+    {
+      "key": "entity.name.class",
+      "type": "color",
+      "acts": "Classes",
+      "source": "grammar"
+    },
+    {
+      "key": "entity.name.struct",
+      "type": "color",
+      "acts": "Structures",
+      "source": "grammar"
+    },
+    {
+      "key": "entity.name.enum",
+      "type": "color",
+      "acts": "Enums",
+      "source": "grammar"
+    },
+    {
+      "key": "entity.name.union",
+      "type": "color",
+      "acts": "Unions",
+      "source": "grammar"
+    },
+    {
+      "key": "entity.name.trait",
+      "type": "color",
+      "acts": "Traits",
+      "source": "grammar"
+    },
+    {
+      "key": "entity.name.interface",
+      "type": "color",
+      "acts": "Interfaces",
+      "source": "grammar"
+    },
+    {
+      "key": "entity.name.impl",
+      "type": "color",
+      "acts": "The type of an implementation",
+      "source": "grammar"
+    },
+    {
+      "key": "entity.name.namespace",
+      "type": "color",
+      "acts": "Namespaces",
+      "source": "grammar"
+    },
+    {
+      "key": "entity.name.module",
+      "type": "color",
+      "acts": "Modules",
+      "source": "grammar"
+    },
+    {
+      "key": "entity.name.table",
+      "type": "color",
+      "acts": "Tables of TOML",
+      "source": "grammar"
+    },
+    {
+      "key": "entity.other.inherited-class",
+      "type": "color",
+      "acts": "Parent classes",
+      "source": "grammar"
+    },
+    {
+      "key": "support.type",
+      "type": "color",
+      "acts": "Built-in types",
+      "source": "grammar"
+    },
+    {
+      "key": "support.class",
+      "type": "color",
+      "acts": "Library classes",
+      "source": "grammar"
+    },
+    {
+      "key": "storage.type.go",
+      "type": "color",
+      "acts": "Types of Go",
+      "source": "grammar"
+    },
+    {
+      "key": "storage.type.sql",
+      "type": "color",
+      "acts": "Types of SQL",
+      "source": "grammar"
+    },
+    {
+      "key": "storage.type.primitive",
+      "type": "color",
+      "acts": "Primitive types of Java",
+      "source": "grammar"
+    },
+    {
+      "key": "storage.type.numeric",
+      "type": "color",
+      "acts": "Type suffix of a number",
+      "source": "grammar"
+    },
+    {
+      "key": "string",
+      "type": "color",
+      "acts": "Strings and regular expressions. Item of the status line: path",
+      "source": "grammar"
+    },
+    {
+      "key": "punctuation.definition.string",
+      "type": "color",
+      "acts": "Quotes",
+      "source": "grammar"
+    },
+    {
+      "key": "markup.raw.inline",
+      "type": "color",
+      "acts": "Inline code, in answers and in Markdown files",
+      "source": "grammar"
+    },
+    {
+      "key": "markup.inline.raw",
+      "type": "color",
+      "acts": "Inline code: the first name that Codex looks for",
+      "source": "grammar"
+    },
+    {
+      "key": "constant.character",
+      "type": "color",
+      "acts": "Escape sequences and entities",
+      "source": "grammar"
+    },
+    {
+      "key": "constant.other.placeholder",
+      "type": "color",
+      "acts": "Placeholders of a format string",
+      "source": "grammar"
+    },
+    {
+      "key": "constant.other.character-class",
+      "type": "color",
+      "acts": "Classes of a regular expression",
+      "source": "grammar"
+    },
+    {
+      "key": "punctuation.section.interpolation",
+      "type": "color",
+      "acts": "Interpolation delimiters",
+      "source": "grammar"
+    },
+    {
+      "key": "punctuation.definition.template-expression",
+      "type": "color",
+      "acts": "Interpolation delimiters of TypeScript",
+      "source": "grammar"
+    },
+    {
+      "key": "keyword.operator.quantifier",
+      "type": "color",
+      "acts": "Quantifiers of a regular expression",
+      "source": "grammar"
+    },
+    {
+      "key": "keyword.operator.regexp.quantifier",
+      "type": "color",
+      "acts": "Wildcards of a shell",
+      "source": "grammar"
+    },
+    {
+      "key": "constant",
+      "type": "color",
+      "acts": "Numbers, booleans and null. Also the bars of /usage and the items of the status line for usage and limits",
+      "source": "grammar"
+    },
+    {
+      "key": "punctuation.definition.constant",
+      "type": "color",
+      "acts": "The mark of a constant, such as # in a color",
+      "source": "grammar"
+    },
+    {
+      "key": "support.constant",
+      "type": "color",
+      "acts": "Built-in constants",
+      "source": "grammar"
+    },
+    {
+      "key": "entity.name.constant",
+      "type": "color",
+      "acts": "Declared constants",
+      "source": "grammar"
+    },
+    {
+      "key": "variable.other.constant",
+      "type": "color",
+      "acts": "Constants",
+      "source": "grammar"
+    },
+    {
+      "key": "variable.other.enummember",
+      "type": "color",
+      "acts": "Enum members",
+      "source": "grammar"
+    },
+    {
+      "key": "keyword.other.unit",
+      "type": "color",
+      "acts": "Units",
+      "source": "grammar"
+    },
+    {
+      "key": "variable.language",
+      "type": "color",
+      "acts": "this, self, super",
+      "source": "grammar"
+    },
+    {
+      "key": "variable.parameter",
+      "type": "color",
+      "acts": "Parameters",
+      "source": "grammar"
+    },
+    {
+      "key": "entity.other.attribute-name",
+      "type": "color",
+      "acts": "Markup attributes",
+      "source": "grammar"
+    },
+    {
+      "key": "variable",
+      "type": "color",
+      "acts": "Variables",
+      "source": "grammar"
+    },
+    {
+      "key": "support.variable",
+      "type": "color",
+      "acts": "Properties of the library",
+      "source": "grammar"
+    },
+    {
+      "key": "support.type.property-name",
+      "type": "color",
+      "acts": "Properties of CSS and keys",
+      "source": "grammar"
+    },
+    {
+      "key": "support.type.custom-property",
+      "type": "color",
+      "acts": "Variables of CSS",
+      "source": "grammar"
+    },
+    {
+      "key": "entity.name.tag.yaml",
+      "type": "color",
+      "acts": "Keys of YAML",
+      "source": "grammar"
+    },
+    {
+      "key": "entity.name.tag.toml",
+      "type": "color",
+      "acts": "Keys of TOML",
+      "source": "grammar"
+    },
+    {
+      "key": "meta.mapping.key string",
+      "type": "color",
+      "acts": "Keys of JSON",
+      "source": "grammar"
+    },
+    {
+      "key": "meta.mapping.key punctuation.definition.string",
+      "type": "color",
+      "acts": "Quotes of those keys",
+      "source": "grammar"
+    },
+    {
+      "key": "meta.interpolation",
+      "type": "color",
+      "acts": "Code inside a string",
+      "source": "grammar"
+    },
+    {
+      "key": "punctuation",
+      "type": "color",
+      "acts": "Brackets and separators. Codex keeps its color out of the names of conversations",
+      "source": "grammar"
+    },
+    {
+      "key": "keyword.operator",
+      "type": "color",
+      "acts": "Symbolic operators",
+      "source": "grammar"
+    },
+    {
+      "key": "comment",
+      "type": "color",
+      "acts": "Comments. Also the lines of Mermaid diagrams, the labels of the activity chart and the item of the status line for metadata",
+      "source": "grammar"
+    },
+    {
+      "key": "punctuation.definition.comment",
+      "type": "color",
+      "acts": "The mark of a comment",
+      "source": "grammar"
+    },
+    {
+      "key": "invalid",
+      "type": "color",
+      "acts": "Illegal syntax",
+      "source": "highlight"
+    },
+    {
+      "key": "invalid:background",
+      "type": "color",
+      "acts": "Never painted, as in codex.accent",
+      "source": "thread"
+    },
+    {
+      "key": "invalid.deprecated",
+      "type": "color",
+      "acts": "Deprecated symbols",
+      "source": "highlight"
+    },
+    {
+      "key": "markup.heading",
+      "type": "color",
+      "acts": "Headings of answers and of Markdown files, all six levels. Item of the status line: conversation",
+      "source": "markdown"
+    },
+    {
+      "key": "markup.bold",
+      "type": "color",
+      "acts": "Bold text of answers and of Markdown files",
+      "source": "markdown"
+    },
+    {
+      "key": "markup.bold:background",
+      "type": "color",
+      "acts": "Never painted, as in codex.accent",
+      "source": "thread"
+    },
+    {
+      "key": "markup.bold:fontStyle",
+      "type": "enum",
+      "acts": "The only style of a rule that Codex keeps",
+      "source": "highlight"
+    },
+    {
+      "key": "markup.underline.link",
+      "type": "color",
+      "acts": "Links in answers, which Codex underlines, and addresses in Markdown files",
+      "source": "markdown"
+    },
+    {
+      "key": "markup.underline.link:background",
+      "type": "color",
+      "acts": "Never painted, as in codex.accent",
+      "source": "thread"
+    },
+    {
+      "key": "markup.quote",
+      "type": "color",
+      "acts": "Quotes in answers and in Markdown files",
+      "source": "markdown"
+    },
+    {
+      "key": "markup.list.numbered.markdown",
+      "type": "color",
+      "acts": "The number of a list item in an answer. Without it, bright blue",
+      "source": "markdown"
+    },
+    {
+      "key": "markup.list.unnumbered.markdown",
+      "type": "color",
+      "acts": "The mark of a list item in an answer",
+      "source": "markdown"
+    },
+    {
+      "key": "markup.list meta.paragraph",
+      "type": "color",
+      "acts": "The text of a list item in a Markdown file. Without it, the text takes the color of the mark",
+      "source": "grammar"
+    },
+    {
+      "key": "markup.list markup.raw",
+      "type": "color",
+      "acts": "Code inside a list of a Markdown file, where it has no rule of its own",
+      "source": "grammar"
+    },
+    {
+      "key": "markup.italic.markdown",
+      "type": "color",
+      "acts": "Emphasis in an answer",
+      "source": "markdown"
+    },
+    {
+      "key": "markup.list.bullet.markdown",
+      "type": "color",
+      "acts": "The mark of a list item, if markup.list.unnumbered.markdown is missing",
+      "source": "markdown"
+    },
+    {
+      "key": "markup.heading.markdown",
+      "type": "color",
+      "acts": "Headings of an answer",
+      "source": "markdown"
+    },
+    {
+      "key": "markup.heading.1.markdown",
+      "type": "color",
+      "acts": "Headings of an answer",
+      "source": "markdown"
+    },
+    {
+      "key": "markup.heading.2.markdown",
+      "type": "color",
+      "acts": "Headings of an answer",
+      "source": "markdown"
+    },
+    {
+      "key": "markup.heading.3.markdown",
+      "type": "color",
+      "acts": "Headings of an answer",
+      "source": "markdown"
+    },
+    {
+      "key": "markup.heading.4.markdown",
+      "type": "color",
+      "acts": "Headings of an answer",
+      "source": "markdown"
+    },
+    {
+      "key": "markup.heading.5.markdown",
+      "type": "color",
+      "acts": "Headings of an answer",
+      "source": "markdown"
+    },
+    {
+      "key": "markup.heading.6.markdown",
+      "type": "color",
+      "acts": "Headings of an answer",
+      "source": "markdown"
+    },
+    {
+      "key": "markup.inserted",
+      "type": "color",
+      "acts": "Text of an added line in a patch file. Item of the status line: progress",
+      "source": "highlight"
+    },
+    {
+      "key": "markup.inserted:background",
+      "type": "color",
+      "acts": "Background of an added line in every diff",
+      "source": "diff"
+    },
+    {
+      "key": "punctuation.definition.inserted",
+      "type": "color",
+      "acts": "The sign of that line",
+      "source": "grammar"
+    },
+    {
+      "key": "punctuation.definition.inserted:background",
+      "type": "color",
+      "acts": "Never painted, as in codex.accent",
+      "source": "thread"
+    },
+    {
+      "key": "markup.deleted",
+      "type": "color",
+      "acts": "Text of a removed line in a patch file",
+      "source": "highlight"
+    },
+    {
+      "key": "markup.deleted:background",
+      "type": "color",
+      "acts": "Background of a removed line in every diff",
+      "source": "diff"
+    },
+    {
+      "key": "punctuation.definition.deleted",
+      "type": "color",
+      "acts": "The sign of that line",
+      "source": "grammar"
+    },
+    {
+      "key": "punctuation.definition.deleted:background",
+      "type": "color",
+      "acts": "Never painted, as in codex.accent",
+      "source": "thread"
+    },
+    {
+      "key": "markup.changed",
+      "type": "color",
+      "acts": "Text of a changed line in a patch file",
+      "source": "grammar"
+    },
+    {
+      "key": "punctuation.definition.changed",
+      "type": "color",
+      "acts": "The sign of that line",
+      "source": "grammar"
+    },
+    {
+      "key": "diff.inserted",
+      "type": "color",
+      "acts": "Read only if markup.inserted is missing",
+      "source": "diff"
+    },
+    {
+      "key": "diff.deleted",
+      "type": "color",
+      "acts": "Read only if markup.deleted is missing",
+      "source": "diff"
+    },
+    {
+      "key": "token.info-token",
+      "type": "color",
+      "acts": "Read only if codex.info is missing",
+      "source": "ui-tree"
+    },
+    {
+      "key": "token.warn-token",
+      "type": "color",
+      "acts": "Read only if codex.warning is missing",
+      "source": "ui-tree"
+    },
+    {
+      "key": "token.error-token",
+      "type": "color",
+      "acts": "Read only if codex.danger is missing",
+      "source": "ui-tree"
+    },
+    {
+      "key": "markup.inserted.diff",
+      "type": "color",
+      "acts": "Read only if codex.success is missing",
+      "source": "ui-tree"
+    },
+    {
+      "key": "markup.changed.diff",
+      "type": "color",
+      "acts": "Read only if codex.warning is missing",
+      "source": "ui-tree"
+    },
+    {
+      "key": "markup.deleted.diff",
+      "type": "color",
+      "acts": "Read only if codex.danger is missing",
+      "source": "ui-tree"
+    },
+    {
+      "key": "keyword.control",
+      "type": "color",
+      "acts": "Asked for by name, in the status line or in answers. It resolves to keyword",
+      "source": "status"
+    },
+    {
+      "key": "storage.modifier",
+      "type": "color",
+      "acts": "Asked for by name, in the status line or in answers. It resolves to storage",
+      "source": "status"
+    },
+    {
+      "key": "storage.type",
+      "type": "color",
+      "acts": "Asked for by name, in the status line or in answers. It resolves to storage",
+      "source": "status"
+    },
+    {
+      "key": "constant.numeric",
+      "type": "color",
+      "acts": "Asked for by name, in the status line or in answers. It resolves to constant",
+      "source": "status"
+    },
+    {
+      "key": "constant.language",
+      "type": "color",
+      "acts": "Asked for by name, in the status line or in answers. It resolves to constant",
+      "source": "status"
+    },
+    {
+      "key": "constant.other",
+      "type": "color",
+      "acts": "Asked for by name, in the status line or in answers. It resolves to constant",
+      "source": "status"
+    },
+    {
+      "key": "markup.inline.raw.string.markdown",
+      "type": "color",
+      "acts": "Asked for by name, in the status line or in answers. It resolves to markup.inline.raw",
+      "source": "markdown"
+    },
+    {
+      "key": "markup.raw.inline.markdown",
+      "type": "color",
+      "acts": "Asked for by name, in the status line or in answers. It resolves to markup.raw.inline",
+      "source": "markdown"
+    },
+    {
+      "key": "markup.underline.link.markdown",
+      "type": "color",
+      "acts": "Asked for by name, in the status line or in answers. It resolves to markup.underline.link",
+      "source": "markdown"
+    },
+    {
+      "key": "markup.bold.markdown",
+      "type": "color",
+      "acts": "Asked for by name, in the status line or in answers. It resolves to markup.bold",
+      "source": "markdown"
+    },
+    {
+      "key": "markup.quote.markdown",
+      "type": "color",
+      "acts": "Asked for by name, in the status line or in answers. It resolves to markup.quote",
+      "source": "markdown"
+    },
+    {
+      "key": "entity.name.section",
+      "type": "color",
+      "acts": "Asked for by name, in the status line or in answers. It resolves to markup.heading",
+      "source": "status"
+    },
+    {
+      "key": "fontStyle: italic, underline",
+      "type": "enum",
+      "acts": "The style of any rule",
+      "source": "highlight"
+    }
+  ]
+}

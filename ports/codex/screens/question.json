@@ -1,0 +1,54 @@
+{
+  "name": "A pending question of 100 characters",
+  "accents": "one",
+  "geometry": "desktop",
+  "size": [
+    1280,
+    800
+  ],
+  "views": [
+    {
+      "id": "terminal",
+      "kind": "window",
+      "elements": [
+        {
+          "id": "window",
+          "role": "surface",
+          "color": "canvas",
+          "box": [
+            0,
+            0,
+            1280,
+            800
+          ]
+        },
+        {
+          "id": "progress",
+          "role": "text",
+          "color": "subtle",
+          "box": [
+            18,
+            546,
+            120,
+            21
+          ],
+          "text": "Question 1/1",
+          "font": 14
+        },
+        {
+          "id": "question",
+          "role": "text",
+          "color": "accent-text",
+          "box": [
+            18,
+            567,
+            900,
+            21
+          ],
+          "text": "Which of the two formats should the exported report use by default, the spreadsheet or the web page?",
+          "font": 14
+        }
+      ]
+    }
+  ]
+}
