@@ -1,0 +1,37 @@
+# Twilight Theme 1.38.0, port 1.0.0
+name: Twilight Dawn
+background: '#eeeeef'
+accent: '#994900'
+foreground: '#1d262e'
+cursor: '#c45e00'
+details:
+  custom:
+    main_text_opacity: 100
+    sub_text_opacity: 71
+    disabled_text_opacity: 52
+    hint_text_opacity: 71
+    foreground_button_opacity: 23
+    accent_button_opacity: 0
+    button_hover_opacity: 10
+    button_click_opacity: 20
+    keybinding_row_overlay_opacity: 0
+    welcome_tips_completion_overlay_opacity: 100
+terminal_colors:
+  normal:
+    black: '#1d262e'
+    red: '#8d3826'
+    green: '#39713a'
+    yellow: '#766014'
+    blue: '#3f4880'
+    magenta: '#813b67'
+    cyan: '#176a7e'
+    white: '#b8c1c6'
+  bright:
+    black: '#4d6271'
+    red: '#6e1b08'
+    green: '#17511b'
+    yellow: '#52420b'
+    blue: '#2a3167'
+    magenta: '#631f4c'
+    cyan: '#0d4958'
+    white: '#d6dadc'

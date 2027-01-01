@@ -1,0 +1,146 @@
+{
+  "name": "The command palette with its chosen row",
+  "accents": "one",
+  "geometry": "desktop",
+  "size": [
+    1280,
+    800
+  ],
+  "views": [
+    {
+      "id": "terminal",
+      "kind": "window",
+      "elements": [
+        {
+          "id": "window",
+          "role": "surface",
+          "color": "canvas",
+          "box": [
+            0,
+            0,
+            1280,
+            800
+          ]
+        },
+        {
+          "id": "sidebar",
+          "role": "surface",
+          "color": "rail",
+          "box": [
+            0,
+            37,
+            250,
+            763
+          ]
+        },
+        {
+          "id": "search",
+          "role": "text",
+          "color": "faint",
+          "box": [
+            454,
+            12,
+            183,
+            16
+          ],
+          "text": "Search sessions, agents, files...",
+          "font": 14
+        },
+        {
+          "id": "account",
+          "role": "emblem",
+          "color": "accent-text",
+          "box": [
+            1135,
+            10,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "tab",
+          "role": "surface",
+          "color": "edge",
+          "box": [
+            10,
+            138,
+            230,
+            44
+          ]
+        },
+        {
+          "id": "tab-title",
+          "role": "text",
+          "color": "ink",
+          "box": [
+            50,
+            145,
+            40,
+            14
+          ],
+          "text": "bash",
+          "font": 13
+        },
+        {
+          "id": "palette",
+          "role": "surface",
+          "color": "raised",
+          "box": [
+            320,
+            115,
+            640,
+            98
+          ]
+        },
+        {
+          "id": "query",
+          "role": "text",
+          "color": "body",
+          "box": [
+            365,
+            134,
+            85,
+            16
+          ],
+          "text": "theme picker",
+          "font": 14
+        },
+        {
+          "id": "cursor",
+          "role": "cursor",
+          "color": "accent-focus",
+          "box": [
+            450,
+            133,
+            3,
+            17
+          ]
+        },
+        {
+          "id": "chosen-row",
+          "role": "main-action",
+          "color": "accent-text",
+          "box": [
+            325,
+            168,
+            630,
+            32
+          ]
+        },
+        {
+          "id": "row-label",
+          "role": "text",
+          "color": "on-accent",
+          "box": [
+            376,
+            174,
+            125,
+            16
+          ],
+          "text": "Open Theme Picker",
+          "font": 14
+        }
+      ]
+    }
+  ]
+}

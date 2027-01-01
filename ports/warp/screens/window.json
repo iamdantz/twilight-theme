@@ -1,0 +1,147 @@
+{
+  "name": "Two panes, the right one with the focus",
+  "accents": "one",
+  "geometry": "desktop",
+  "size": [
+    1280,
+    800
+  ],
+  "views": [
+    {
+      "id": "terminal",
+      "kind": "window",
+      "elements": [
+        {
+          "id": "window",
+          "role": "surface",
+          "color": "canvas",
+          "box": [
+            0,
+            0,
+            1280,
+            800
+          ]
+        },
+        {
+          "id": "sidebar",
+          "role": "surface",
+          "color": "rail",
+          "box": [
+            0,
+            37,
+            250,
+            763
+          ]
+        },
+        {
+          "id": "search",
+          "role": "text",
+          "color": "faint",
+          "box": [
+            454,
+            12,
+            183,
+            16
+          ],
+          "text": "Search sessions, agents, files...",
+          "font": 14
+        },
+        {
+          "id": "account",
+          "role": "emblem",
+          "color": "accent-text",
+          "box": [
+            1135,
+            10,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "tab",
+          "role": "surface",
+          "color": "edge",
+          "box": [
+            10,
+            138,
+            230,
+            44
+          ]
+        },
+        {
+          "id": "tab-title",
+          "role": "text",
+          "color": "ink",
+          "box": [
+            50,
+            145,
+            40,
+            14
+          ],
+          "text": "bash",
+          "font": 13
+        },
+        {
+          "id": "split",
+          "role": "structure",
+          "color": "edge",
+          "box": [
+            764,
+            37,
+            1,
+            763
+          ]
+        },
+        {
+          "id": "focused-pane",
+          "role": "active-indicator",
+          "color": "accent-text",
+          "box": [
+            765,
+            37,
+            16,
+            16
+          ],
+          "in": "panes"
+        },
+        {
+          "id": "command",
+          "role": "text",
+          "color": "ink",
+          "box": [
+            268,
+            246,
+            96,
+            16
+          ],
+          "text": "bash demo.sh",
+          "font": 14
+        },
+        {
+          "id": "output",
+          "role": "text",
+          "color": "body",
+          "box": [
+            268,
+            505,
+            370,
+            16
+          ],
+          "text": "needle in a haystack, https://example.com",
+          "font": 14
+        },
+        {
+          "id": "cursor",
+          "role": "cursor",
+          "color": "accent-focus",
+          "box": [
+            780,
+            755,
+            3,
+            17
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -12,6 +12,7 @@ Themes for applications, built from the [design system](../docs/design-system/RE
 | niri | 26.04 | Dusk, Dawn | [niri](niri/README.md) |
 | Noctalia | 5.8.0 | Dusk, Dawn | [noctalia](noctalia/README.md) |
 | Starship | 1.28.1 | Dusk, Dawn | [starship](starship/README.md) |
+| Warp | 0.2026.12.16.08.18 | Dusk, Dawn | [warp](warp/README.md) |
 | zsh-syntax-highlighting | 0.8.0 | Dusk, Dawn | [zsh-syntax-highlighting](zsh-syntax-highlighting/README.md) |
 
 Every port is a folder with the same files:

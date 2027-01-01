@@ -1,0 +1,95 @@
+{
+  "name": "A pane, a full-screen program, a menu and a dialog backdrop",
+  "size": [
+    1280,
+    800
+  ],
+  "elements": [
+    {
+      "id": "canvas",
+      "role": "content",
+      "box": [
+        0,
+        0,
+        1280,
+        800
+      ],
+      "color": "canvas"
+    },
+    {
+      "id": "split",
+      "role": "line",
+      "box": [
+        764,
+        37,
+        1,
+        763
+      ],
+      "color": "edge"
+    },
+    {
+      "id": "program",
+      "role": "grid",
+      "box": [
+        262,
+        49,
+        490,
+        739
+      ],
+      "color": "body",
+      "in": "canvas",
+      "font-size": 14,
+      "line": 18,
+      "boxes": "font"
+    },
+    {
+      "id": "backdrop",
+      "role": "backdrop",
+      "box": [
+        0,
+        0,
+        1280,
+        800
+      ],
+      "alpha": 0.7
+    },
+    {
+      "id": "menu-shadow",
+      "role": "shadow",
+      "box": [
+        795,
+        210,
+        280,
+        198
+      ],
+      "radius": 5,
+      "alpha": 0.19,
+      "blur": 10,
+      "around": "menu"
+    },
+    {
+      "id": "menu",
+      "role": "menu",
+      "box": [
+        795,
+        200,
+        280,
+        198
+      ],
+      "color": "raised",
+      "radius": 5
+    },
+    {
+      "id": "button",
+      "role": "button",
+      "box": [
+        525,
+        143,
+        129,
+        42
+      ],
+      "color": "accent-text",
+      "radius": 4
+    }
+  ]
+}

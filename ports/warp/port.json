@@ -1,0 +1,70 @@
+{
+  "target": "warp",
+  "name": "Warp",
+  "version": "1.0.0",
+  "target-version": "0.2026.12.16.08.18",
+  "twilight": "1.38.0",
+  "flavors": [
+    "dusk",
+    "dawn"
+  ],
+  "naming": "flavor",
+  "one-accent": [
+    "accent"
+  ],
+  "screen-limits": {
+    "window.json": {
+      "variant: cursor": "The theme has its own key for the cursor, so it keeps the exact token of a cursor; only marks and fills share `accent`",
+      "fill: focused-pane": "Warp marks the focused pane with a 16 px triangle in `accent`, and no key changes its size"
+    },
+    "settings.json": {
+      "variant: cursor": "The theme has its own key for the cursor, so it keeps the exact token of a cursor; only marks and fills share `accent`",
+      "fill: view terminal": "Warp fills the current section of the settings and the main button with `accent`"
+    },
+    "palette.json": {
+      "variant: cursor": "The theme has its own key for the cursor, so it keeps the exact token of a cursor; only marks and fills share `accent`"
+    },
+    "shape.json": {
+      "solid: backdrop": "Warp draws it in black at 70 %",
+      "shadow: menu-shadow": "Warp's shadow is moved down 10 px with a blur of 10",
+      "solid: menu-shadow": "Warp draws it in black at 19 %",
+      "radius: menu": "Warp rounds its menus by 5 px",
+      "radius: button": "Warp rounds its buttons by 4 px"
+    }
+  },
+  "sources": [
+    {
+      "id": "theme",
+      "kind": "code",
+      "ref": "https://github.com/warpdotdev/warp/blob/8eaa8d4/crates/warp_core/src/ui/theme/mod.rs, with color.rs beside it and ../color/contrast.rs and blend.rs",
+      "version": "master at 8eaa8d4, 2026-12-16 02:35 UTC, the last commit before the build of 0.2026.12.16.08.18",
+      "consulted": "2027-01-01"
+    },
+    {
+      "id": "settings",
+      "kind": "code",
+      "ref": "https://github.com/warpdotdev/warp/blob/8eaa8d4/app/src/settings (font.rs, editor.rs, pane.rs, theme.rs), app/src/window_settings.rs, app/src/terminal/settings.rs and app/src/terminal/grid_renderer.rs",
+      "version": "master at 8eaa8d4, 2026-12-16 02:35 UTC, the last commit before the build of 0.2026.12.16.08.18",
+      "consulted": "2027-01-01"
+    },
+    {
+      "id": "test",
+      "kind": "test",
+      "ref": "The application, built from the source code at 8eaa8d4 as warp-oss, on Linux",
+      "version": "master at 8eaa8d4, 2026-12-16 02:35 UTC",
+      "consulted": "2027-01-01"
+    }
+  ],
+  "outputs": [
+    {
+      "template": "template/theme.yaml",
+      "path": "themes/twilight-{flavor}.yaml",
+      "format": "text"
+    },
+    {
+      "template": "template/settings.toml",
+      "path": "themes/twilight-settings.toml",
+      "format": "toml"
+    }
+  ]
+}

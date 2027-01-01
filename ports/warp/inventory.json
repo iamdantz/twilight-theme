@@ -1,0 +1,372 @@
+{
+  "target-version": "0.2026.12.16.08.18",
+  "keys": [
+    {
+      "key": "name",
+      "type": "text",
+      "acts": "Name of the theme in the picker. Without it Warp uses the file name",
+      "source": "theme"
+    },
+    {
+      "key": "background",
+      "type": "color",
+      "acts": "Fill of the window: terminal, input, title bar and editors. Every surface of the interface is mixed from it and `foreground`. It accepts a gradient",
+      "source": "theme"
+    },
+    {
+      "key": "foreground",
+      "type": "color",
+      "acts": "Default text of the terminal. The interface writes with it at 90 %, 60 % and 40 %, and mixes surfaces and borders from it",
+      "source": "theme"
+    },
+    {
+      "key": "accent",
+      "type": "color",
+      "acts": "Main buttons, switches, the rows under the pointer in menus, the chosen row, links, the border of a focused field, the outline of the selected block, and its fill at 25 %. It accepts a gradient",
+      "source": "theme"
+    },
+    {
+      "key": "cursor",
+      "type": "color",
+      "acts": "Cursor of the terminal and of the input. Without it, `accent`. It accepts a gradient",
+      "source": "theme"
+    },
+    {
+      "key": "background_image.path",
+      "type": "text",
+      "acts": "A .jpg drawn under the whole window",
+      "source": "theme"
+    },
+    {
+      "key": "background_image.opacity",
+      "type": "text",
+      "acts": "Its opacity, 100 by default",
+      "source": "theme"
+    },
+    {
+      "key": "details",
+      "type": "enum",
+      "acts": "`darker`, `lighter`, or `custom` with ten opacities. In this version both words give the same ten numbers",
+      "source": "theme"
+    },
+    {
+      "key": "details.custom.main_text_opacity",
+      "type": "number",
+      "acts": "Required. This version does not read it: main text is drawn at 90 %",
+      "source": "theme"
+    },
+    {
+      "key": "details.custom.sub_text_opacity",
+      "type": "number",
+      "acts": "Required. This version does not read it: secondary text is drawn at 60 %",
+      "source": "theme"
+    },
+    {
+      "key": "details.custom.disabled_text_opacity",
+      "type": "number",
+      "acts": "Required. This version does not read it: disabled text is drawn at 40 %",
+      "source": "theme"
+    },
+    {
+      "key": "details.custom.hint_text_opacity",
+      "type": "number",
+      "acts": "Suggested command after the cursor, the text of an empty input, descriptions in the completion menu, keyboard shortcuts",
+      "source": "theme"
+    },
+    {
+      "key": "details.custom.foreground_button_opacity",
+      "type": "number",
+      "acts": "`foreground` over `background`: fill of a plain button, and of the buttons of the search bar under the pointer",
+      "source": "theme"
+    },
+    {
+      "key": "details.custom.accent_button_opacity",
+      "type": "number",
+      "acts": "`foreground` over `accent`, at rest",
+      "source": "theme"
+    },
+    {
+      "key": "details.custom.button_hover_opacity",
+      "type": "number",
+      "acts": "`foreground` added to the two above under the pointer",
+      "source": "theme"
+    },
+    {
+      "key": "details.custom.button_click_opacity",
+      "type": "number",
+      "acts": "Black over a pressed button, over the row under the pointer in some menus, and under the description of a workflow",
+      "source": "theme"
+    },
+    {
+      "key": "details.custom.keybinding_row_overlay_opacity",
+      "type": "number",
+      "acts": "Black over the other rows of the list of shortcuts while one is edited",
+      "source": "theme"
+    },
+    {
+      "key": "details.custom.welcome_tips_completion_overlay_opacity",
+      "type": "number",
+      "acts": "Surface behind a completed tip",
+      "source": "theme"
+    },
+    {
+      "key": "terminal_colors.normal.black",
+      "type": "color",
+      "acts": "ANSI color 0",
+      "source": "theme"
+    },
+    {
+      "key": "terminal_colors.normal.red",
+      "type": "color",
+      "acts": "ANSI color 1. Also failed blocks and, mixed with `foreground`, errors of the interface",
+      "source": "theme"
+    },
+    {
+      "key": "terminal_colors.normal.green",
+      "type": "color",
+      "acts": "ANSI color 2. Also, mixed with `foreground`, added lines and successes",
+      "source": "theme"
+    },
+    {
+      "key": "terminal_colors.normal.yellow",
+      "type": "color",
+      "acts": "ANSI color 3. Also the block attached to a question for the agent, and warnings mixed with `foreground`",
+      "source": "theme"
+    },
+    {
+      "key": "terminal_colors.normal.blue",
+      "type": "color",
+      "acts": "ANSI color 4",
+      "source": "theme"
+    },
+    {
+      "key": "terminal_colors.normal.magenta",
+      "type": "color",
+      "acts": "ANSI color 5",
+      "source": "theme"
+    },
+    {
+      "key": "terminal_colors.normal.cyan",
+      "type": "color",
+      "acts": "ANSI color 6",
+      "source": "theme"
+    },
+    {
+      "key": "terminal_colors.normal.white",
+      "type": "color",
+      "acts": "ANSI color 7",
+      "source": "theme"
+    },
+    {
+      "key": "terminal_colors.bright.black",
+      "type": "color",
+      "acts": "ANSI color 8",
+      "source": "theme"
+    },
+    {
+      "key": "terminal_colors.bright.red",
+      "type": "color",
+      "acts": "ANSI color 9",
+      "source": "theme"
+    },
+    {
+      "key": "terminal_colors.bright.green",
+      "type": "color",
+      "acts": "ANSI color 10",
+      "source": "theme"
+    },
+    {
+      "key": "terminal_colors.bright.yellow",
+      "type": "color",
+      "acts": "ANSI color 11",
+      "source": "theme"
+    },
+    {
+      "key": "terminal_colors.bright.blue",
+      "type": "color",
+      "acts": "ANSI color 12",
+      "source": "theme"
+    },
+    {
+      "key": "terminal_colors.bright.magenta",
+      "type": "color",
+      "acts": "ANSI color 13",
+      "source": "theme"
+    },
+    {
+      "key": "terminal_colors.bright.cyan",
+      "type": "color",
+      "acts": "ANSI color 14",
+      "source": "theme"
+    },
+    {
+      "key": "terminal_colors.bright.white",
+      "type": "color",
+      "acts": "ANSI color 15",
+      "source": "theme"
+    },
+    {
+      "key": "appearance.text.line_height_ratio",
+      "type": "number",
+      "acts": "Height of a line: in the terminal, a multiple of the font's own line divided by 1.2, rounded up; in the input, of the size of the text. 1.2 by default",
+      "source": "settings"
+    },
+    {
+      "key": "appearance.text.enforce_minimum_contrast",
+      "type": "enum",
+      "acts": "`never`, `only_named_colors` or `always`: moves text toward white or black until it has 4.5:1 on its cell",
+      "source": "settings"
+    },
+    {
+      "key": "appearance.cursor.cursor_blink",
+      "type": "enum",
+      "acts": "`enabled` or `disabled`. On by default",
+      "source": "settings"
+    },
+    {
+      "key": "appearance.window.override_opacity",
+      "type": "number",
+      "acts": "Opacity of the window, 1 to 100",
+      "source": "settings"
+    },
+    {
+      "key": "appearance.panes.should_dim_inactive_panes",
+      "type": "switch",
+      "acts": "Covers the panes without focus with `foreground` at 10 %",
+      "source": "settings"
+    },
+    {
+      "key": "appearance.full_screen_apps.alt_screen_padding",
+      "type": "table",
+      "acts": "Margin of full-screen programs such as vim: that of the blocks, or a number. 0 by default",
+      "source": "settings",
+      "path": "appearance.full_screen_apps.alt_screen_padding.custom.uniform_padding"
+    },
+    {
+      "key": "appearance.window.override_blur",
+      "type": "setting",
+      "acts": "macOS: blur behind a translucent window",
+      "source": "settings"
+    },
+    {
+      "key": "appearance.window.backdrop",
+      "type": "setting",
+      "acts": "Windows: material behind a translucent window",
+      "source": "settings"
+    },
+    {
+      "key": "appearance.window.override_blur_texture",
+      "type": "setting",
+      "acts": "Windows: the old form of `backdrop`",
+      "source": "settings"
+    },
+    {
+      "key": "appearance.themes.theme",
+      "type": "setting",
+      "acts": "The theme in use",
+      "source": "settings"
+    },
+    {
+      "key": "appearance.themes.system_theme",
+      "type": "setting",
+      "acts": "Follow the dark or light mode of the system",
+      "source": "settings"
+    },
+    {
+      "key": "appearance.themes.selected_system_themes",
+      "type": "setting",
+      "acts": "The theme of each mode",
+      "source": "settings"
+    },
+    {
+      "key": "appearance.text.font_name",
+      "type": "font",
+      "acts": "Font of the terminal",
+      "source": "settings"
+    },
+    {
+      "key": "appearance.text.font_size",
+      "type": "font",
+      "acts": "Its size",
+      "source": "settings"
+    },
+    {
+      "key": "appearance.text.font_weight",
+      "type": "font",
+      "acts": "Its weight",
+      "source": "settings"
+    },
+    {
+      "key": "appearance.text.ai_font_name",
+      "type": "font",
+      "acts": "Font of the answers of the agent",
+      "source": "settings"
+    },
+    {
+      "key": "appearance.text.match_ai_font",
+      "type": "font",
+      "acts": "Use the font of the terminal for them",
+      "source": "settings"
+    },
+    {
+      "key": "appearance.text.notebook_font_size",
+      "type": "font",
+      "acts": "Size of notebooks",
+      "source": "settings"
+    },
+    {
+      "key": "appearance.text.match_notebook_to_monospace_font_size",
+      "type": "font",
+      "acts": "Use the size of the terminal for them",
+      "source": "settings"
+    },
+    {
+      "key": "appearance.text.ligature_rendering_enabled",
+      "type": "switch",
+      "acts": "Programming ligatures",
+      "source": "settings"
+    },
+    {
+      "key": "appearance.text.use_thin_strokes",
+      "type": "enum",
+      "acts": "macOS: thinner strokes",
+      "source": "settings"
+    },
+    {
+      "key": "appearance.cursor.cursor_display_type",
+      "type": "enum",
+      "acts": "Shape of the cursor in the input",
+      "source": "settings"
+    },
+    {
+      "key": "appearance.spacing",
+      "type": "setting",
+      "acts": "Space between blocks, normal or compact",
+      "source": "settings"
+    },
+    {
+      "key": "appearance.blocks.show_block_dividers",
+      "type": "setting",
+      "acts": "Lines between blocks",
+      "source": "settings"
+    },
+    {
+      "key": "appearance.window.zoom_level",
+      "type": "setting",
+      "acts": "Scale of the interface",
+      "source": "settings"
+    },
+    {
+      "key": "appearance.tabs.directory_tab_colors",
+      "type": "setting",
+      "acts": "Colors the user gives to the tabs of a folder",
+      "source": "settings"
+    },
+    {
+      "key": "appearance.tabs.preserve_active_tab_color",
+      "type": "setting",
+      "acts": "Keep that color in the active tab",
+      "source": "settings"
+    }
+  ]
+}

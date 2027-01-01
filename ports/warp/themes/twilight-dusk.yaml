@@ -1,0 +1,37 @@
+# Twilight Theme 1.38.0, port 1.0.0
+name: Twilight Dusk
+background: '#11171b'
+accent: '#ff944d'
+foreground: '#d6dadb'
+cursor: '#ff7d00'
+details:
+  custom:
+    main_text_opacity: 100
+    sub_text_opacity: 61
+    disabled_text_opacity: 40
+    hint_text_opacity: 61
+    foreground_button_opacity: 18
+    accent_button_opacity: 0
+    button_hover_opacity: 10
+    button_click_opacity: 20
+    keybinding_row_overlay_opacity: 0
+    welcome_tips_completion_overlay_opacity: 100
+terminal_colors:
+  normal:
+    black: '#2c3b46'
+    red: '#ee8476'
+    green: '#99d086'
+    yellow: '#dbba50'
+    blue: '#78aee6'
+    magenta: '#db8dc7'
+    cyan: '#65d5d2'
+    white: '#a5b1b8'
+  bright:
+    black: '#7a8e9a'
+    red: '#fba99d'
+    green: '#abe398'
+    yellow: '#eecd64'
+    blue: '#98c8fa'
+    magenta: '#f6a6e1'
+    cyan: '#78e7e4'
+    white: '#eeeeef'

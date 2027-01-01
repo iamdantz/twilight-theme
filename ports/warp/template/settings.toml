@@ -1,0 +1,17 @@
+# Twilight Theme {{@twilight}}, port {{@version}}: settings of Warp for both flavors
+
+[appearance.text]
+line_height_ratio = {{appearance.text.line_height_ratio}}
+enforce_minimum_contrast = "{{appearance.text.enforce_minimum_contrast}}"
+
+[appearance.cursor]
+cursor_blink = "{{appearance.cursor.cursor_blink}}"
+
+[appearance.window]
+override_opacity = {{appearance.window.override_opacity}}
+
+[appearance.panes]
+should_dim_inactive_panes = {{appearance.panes.should_dim_inactive_panes}}
+
+[appearance.full_screen_apps]
+alt_screen_padding = { custom = { uniform_padding = {{appearance.full_screen_apps.alt_screen_padding}} } }
