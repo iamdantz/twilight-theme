@@ -13,6 +13,10 @@ This repository holds the definition of Twilight Theme (the palette, the rules a
 
 Colors are not adjusted by eye. A proposal should name the rule it changes, or the parameter in [construction/color.md, section 12](docs/construction/color.md#12-parameters-decided-vs-derived), and show that every guarantee in [design-system/color.md, section 14](docs/design-system/color.md#14-guarantees) still holds afterwards. A guarantee may go down only under the conditions in [construction/color.md, section 10.1](docs/construction/color.md#101-quality-floors): never below its category minimum, named in the changelog, and with a loss that is imperceptible or well inside the standard.
 
+## Proposing a change to a rule
+
+The [`twilight-director` skill](.agents/skills/twilight-director/SKILL.md) holds the vision of Twilight Theme and decides what should exist; the other skills decide whether it is well made. A new rule fixes a weak point seen in a real application, and its justification is a calculation or a study, not taste. An existing rule can be corrected or removed on the same terms, and so can a category minimum, as long as contrast still meets the WCAG level its use requires.
+
 ## Before opening a pull request
 
 For a change to the definition, run the `twilight-auditor` skill on your branch and include its report. It must return APPROVED. Palette, rules, documents, version and changelog are audited together; what it checks is defined in [the skill](.agents/skills/twilight-auditor/SKILL.md). A pull request that only touches `ports/` includes the output of `port.py check` instead.
