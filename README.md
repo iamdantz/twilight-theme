@@ -169,6 +169,7 @@ The [wallpapers](wallpapers/README.md) are sorted by flavor, with their sizes.
 .
 ├── README.md
 ├── .agents/skills/
+│   ├── twilight-director/   direction skill: the vision, what counts as proof, who decides
 │   ├── twilight-auditor/    audit skill: floors, reproduction, consistency
 │   └── twilight-port/       port skill: sources, map, generation, checks
 ├── .claude/skills/          links to the skills above, for tools that look for them there

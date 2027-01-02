@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.38.1
+
+A skill for the direction of Twilight Theme. No color, token, rule, guarantee or minimum changes.
+
+### Added
+- `twilight-director`: the vision, the order of priorities, what counts as proof and who decides. It comes before the other two skills.
+- Its `scripts/balance.py` measures, on screenshots, how the marks of a screen share their color.
+- `CONTRIBUTING.md`: how to propose a change to a rule.
+
+### Changed
+- `twilight-auditor`: removing or weakening a rule, limit or floor is audited on the evidence of the decision behind it, and is no longer blocked for that alone.
+- `twilight-port`: starts from `twilight-director`, and compares a port's screens with those of the others.
+
 ## 1.38.0
 
 Backgrounds for the changed words of a diff, for targets that can draw nothing else. No earlier color, guarantee or minimum changes.

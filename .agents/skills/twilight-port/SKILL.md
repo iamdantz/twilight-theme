@@ -10,6 +10,8 @@ A port is data: an inventory of what the target can theme, a map from each of it
 
 The target is whatever the user names. The rules never change with it.
 
+Read the [`twilight-director` skill](../twilight-director/SKILL.md) first. It says whether a port is worth making and when it is finished: a port can pass every check here and still not feel like part of the system.
+
 ## Principles
 
 - **Nothing about the target comes from memory.** Formats change between versions and what you recall may be old. Every key, region and format has a source read in this session.
@@ -44,9 +46,9 @@ Each step has a result that can be checked. Stop where it says so, and ask one q
 | 2 | **Gather sources.** See [sources.md](references/sources.md) | `sources` in `port.json`, each with its reference, version and date | Asset and documentation disagree and the installed version is unknown; no source gives the format |
 | 3 | **Inventory** every key for color, type, corners, transparency, shadows and movement, and where it acts. See [mapping.md](references/mapping.md#inventory) | `inventory.json` | A key's effect is unknown and it cannot be read in the source or tried |
 | 4 | **Map** key → function → role → token or value → rule. See [mapping.md](references/mapping.md#map) | `map.json`, with every key assigned, omitted with a reason, or unresolved | – |
-| 5 | **Resolve conflicts:** a key that serves two roles. Apply the fixed order and record the argument. See [mapping.md](references/mapping.md#conflicts) | `reason` on the entry | The rules leave two answers: report the gap and the text that would close it, not a choice of looks |
+| 5 | **Resolve conflicts:** a key that serves two roles. Apply the fixed order and record the argument. See [mapping.md](references/mapping.md#conflicts) | `reason` on the entry | The rules leave two answers: settle the gap with `twilight-director` and report the text that would close it, not a choice of looks |
 | 6 | **Generate.** Templates hold the target's syntax and no color; `$PORT build ports/<target>` | `themes/`, `MAP.md` | – |
-| 7 | **Verify.** `$PORT check ports/<target>`, the target's own validator or the application, and the visual list. See [verification.md](references/verification.md) | `pass`, plus the evidence of what was tried in the target | An error that only a change of palette or rules would fix: report it, do not work around it |
+| 7 | **Verify.** `$PORT check ports/<target>`, the target's own validator or the application, and the visual list. See [verification.md](references/verification.md). Then compare its screens with those of other ports, as `twilight-director` says | `pass`, plus the evidence of what was tried in the target | An error that only a change of palette or rules would fix: report it, do not work around it |
 | 8 | **Document:** install, coverage, limits, versions, sources | `README.md`, `CHANGELOG.md` from `assets/port/`, and the port's row in the table of `ports/README.md`, without changing its columns | – |
 
 To change a port that exists, start with [updating.md](references/updating.md).
